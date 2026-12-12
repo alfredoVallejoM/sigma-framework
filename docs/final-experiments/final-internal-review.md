@@ -1,6 +1,8 @@
 # Acta F5 de revisión interna — en curso
 
-**Estado: `IN_PROGRESS`. Corte de esta revisión: 2026-12-12 19:33:43 UTC.**
+**Estado: `IN_PROGRESS`. Corte inicial: 2026-12-12 19:33:43 UTC. Adenda D1: 2026-12-12 20:09:25 UTC.**
+
+Los apartados anteriores a la adenda conservan el alcance y los pendientes del corte inicial. La versión previa custodiada tiene SHA256 `6962ea197ea1420dc438f17f6ae1fbe7e54bc66d155c0fdefac77ff1475a0e26`; se preserva además una copia exacta en `/tmp/sigma-f5-independent-d1-review-v1/final-internal-review-before-D1.md`. La adenda amplía las muestras a un snapshot D1 cerrado, sin cambiar las conclusiones ni presentar el estado inicial como una observación actual de las campañas.
 
 Esta acta inicia la revisión exigida por [SIGMA-FINAL §8](FINAL-EXPERIMENT-CAMPAIGN.md). La realiza el agente interno `revision_cierre`, separado de los autores del runner y del análisis revisados. Es una revisión interna automatizada sobre el mismo host y fuentes disponibles, no revisión criptográfica externa ni certificación humana independiente. La base documental inicial fue `db4bd15c699e31ad6979edae048883c1acfab2d4`, rama `r15-local-closure`.
 
@@ -159,3 +161,79 @@ El primer intento del script de muestras asumió erróneamente réplica 0 en la 
 El siguiente paso es incorporar únicamente datasets terminales auditados y custodiados, verificar sus identidades y ejecutar/revisar la inferencia combinada en una salida nueva; después completar las muestras pendientes, los gráficos, el ledger de claims, el manuscrito y los dos veredictos por separado. La referencia operativa vigente es el [plan de entradas V2 con fuente Git verificada](/tmp/sigma-framework-final-data/final-input-plan-git-source-v2.json), SHA256 `d6aa36b1c79e072e590136f3a1840fecd0c1ee334fbb98608d85cba60465c022`: cambia únicamente los argumentos 4 y 18 del comando científico (archivo del módulo y `--source-root`) a la copia Git del mismo `c5434ae…`; los demás argumentos y gates permanecen idénticos y `commands_executed=false`. El [plan V1](/tmp/sigma-framework-final-data/final-input-plan.json), SHA256 `c91ff4a778624129d6d6eb9a0f053d992045ad7d6d2ac345292c0af48d1aa16d`, se conserva como historial con el source-root tar que causó F5-01. Ninguno se considera una ejecución final.
 
 **No comprobado:** adquisición D1/STAT completa, inferencia combinada final, revisión visual exhaustiva de todas las figuras y nueva reproducción del bootstrap. **Riesgo vigente:** usar el preliminar como cierre o como evidencia de seguridad excedería sus entradas y esta revisión.
+
+## Adenda D1 — muestras independientes sobre snapshot parcial cerrado
+
+Esta adenda revisa únicamente `/tmp/f3-partial-differential-data-20261212T195017Z`, cuyo corte fijo es **2026-12-12T19:50:17.311383+00:00**. No se consultaron paths de adquisición viva ni sus logs de etapa. El snapshot conserva 19.984 registros D1 y 10.528 pre-D1, 30.512 en total. Las 153 celdas D1 tienen entre 119 y 149 de las 512 réplicas previstas; **ninguna está completa**. El summary y el auditor original conservan raíz de ledger `dc51d915d22a65ed6e88366c55ee19ca27b8a13383d13185dd7dd83db104726b`, 58.352 RunKeys D1 faltantes e `integrity_passed=false`.
+
+La revisión se ejecutó el 2026-12-12, entre 20:07:03 y 20:07:04 UTC, con el Python original bajo `-I`. La selección se escribió antes de leer las métricas: **la réplica de menor ID disponible en cada celda congelada suite × tamaño × corpus**, sin filtro por valor o resultado. Esto da 153 registros, uno en cada una de las 17 × 3 × 3 celdas. Las réplicas mínimas coinciden entre las 17 construcciones dentro de cada bloque; por tanto se comprueban **nueve pares de mensajes compartidos**, no 153 contrastes independientes.
+
+| Tamaño | Corpus | Réplica seleccionada en las 17 construcciones | Bit de entrada invertido |
+|---:|---|---:|---:|
+| 64 B | uniform | 6 | 394 |
+| 64 B | counter | 3 | 0 |
+| 64 B | alternating | 16 | 476 |
+| 1.024 B | uniform | 6 | 6.798 |
+| 1.024 B | counter | 2 | 1.326 |
+| 1.024 B | alternating | 0 | 2.905 |
+| 4.096 B | uniform | 5 | 21.899 |
+| 4.096 B | counter | 1 | 7.741 |
+| 4.096 B | alternating | 4 | 32.375 |
+
+Las construcciones cubiertas son las seis v2.2 (`lightweight`, `reference`, `simultaneous`, `paranoid-wide`, `paranoid-deep`, `paranoid-deep-vector`), las tres R12 (`REFERENCE_IAP_V3`, `DEEP_V3`, `DEEP_VECTOR_V3`), las tres R12.5 (`REFERENCE_IAP_HISTORY_V3`, `DEEP_HISTORY_V3`, `DEEP_VECTOR_HISTORY_V3`) y SHA256, SHA512, SHA3-512, BLAKE2b-512 y SHAKE256-512. Cada una aporta sus nueve celdas; se conservan los nombres completos y RunKeys en el reporte auxiliar.
+
+### Qué se comprobó realmente
+
+Para cada uno de los 153 registros se ejecutó `verify_case_record` del runner instalado congelado y se verificó independientemente el enlace de ledger seleccionado. Se contrastaron identidad, factores y hash de celda, RunKey, receipt, SHA256 del raw, configuración/manifest/entorno, ID del mensaje y hash del log cerrado referenciado. Se reconstruyeron el material de seed público y el input de su corpus con biblioteca estándar, se cotejaron con `message_bytes` y con el SHA256 persistido del input. El índice `/flip` se derivó de nuevo y se comprobó que la modificación conserva la longitud y cambia exactamente un bit, con la orientación de bits congelada. Los 17 raws de cada bloque conservan el mismo ID, input SHA256 y bit invertido.
+
+Se leyeron los 32 bytes de XOR que sí persisten como `projection_difference_hex`: sus popcounts, `projection_changed_bits` y cociente entre 256 coinciden en los 153 casos. Esta comprobación usa evidencia guardada, sin aumentar la muestra por bits. Para los **45 registros estándar** se calcularon, además, ambos digests con `hashlib` sobre los inputs deterministas reconstruidos: coinciden exactamente el XOR de los primeros 256 bits y los conteos de distancia a anchura nativa. Es una reproducción de validación de muestras existentes, sin emitir registros científicos ni adquirir tiempos.
+
+Para los **108 registros Sigma** se reprodujo sólo la preparación de entrada, sin evaluar las trayectorias. Los anchors v2.2 se obtuvieron con el engine congelado; en v3 se usaron `prepare_input_v3` y `derive_trajectory_parameters`. Los parámetros t/k y el booleano de cambio de anchor coinciden con el raw. Se verificaron los t=17/k=3 fijos de v2.2 y los parámetros derivados por separado en cada input v3. En las 54 muestras v3 cambian t o k; no se excluyeron esos casos. Este control reutiliza los helpers originales, no constituye una implementación independiente de la derivación de anchors o parámetros.
+
+Sobre la evidencia persistida se verificaron también:
+
+- 340 distancias nativas por posición: anchura declarada frente al registro de suites, rango entero del conteo, normalización, longitudes de salida y número de posiciones `min(k_left,k_right)`. El conteo de la proyección cabe en el conteo nativo correspondiente y en su anchura residual.
+- 1.845 entradas de traza: índices absolutos consecutivos, conteo/normalización, cobertura izquierda/derecha `t+k`, cobertura común y primer índice de divergencia deducido de los conteos. En 56 muestras con igual t se cotejaron las distancias de ventana con las entradas correspondientes de traza; igualdad de t no se confundió con igualdad simultánea de t y k.
+- 789 filas y 3.156 distancias de ramas: número de filas/ramas y anchuras según perfil, conteo y normalización. En 399 filas DeepVector se verificó que la suma de conteos y anchuras de componentes coincide con la traza concatenada, respetando el índice inicial de v2.2 y el desfase de transición de v3. No se aplicó esa identidad a Deep con fold.
+- Los resúmenes secundarios por mensaje se recalcularon desde los conteos guardados y coinciden con `_native_summary` de la fuente de análisis congelada: distancia nativa ponderada por bits, media de distancias de traza y media de distancias de ramas, cuando están disponibles. No se calcularon medias por celda, bootstrap, p-valores ni contrastes entre construcciones.
+
+Un caso concreto conserva la distinción de índices: `DEEP_VECTOR_V3`, 1.024 B/uniform, réplica 6, RunKey `sigma-final-20261212-v1:D1:f6b613ee119857f7f4b68733:00000006`, raw SHA256 `caedf295ff85a406ed09a5e22e81b111ebdf32b68dc157c69d72a4045c57583b`. Sus parámetros reproducidos son `(t,k)=(18,3)` y `(22,4)`; conserva tres posiciones nativas, cobertura de traza 21/26 con 21 índices comunes y `native_position_same_index=false`. El XOR guardado tiene 127 bits distintos de 256. La ventana nativa es una comparación posicional entre índices de salida distintos; no se reclasifica como una ventana al mismo índice ni como evidencia inferencial favorable.
+
+No se reprodujo un defecto en estas comprobaciones. Se cotejaron además los bytes de 11 archivos usados por los helpers con los miembros correspondientes del wheel original SHA256 `25a2a472e073290097e22ca7126292daa6bafa75a96b212eda9689b4f74037d4`; todos coincidieron. Se preservó el entorno instalado.
+
+### Qué no permite reconstruir el snapshot
+
+En Sigma se guardó el XOR de la proyección de 256 bits y los conteos de distancias nativas, trazas y ramas. **No se guardaron los bytes completos de los dos estados de salida ni los XOR nativos/de traza/de rama.** Por ello, salvo los estándares reproducidos con `hashlib`, esta adenda no recalcula criptográficamente esos conteos desde los estados originales: verifica su aritmética, cobertura, rangos y relaciones entre campos disponibles. Recalcular una trayectoria completa sería una comprobación distinta y no se hizo aquí.
+
+El SHA256 del input invertido y los hashes de anchors que aparecen en el reporte son evidencia reconstruida para esta revisión; no se presentan como campos originalmente persistidos. Los anchors se cotejan con el booleano guardado y los t/k con los valores guardados. La reconstrucción del input supone la derivación pública y el comportamiento de Python 3.13 congelados; coincide tanto con el helper original como con el hash del input adquirido.
+
+Las 153 muestras siguen siendo un control de registros individuales cerrados dentro de celdas parciales. No justifican una media, intervalo, anomalía, independencia de bits/ramas, comparación de seguridad ni cierre de D1/F3. La inferencia combinada final, sus figuras/claims y los dos veredictos de §8 permanecen pendientes.
+
+### Evidencia y comandos de la adenda
+
+```bash
+/tmp/sigma-framework-final-data/venv/bin/python -I \
+  /tmp/sigma-f5-independent-d1-review-v1/check_d1_samples.py \
+  > /tmp/sigma-f5-independent-d1-review-v1/check-d1-samples.log 2>&1
+/tmp/sigma-framework-final-data/venv/bin/python -I \
+  /tmp/sigma-f5-independent-d1-review-v1/check_helper_bindings.py \
+  > /tmp/sigma-f5-independent-d1-review-v1/check-helper-bindings.log 2>&1
+```
+
+Ambos scripts terminaron con exit 0; sólo escriben auxiliares nuevos bajo `/tmp/sigma-f5-independent-d1-review-v1`. La selección y el reporte exigen paths inexistentes para no sobrescribir evidencia. El primer intento del segundo script usó erróneamente `sigma/sources.py` en lugar del paquete `sigma/sources/__init__.py`; ese error de path del checker se corrigió y su log quedó preservado como `check-helper-bindings-initial-path-error.log`. No fue un fallo de la campaña ni un cambio de fuentes.
+
+| Evidencia | SHA256 |
+|---|---|
+| [Selección previa a métricas](/tmp/sigma-f5-independent-d1-review-v1/review-selection.json) | `64bf805af0545167bc6178dfe5df79dcf7bd28a76baf78d6ebb5de6e3778b563` |
+| [Script de muestras D1](/tmp/sigma-f5-independent-d1-review-v1/check_d1_samples.py) | `ad87f0d8b61b36c1fa708fd1db154e3983d9c0fc0ded08fbdacd449bad6c491f` |
+| [Reporte completo D1](/tmp/sigma-f5-independent-d1-review-v1/D1-sample-review-report.json) | `d9b07a8f2e13c78de9e89b6ca2ef206345b66b912fce18ceb833d7a59a6ac182` |
+| [Log de muestras D1](/tmp/sigma-f5-independent-d1-review-v1/check-d1-samples.log) | `70047d4aaaeed2d0697a0bb7e31a69774e7c264f5c9152a338ddc3dabe9608ca` |
+| [Script de bindings de helpers](/tmp/sigma-f5-independent-d1-review-v1/check_helper_bindings.py) | `2ccf634ab8d948cb5e2492d6131aeabc54948635dc2644877957018a81d6b9d6` |
+| [Bytes de helpers frente al wheel](/tmp/sigma-f5-independent-d1-review-v1/frozen-helper-byte-check.json) | `112a005e4cf5935ded8e60fd426dd10e00efde06e6002a16e34a632207ba22e0` |
+| [Log de bindings de helpers](/tmp/sigma-f5-independent-d1-review-v1/check-helper-bindings.log) | `560647335b0c5fb5ec932e03f6003b12871503a4e80e1ce71ae9b4ceed2d253c` |
+
+El reporte enlaza los diez bindings de fuente/snapshot usados. Entre ellos: selección de origen SHA256 `7ffac4b4e2c158c91772607bdcbf797f0ae127af5dd77e90bead26ef7dd0fd7f`, review del snapshot `8ed6f5b4deb0cf7dd17e7a0d3258192d3f727110a20957c15e5343677b7fb990`, inventario `b79fe1259ff8575bc50159756fe076d620e715462573851a1156e6bfb2cc617a`, ledger `bd459dcd6b8968354bed80b70d7bb6ca721abc5fcc7131c1ab0e8435f5f46071` y summary `34c03ec8d0647d8d43f9667b8c20ea5b19aee0c4e99bfda75f8b1fb66123cac8`. El manifiesto de adquisición y el hash canónico de configuración siguen siendo los originales indicados en el registro inicial.
+
+Un control cruzado separado del coordinador comprobó los diez bindings, las 153 selecciones/triples raw-receipt-log y sus 153 popcounts; su [prueba](/tmp/sigma-framework-final-data/root-D1-independent-review-check-v1.json) tiene SHA256 `e2e32bc221eb8bd94ee8b76a9daac8a79219f5176cfff942ddb4d93b4af13551`. No añade observaciones científicas.
+
+**No comprobado en esta adenda:** estados completos Sigma no persistidos, trayectorias recalculadas, celdas D1 completas, bootstrap e inferencia combinada final. **Riesgo vigente:** confundir checks de consistencia sobre muestras parciales con evidencia de seguridad o con PASS global. El acta permanece `IN_PROGRESS`.

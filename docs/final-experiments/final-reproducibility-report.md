@@ -1,6 +1,6 @@
 # Informe de reproducibilidad SIGMA-FINAL — en curso
 
-Este informe entrega el artefacto de reproducibilidad exigido por [F5, §8 del plan](FINAL-EXPERIMENT-CAMPAIGN.md#8-f5--entrega-y-cierre-definitivo). Documenta evidencia obtenida y una reproducción concreta preparada; no es el acta de revisión final. Su corte operativo usa las observaciones de adquisición del 12 de diciembre de 2026 registradas en [closure-status.json](closure-status.json), la consulta posterior de procesos del host a las 18:21 UTC y el plan de entradas preparado a las 18:21:55 UTC.
+Este informe entrega el artefacto de reproducibilidad exigido por [F5, §8 del plan](FINAL-EXPERIMENT-CAMPAIGN.md#8-f5--entrega-y-cierre-definitivo). Documenta evidencia obtenida y una reproducción concreta preparada; no es el acta de revisión final. Su corte operativo usa las observaciones de adquisición del 12 de diciembre de 2026 registradas en [closure-status.json](closure-status.json), la consulta posterior de procesos del host a las 18:21 UTC y los planes de entradas preservados. Incluye el fallo de ensamblado preliminar de las 19:17:26 UTC, su recuperación a las 19:26:08 UTC y la corrección operacional del plan V2, aún sin ejecución final combinada.
 
 **Estado: R15 incompleto; investigación y reproducción final en curso.** Hay 143.552 RunKeys internos originales auditados. Falta el dataset STAT completo de 1.536 RunKeys auditados, completar y auditar los 88.864 casos del complemento F3, terminar la inferencia combinada y realizar su revisión interna final. R16 permanece abierto como revisión externa; no es un requisito de aceptación editorial que bloquee por sí mismo el cierre interno previsto en el plan. Este informe no declara PASS de R15, validación de seguridad ni resultados científicos finales.
 
@@ -13,7 +13,7 @@ Este informe entrega el artefacto de reproducibilidad exigido por [F5, §8 del p
 | Ejecución F3 parcial | 10.528 registros auditados, todos `success`, antes de D1 | C1/C2 y B1–B8/CONTROL completados; `success` y cobertura de ejecución no son un veredicto de rendimiento o seguridad |
 | Ejecución F2 | Negativo no confirmatorio completado; ocho registros STAT canónicos verificados individualmente | Herramientas, logs y resultados adversos preservados; aún no existe el dataset STAT confirmatorio auditado |
 | Identidad y validación del análisis | Fuente enmendada congelada, 59 pruebas focalizadas y cinco gates de calidad pasados | Aceptación de implementación; no sustituye ejecutar la inferencia sobre todos los datos finales |
-| Inferencia F4/F5 | Preliminar interno lanzado; comandos combinados preparados, sin ejecutar | Sin resultados finales aceptados, ledger científico de claims terminado ni acta de revisión final |
+| Inferencia F4/F5 | Preliminar interno recuperado sin repetir inferencia; combinado sin ejecutar | Figuras, tablas y claims preliminares incompletos; revisión separada y resultados finales pendientes |
 
 La evidencia reducida histórica sigue sometida a sus anchuras, presupuestos, modelos y endpoints originales. Los namespaces de pilotos, controles de humo y adquisición final son distintos. Los resultados v2.2/R12/R12.5 conservan su condición histórica; ni la recuperación de bytes ni el complemento a anchura real autorizan extrapolar seguridad más allá de lo medido.
 
@@ -61,7 +61,13 @@ A las **18:54:48 UTC** terminó además la custodia completa de esos 10.528 caso
 
 El snapshot deja `integrity_passed=false` y 78.336 casos D1 pendientes: su PASS se limita a la ejecución e integridad de las fases completadas. A las 18:14:54 UTC se observaron 5.722 raws D1 y 16.250 raws totales; son conteos de archivos atómicos, aún sin el gate global de receipts/ledger de 88.864 casos. Una consulta **del host**, no sólo del sandbox ni de JSON de estado, confirmó a las 18:21 UTC el supervisor PID 988785 y el proceso D1 PID 1090298. Es una observación temporal, no garantía de continuidad posterior.
 
-El preliminar F4 comenzó a las **18:05:41 UTC** con los 143.552 registros originales auditados, **sin STAT ni F3**. Se observaron en el host sus PIDs 1099588/1099589 a las 18:21 UTC. [Su lanzamiento](/tmp/sigma-framework-final-data/analysis-internal-preliminary-launch.json), [estado](/tmp/sigma-framework-final-data/analysis-internal-preliminary-status.json) y log documentan entradas y salida `analysis-internal-preliminary-v1`. Omitir STAT y el complemento es una limitación explícita de este preliminar; no puede presentarse como la inferencia combinada final.
+El preliminar F4 comenzó a las **18:05:41 UTC** con los 143.552 registros originales auditados, **sin STAT ni F3**. Se observaron en el host sus PIDs 1099588/1099589 a las 18:21 UTC y terminó **failed a las 19:17:26 UTC**. [Su lanzamiento](/tmp/sigma-framework-final-data/analysis-internal-preliminary-launch.json), [estado](/tmp/sigma-framework-final-data/analysis-internal-preliminary-status.json) y [log](/tmp/sigma-framework-final-data/analysis-internal-preliminary.log) conservan el intento. El cálculo R15 dejó [r15-analysis.json](/tmp/sigma-framework-final-data/analysis-internal-preliminary-v1/r15-analysis.json), de 4.717.585 bytes y SHA256 `e0b20e783e535cc75fd32003bbaed7ad4237bfd2c5415f304e3c9281eeef08b0`, antes del fallo posterior al ensamblar el ledger de claims. Su cobertura sigue siendo 143.552/145.088, sin STAT ni F3; no es inferencia combinada final ni una salida preliminar completamente ensamblada.
+
+La causa operacional fue usar como `--source-root` `/tmp/sigma-framework-final-data/analysis-freeze-v1/source`, una extracción del tar sin `.git`: `claim_ledger` ejecutó `git rev-parse HEAD` allí y Git devolvió exit 128 (el proceso de análisis terminó con exit 1). Se conserva ese fallo y su salida. La corrección mantiene exactamente la fuente/tag `c5434ae0…`, los cálculos, las configuraciones y el entorno de adquisición: usar un checkout Git limpio y detached del bundle congelado para el archivo ejecutado y `--source-root`. El nuevo checkout [analysis-source-git-v1](/tmp/sigma-framework-final-data/analysis-source-git-v1) tiene HEAD `c5434ae0a4c61d5597ed8f8ffce69d0e856a3872`, `.github` excluida y 466 archivos fuente coincidentes con el paquete congelado; la [verificación de restauración](/tmp/sigma-framework-final-data/analysis-git-source-restoration-verification-v1.json) registra además los 490 archivos del freeze comprobados.
+
+A las **19:26:08 UTC** terminó la recuperación en una salida nueva, [analysis-internal-preliminary-resumed-v1](/tmp/sigma-framework-final-data/analysis-internal-preliminary-resumed-v1). [recovery-provenance.json](/tmp/sigma-framework-final-data/analysis-internal-preliminary-resumed-v1/recovery-provenance.json) registra la ejecución de la cola de presentación de las mismas funciones congeladas, sin recalcular la inferencia, preservando el JSON original byte a byte. Se produjeron 15 figuras, nueve tablas y 20 entradas de claims preliminares. El [evidence-index.json](/tmp/sigma-framework-final-data/analysis-internal-preliminary-resumed-v1/evidence-index.json) conserva SHA256 `8887a1565d5d63e8d437b4fa72c0d5629cd7e023afdcd88bd334cd4d0b511d6b` y revisión separada pendiente. **Preliminar recuperado, explícitamente incompleto:** conserva 143.552/145.088, los 1.536 STAT ausentes y ningún complemento F3; los ocho STAT canónicos adquiridos por separado no se incorporaron a este output. Recuperar su presentación no ejecuta el combinado final ni constituye PASS de R15.
+
+El [estado de recuperación](/tmp/sigma-framework-final-data/analysis-internal-preliminary-recovery-status-v1.json) registra el exit 0. Su custodia terminó a las **19:28:32 UTC**, en un paquete nuevo separado del freeze inmutable: [HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-preliminary-recovery-v1) y [SSD](/var/tmp/sigma-framework-final-analysis-preliminary-recovery-v1). Se conservaron 95 archivos incluido el [inventario](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-preliminary-recovery-v1/inventory.json), con 94 archivos de payload y 29.051.084 bytes: fallo original, 83 salidas recuperadas y comprobaciones operacionales. El [informe de custodia](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-preliminary-recovery-v1/custody.json) registra la verificación en ambos discos. Las muestras regeneradas y la revisión interna se documentan aparte; este hito acredita conservación y recuperación operacional, sin adelantar su veredicto científico.
 
 La matriz STAT completa se inició a las **18:13:42 UTC**: **1.536 streams, 512 shards, cuatro workers**, sin reducir la matriz. Al corte de las **18:14:54 UTC había cero registros terminales confirmatorios**; esto no se convierte en un conteo actualizado por el mero transcurso del tiempo. La consulta del host de las 18:21 UTC encontró supervisor PID 1105030, controlador PID 1105045 y los cuatro workers PID 1105050–1105053. [launch.json](/tmp/sigma-final-stat-data/confirmatory-v2/launch.json) conserva comandos, cwd, entorno, fuentes y gates; [status.json](/tmp/sigma-final-stat-data/confirmatory-v2/status.json) registra el check inicial pasado y la adquisición en curso. El supervisor prevé una auditoría exacta de STAT una vez terminados los 512 shards. No se relanza mientras existe la ejecución real.
 
@@ -73,11 +79,13 @@ El [segundo hito verificado](/tmp/sigma-final-stat-data/confirmatory-v2/second-r
 
 El negativo **1000005** terminó como ejecución **no confirmatoria** a las 18:09:48 UTC. Se generaron 64 MiB, NIST STS completó 512 secuencias y PractRand terminó anticipadamente tras reportar 1 MiB: completar este smoke no significa que PractRand consumiera los 64 MiB. Se conservaron 160 líneas marcadas por NIST, 41 FAIL y cinco suspicious de PractRand, además de logs y verificación independiente; no se convirtieron en un resultado favorable. El auditor global rechazó su RunKey fuera del plan, como debía. Hay [copia HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/supplement-pilot-v2-1000005) y [copia SSD](/var/tmp/sigma-framework-final-stat-data/supplement-pilot-v2-1000005), 270 archivos y 83.941.171 bytes por copia. El control estándar SHA512 completo también conserva sus flags adversos. El smoke negativo anterior interrumpido antes de completar NIST y con exit 143 permanece como intento fallido de causa no establecida.
 
-El alcance efectivo de baterías es **NIST STS 2.1.2 y PractRand pre0.95**, bajo la enmienda histórica anterior a datos `aa298340…`. **TestU01 no se ejecutó**; sigue siendo continuación descriptiva y no cuenta como batería adquirida. La proyección aproximada de 22,16 días a cuatro workers procede de prefijos y una batería estándar; no mide throughput confirmatorio completo. D1, inferencia preliminar y STAT comparten ahora las cuatro CPU locales después de terminar los benchmarks temporizados. No se usa cómputo externo pagado.
+El alcance efectivo de baterías es **NIST STS 2.1.2 y PractRand pre0.95**, bajo la enmienda histórica anterior a datos `aa298340…`. **TestU01 no se ejecutó**; sigue siendo continuación descriptiva y no cuenta como batería adquirida. La proyección aproximada de 22,16 días a cuatro workers procede de prefijos y una batería estándar; no mide throughput confirmatorio completo. D1, inferencia preliminar y STAT compartieron las cuatro CPU locales durante su intervalo concurrente, después de terminar los benchmarks temporizados. No se usa cómputo externo pagado.
 
 ## Entradas finales concretas y comandos preparados
 
-[final-input-plan.json](/tmp/sigma-framework-final-data/final-input-plan.json), preparado a las 18:21:55 UTC, conserva argumentos exactos, hashes de configuraciones, summaries y ledgers, además de gates anteriores y posteriores. Su estado es `PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS`. La preparación recompuso las cuatro cadenas de ledger y contrastó sus summaries: 143.552 claves únicas, faltantes exactamente los 1.536 STAT, sin releer raws para esa preparación.
+[final-input-plan.json](/tmp/sigma-framework-final-data/final-input-plan.json), preparado a las 18:21:55 UTC, permanece inmutable con SHA256 `c91ff4a778624129d6d6eb9a0f053d992045ad7d6d2ac345292c0af48d1aa16d`. Conserva hashes de configuraciones, summaries y ledgers, además de gates anteriores y posteriores. Su preparación recompuso las cuatro cadenas de ledger y contrastó sus summaries: 143.552 claves únicas, faltantes exactamente los 1.536 STAT, sin releer raws para esa preparación.
+
+El plan operativo vigente es [final-input-plan-git-source-v2.json](/tmp/sigma-framework-final-data/final-input-plan-git-source-v2.json), SHA256 `d6aa36b1c79e072e590136f3a1840fecd0c1ee334fbb98608d85cba60465c022`. Deriva del V1 cambiando **sólo dos argumentos del comando científico**: ruta del archivo ejecutado y valor de `--source-root`, ambos al checkout Git congelado. Conserva los cinco datasets originales, cardinalidades, configuraciones, comando de integridad y gates; añade la procedencia del plan anterior, fallo, resolución y comprobaciones del checkout/bundle. Su estado sigue `PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS`, con `commands_executed=false`: la recuperación separada del preliminar no ejecutó este plan final. Los campos de `operational_revision` registran el estado al preparar la corrección, anterior al hito de recuperación documentado arriba.
 
 Los **cinco** datasets finales previstos son estos; los cuatro internos son los originales recuperados, no intentos locales de adquisición:
 
@@ -91,7 +99,7 @@ Los **cinco** datasets finales previstos son estos; los cuatro internos son los 
 
 Las configuraciones R15 se toman del bundle original W1 recuperado, cuyo `stat-01.json` y manifiesto también están ligados al plan de entradas. **No** se usa `final-suite-config.json` como configuración R15, ni se sustituyen los cuatro datasets internos por `/tmp/sigma-framework-r15-local-data/datasets/{wave1,wave2,wave3a,amendment}` o por shards de intentos anteriores. El complemento F3 de 88.864 casos entra por `--suite-workspace`, separado de los 145.088 RunKeys R15.
 
-Los siguientes comandos son instrucciones revisadas, **no ejecutadas para redactar este informe**. Los de cierre/inferencia sólo se ejecutarán después de completar STAT y su auditoría exacta, completar D1 y la auditoría F3 global, conservar ambos conjuntos estables en dos discos, verificar las identidades originales y reservar salidas nuevas. `final-input-plan.json` es la referencia de los argumentos completos.
+Los siguientes comandos son instrucciones revisadas, **no ejecutadas para redactar este informe**. Los de cierre/inferencia sólo se ejecutarán después de completar STAT y su auditoría exacta, completar D1 y la auditoría F3 global, conservar ambos conjuntos estables en dos discos, verificar las identidades originales y reservar salidas nuevas. `final-input-plan-git-source-v2.json` es la referencia vigente de los argumentos completos.
 
 ### Restauración y comprobación de identidad
 
@@ -122,6 +130,36 @@ test ! -e "$REPRO_ENV"
 ```
 
 La falta de cache o índice impide restaurar esas dependencias; no autoriza a cambiar pins. **No ejecutar `freeze/preflight.py`: es el constructor que vuelve a escribir manifiesto e informe.** Se conserva su `preflight.json` original. La comprobación posterior de la enmienda es el gate preservado en `quality/quality-recheck-status.json`, no reconstruir el freeze ni reemplazar el entorno de adquisición activo.
+
+`REPRODUCE.txt`, paso 4, ya indicaba clonar el bundle de análisis a un directorio Git nuevo; la invocación preliminar fallida usó en cambio la extracción del tar. Para restaurar correctamente el código de análisis desde una copia verificada, sin instalar otra wheel y con un destino nuevo, se usa:
+
+```bash
+set -e
+ANALYSIS_FREEZE=/var/tmp/sigma-framework-final-analysis-freeze-v1
+ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-source-git-v1
+test ! -e "$ANALYSIS_SOURCE"
+git clone --no-checkout "$ANALYSIS_FREEZE/source.bundle" "$ANALYSIS_SOURCE"
+git -C "$ANALYSIS_SOURCE" sparse-checkout init --no-cone
+git -C "$ANALYSIS_SOURCE" sparse-checkout set --no-cone '/*' '!/.github/'
+git -C "$ANALYSIS_SOURCE" checkout --detach sigma-final-analysis-amendment-20261212-v1
+python3 - "$ANALYSIS_SOURCE" "$ANALYSIS_FREEZE" <<'PY'
+import hashlib, subprocess, sys
+from pathlib import Path
+root, freeze = map(Path, sys.argv[1:])
+def git(*args):
+    return subprocess.check_output(['git', '-C', str(root), *args], text=True)
+assert hashlib.sha256((freeze / 'source.bundle').read_bytes()).hexdigest() == 'd3f019a84c9583c1087b48bcf8384699e9ca5676e3a4332cc9f62fee953c9b88'
+assert git('rev-parse', 'HEAD').strip() == 'c5434ae0a4c61d5597ed8f8ffce69d0e856a3872'
+assert git('rev-parse', 'sigma-final-analysis-amendment-20261212-v1^{commit}').strip() == git('rev-parse', 'HEAD').strip()
+assert git('status', '--porcelain=v1', '--untracked-files=all') == ''
+assert git('sparse-checkout', 'list').splitlines() == ['/*', '!/.github/']
+assert not (root / '.github').exists()
+assert hashlib.sha256((root / 'experiments/final_analysis.py').read_bytes()).hexdigest() == '98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39'
+print('checkout Git limpio y fuente/tag/hash verificados')
+PY
+```
+
+En la ejecución local ese checkout ya existe y fue verificado; no se vuelve a clonar encima. Una restauración usa un directorio nuevo. La extracción archivada y ambos manifiestos congelados permanecen intactos; el requisito Git es del binding de procedencia del ledger de claims, no un cambio de estimando.
 
 ### Auditorías sobre datos estables
 
@@ -156,7 +194,7 @@ FINAL_PY=/tmp/sigma-framework-final-data/venv/bin/python
 RECOVERY=/var/tmp/sigma-framework-final-recovery
 R15_CONFIGS=/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/runs/35558201523/10620158696-r15-internal-unlock-bundle/configs
 STAT_DATA=/tmp/sigma-framework-r15-local-data/datasets/stat
-ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-freeze-v1/source
+ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-source-git-v1
 FINAL_FREEZE=/tmp/sigma-framework-final-data/freeze
 SUITE_DATA=/tmp/sigma-framework-final-data/acquisition
 R15_OUTPUT=/tmp/sigma-framework-final-data/r15-integrity-final-v1
@@ -193,6 +231,8 @@ La segunda orden no debe ejecutarse si falla el gate de integridad previo. Los o
 
 La metodología de referencia es [final-analysis-methods.md](final-analysis-methods.md), con las decisiones posteriores a datos identificadas como tales. Se mantienen los endpoints y unidades, los grupos TMTO comparables, las exclusiones de stress de pendientes y la no estimabilidad cuando corresponde. Los p-valores no conservados no se reconstruyen ni se inventa una corrección global entre baterías; PARAM-02 conserva su resolución de 5.000 permutaciones. D1 conserva distancias por par/posición/rama y cobertura de trazas comunes, sin afirmar que se archivaron todos los estados nativos.
 
-Quedan pendientes terminar y custodiar STAT/D1, verificar los cinco datasets y el complemento, ejecutar el combinado, inspeccionar estimandos y resultados adversos, terminar las 15 figuras/9 tablas y el ledger de 20 claims, y actualizar el manuscrito con sus condiciones y límites. Deben conservarse `evidence-index.json`, outputs e inventarios junto al informe. Un revisor interno diferente del autor debe comprobar muestras de cada familia, seeds, manifests, RunKeys, estimandos y gráficas regeneradas, y registrar defectos y resolución. Esa revisión final aún no se ha realizado.
+El [acta interna en curso](final-internal-review.md) registra la revisión posterior del preliminar por un agente distinto de sus autores: 18 muestras de las 17 familias históricas, 11 fases F3 cerradas, ocho STAT, tres celdas históricas completas de 512 réplicas contrastadas con cálculos independientes y 81 archivos de presentación regenerados idénticos byte a byte. El índice preliminar conserva su estado histórico de revisión pendiente; esta acta separada documenta las comprobaciones posteriores y la resolución operacional del fallo Git. No sustituye la revisión final de los datos combinados. Las gráficas que superponen condiciones al mismo ancho requieren las identidades de grupo de sus CSV y una explicación al incorporarlas al informe; F09 sólo contiene controles reducidos en este preliminar, sin D1.
+
+Quedan pendientes terminar y custodiar STAT/D1, verificar los cinco datasets y el complemento, ejecutar el combinado, inspeccionar estimandos y resultados adversos, regenerar las versiones finales de las 15 figuras/9 tablas y el ledger de 20 claims con sus entradas completas, y actualizar el manuscrito con sus condiciones y límites. Las versiones preliminares recuperadas y su `evidence-index.json` se conservan con sus límites y procedencia. Un revisor interno diferente del autor debe comprobar muestras de cada familia, seeds, manifests, RunKeys, estimandos y gráficas regeneradas, y registrar defectos y resolución. Esa revisión final aún no se ha realizado.
 
 La integridad R15 exige 145.088/145.088 RunKeys, 18 familias e identidad/alcance exactos. El veredicto de integridad, el cierre interno de los objetivos científicos y R16 externo son decisiones distintas. Ninguna de ellas se adelanta por haber completado un smoke, aprobado pruebas de software o recuperado los artefactos históricos.

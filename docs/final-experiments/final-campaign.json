@@ -1,7 +1,7 @@
 {
   "schema": "sigma-final-experiment-program-v1",
   "id": "SIGMA-FINAL-20261212",
-  "status": "PLANNED_NOT_EXECUTED",
+  "status": "ACTIVE",
   "authority": "docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md",
   "branch": "r15-local-closure",
   "controller_parent": "576d393e44504bc013991bd055974bc46e80c289",
@@ -29,7 +29,9 @@
       "historical_local_commit": "16f363004284d7d2e50bb86b4c63e6d63db78694",
       "remote_branch": "r15-stat-tooling-v1",
       "remote_head": "795397c77d8423fa608e4e45ce1b69bd6f0de74b",
-      "status": "resolve exact source or pre-data tooling amendment; no acquisition verified"
+      "status": "corrected pre-data tooling identity frozen; confirmatory acquisition not started",
+      "corrected_commit": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
+      "corrected_local_tag": "sigma-final-stat-tooling-20261212-v2"
     },
     "historical_v22": "bfb43ce2a8eda6dfe508419a58d19b0a339fd65b",
     "product": "23583ebb414caa3a954d7ca879d4d6d21054665a",
@@ -45,7 +47,7 @@
         "id": "W1",
         "units": 8256,
         "shards": 24,
-        "status": "historical_audit_pass",
+        "status": "recovered_originals_exact_audit_pass",
         "run": 35599194732,
         "artifact": 10637704680
       },
@@ -53,21 +55,21 @@
         "id": "W2",
         "units": 49664,
         "shards": 576,
-        "status": "shards_listed_merge_failed",
+        "status": "recovered_originals_exact_audit_pass",
         "run": 35589380107
       },
       {
         "id": "W3A",
         "units": 74240,
         "shards": 240,
-        "status": "shards_listed_merge_failed",
+        "status": "recovered_originals_exact_audit_pass",
         "run": 35592806736
       },
       {
         "id": "AMEND",
         "units": 11392,
         "shards": 384,
-        "status": "historical_audit_pass",
+        "status": "recovered_originals_exact_audit_pass",
         "run": 35599571652,
         "artifact": 10660455099
       },
@@ -111,7 +113,7 @@
         "TestU01 SmallCrush",
         "TestU01 Crush"
       ],
-      "scope_discrepancy": "verify documented pre-data amendment or report original STAT partial; never silently equate 2 and 4 batteries"
+      "scope_discrepancy": "Resolved by historical pre-data amendment aa298340f72f9610b6c2021dc3ac61c4f7cd3a89: NIST+PractRand mandatory; TestU01 descriptive continuation, not executed or counted."
     }
   },
   "suites": {
@@ -517,5 +519,6 @@
       ],
       "exit": "scientific report, explicit limitations, independent recheck of closure, immutable evidence index; no product dependency"
     }
-  ]
+  ],
+  "execution_status_ref": "docs/final-experiments/closure-status.json"
 }

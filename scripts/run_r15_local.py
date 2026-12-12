@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -329,6 +328,7 @@ def task_command(workspace: Path, task: dict[str, Any], output: Path) -> list[st
             str(task["shard_index"]),
             "--shard-count",
             str(task["shard_count"]),
+            "--resume",
             "--output",
             str(output),
             "--report",
@@ -338,14 +338,11 @@ def task_command(workspace: Path, task: dict[str, Any], output: Path) -> list[st
 
 
 def _archive_incomplete(workspace: Path, task: dict[str, Any], output: Path) -> None:
-    log = output / "driver.log"
-    if log.is_file():
+    if output.exists():
         destination = workspace / "failures" / str(task["campaign"])
         destination.mkdir(parents=True, exist_ok=True)
         stamp = str(time.time_ns())
-        shutil.copy2(log, destination / f"{_slug(str(task['task_id']))}-{stamp}.log")
-    if output.exists():
-        shutil.rmtree(output)
+        output.rename(destination / f"{_slug(str(task['task_id']))}-{stamp}")
 
 
 def run_task(root: Path, workspace: Path, task: dict[str, Any]) -> dict[str, Any]:
@@ -353,8 +350,17 @@ def run_task(root: Path, workspace: Path, task: dict[str, Any]) -> dict[str, Any
     _stop_on_recorded_error(output)
     if shard_complete(output, task, workspace):
         return {"task_id": task["task_id"], "status": "skipped"}
-    _archive_incomplete(workspace, task, output)
-    output.mkdir(parents=True, exist_ok=False)
+    if task["campaign"] == "stat":
+        # STAT revalidates every completed stream before resuming the same shard.
+        previous_log = output / "driver.log"
+        if previous_log.exists():
+            archive = workspace / "failures" / "stat-driver-logs"
+            archive.mkdir(parents=True, exist_ok=True)
+            previous_log.rename(archive / f"{_slug(str(task['task_id']))}-{time.time_ns()}.log")
+        output.mkdir(parents=True, exist_ok=True)
+    else:
+        _archive_incomplete(workspace, task, output)
+        output.mkdir(parents=True, exist_ok=False)
     command = task_command(workspace, task, output)
     with (output / "driver.log").open("wb") as log:
         result = subprocess.run(
@@ -410,7 +416,10 @@ def run_campaigns(
     plan: dict[str, Any],
     campaigns: Iterable[str],
     workers: int,
+    stat_workers: int = 1,
 ) -> dict[str, object]:
+    if type(stat_workers) is not int or not 1 <= stat_workers <= 4:
+        raise ValueError("STAT workers must be between 1 and 4 after resource calibration")
     expanded = tasks(plan)
     result: dict[str, object] = {}
     for campaign in campaigns:
@@ -418,7 +427,7 @@ def run_campaigns(
         phase_result: dict[str, dict[str, int]] = {}
         for phase in sorted({int(item["phase"]) for item in campaign_tasks}):
             selected = [item for item in campaign_tasks if int(item["phase"]) == phase]
-            phase_workers = 1 if campaign == "stat" else workers
+            phase_workers = stat_workers if campaign == "stat" else workers
             phase_result[str(phase)] = _run_phase(root, workspace, selected, phase_workers)
         result[campaign] = phase_result
     return result
@@ -781,17 +790,20 @@ def main() -> int:
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--campaign", action="append", choices=CAMPAIGN_ORDER)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--stat-workers", type=int, default=1)
     args = parser.parse_args()
     root = _root()
     workspace = (args.workspace or _default_workspace(root)).resolve()
     plan = _load(root)
     if args.workers <= 0:
         parser.error("--workers must be positive")
+    if not 1 <= args.stat_workers <= 4:
+        parser.error("--stat-workers must be between 1 and 4")
     if args.command == "check":
         payload = check_local(root, workspace, plan, args.campaign or CAMPAIGN_ORDER)
     elif args.command == "run":
         selected = args.campaign or list(CAMPAIGN_ORDER)
-        payload = run_campaigns(root, workspace, plan, selected, args.workers)
+        payload = run_campaigns(root, workspace, plan, selected, args.workers, args.stat_workers)
     elif args.command == "audit":
         selected = args.campaign or list(CAMPAIGN_ORDER)
         payload = {campaign: audit_campaign(root, workspace, campaign) for campaign in selected}

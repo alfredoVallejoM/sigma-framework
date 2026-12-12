@@ -223,12 +223,67 @@ def test_run_task_keeps_completed_shard_and_archives_incomplete_log(
     assert driver.run_task(tmp_path, tmp_path, task)["status"] == "skipped"
     assert not calls
     (output / "driver.log").write_text("original failure evidence", encoding="utf-8")
+    (output / "partial-sidecar.json").write_text('{"preserve":true}', encoding="utf-8")
+    original_raw = {
+        path.relative_to(output): path.read_bytes() for path in (output / "raw").rglob("*.json")
+    }
     next((output / "receipts").rglob("*.json")).unlink()
     assert driver.run_task(tmp_path, tmp_path, task)["status"] == "completed"
     assert len(calls) == 1
     archived = list((tmp_path / "failures").rglob("*.log"))
     assert len(archived) == 1
     assert archived[0].read_text(encoding="utf-8") == "original failure evidence"
+    archive = archived[0].parent
+    assert (archive / "partial-sidecar.json").read_text() == '{"preserve":true}'
+    assert all((archive / path).read_bytes() == value for path, value in original_raw.items())
+
+
+def test_stat_concurrency_defaults_to_one_and_requires_bounded_explicit_override(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = []
+    monkeypatch.setattr(driver, "tasks", lambda _plan: [{"campaign": "stat", "phase": 0}])
+
+    def run_phase(
+        _root: Path, _workspace: Path, _tasks: list[dict[str, Any]], workers: int
+    ) -> dict[str, int]:
+        calls.append(workers)
+        return {}
+
+    monkeypatch.setattr(driver, "_run_phase", run_phase)
+    driver.run_campaigns(tmp_path, tmp_path, {}, ["stat"], 4)
+    driver.run_campaigns(tmp_path, tmp_path, {}, ["stat"], 4, stat_workers=4)
+    assert calls == [1, 4]
+    for invalid in (0, 5, True):
+        with pytest.raises(ValueError, match="STAT workers"):
+            driver.run_campaigns(tmp_path, tmp_path, {}, ["stat"], 4, stat_workers=invalid)
+
+
+def test_stat_retry_keeps_partial_stream_evidence_for_runner_validation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    task = {**_task(), "campaign": "stat"}
+    output = driver.task_output_dir(tmp_path, task)
+    output.mkdir(parents=True)
+    (output / "stream-sidecar.json").write_text("completed stream evidence")
+    (output / "driver.log").write_text("first attempt")
+    completed = False
+    monkeypatch.setattr(driver, "shard_complete", lambda *_args: completed)
+    monkeypatch.setattr(
+        driver, "task_command", lambda *_args: ["synthetic-stat-runner", "--resume"]
+    )
+
+    def run(command: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
+        nonlocal completed
+        assert "--resume" in command
+        assert (output / "stream-sidecar.json").read_text() == "completed stream evidence"
+        completed = True
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(driver.subprocess, "run", run)
+    assert driver.run_task(tmp_path, tmp_path, task)["status"] == "completed"
+    logs = list((tmp_path / "failures" / "stat-driver-logs").glob("*.log"))
+    assert len(logs) == 1 and logs[0].read_text() == "first attempt"
 
 
 def test_phase_inspects_all_completed_futures_before_scheduling_more(

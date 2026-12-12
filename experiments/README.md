@@ -2,6 +2,14 @@
 
 ## R15 local execution
 
+The current execution authority is the
+[SIGMA-FINAL campaign](../docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md).
+Recover and verify the original artifacts first, then audit each campaign against
+its own acquisition bundle. The commands below are historical orchestration
+references: import and audit existing shards before running a queue, and acquire
+only identities demonstrated to be missing or invalid. Do not mix recovered
+records with a newly built wheel or execution manifest.
+
 The [local campaign plan](r15-local-campaigns.json) and
 [handoff](../CODEX_R15_LOCAL_CLOSURE.txt) fix the source commits, configuration,
 phase order and expected RunKeys. Prepare their isolated Python 3.13 environments

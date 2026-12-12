@@ -1,0 +1,822 @@
+{
+  "acquisition_status": "PROSPECTIVE_NOT_APPROVED; source/wheel/lock and pilot limits must be frozen by manifest before run",
+  "analysis": {
+    "bootstrap_replicates": 10000,
+    "contrast_families": {
+      "B6": "backend versus serial within suite/size",
+      "B8": "conditional strata only, selection cost separate",
+      "D1-history-feedback": [
+        [
+          "REFERENCE_IAP_V3",
+          "REFERENCE_IAP_HISTORY_V3"
+        ],
+        [
+          "DEEP_V3",
+          "DEEP_HISTORY_V3"
+        ],
+        [
+          "DEEP_VECTOR_V3",
+          "DEEP_VECTOR_HISTORY_V3"
+        ]
+      ],
+      "D1-standard-baselines": [
+        [
+          "lightweight-v2-2",
+          "SHA256"
+        ],
+        [
+          "lightweight-v2-2",
+          "SHA512"
+        ],
+        [
+          "lightweight-v2-2",
+          "SHA3-512"
+        ],
+        [
+          "lightweight-v2-2",
+          "BLAKE2b-512"
+        ],
+        [
+          "lightweight-v2-2",
+          "SHAKE256-512"
+        ],
+        [
+          "reference-v2-2",
+          "SHA256"
+        ],
+        [
+          "reference-v2-2",
+          "SHA512"
+        ],
+        [
+          "reference-v2-2",
+          "SHA3-512"
+        ],
+        [
+          "reference-v2-2",
+          "BLAKE2b-512"
+        ],
+        [
+          "reference-v2-2",
+          "SHAKE256-512"
+        ],
+        [
+          "simultaneous-v2-2",
+          "SHA256"
+        ],
+        [
+          "simultaneous-v2-2",
+          "SHA512"
+        ],
+        [
+          "simultaneous-v2-2",
+          "SHA3-512"
+        ],
+        [
+          "simultaneous-v2-2",
+          "BLAKE2b-512"
+        ],
+        [
+          "simultaneous-v2-2",
+          "SHAKE256-512"
+        ],
+        [
+          "paranoid-wide-v2-2",
+          "SHA256"
+        ],
+        [
+          "paranoid-wide-v2-2",
+          "SHA512"
+        ],
+        [
+          "paranoid-wide-v2-2",
+          "SHA3-512"
+        ],
+        [
+          "paranoid-wide-v2-2",
+          "BLAKE2b-512"
+        ],
+        [
+          "paranoid-wide-v2-2",
+          "SHAKE256-512"
+        ],
+        [
+          "paranoid-deep-v2-2",
+          "SHA256"
+        ],
+        [
+          "paranoid-deep-v2-2",
+          "SHA512"
+        ],
+        [
+          "paranoid-deep-v2-2",
+          "SHA3-512"
+        ],
+        [
+          "paranoid-deep-v2-2",
+          "BLAKE2b-512"
+        ],
+        [
+          "paranoid-deep-v2-2",
+          "SHAKE256-512"
+        ],
+        [
+          "paranoid-deep-vector-v2-2",
+          "SHA256"
+        ],
+        [
+          "paranoid-deep-vector-v2-2",
+          "SHA512"
+        ],
+        [
+          "paranoid-deep-vector-v2-2",
+          "SHA3-512"
+        ],
+        [
+          "paranoid-deep-vector-v2-2",
+          "BLAKE2b-512"
+        ],
+        [
+          "paranoid-deep-vector-v2-2",
+          "SHAKE256-512"
+        ],
+        [
+          "REFERENCE_IAP_V3",
+          "SHA256"
+        ],
+        [
+          "REFERENCE_IAP_V3",
+          "SHA512"
+        ],
+        [
+          "REFERENCE_IAP_V3",
+          "SHA3-512"
+        ],
+        [
+          "REFERENCE_IAP_V3",
+          "BLAKE2b-512"
+        ],
+        [
+          "REFERENCE_IAP_V3",
+          "SHAKE256-512"
+        ],
+        [
+          "DEEP_V3",
+          "SHA256"
+        ],
+        [
+          "DEEP_V3",
+          "SHA512"
+        ],
+        [
+          "DEEP_V3",
+          "SHA3-512"
+        ],
+        [
+          "DEEP_V3",
+          "BLAKE2b-512"
+        ],
+        [
+          "DEEP_V3",
+          "SHAKE256-512"
+        ],
+        [
+          "DEEP_VECTOR_V3",
+          "SHA256"
+        ],
+        [
+          "DEEP_VECTOR_V3",
+          "SHA512"
+        ],
+        [
+          "DEEP_VECTOR_V3",
+          "SHA3-512"
+        ],
+        [
+          "DEEP_VECTOR_V3",
+          "BLAKE2b-512"
+        ],
+        [
+          "DEEP_VECTOR_V3",
+          "SHAKE256-512"
+        ],
+        [
+          "REFERENCE_IAP_HISTORY_V3",
+          "SHA256"
+        ],
+        [
+          "REFERENCE_IAP_HISTORY_V3",
+          "SHA512"
+        ],
+        [
+          "REFERENCE_IAP_HISTORY_V3",
+          "SHA3-512"
+        ],
+        [
+          "REFERENCE_IAP_HISTORY_V3",
+          "BLAKE2b-512"
+        ],
+        [
+          "REFERENCE_IAP_HISTORY_V3",
+          "SHAKE256-512"
+        ],
+        [
+          "DEEP_HISTORY_V3",
+          "SHA256"
+        ],
+        [
+          "DEEP_HISTORY_V3",
+          "SHA512"
+        ],
+        [
+          "DEEP_HISTORY_V3",
+          "SHA3-512"
+        ],
+        [
+          "DEEP_HISTORY_V3",
+          "BLAKE2b-512"
+        ],
+        [
+          "DEEP_HISTORY_V3",
+          "SHAKE256-512"
+        ],
+        [
+          "DEEP_VECTOR_HISTORY_V3",
+          "SHA256"
+        ],
+        [
+          "DEEP_VECTOR_HISTORY_V3",
+          "SHA512"
+        ],
+        [
+          "DEEP_VECTOR_HISTORY_V3",
+          "SHA3-512"
+        ],
+        [
+          "DEEP_VECTOR_HISTORY_V3",
+          "BLAKE2b-512"
+        ],
+        [
+          "DEEP_VECTOR_HISTORY_V3",
+          "SHAKE256-512"
+        ]
+      ]
+    },
+    "dependency_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        127
+      ],
+      [
+        0,
+        255
+      ],
+      [
+        63,
+        64
+      ],
+      [
+        127,
+        128
+      ],
+      [
+        254,
+        255
+      ]
+    ],
+    "dependency_test": {
+      "adjustment": "Holm for six pairs by suite/corpus/size",
+      "method": "Fisher exact, two-sided 2x2 tables from projection-difference bits over message_id",
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          127
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          127,
+          128
+        ],
+        [
+          254,
+          255
+        ]
+      ]
+    },
+    "event_intervals": {
+      "method": "Clopper-Pearson 95%",
+      "unit": "message_id, never output bits"
+    },
+    "labels": "sigma-final-20261212-v1/analysis/phase/cell/contrast",
+    "level": 0.95,
+    "multiplicity": "Holm",
+    "p95_five_repetitions": "descriptive only",
+    "paired_test": {
+      "assumption": "exchangeability of construction labels within each message pair under the null; no causal or security-equivalence inference",
+      "method": "two-sided paired Monte Carlo sign-flip of mean difference",
+      "p_value": "(extreme absolute differences + 1) / 10001",
+      "replicates": 10000
+    },
+    "primary_results": "mean effects and clustered/paired confidence intervals; tests secondary with assumptions and coverage",
+    "unit": "message_id, paired across suites; never individual bits"
+  },
+  "capability_rules": {
+    "B7_timing": "tracemalloc instrumented descriptive timing only; never compare against uninstrumented B1 timing",
+    "instrumentation": "separate serial evaluation of the same benchmark operation up to 1MiB; v2 oracle hook and v3 registry wrapper; never inside benchmark timers; file-only counters explicitly unavailable",
+    "instrumentation_max_input_bytes": 1048576,
+    "insufficient_workers": "not-applicable if requested workers exceed available affinity cores",
+    "persistent_pools": "not-applicable; current backends create executors per round or evaluation",
+    "rss": "resource.ru_maxrss plus sampled aggregate parent/descendants on Linux; unavailable fields null with method",
+    "simultaneous_incremental": "hash_chunks total only; separate update/finalize and checkpoint not-applicable",
+    "spool": "monotonic logical spool length if rolled; not allocated filesystem blocks"
+  },
+  "conformance": {
+    "backend_replicate": 0,
+    "corruption_classes": [
+      "message",
+      "domain",
+      "state",
+      "wire"
+    ],
+    "corruption_repetitions": 8,
+    "expected_base": 1056,
+    "expected_corruption": 384,
+    "independent_consumer": true,
+    "one_byte_chunk_max_input": 4096,
+    "repetitions": 8,
+    "resource_probe_replicate": 0,
+    "sizes": [
+      0,
+      1,
+      63,
+      64,
+      65,
+      4095,
+      4096,
+      4097,
+      1048575,
+      1048576,
+      1048577
+    ],
+    "stream_chunks": [
+      1,
+      4096,
+      65536
+    ]
+  },
+  "controls": {
+    "application_benchmarks": "reuse exploratory if available; no three-host dependency",
+    "cost_matched": "supplemental paired comparison using four-primitive concatenation and repeated SHA-512; work matching in primitive bytes/calls and wall-time separate; frozen before measurement",
+    "resource_bounds": {
+      "max_single_input_bytes": 1073741824,
+      "stat_initial_workers": 1,
+      "stat_tool_dirs_isolated": true,
+      "workers_max": 4
+    }
+  },
+  "corpus_rules": {
+    "alternating": "16-byte child-seed prefix followed by alternating aa55 bytes",
+    "child_seed": "common.derived_random(master_seed, namespace/input/corpus/bytes/replicate); excludes suite",
+    "context": "salt/challenge/application_context fixed by namespace and corpus, common across suites; registered suite identity retained",
+    "counter": "independent 64-bit child-seed start, consecutive big-endian uint64 blocks",
+    "input_bit": "MSB-first, int.from_bytes(SHA256((message_id + /flip).encode()), big) modulo input bits",
+    "uniform": "child seed = derived_random(master_seed, message_id).randbytes(32); concatenate SHAKE256(seed || uint64be block index).digest(65536), truncate to requested length; independent of execution chunk size"
+  },
+  "cost_controls": {
+    "calibration_status": "PENDING_NONCONFIRMATORY_PILOT",
+    "concat_algorithms": [
+      "SHA512",
+      "SHA3-512",
+      "BLAKE2b-512",
+      "SHAKE256-512"
+    ],
+    "conditions": [
+      "primitive-calls",
+      "wall-budget"
+    ],
+    "control_by_repetition": "even=concat-four, odd=iterated-sha512",
+    "input_bytes": [
+      64,
+      4096,
+      1048576
+    ],
+    "iterated_framing": "SIGMA-FINAL-CONTROL-v1 NUL || uint64 iteration || uint64 message length || message || prior state",
+    "iterations_rounding": "ceil requested primitive calls / calls per control iteration; record difference",
+    "planned": 576,
+    "repetitions": 16,
+    "timing_repetitions": 3,
+    "wall_iterations": {}
+  },
+  "differential": {
+    "additional": "matched-round traces if obtainable without semantic change; no envelope bytes",
+    "corpora": [
+      "uniform",
+      "counter",
+      "alternating"
+    ],
+    "expected_pairs": 78336,
+    "id": "D1",
+    "input_bytes": [
+      64,
+      1024,
+      4096
+    ],
+    "pairs_per_cell": 512,
+    "primary_metric": "normalized Hamming distance of first 256 raw output bits; preserve native per-state and length metrics separately",
+    "projection_bits": 256,
+    "suites": [
+      "lightweight-v2-2",
+      "reference-v2-2",
+      "simultaneous-v2-2",
+      "paranoid-wide-v2-2",
+      "paranoid-deep-v2-2",
+      "paranoid-deep-vector-v2-2",
+      "REFERENCE_IAP_V3",
+      "DEEP_V3",
+      "DEEP_VECTOR_V3",
+      "REFERENCE_IAP_HISTORY_V3",
+      "DEEP_HISTORY_V3",
+      "DEEP_VECTOR_HISTORY_V3",
+      "SHA256",
+      "SHA512",
+      "SHA3-512",
+      "BLAKE2b-512",
+      "SHAKE256-512"
+    ]
+  },
+  "execution_order": {
+    "B8": "derived-selection and forced-v2 strata separate; selected message_id stored, no across-suite pairing assumed",
+    "blocks": "phase, size, corpus, replicate and remaining comparable factors; exclude suite/backend/chunk/warmups",
+    "phases": [
+      "C1",
+      "C2",
+      "D1",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "CONTROL"
+    ],
+    "randomization": "fixed child seeds for block order per phase and construction/condition order within block"
+  },
+  "expected_counts": {
+    "B1": 1700,
+    "B2": 340,
+    "B3": 360,
+    "B4": 240,
+    "B5": 120,
+    "B6": 460,
+    "B7": 108,
+    "B8": 5184,
+    "C1": 1056,
+    "C2": 384,
+    "CONTROL": 576,
+    "D1": 78336
+  },
+  "experiment": "SIGMA-FINAL",
+  "limits": {
+    "max_input_bytes": 1073741824,
+    "max_memory_bytes": 1048576,
+    "max_spool_bytes": 1073741824,
+    "rss_bytes": 4294967296,
+    "rss_sampling_seconds": 0.01,
+    "selection_cap": 32768,
+    "selection_limit_includes_preparation": true,
+    "stream_read_bytes": 1048576,
+    "wall_seconds": 1800,
+    "workers_max": 4
+  },
+  "master_seed": "sigma-final-20261212-v1/public-seed",
+  "master_seed_label": "sigma-final-20261212-v1/public-seed",
+  "namespace": "sigma-final-20261212-v1",
+  "no_r15_seed_reuse": true,
+  "performance": [
+    {
+      "id": "B1",
+      "input_bytes": [
+        0,
+        64,
+        4096,
+        1048576,
+        67108864
+      ],
+      "operation": "full-memory",
+      "planned": 1700,
+      "repetitions": 20,
+      "suites": [
+        "lightweight-v2-2",
+        "reference-v2-2",
+        "simultaneous-v2-2",
+        "paranoid-wide-v2-2",
+        "paranoid-deep-v2-2",
+        "paranoid-deep-vector-v2-2",
+        "REFERENCE_IAP_V3",
+        "DEEP_V3",
+        "DEEP_VECTOR_V3",
+        "REFERENCE_IAP_HISTORY_V3",
+        "DEEP_HISTORY_V3",
+        "DEEP_VECTOR_HISTORY_V3",
+        "SHA256",
+        "SHA512",
+        "SHA3-512",
+        "BLAKE2b-512",
+        "SHAKE256-512"
+      ],
+      "warmups": 2
+    },
+    {
+      "id": "B2",
+      "input_bytes": [
+        4096,
+        1048576,
+        67108864,
+        1073741824
+      ],
+      "operation": "full-file-hot",
+      "planned": 340,
+      "repetitions": 5,
+      "suites": [
+        "lightweight-v2-2",
+        "reference-v2-2",
+        "simultaneous-v2-2",
+        "paranoid-wide-v2-2",
+        "paranoid-deep-v2-2",
+        "paranoid-deep-vector-v2-2",
+        "REFERENCE_IAP_V3",
+        "DEEP_V3",
+        "DEEP_VECTOR_V3",
+        "REFERENCE_IAP_HISTORY_V3",
+        "DEEP_HISTORY_V3",
+        "DEEP_VECTOR_HISTORY_V3",
+        "SHA256",
+        "SHA512",
+        "SHA3-512",
+        "BLAKE2b-512",
+        "SHAKE256-512"
+      ],
+      "warmups": 1
+    },
+    {
+      "chunk_bytes": [
+        4096,
+        65536,
+        1048576
+      ],
+      "id": "B3",
+      "input_bytes": [
+        1048576,
+        67108864
+      ],
+      "operation": "stream-finalize",
+      "planned": 360,
+      "repetitions": 5,
+      "suites": [
+        "lightweight-v2-2",
+        "reference-v2-2",
+        "simultaneous-v2-2",
+        "paranoid-wide-v2-2",
+        "paranoid-deep-v2-2",
+        "paranoid-deep-vector-v2-2",
+        "REFERENCE_IAP_V3",
+        "DEEP_V3",
+        "DEEP_VECTOR_V3",
+        "REFERENCE_IAP_HISTORY_V3",
+        "DEEP_HISTORY_V3",
+        "DEEP_VECTOR_HISTORY_V3"
+      ],
+      "warmups": 1
+    },
+    {
+      "id": "B4",
+      "input_bytes": [
+        4096,
+        1048576
+      ],
+      "operation": "full-verify",
+      "planned": 240,
+      "repetitions": 10,
+      "suites": [
+        "lightweight-v2-2",
+        "reference-v2-2",
+        "simultaneous-v2-2",
+        "paranoid-wide-v2-2",
+        "paranoid-deep-v2-2",
+        "paranoid-deep-vector-v2-2",
+        "REFERENCE_IAP_V3",
+        "DEEP_V3",
+        "DEEP_VECTOR_V3",
+        "REFERENCE_IAP_HISTORY_V3",
+        "DEEP_HISTORY_V3",
+        "DEEP_VECTOR_HISTORY_V3"
+      ],
+      "warmups": 2
+    },
+    {
+      "id": "B5",
+      "input_bytes": [
+        4096,
+        1048576
+      ],
+      "operation": "structure-only-v3",
+      "planned": 120,
+      "repetitions": 10,
+      "suites": [
+        "REFERENCE_IAP_V3",
+        "DEEP_V3",
+        "DEEP_VECTOR_V3",
+        "REFERENCE_IAP_HISTORY_V3",
+        "DEEP_HISTORY_V3",
+        "DEEP_VECTOR_HISTORY_V3"
+      ],
+      "warmups": 2
+    },
+    {
+      "id": "B6",
+      "input_bytes": [
+        1048576,
+        67108864
+      ],
+      "operation": "parallel-deep-or-tree",
+      "planned": 460,
+      "repetitions": 10,
+      "v22_tree": {
+        "backends": [
+          "serial",
+          "process-2",
+          "process-4"
+        ],
+        "suites": [
+          "simultaneous-v2-2"
+        ]
+      },
+      "v3_deep": {
+        "backends": [
+          "serial",
+          "thread-2",
+          "thread-4",
+          "process-2",
+          "process-4"
+        ],
+        "suites": [
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3"
+        ]
+      },
+      "warmups": 1
+    },
+    {
+      "id": "B7",
+      "input_bytes": [
+        1048576,
+        67108864,
+        1073741824
+      ],
+      "operation": "isolated-memory-spool",
+      "planned": 108,
+      "repetitions": 3,
+      "suites": [
+        "lightweight-v2-2",
+        "reference-v2-2",
+        "simultaneous-v2-2",
+        "paranoid-wide-v2-2",
+        "paranoid-deep-v2-2",
+        "paranoid-deep-vector-v2-2",
+        "REFERENCE_IAP_V3",
+        "DEEP_V3",
+        "DEEP_VECTOR_V3",
+        "REFERENCE_IAP_HISTORY_V3",
+        "DEEP_HISTORY_V3",
+        "DEEP_VECTOR_HISTORY_V3"
+      ]
+    },
+    {
+      "id": "B8",
+      "input_bytes": [
+        64,
+        4096,
+        1048576
+      ],
+      "operation": "depth-window-cost",
+      "planned": 5184,
+      "repetitions_per_cell": 16,
+      "v22": {
+        "k": [
+          2,
+          3,
+          4
+        ],
+        "suites": [
+          "lightweight-v2-2",
+          "reference-v2-2",
+          "simultaneous-v2-2",
+          "paranoid-wide-v2-2",
+          "paranoid-deep-v2-2",
+          "paranoid-deep-vector-v2-2"
+        ],
+        "t": [
+          2,
+          17,
+          32
+        ]
+      },
+      "v3": {
+        "k": [
+          2,
+          3,
+          4
+        ],
+        "selection_cap_per_suite_size": 32768,
+        "suites": [
+          "REFERENCE_IAP_V3",
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "REFERENCE_IAP_HISTORY_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3"
+        ],
+        "t_bins": [
+          [
+            2,
+            11
+          ],
+          [
+            12,
+            21
+          ],
+          [
+            22,
+            32
+          ]
+        ]
+      }
+    }
+  ],
+  "performance_planned": 8512,
+  "pilot_namespace": "sigma-final-20261212-pilot-v1",
+  "same_input_across_suites": true,
+  "schema": "sigma-final-suite-config-v1",
+  "status": "prospective matrix; freeze config+source before reading new data",
+  "suites": {
+    "non_hash_evidence_envelope": "EXPLICIT_AUDIT_V3 (verification only)",
+    "pairings": [
+      [
+        "REFERENCE_IAP_V3",
+        "REFERENCE_IAP_HISTORY_V3"
+      ],
+      [
+        "DEEP_V3",
+        "DEEP_HISTORY_V3"
+      ],
+      [
+        "DEEP_VECTOR_V3",
+        "DEEP_VECTOR_HISTORY_V3"
+      ]
+    ],
+    "r12": [
+      "REFERENCE_IAP_V3",
+      "DEEP_V3",
+      "DEEP_VECTOR_V3"
+    ],
+    "r125": [
+      "REFERENCE_IAP_HISTORY_V3",
+      "DEEP_HISTORY_V3",
+      "DEEP_VECTOR_HISTORY_V3"
+    ],
+    "standard": [
+      "SHA256",
+      "SHA512",
+      "SHA3-512",
+      "BLAKE2b-512",
+      "SHAKE256-512"
+    ],
+    "v22": [
+      "lightweight-v2-2",
+      "reference-v2-2",
+      "simultaneous-v2-2",
+      "paranoid-wide-v2-2",
+      "paranoid-deep-v2-2",
+      "paranoid-deep-vector-v2-2"
+    ]
+  }
+}

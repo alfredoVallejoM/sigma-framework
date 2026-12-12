@@ -1,0 +1,106 @@
+{
+  "F0": {
+    "artifacts": 1231,
+    "copies": [
+      "/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery",
+      "/var/tmp/sigma-framework-final-recovery"
+    ],
+    "report_sha256": "1b93f4663a1ec5b6df48d5800a348db5e0bc15099ffefa37b76ba586e3ac4981",
+    "shards": 1224,
+    "status": "COMPLETE",
+    "storage_devices": [
+      "sdb1",
+      "sda2"
+    ]
+  },
+  "F1": {
+    "datasets": {
+      "amendment": {
+        "ledger_root": "7bfc0708595edb795f195df750d88079a7fb09c73fbdbd8caae6a3d5f267db46",
+        "source_commit": "108f0434a07d85fd6798b1bdb1d306a6cb3293cf",
+        "summary_sha256": "4a48fb66be8ab97f769a2f39468b689f148f87868e0335f29342b8da54f93985",
+        "verified_run_units": 11392,
+        "wheel_sha256": "e0060aa39d55c791010f32af604e7fc0d5270b2deb99942fe365956d495451b7"
+      },
+      "wave1": {
+        "ledger_root": "a5cf38d817858654f52b54abf7d700cdec2a67771ce5bc840fb35ecbc8c3c1e1",
+        "source_commit": "80214afde29b3596af83265e18c1e2926e14dd2f",
+        "summary_sha256": "51ef5de90c29db20b2960153b6782f1d2ba7ce5c05cea70272a5c834563cd974",
+        "verified_run_units": 8256,
+        "wheel_sha256": "beec163d45f927f33ea119654947940455585aa36336c88a64fcbee9f7f5d2d2"
+      },
+      "wave2": {
+        "ledger_root": "fe120e68574f690d501bde61b72d762fa2944af44f64266db558e96c043be201",
+        "source_commit": "80214afde29b3596af83265e18c1e2926e14dd2f",
+        "summary_sha256": "5afaf20d8d4505cc63e67057f1f98dc17ed6949b7997a24c9158bf0d77184cd0",
+        "verified_run_units": 49664,
+        "wheel_sha256": "6a1ae7fa082f59e50b793720677495152e6ca33b288b71717e1f8c256f732e92"
+      },
+      "wave3a": {
+        "ledger_root": "d0ba9898890dd64dd83731a7227f4e45a7d83e9422cf9b4e425909a47d023896",
+        "source_commit": "80214afde29b3596af83265e18c1e2926e14dd2f",
+        "summary_sha256": "59bdeec94a71281ca2e87bf5e3fda72abde3a954d6a1d6e69817cbabaf050af9",
+        "verified_run_units": 74240,
+        "wheel_sha256": "8dc4795fe419ae50f03f9e47d4a9bb1882b0e9a32a89b97748760a4813766b64"
+      }
+    },
+    "expected_run_units": 143552,
+    "observed_run_units": 143552,
+    "report_sha256": "98d13ddcb88e61424faf0689fe5f76a59e5231217ea18d52aefb5b5e25aac914",
+    "status": "COMPLETE"
+  },
+  "F2": {
+    "broken_smoke": "interrupted before NIST completion; exit143 compatible with SIGTERM, cause unknown; evidence preserved",
+    "canonical_confirmatory_records": 0,
+    "confirmatory_streams_acquired": 0,
+    "full_run_estimated_days_four_workers": 22.1608,
+    "next": "Resource-scope decision pending; no confirmatory acquisition; isolated detached supervisor required",
+    "pending_streams": 1536,
+    "projection_status": "non-confirmatory 1MiB prefixes and one complete standard battery stream; not measured full throughput",
+    "scope": "NIST STS 2.1.2 and PractRand pre0.95 under historical pre-data amendment aa298340f72f9610b6c2021dc3ac61c4f7cd3a89; TestU01 descriptive continuation, never counted as executed",
+    "standard_smoke": "SHA512 64MiB completed and verified, adverse flags retained",
+    "status": "ACTIVE",
+    "tooling_source": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
+    "tooling_tag": "sigma-final-stat-tooling-20261212-v2"
+  },
+  "F3": {
+    "confirmatory_records_acquired": 0,
+    "implementation_tests": 105,
+    "independent_review": "three reproduced integrity blockers fixed and independently rechecked; no remaining blocker in reviewed scope",
+    "next": "Detached non-confirmatory pilot, stress calibration, freeze source/wheel/config/analysis before acquisition",
+    "planned_records": 88864,
+    "reviewed_runner_sha256": "3d9aecccff5a1d3b733c30c47b129c84a32ac52b693a77a7295c8b765960e904",
+    "status": "ACTIVE"
+  },
+  "F4": {
+    "next": "Finish and review locked analysis integration; no final result yet",
+    "status": "ACTIVE"
+  },
+  "F5": {
+    "next": "Scientific report, complete claim ledger, evidence index and separate internal reviewer",
+    "status": "PLANNED"
+  },
+  "R15": {
+    "expected": 145088,
+    "pending_STAT": 1536,
+    "status": "INCOMPLETE",
+    "verified_internal": 143552
+  },
+  "R16": "OPEN_EXTERNAL_REVIEW",
+  "as_of_utc": "2026-12-12T13:53:43.314688+00:00",
+  "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
+  "campaign": "SIGMA-FINAL-20261212",
+  "implementation_validation": {
+    "confirmatory_acquisition_started": false,
+    "format": "365 files passed",
+    "mypy": "298 source files passed",
+    "ruff": "passed",
+    "skip": "historical v2.2 release artifacts absent locally",
+    "test_scope": "1187 full-repository tests excluding final_suite plus 105 final_suite tests",
+    "tests_passed": 1292,
+    "tests_skipped": 1
+  },
+  "product_scope": "FROZEN_OUT_OF_SCOPE",
+  "schema": "sigma-final-closure-status-v1",
+  "status": "ACTIVE"
+}

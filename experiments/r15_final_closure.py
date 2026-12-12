@@ -5,24 +5,22 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import statistics
 from collections import Counter
-from dataclasses import asdict
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from .common import canonical_json
+from .common import canonical_json, sha256_file
 from .r13_schema import ResourceBudget
 from .r14_analysis import FIGURES_V3, TABLES_V3
 from .r15_data import RunKeyV3, atomic_write_record_v3, build_ledger_v3
 from .r15_estimators import (
     BOOTSTRAP_REPLICATES,
-    clopper_pearson_interval_v3,
     kaplan_meier_v3,
     km_q50_v3,
     km_rmst_v3,
-    pareto_frontier_v3,
-    zero_event_upper_bound_v3,
 )
 from .r141_schema import ConfirmatoryRecordR141
 
@@ -32,15 +30,19 @@ MANDATORY_EXPECTED_ATTACKS = 18
 EXPLORATORY_FIGURES = {"F10", "F12", "F13"}
 
 
+def _mandatory_configs(config_root: Path) -> Iterator[dict[str, Any]]:
+    for path in sorted(config_root.glob("*.json")):
+        config = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(config, dict) or "attack_id" not in config:
+            continue
+        if str(config["attack_id"]) not in ENGINEERING_ATTACKS:
+            yield config
+
+
 def _expected_runkeys(config_root: Path) -> tuple[RunKeyV3, ...]:
     keys: list[RunKeyV3] = []
-    for path in sorted(config_root.glob("*.json")):
-        if path.name in {"campaign-index.json", "config-manifest.json"}:
-            continue
-        config = json.loads(path.read_text(encoding="utf-8"))
+    for config in _mandatory_configs(config_root):
         attack_id = str(config["attack_id"])
-        if attack_id in ENGINEERING_ATTACKS:
-            continue
         freeze_id = str(config["freeze_id"])
         for cell in config["cells"]:
             for replicate_id in range(int(cell["replicates"])):
@@ -135,13 +137,8 @@ def _load_verified_record(record_path: Path) -> tuple[dict[str, Any], RunKeyV3]:
 
 def _config_cells(config_root: Path) -> dict[tuple[str, str], dict[str, Any]]:
     result: dict[tuple[str, str], dict[str, Any]] = {}
-    for path in sorted(config_root.glob("*.json")):
-        if path.name in {"campaign-index.json", "config-manifest.json"}:
-            continue
-        config = json.loads(path.read_text(encoding="utf-8"))
+    for config in _mandatory_configs(config_root):
         attack_id = str(config["attack_id"])
-        if attack_id in ENGINEERING_ATTACKS:
-            continue
         for cell in config["cells"]:
             result[(attack_id, str(cell["cell_id"]))] = cell
     return result
@@ -164,7 +161,11 @@ def _cell_analysis(
     analysis = cell["analysis"]
     primary = str(analysis["primary_metric"])
     statuses = Counter(str(record["status"]) for record in records)
-    metric_values = _numeric([record["metrics"].get(primary) for record in records])
+    scientific_statuses = {"success", "no-success", "censored"}
+    estimable = [record for record in records if record["status"] in scientific_statuses]
+    metric_values = _numeric([record["metrics"].get(primary) for record in estimable])
+    if attack_id == "HIST-01":
+        metric_values = []  # Zero-exposure rates require the replicate analysis in final_analysis.
     summary: dict[str, object] = {
         "attack_id": attack_id,
         "cell_id": cell_id,
@@ -176,6 +177,15 @@ def _cell_analysis(
         "records": len(records),
         "statuses": dict(sorted(statuses.items())),
         "numeric_primary_records": len(metric_values),
+        "excluded_execution_statuses": dict(
+            sorted(
+                Counter(
+                    str(record["status"])
+                    for record in records
+                    if record["status"] not in scientific_statuses
+                ).items()
+            )
+        ),
     }
     if metric_values:
         summary["mean"] = statistics.fmean(metric_values)
@@ -186,22 +196,21 @@ def _cell_analysis(
     if attack_id == "HIST-01":
         trials = sum(
             int(record["metrics"].get("trials", 0))
-            for record in records
-            if isinstance(record["metrics"].get("trials"), int)
+            for record in estimable
+            if type(record["metrics"].get("trials")) is int
         )
         successes = sum(
             int(record["metrics"].get("next_state_matches", 0))
-            for record in records
-            if isinstance(record["metrics"].get("next_state_matches"), int)
+            for record in estimable
+            if type(record["metrics"].get("next_state_matches")) is int
         )
         if trials > 0:
-            interval = clopper_pearson_interval_v3(successes, trials)
             summary["aggregate_trials"] = trials
             summary["aggregate_successes"] = successes
-            summary["exact_rate"] = successes / trials
-            summary["ci95"] = asdict(interval)
-            if successes == 0:
-                summary["zero_event_upper_99"] = zero_event_upper_bound_v3(trials)
+            summary["descriptive_internal_rate"] = successes / trials
+        summary["inference_source"] = (
+            "experiments.final_analysis: replicate-level crossing rates; internal trials do not increase sample size"
+        )
 
     if primary in {
         "queries",
@@ -210,7 +219,7 @@ def _cell_analysis(
     }:
         times: list[int] = []
         events: list[bool] = []
-        for record in records:
+        for record in estimable:
             value = record["metrics"].get(primary)
             if isinstance(value, int) and not isinstance(value, bool):
                 times.append(value)
@@ -220,6 +229,9 @@ def _cell_analysis(
             summary["km_q50"] = km_q50_v3(curve)
             summary["km_rmst"] = km_rmst_v3(curve, tau=max(times))
             summary["km_tau"] = max(times)
+            summary["km_tau_rule"] = (
+                "observed maximum, descriptive only; neither preregistered nor common across cells; use final_analysis for comparable RMST"
+            )
 
     return summary
 
@@ -260,19 +272,6 @@ def _analysis_surface(
             "excluded_from_r15_pass": exploratory,
         }
 
-    tmto_points: list[tuple[int, int, int]] = []
-    for attack_id in ("TMTO-01", "TMTO-02"):
-        for record in by_attack.get(attack_id, ()):
-            metrics = record["metrics"]
-            values = (
-                metrics.get("offline_queries"),
-                metrics.get("online_queries"),
-                metrics.get("memory_entries"),
-            )
-            if all(isinstance(value, int) and not isinstance(value, bool) for value in values):
-                tmto_points.append((int(values[0]), int(values[1]), int(values[2])))
-    frontier = pareto_frontier_v3(tmto_points) if tmto_points else ()
-
     return {
         "schema": "sigma-v3-r15-locked-analysis-surface-v1",
         "mandatory_records": len(records),
@@ -281,9 +280,10 @@ def _analysis_surface(
         "cell_summaries": cells,
         "figures": figures,
         "tables": list(TABLES_V3),
-        "tmto_pareto_frontier": [list(point) for point in frontier],
+        "tmto_pareto_frontier": None,
+        "tmto_inference_source": "experiments.final_analysis: exact frontier within comparable widths, strategies and budgets; no global dominance",
         "application_figures_reclassified": sorted(EXPLORATORY_FIGURES),
-        "publication_interval_render": "locked estimators; full bootstrap render remains a deterministic post-closure presentation step",
+        "publication_interval_render": "experiments.final_analysis provides the full bootstrap, comparable Pareto groups, figures and tables; this file is the integrity closure surface",
     }
 
 
@@ -293,12 +293,16 @@ def close_r15(
     config_root: Path,
     output_root: Path,
 ) -> dict[str, object]:
-    if len(dataset_roots) < 5:
-        raise ValueError("R15 closure requires W1, W2, W3A, amendment and STAT datasets")
+    if len(dataset_roots) != 5:
+        raise ValueError(
+            "R15 closure requires exactly five datasets: W1, W2, W3A, amendment and STAT"
+        )
 
     expected = _expected_runkeys(config_root)
     expected_ids = {key.stable_id for key in expected}
+    cell_specs = _config_cells(config_root)
     observed: dict[str, dict[str, Any]] = {}
+    stat_evidence: dict[str, tuple[Path, Path, Path]] = {}
     statuses: dict[str, Counter[str]] = {}
 
     for root in dataset_roots:
@@ -310,6 +314,12 @@ def close_r15(
                 raise RuntimeError(f"duplicate mandatory RunKey: {key.stable_id}")
             if key.stable_id not in expected_ids:
                 raise RuntimeError(f"unexpected mandatory RunKey: {key.stable_id}")
+            if key.attack_id == "STAT-01":
+                from .r15_stat_dataset import _verified_evidence
+
+                stat_evidence[key.stable_id] = _verified_evidence(
+                    path, record, cell_specs[("STAT-01", key.cell_id)]
+                )
             observed[key.stable_id] = record
             statuses.setdefault(key.attack_id, Counter())[str(record["status"])] += 1
 
@@ -325,6 +335,16 @@ def close_r15(
     merged: list[RunKeyV3] = []
     for key in expected:
         atomic_write_record_v3(output_root, key, observed[key.stable_id])
+        for source, field in zip(
+            stat_evidence.get(key.stable_id, ()),
+            ("stream_hashes_sha256", "nist_log_sha256", "practrand_log_sha256"),
+            strict=key.attack_id == "STAT-01",
+        ):
+            destination = output_root / "logs" / key.cell_id / source.name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, destination)
+            if sha256_file(destination) != observed[key.stable_id]["metrics"][field]:
+                raise RuntimeError(f"STAT evidence changed during final merge: {source}")
         merged.append(key)
 
     ledger = build_ledger_v3(output_root, merged)

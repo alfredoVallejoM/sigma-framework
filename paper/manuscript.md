@@ -201,3 +201,13 @@ consecutive states impose repeated equalities only up to the anchor bottleneck.
 The strongest present result is architectural and conditional, not a new
 production primitive. The frozen confirmatory campaign and independent review
 will determine whether stronger empirical conclusions are justified.
+
+## 11. SIGMA-FINAL research extension (separate from historical v2.2 F7)
+
+The historical v2.2 text and F7 status above are preserved. The later R12/R12.5 constructions, R15 reduced models and prospective full-width measurements use independent sources, configurations, namespaces and datasets under [SIGMA-FINAL](../docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md). They do not complete historical F7 by substitution.
+
+As of 2026-12-12, F0 recovered all 1,231 inventory artifacts to two physical disks and verified their published digests. F1 verified the exact 143,552 internal RunKeys in 1,224 shards without reacquisition: 132,600 success, 9,619 scientifically censored and 1,333 finite-domain no-success records, with no error or timeout records. Integrity does not imply a favorable security result. Dataset roots and report hashes are in [closure-status.json](../docs/final-experiments/closure-status.json).
+
+STAT acquisition and the independent full-width campaign remain pending calibration and their pre-data freeze. No R15 PASS, final full-width result, external validation or research-completion verdict is asserted here. The corrected STAT tooling uses a new local identity; historical tags and scientific streams remain unchanged. The two mandatory local batteries follow the recovered historical pre-data amendment; TestU01 has not been executed.
+
+Final estimates must retain replicate-level uncertainty, distinguish candidates from primitive calls, keep TMTO widths/strategies/budgets comparable, and exclude stress widths from primary scaling. The absence of a frozen numerical RMST horizon and retained joint PARAM-01 counts is an explicit analysis limitation. The final evidence index, claim ledger and separate reviewer record will accompany the generated scientific report before this extension receives a closure verdict.

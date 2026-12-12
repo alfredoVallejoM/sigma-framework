@@ -1,0 +1,16 @@
+[
+  {
+    "artifact_id": 10633931457,
+    "artifact_sha256": "413639d276ea21b0622c3a8704c98153eba569cb99d2208e4b9b6827027dcb74",
+    "byte_sha256": "aef0fe98fd1ac7c63a8380c7c533b9b2df94b67357647808dd74a13e7a8b5231",
+    "fixture": "branch05",
+    "record_path": "raw/BRANCH-05/branch-05-000/00000000.json"
+  },
+  {
+    "artifact_id": 10652146205,
+    "artifact_sha256": "4a4569f8d431ff02b670d391668e9fd89e508f9fc9c3b08c6c00167529a356c8",
+    "byte_sha256": "b1e44ea6f261555388371fec9ccbd49f5aa43fde1a8a354f81d91b1e2b1b3d17",
+    "fixture": "red02",
+    "record_path": "raw/RED-02/red-02-000/00000000.json"
+  }
+]

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import platform
+import shutil
 import subprocess
 import tempfile
 from dataclasses import asdict
@@ -17,8 +18,15 @@ from .common import sha256_file
 from .r13_schema import ResourceBudget
 from .r15_data import RunKeyV3, atomic_write_record_v3, build_ledger_v3
 from .r15_stat_adapters import StreamHasherV3, StreamIdentityV3, derive_stream_seed_v3
+from .r15_stat_dataset import (
+    _nist_completed,
+    _nist_flagged_lines,
+    _practrand_completed,
+    _practrand_counts,
+    _practrand_reported_bytes,
+)
 from .r15_stat_streams import StatStreamGeneratorV3
-from .r141_schema import ConfirmatoryRecordR141, config_from_dict_r141
+from .r141_schema import ConfirmatoryRecordR141, TerminalStatusR141, config_from_dict_r141
 
 STAT_CAMPAIGN_ID = "confirmatory-v3-r141-stat"
 TOTAL_BYTES = 64 * 1024 * 1024
@@ -31,7 +39,7 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _write_stream(identity: StreamIdentityV3, path: Path) -> dict[str, object]:
+def _write_stream(identity: StreamIdentityV3, path: Path) -> dict[str, Any]:
     generator = StatStreamGeneratorV3(identity)
     hasher = StreamHasherV3(chunk_bytes=identity.chunk_bytes)
     with path.open("wb") as handle:
@@ -51,24 +59,32 @@ def _run_nist(
     stream_file: Path,
     timeout_seconds: int,
 ) -> tuple[int, str, str]:
-    report_path = tool_root / "experiments" / "AlgorithmTesting" / "finalAnalysisReport.txt"
-    if report_path.exists():
-        report_path.unlink()
-    prompt = f"0\n{stream_file}\n1\n0\n{NIST_BITSTREAMS}\n1\n"
-    completed = subprocess.run(
-        [str(binary), str(NIST_SEQUENCE_BITS)],
-        cwd=tool_root,
-        input=prompt,
-        text=True,
-        capture_output=True,
-        timeout=timeout_seconds,
-        check=False,
-    )
-    console = completed.stdout + "\n" + completed.stderr
-    report = (
-        report_path.read_text(encoding="utf-8", errors="replace") if report_path.is_file() else ""
-    )
-    return completed.returncode, console, report
+    with tempfile.TemporaryDirectory(prefix="sigma-nist-") as temporary:
+        workdir = Path(temporary)
+        shutil.copytree(tool_root / "templates", workdir / "templates")
+        for directory in (tool_root / "experiments").rglob("*"):
+            if directory.is_dir():
+                (workdir / "experiments" / directory.relative_to(tool_root / "experiments")).mkdir(
+                    parents=True, exist_ok=True
+                )
+        report_path = workdir / "experiments" / "AlgorithmTesting" / "finalAnalysisReport.txt"
+        prompt = f"0\n{stream_file.resolve()}\n1\n0\n{NIST_BITSTREAMS}\n1\n"
+        completed = subprocess.run(
+            [str(binary.resolve()), str(NIST_SEQUENCE_BITS)],
+            cwd=workdir,
+            input=prompt,
+            text=True,
+            capture_output=True,
+            timeout=timeout_seconds,
+            check=False,
+        )
+        console = completed.stdout + "\n" + completed.stderr
+        report = (
+            report_path.read_text(encoding="utf-8", errors="replace")
+            if report_path.is_file()
+            else ""
+        )
+        return completed.returncode, console, report
 
 
 def _run_practrand(
@@ -87,25 +103,6 @@ def _run_practrand(
             check=False,
         )
     return completed.returncode, completed.stdout + "\n" + completed.stderr
-
-
-def _nist_flagged_lines(report: str) -> int:
-    return sum(
-        1
-        for line in report.splitlines()
-        if "*" in line and not set(line.strip()) <= {"*", "-", " "}
-    )
-
-
-def _practrand_counts(output: str) -> tuple[int, int]:
-    fail = 0
-    suspicious = 0
-    for line in output.splitlines():
-        if "FAIL" in line:
-            fail += 1
-        elif "suspicious" in line.lower():
-            suspicious += 1
-    return fail, suspicious
 
 
 def _selected_runs(
@@ -167,6 +164,10 @@ def run_stat_shard(
     keys: list[RunKeyV3] = []
     statuses: dict[str, int] = {}
     logs_root = output_root / "logs"
+    tools = {entry["battery_id"]: entry for entry in execution["tool_entries"]}
+    for battery, binary in (("nist-sts", nist_binary), ("practrand", practrand_binary)):
+        if tools[battery]["binary_sha256"] != sha256_file(binary):
+            raise ValueError(f"STAT {battery} binary hash differs from execution manifest")
 
     for cell, replicate_id in selected:
         factors = cell["factors"]
@@ -192,12 +193,13 @@ def run_stat_shard(
         started = _utc_now()
         declared = ResourceBudget(**cell["budget"])
         metrics: dict[str, int | float | str | bool | None]
-        status = "success"
+        status: TerminalStatusR141 = "success"
         error_class: str | None = None
 
         with tempfile.TemporaryDirectory(prefix="sigma-stat-") as temporary:
             stream_file = Path(temporary) / "stream.bin"
             stream_hash = _write_stream(identity, stream_file)
+            timed_out = False
             try:
                 nist_code, nist_console, nist_report = _run_nist(
                     binary=nist_binary,
@@ -205,26 +207,36 @@ def run_stat_shard(
                     stream_file=stream_file,
                     timeout_seconds=int(cell["timeout_seconds"]),
                 )
+            except subprocess.TimeoutExpired as exc:
+                timed_out = True
+                nist_code, nist_console, nist_report = (
+                    -1,
+                    f"timeout: {exc}\n{exc.stdout!r}\n{exc.stderr!r}",
+                    "",
+                )
+            except OSError as exc:
+                nist_code, nist_console, nist_report = -2, f"error: {exc}", ""
+            try:
                 practrand_code, practrand_output = _run_practrand(
                     binary=practrand_binary,
                     stream_file=stream_file,
                     timeout_seconds=int(cell["timeout_seconds"]),
                 )
             except subprocess.TimeoutExpired as exc:
-                status = "timeout"
-                error_class = None
-                nist_code = -1
-                practrand_code = -1
-                nist_console = f"timeout: {exc}"
-                nist_report = ""
-                practrand_output = f"timeout: {exc}"
-
+                timed_out = True
+                practrand_code, practrand_output = (
+                    -1,
+                    f"timeout: {exc}\n{exc.stdout!r}\n{exc.stderr!r}",
+                )
+            except OSError as exc:
+                practrand_code, practrand_output = -2, f"error: {exc}"
+            nist_ok = _nist_completed(nist_code, nist_console, nist_report)
+            practrand_ok = _practrand_completed(practrand_code, practrand_output)
+            if not (nist_ok and practrand_ok):
+                status = "timeout" if timed_out else "error"
+                error_class = "ExternalBatteryExit" if status == "error" else None
             nist_flags = _nist_flagged_lines(nist_report)
             practrand_fail, practrand_suspicious = _practrand_counts(practrand_output)
-            if status == "success" and (nist_code != 0 or practrand_code != 0):
-                status = "error"
-                error_class = "ExternalBatteryExit"
-
             nist_log = logs_root / cell_id / f"{replicate_id:08d}-nist.txt"
             practrand_log = logs_root / cell_id / f"{replicate_id:08d}-practrand.txt"
             nist_log.parent.mkdir(parents=True, exist_ok=True)
@@ -234,14 +246,44 @@ def run_stat_shard(
             )
             practrand_log.write_text(practrand_output, encoding="utf-8")
 
+            stream_sidecar = logs_root / cell_id / f"{replicate_id:08d}-stream.json"
+            stream_sidecar.write_text(
+                json.dumps(
+                    {
+                        "schema": "sigma-final-stat-stream-evidence-v1",
+                        "identity": asdict(identity),
+                        "hashes": stream_hash,
+                        "commands": {
+                            "nist-sts": [str(nist_binary.resolve()), str(NIST_SEQUENCE_BITS)],
+                            "practrand": [
+                                str(practrand_binary.resolve()),
+                                "stdin64",
+                                "-tlmin",
+                                "1MB",
+                                "-tlmax",
+                                "64MB",
+                            ],
+                        },
+                    },
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
             metrics = {
                 "adjusted_anomaly_rate": None,
-                "raw_anomaly_indicator": bool(nist_flags or practrand_fail),
+                "raw_anomaly_indicator": bool(nist_flags or practrand_fail)
+                if nist_ok and practrand_ok
+                else None,
                 "nist_flagged_lines": nist_flags,
                 "practrand_fail_count": practrand_fail,
                 "practrand_suspicious_count": practrand_suspicious,
                 "nist_exit_code": nist_code,
+                "nist_completed": nist_ok,
+                "practrand_completed": practrand_ok,
+                "stream_hashes_sha256": sha256_file(stream_sidecar),
                 "practrand_exit_code": practrand_code,
+                "practrand_reported_bytes": _practrand_reported_bytes(practrand_output),
                 "stream_sha256": str(stream_hash["sha256"]),
                 "stream_bytes": int(stream_hash["total_bytes"]),
                 "stream_chunk_count": len(stream_hash["chunk_sha256"]),
@@ -259,7 +301,7 @@ def run_stat_shard(
             replicate_id=replicate_id,
             declared=declared,
             observed=declared,
-            status=status,  # type: ignore[arg-type]
+            status=status,
             metrics=metrics,
             censor_reason=None,
             error_class=error_class,
@@ -269,7 +311,7 @@ def run_stat_shard(
             preregistration_sha256=str(execution["preregistration_sha256"]),
             dependency_lock_sha256=str(execution["dependency_lock_sha256"]),
             execution_manifest_sha256=execution_sha256,
-            host_id="github-stat-runner",
+            host_id=platform.node() or "local-stat-runner",
             platform_name=platform.system(),
             architecture=platform.machine(),
             python_version=platform.python_version(),

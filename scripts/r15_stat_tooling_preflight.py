@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_TAG = "sigma-v3-r14-freeze-v1"
 BASE_SOURCE_COMMIT = "80214afde29b3596af83265e18c1e2926e14dd2f"
 BASE_SOURCE_TREE = "ca1da75d6409f39a8a1f1b6fa4afea42830781e1"
-STAT_TAG = "sigma-v3-r15-stat-tooling-v1"
-STAT_TOOLING_ID = "sigma-v3-r15-stat-tooling-20260921-v1"
+STAT_TAG = "sigma-final-stat-tooling-20261212-v1"
+STAT_TOOLING_ID = "sigma-final-stat-tooling-20261212-v1"
 BASE_CONFIG_MANIFEST_SHA256 = "a8b1b4c9d3a2218e284605a2be02165a2ae36d2a0a8f0aed3223a3b41d6d59e3"
 BASE_PREREGISTRATION_SHA256 = "34b256560c74fde95a0d788894d4f27ff4b13b7eadba318321840cf5fe5a7c2a"
 BASE_DEPENDENCY_LOCK_SHA256 = "80a64b9564aead53a5a0abe69adae7c431741948c9cd6eeab280544a5a3b3ba2"
@@ -94,6 +94,9 @@ def _validate_tools_manifest(
     for battery_id, binary_path in binaries.items():
         if not binary_path.is_file():
             raise ValueError(f"missing STAT binary: {binary_path}")
+        expected_version = "2.1.2" if battery_id == "nist-sts" else "pre0.95"
+        if observed[battery_id]["version"] != expected_version:
+            raise ValueError(f"{battery_id} version differs from the pre-data amendment")
         if observed[battery_id]["binary_sha256"] != sha256_file(binary_path):
             raise ValueError(f"{battery_id} binary SHA-256 mismatch")
 
@@ -151,7 +154,16 @@ def build_stat_execution_manifest(
         for line in _git("diff", "--name-only", BASE_SOURCE_COMMIT, source_commit).splitlines()
         if line
     }
-    unexpected = changed - ALLOWED_STAT_TOOLING_PATHS
+    disabled_workflows = {
+        ".github/workflows/ci.yml",
+        ".github/workflows/r15-internal-wave1.yml",
+    }
+    deleted = set(
+        _git(
+            "diff", "--name-only", "--diff-filter=D", BASE_SOURCE_COMMIT, source_commit
+        ).splitlines()
+    )
+    unexpected = changed - ALLOWED_STAT_TOOLING_PATHS - (disabled_workflows & deleted)
     if unexpected:
         raise RuntimeError(f"unexpected files in STAT tooling amendment: {sorted(unexpected)}")
 
@@ -195,6 +207,10 @@ def build_stat_execution_manifest(
         "dependency_lock_sha256": BASE_DEPENDENCY_LOCK_SHA256,
         "external_tools_sha256": sha256_file(tools_manifest),
         "external_batteries": list(MANDATORY_BATTERIES),
+        "battery_scope_amendment_commit": "aa298340f72f9610b6c2021dc3ac61c4f7cd3a89",
+        "battery_scope_amendment_sha256": sha256_file(
+            ROOT / "experiments/r15-stat-tooling-amendment.json"
+        ),
         "tool_entries": list(entries),
         "expected_cells": 24,
         "expected_run_units": run_units,

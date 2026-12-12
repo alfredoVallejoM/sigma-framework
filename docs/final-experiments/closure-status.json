@@ -767,7 +767,7 @@
         "unchanged_helper_source_files": 146
       }
     },
-    "next": "Review preliminary figures/tables/claims independently; final combined inference must use verified Git source-root and include fully audited STAT plus all88864 supplemental cases; no final closure from internal-only report",
+    "next": "Complete/audit/custody D1 and STAT, then execute only prepared plan V3 against stable original inputs using the editorial V2 Git source; inspect actual combined outputs.",
     "preliminary_internal_analysis": {
       "child_pid": 1099589,
       "claims": 20,
@@ -817,27 +817,79 @@
       "supervisor_pid": 1099588,
       "tables": 9
     },
+    "presentation_editorial_revision": {
+      "analysis_sha256": "57b80cf0f6c882f48ff8e72f2ccfbe334213c9dafc3cf9fc0e7f61b343ac4e93",
+      "bundle_sha256": "32e4e539c70d8d4eb652deea46fb1789f34e299a0fe6f4c3eb1c0a0dd35e3d77",
+      "custody": {
+        "archived_acta_cut_sha256": "be0fda4c43713677568cac82b74156c8b37ecd77247912f704b8d9291ad6417b",
+        "copies": [
+          "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v2",
+          "/var/tmp/sigma-framework-final-analysis-freeze-v2"
+        ],
+        "custody_sha256": "2840c5d819e6f8d133f56414dd1a8116c742696dff1efc1c1a24b9c80f63bb67",
+        "inventory_sha256": "1f76e013b3d24c66a442c1578bb0fba141aefeba6485f6488d0ee9fb6712e023",
+        "payload_bytes": 16878337,
+        "payload_files": 510,
+        "readback_verified_two_devices": true,
+        "root_independent_review": "/tmp/sigma-framework-final-data/analysis-editorial-v2-validation/root-freeze-custody-review.json",
+        "root_independent_review_sha256": "9aefa43c2a4f7b84a8a58766dbe399b76b91dc1a34036ea3f74135aeea4f4f1d"
+      },
+      "freeze_manifest_sha256": "663eea7dafe7c56681fd54ae8e766b8adc5e77d051b5a3461231c429d1be53bb",
+      "id": "F5-02",
+      "independent_review": {
+        "path": "/tmp/sigma-f5-Q-label-editorial-review-v2/independent-editorial-review.json",
+        "sha256": "e6eebce206ef9881e017728adf3d3b8e686f868485e2e89aef8d4c502c385154"
+      },
+      "previous_analysis_source_preserved": "c5434ae0a4c61d5597ed8f8ffce69d0e856a3872",
+      "root_delta_proof": {
+        "path": "/tmp/sigma-framework-final-data/analysis-editorial-v2-validation/root-editorial-delta-proof.json",
+        "sha256": "a8d9788fe16d059885b8c7e7888d14924c777dc45114d75f48958129857b34b9"
+      },
+      "scope": "Exactly three write_report Q3/Q4/Q5 strings; numerical AST/source otherwise unchanged; no inference or figures rerun",
+      "source_commit": "ad235425af6fae59c7ba287948482a38d60631eb",
+      "source_root": "/tmp/sigma-framework-final-data/analysis-source-git-v2",
+      "source_tag": "sigma-final-analysis-amendment-20261212-v2",
+      "status": "EDITORIAL_CORRECTION_VERIFIED_AND_CUSTODIED"
+    },
     "status": "ACTIVE"
   },
   "F5": {
     "final_input_assembly": {
       "commands_executed": false,
+      "editorial_fix": "Q3/Q4/Q5 labels follow SIGMA-FINAL protocol; source/root now use clean verified ad235 Git V2; numeric code and all acquisition inputs unchanged",
       "four_original_internal_ledger_chains_rechecked": true,
       "internal_records_bound": 143552,
       "missing_exactly_STAT_RunKeys": 1536,
-      "operational_fix": "modulefile and source-root now use clean byte-verified Git checkout of same frozen c543; all other scientific arguments and gates unchanged",
-      "path": "/tmp/sigma-framework-final-data/final-input-plan-git-source-v2.json",
-      "previous_immutable_plan": {
-        "limitation": "scientific source-root was tar-only; V2 corrects operational Git provenance requirement",
-        "path": "/tmp/sigma-framework-final-data/final-input-plan.json",
-        "sha256": "c91ff4a778624129d6d6eb9a0f053d992045ad7d6d2ac345292c0af48d1aa16d"
+      "path": "/tmp/sigma-framework-final-data/final-input-plan-editorial-source-v3.json",
+      "previous_immutable_V2": {
+        "commands_executed": false,
+        "four_original_internal_ledger_chains_rechecked": true,
+        "internal_records_bound": 143552,
+        "missing_exactly_STAT_RunKeys": 1536,
+        "operational_fix": "modulefile and source-root now use clean byte-verified Git checkout of same frozen c543; all other scientific arguments and gates unchanged",
+        "path": "/tmp/sigma-framework-final-data/final-input-plan-git-source-v2.json",
+        "previous_immutable_plan": {
+          "limitation": "scientific source-root was tar-only; V2 corrects operational Git provenance requirement",
+          "path": "/tmp/sigma-framework-final-data/final-input-plan.json",
+          "sha256": "c91ff4a778624129d6d6eb9a0f053d992045ad7d6d2ac345292c0af48d1aa16d"
+        },
+        "sha256": "d6aa36b1c79e072e590136f3a1840fecd0c1ee334fbb98608d85cba60465c022",
+        "status": "PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS"
       },
-      "sha256": "d6aa36b1c79e072e590136f3a1840fecd0c1ee334fbb98608d85cba60465c022",
+      "sha256": "b4d845d07ca392ace3537543477d6c54afbff300488660b99c7b3dd3a41f073f",
       "status": "PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS"
     },
     "internal_review": {
       "STAT_records_sampled": 8,
       "complete_512_replicate_cells_independently_recomputed": 3,
+      "editorial_revision": {
+        "id": "F5-02",
+        "independent_review_sha256": "e6eebce206ef9881e017728adf3d3b8e686f868485e2e89aef8d4c502c385154",
+        "plan_v3_sha256": "b4d845d07ca392ace3537543477d6c54afbff300488660b99c7b3dd3a41f073f",
+        "preserved_acta_cut_sha256": "be0fda4c43713677568cac82b74156c8b37ecd77247912f704b8d9291ad6417b",
+        "source_commit": "ad235425af6fae59c7ba287948482a38d60631eb",
+        "status": "VERIFIED_AND_INTEGRATED_FINAL_COMBINED_REVIEW_PENDING"
+      },
       "final_combined_review_complete": false,
       "historical_families_sampled": 17,
       "historical_raw_samples": 18,
@@ -929,7 +981,7 @@
       "reproduced_defect": "F5-01: tar-only source-root lacks Git metadata; resolved operationally for preliminary by verified same-commit Git checkout",
       "reviewer": "separate revision_cierre agent, not an author of reviewed implementation",
       "sample_report_sha256": "13370a7f3920f6e09ab52d41dff87129fbac63e6d058080ec0d57298ab3ddb62",
-      "sha256": "93081fa7bb255af5bca5115fb62ae4d7ca3a6522de855e6609f83fb353d65e1b",
+      "sha256": "684a9380f0d5cacf9740f43f709f773223802654da594f1faae8be345425a4dd",
       "status": "IN_PROGRESS",
       "trajectory_reproduction": {
         "benchmark_acquired": false,
@@ -972,32 +1024,26 @@
     },
     "next": "Finish STAT/D1 and run exact final integrity/combined inference using V2 Git source-root plan; then update final scientific claims/manuscript/figures and separate final review",
     "reproducibility_report": {
-      "document_sha256": "8c22537e0a41c88ae1cb0ce4148d32c5e246263f434346a839211e339c3689b3",
+      "document_sha256": "34cdb25d8c49fd232864c424476cfe05e8cee77e791d4f96df172f3ac77673f9",
       "path": "docs/final-experiments/final-reproducibility-report.md",
       "scope": "Actual recovery, identities, validation and observed execution; final combined inference and separate final review remain pending",
       "status": "IN_PROGRESS",
-      "validation": {
-        "bash_syntax_blocks": 6,
-        "both_final_commands_match_prepared_plan": true,
-        "commands_executed": false,
-        "embedded_python_heredocs_parsed": 2,
-        "local_links": 71,
-        "mutable_blocks_stop_on_failure": true,
-        "validation_path": "/tmp/sigma-framework-final-data/reproduction-document-validation-trajectories-and-24STAT.json"
-      }
+      "validation": "/tmp/sigma-framework-final-data/reproduction-document-validation-editorial-source-v3.json",
+      "validation_sha256": "1a9870d47e1ccf963d3b77644b9ef3a7b109577d542eb4b0d242469809c61352",
+      "validation_summary": "79 local targets, 36 acta targets, 6 Bash syntax checks, 2 parsed/read-only executed Python checks, exact 20/27 argv matches V3; historical manuscript prefix unchanged"
     },
     "status": "ACTIVE"
   },
   "R15": {
     "STAT_global_dataset_audit": "PENDING",
     "expected": 145088,
-    "individually_verified_STAT": 12,
-    "pending_STAT": 1524,
+    "individually_verified_STAT": 24,
+    "pending_STAT": 1512,
     "status": "INCOMPLETE",
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T20:51:16+00:00",
+  "as_of_utc": "2026-12-12T21:44:41.709034+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

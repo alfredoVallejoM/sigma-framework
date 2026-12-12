@@ -35,6 +35,7 @@ Hay tres identidades con funciones diferentes:
 | --- | --- | --- |
 | Adquisición del complemento F3 | `52c3a745184c00affccc24243ef740c261eb7d09`, `sigma-final-experiment-freeze-20261212-v1` | `freeze/execution-manifest.json`, wheel, bundle, archive, configuración y preflight originales |
 | Análisis enmendado | `c5434ae0a4c61d5597ed8f8ffce69d0e856a3872`, `sigma-final-analysis-amendment-20261212-v1` | `analysis-freeze-v1/analysis-manifest.json`, fuente, bundle/archive y logs de validación |
+| Corrección editorial F5-02 | `ad235425af6fae59c7ba287948482a38d60631eb`, `sigma-final-analysis-amendment-20261212-v2` | `analysis-freeze-v2/analysis-manifest.json`; sólo tres textos Q3/Q4/Q5, con prueba AST/bytes y revisión independiente |
 | Adquisición STAT | `41e7585cab2b1a9a96052f21985ab2ed16ba004c`, `sigma-final-stat-tooling-20261212-v2` | Manifiestos de ejecución/herramientas y `confirmatory-v2/launch.json` |
 
 La fuente histórica STAT `16f363004284d7d2e50bb86b4c63e6d63db78694` no pudo recuperarse durante esta ejecución. Se aplicó la alternativa de tooling corregido con identidad nueva autorizada por el plan; no se atribuyen los datos a ese commit inaccesible. El [plan local](../../experiments/r15-local-campaigns.json) conserva ambas identidades. Entre el tooling local v1 y v2 cambiaron únicamente el runner, auditor, preflight y sus pruebas: el generador, corpus, configuraciones y seeds quedaron intactos. La [comprobación AST](/tmp/sigma-final-stat-data/pilot-final-source-equivalence.json) conserva la equivalencia de diez funciones de selección, escritura, ejecución de baterías y lectura de evidencia. El bundle v2, fijado antes de adquirir los streams confirmatorios, está preservado en [HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/final-tooling-v2/stat-tooling-source.bundle) y [SSD](/var/tmp/sigma-framework-final-stat-data/final-tooling-v2/stat-tooling-source.bundle); su SHA256 es `464f79654053dd35a9f2b31b63b712ed221b3a0d6ccd164f3cc5ed29d924e7b4`.
@@ -99,11 +100,17 @@ El alcance efectivo de baterías es **NIST STS 2.1.2 y PractRand pre0.95**, bajo
 
 El usuario confirmó expresamente tanto **«Completar el diseño íntegro»** como **«Ejecutar STAT íntegro, unos 22 días»**; la confirmación quedó registrada a las 20:34:39 UTC en `closure-status.json`. Se conserva la matriz de 1.536 streams y 512 shards con cuatro trabajadores locales. La duración sigue siendo una estimación aproximada, sin fecha garantizada de terminación; esta autorización de ocupación prolongada no cambia fuentes, semillas, endpoints ni exige nueva adquisición de casos ya válidos.
 
+La revisión puntual F5-02 reprodujo una discrepancia entre las etiquetas Q3/Q4/Q5 del reporte congelado y SIGMA-FINAL §2. La [prueba del delta editorial](/tmp/sigma-framework-final-data/analysis-editorial-v2-validation/root-editorial-delta-proof.json) y la [revisión independiente](/tmp/sigma-f5-Q-label-editorial-review-v2/independent-editorial-review.json), SHA256 `e6eebce206ef9881e017728adf3d3b8e686f868485e2e89aef8d4c502c385154`, verifican que sólo cambian tres strings de `write_report`: toda la fuente restante y el AST restaurado son idénticos. El reporte de prueba cambia únicamente esas tres filas; no se ejecutó inferencia, adquisición ni regeneración de figuras. La fuente editorial SHA256 es `57b80cf0f6c882f48ff8e72f2ccfbe334213c9dafc3cf9fc0e7f61b343ac4e93`. El preliminar, la fuente/tag V1 y sus custodias permanecen intactos. El [manuscrito §11](../../paper/manuscript.md) explicita la correspondencia canónica Q1–Q6; el [acta](final-internal-review.md) registra el defecto y su resolución editorial.
+
+El freeze editorial V2 quedó custodiado a las **21:40:15 UTC**: **510 archivos / 16.878.337 bytes** en [HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v2) y [SSD](/var/tmp/sigma-framework-final-analysis-freeze-v2), con readback completo en dos dispositivos. El manifiesto tiene SHA256 `663eea7dafe7c56681fd54ae8e766b8adc5e77d051b5a3461231c429d1be53bb`; el bundle, `32e4e539c70d8d4eb652deea46fb1789f34e299a0fe6f4c3eb1c0a0dd35e3d77`; el inventario lateral, `1f76e013b3d24c66a442c1578bb0fba141aefeba6485f6488d0ee9fb6712e023`; y la custodia lateral, `2840c5d819e6f8d133f56414dd1a8116c742696dff1efc1c1a24b9c80f63bb67`. La [verificación root independiente](/tmp/sigma-framework-final-data/analysis-editorial-v2-validation/root-freeze-custody-review.json) recalculó los 1.020 hashes de payload copiados, cuatro sidecars, los 468 archivos del checkout Git V2 y 225 miembros del wheel instalado. El checkout está limpio y excluye `.github`; los tags V1 y la adquisición siguen intactos. Las 59 pruebas pertenecen a la validación numérica V1 conservada como historia; no se atribuyen a una nueva ejecución V2. El primer intento del constructor, detenido por confundir hash de bytes con JSON canónico, queda preservado y no ejecutó adquisición ni análisis científico.
+
 ## Entradas finales concretas y comandos preparados
 
 [final-input-plan.json](/tmp/sigma-framework-final-data/final-input-plan.json), preparado a las 18:21:55 UTC, permanece inmutable con SHA256 `c91ff4a778624129d6d6eb9a0f053d992045ad7d6d2ac345292c0af48d1aa16d`. Conserva hashes de configuraciones, summaries y ledgers, además de gates anteriores y posteriores. Su preparación recompuso las cuatro cadenas de ledger y contrastó sus summaries: 143.552 claves únicas, faltantes exactamente los 1.536 STAT, sin releer raws para esa preparación.
 
-El plan operativo vigente es [final-input-plan-git-source-v2.json](/tmp/sigma-framework-final-data/final-input-plan-git-source-v2.json), SHA256 `d6aa36b1c79e072e590136f3a1840fecd0c1ee334fbb98608d85cba60465c022`. Deriva del V1 cambiando **sólo dos argumentos del comando científico**: ruta del archivo ejecutado y valor de `--source-root`, ambos al checkout Git congelado. Conserva los cinco datasets originales, cardinalidades, configuraciones, comando de integridad y gates; añade la procedencia del plan anterior, fallo, resolución y comprobaciones del checkout/bundle. Su estado sigue `PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS`, con `commands_executed=false`: la recuperación separada del preliminar no ejecutó este plan final. Los campos de `operational_revision` registran el estado al preparar la corrección, anterior al hito de recuperación documentado arriba.
+El plan V2 conservado es [final-input-plan-git-source-v2.json](/tmp/sigma-framework-final-data/final-input-plan-git-source-v2.json), SHA256 `d6aa36b1c79e072e590136f3a1840fecd0c1ee334fbb98608d85cba60465c022`. Deriva del V1 cambiando **sólo dos argumentos del comando científico**: ruta del archivo ejecutado y valor de `--source-root`, ambos al checkout Git congelado. Conserva los cinco datasets originales, cardinalidades, configuraciones, comando de integridad y gates; añade la procedencia del plan anterior, fallo, resolución y comprobaciones del checkout/bundle. Su estado sigue `PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS`, con `commands_executed=false`: la recuperación separada del preliminar no ejecutó este plan final. Los campos de `operational_revision` registran el estado al preparar la corrección, anterior al hito de recuperación documentado arriba.
+
+El plan operativo vigente es [final-input-plan-editorial-source-v3.json](/tmp/sigma-framework-final-data/final-input-plan-editorial-source-v3.json), SHA256 `b4d845d07ca392ace3537543477d6c54afbff300488660b99c7b3dd3a41f073f`. Deriva del V2 cambiando sólo los argumentos científicos 4 y 18 al checkout Git V2 y la identidad de análisis a `ad235425…`; registra la errata editorial F5-02, sin cambiar cálculos, cinco datasets, configuraciones, cardinalidades, comando de integridad ni gates. Conserva el V2 y su resolución operacional como historia. Los comandos finales no se han ejecutado (`commands_executed=false`); completar la custodia editorial tampoco completa las adquisiciones ni la inferencia combinada.
 
 Los **cinco** datasets finales previstos son estos; los cuatro internos son los originales recuperados, no intentos locales de adquisición:
 
@@ -117,7 +124,7 @@ Los **cinco** datasets finales previstos son estos; los cuatro internos son los 
 
 Las configuraciones R15 se toman del bundle original W1 recuperado, cuyo `stat-01.json` y manifiesto también están ligados al plan de entradas. **No** se usa `final-suite-config.json` como configuración R15, ni se sustituyen los cuatro datasets internos por `/tmp/sigma-framework-r15-local-data/datasets/{wave1,wave2,wave3a,amendment}` o por shards de intentos anteriores. El complemento F3 de 88.864 casos entra por `--suite-workspace`, separado de los 145.088 RunKeys R15.
 
-Los siguientes comandos son instrucciones revisadas, **no ejecutadas para redactar este informe**. Los de cierre/inferencia sólo se ejecutarán después de completar STAT y su auditoría exacta, completar D1 y la auditoría F3 global, conservar ambos conjuntos estables en dos discos, verificar las identidades originales y reservar salidas nuevas. `final-input-plan-git-source-v2.json` es la referencia vigente de los argumentos completos.
+Los siguientes comandos son instrucciones revisadas, **no ejecutadas para redactar este informe**. Los de cierre/inferencia sólo se ejecutarán después de completar STAT y su auditoría exacta, completar D1 y la auditoría F3 global, conservar ambos conjuntos estables en dos discos, verificar las identidades originales y reservar salidas nuevas. `final-input-plan-editorial-source-v3.json` es la referencia vigente de los argumentos completos.
 
 ### Restauración y comprobación de identidad
 
@@ -127,12 +134,12 @@ Los siguientes comandos son instrucciones revisadas, **no ejecutadas para redact
 python3 - <<'PY'
 import hashlib, json
 from pathlib import Path
-root = Path('/var/tmp/sigma-framework-final-analysis-freeze-v1')
+root = Path('/var/tmp/sigma-framework-final-analysis-freeze-v2')
 manifest = root / 'analysis-manifest.json'
-assert hashlib.sha256(manifest.read_bytes()).hexdigest() == '1552ec35011148a752dd13cce749f7a6b300a340448749f782b08ba66ab50c38'
+assert hashlib.sha256(manifest.read_bytes()).hexdigest() == '663eea7dafe7c56681fd54ae8e766b8adc5e77d051b5a3461231c429d1be53bb'
 for name, expected in json.loads(manifest.read_bytes())['files'].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, name
-print('490 archivos referenciados y manifiesto verificados')
+print('509 archivos referenciados y manifiesto verificados')
 PY
 ```
 
@@ -147,32 +154,32 @@ test ! -e "$REPRO_ENV"
 /home/alfred/.local/bin/uv --cache-dir /tmp/sigma-uv-cache pip install --python "$REPRO_ENV/bin/python" --no-deps --requirement "$REPRO_FREEZE/installed-requirements.txt"
 ```
 
-La falta de cache o índice impide restaurar esas dependencias; no autoriza a cambiar pins. **No ejecutar `freeze/preflight.py`: es el constructor que vuelve a escribir manifiesto e informe.** Se conserva su `preflight.json` original. La comprobación posterior de la enmienda es el gate preservado en `quality/quality-recheck-status.json`, no reconstruir el freeze ni reemplazar el entorno de adquisición activo.
+La falta de cache o índice impide restaurar esas dependencias; no autoriza a cambiar pins. **No ejecutar `freeze/preflight.py`: es el constructor que vuelve a escribir manifiesto e informe.** Se conserva su `preflight.json` original. La validación numérica V1 está conservada bajo `historical-validation-v1/`; la V2 añade únicamente las pruebas editoriales y la revisión independiente, sin repetir aquellas 59 pruebas ni reemplazar el entorno de adquisición activo.
 
-`REPRODUCE.txt`, paso 4, ya indicaba clonar el bundle de análisis a un directorio Git nuevo; la invocación preliminar fallida usó en cambio la extracción del tar. Para restaurar correctamente el código de análisis desde una copia verificada, sin instalar otra wheel y con un destino nuevo, se usa:
+`REPRODUCE.txt`, paso 4, usa ahora el plan V3 y las cinco entradas originales del cierre. La invocación preliminar fallida había usado una extracción tar sin Git. Para restaurar la fuente editorial V2 desde su copia verificada, sin instalar otra wheel y con un destino nuevo, se usa:
 
 ```bash
 set -e
-ANALYSIS_FREEZE=/var/tmp/sigma-framework-final-analysis-freeze-v1
-ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-source-git-v1
+ANALYSIS_FREEZE=/var/tmp/sigma-framework-final-analysis-freeze-v2
+ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-source-git-v2
 test ! -e "$ANALYSIS_SOURCE"
 git clone --no-checkout "$ANALYSIS_FREEZE/source.bundle" "$ANALYSIS_SOURCE"
 git -C "$ANALYSIS_SOURCE" sparse-checkout init --no-cone
 git -C "$ANALYSIS_SOURCE" sparse-checkout set --no-cone '/*' '!/.github/'
-git -C "$ANALYSIS_SOURCE" checkout --detach sigma-final-analysis-amendment-20261212-v1
+git -C "$ANALYSIS_SOURCE" checkout --detach sigma-final-analysis-amendment-20261212-v2
 python3 - "$ANALYSIS_SOURCE" "$ANALYSIS_FREEZE" <<'PY'
 import hashlib, subprocess, sys
 from pathlib import Path
 root, freeze = map(Path, sys.argv[1:])
 def git(*args):
     return subprocess.check_output(['git', '-C', str(root), *args], text=True)
-assert hashlib.sha256((freeze / 'source.bundle').read_bytes()).hexdigest() == 'd3f019a84c9583c1087b48bcf8384699e9ca5676e3a4332cc9f62fee953c9b88'
-assert git('rev-parse', 'HEAD').strip() == 'c5434ae0a4c61d5597ed8f8ffce69d0e856a3872'
-assert git('rev-parse', 'sigma-final-analysis-amendment-20261212-v1^{commit}').strip() == git('rev-parse', 'HEAD').strip()
+assert hashlib.sha256((freeze / 'source.bundle').read_bytes()).hexdigest() == '32e4e539c70d8d4eb652deea46fb1789f34e299a0fe6f4c3eb1c0a0dd35e3d77'
+assert git('rev-parse', 'HEAD').strip() == 'ad235425af6fae59c7ba287948482a38d60631eb'
+assert git('rev-parse', 'sigma-final-analysis-amendment-20261212-v2^{commit}').strip() == git('rev-parse', 'HEAD').strip()
 assert git('status', '--porcelain=v1', '--untracked-files=all') == ''
 assert git('sparse-checkout', 'list').splitlines() == ['/*', '!/.github/']
 assert not (root / '.github').exists()
-assert hashlib.sha256((root / 'experiments/final_analysis.py').read_bytes()).hexdigest() == '98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39'
+assert hashlib.sha256((root / 'experiments/final_analysis.py').read_bytes()).hexdigest() == '57b80cf0f6c882f48ff8e72f2ccfbe334213c9dafc3cf9fc0e7f61b343ac4e93'
 print('checkout Git limpio y fuente/tag/hash verificados')
 PY
 ```
@@ -212,7 +219,7 @@ FINAL_PY=/tmp/sigma-framework-final-data/venv/bin/python
 RECOVERY=/var/tmp/sigma-framework-final-recovery
 R15_CONFIGS=/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/runs/35558201523/10620158696-r15-internal-unlock-bundle/configs
 STAT_DATA=/tmp/sigma-framework-r15-local-data/datasets/stat
-ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-source-git-v1
+ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-source-git-v2
 FINAL_FREEZE=/tmp/sigma-framework-final-data/freeze
 SUITE_DATA=/tmp/sigma-framework-final-data/acquisition
 R15_OUTPUT=/tmp/sigma-framework-final-data/r15-integrity-final-v1

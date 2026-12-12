@@ -2,7 +2,7 @@
 
 **Estado: `IN_PROGRESS`. Corte inicial: 2026-12-12 19:33:43 UTC. Adenda D1: 2026-12-12 20:09:25 UTC.**
 
-**Última ampliación: reproducción determinista de 12 muestras Sigma, 2026-12-12 20:42:53 UTC.**
+**Ampliación de reproducción determinista de 12 muestras Sigma: 2026-12-12 20:42:53 UTC. Última ampliación editorial F5-02: 2026-12-12 21:34:20 UTC.**
 
 Los apartados anteriores a la adenda conservan el alcance y los pendientes del corte inicial. La versión previa custodiada tiene SHA256 `6962ea197ea1420dc438f17f6ae1fbe7e54bc66d155c0fdefac77ff1475a0e26`; se preserva además una copia exacta en `/tmp/sigma-f5-independent-d1-review-v1/final-internal-review-before-D1.md`. La adenda amplía las muestras a un snapshot D1 cerrado, sin cambiar las conclusiones ni presentar el estado inicial como una observación actual de las campañas.
 
@@ -309,3 +309,55 @@ El helper de motor no devuelve temporización científica. Se excluyeron deliber
 El coordinador cotejó separadamente el script, los 147 bindings de Python, los 36 bindings de entrada, la selección de doce casos/un par, los 48 eventos sin duplicados y los doce hashes canónicos de los 19 campos contra los raws originales, sin reevaluar trayectorias. La [prueba de ese control cruzado](/tmp/sigma-framework-final-data/root-D1-trajectory-review-check-v1.json) tiene SHA256 `07054be59f3560a3cd4ea591cbd41bc1fecba3b564bbfa604ce7ed9c6225cb78`.
 
 **No comprobado por esta ampliación:** una implementación independiente de Sigma, las demás trayectorias del snapshot, celdas D1 completas o inferencia combinada final. **Riesgo vigente:** la reproducción con el mismo motor puede conservar un defecto compartido; no añade evidencia de seguridad ni cambia `integrity_passed=false` del dataset parcial. El acta permanece `IN_PROGRESS` y los veredictos globales siguen pendientes.
+
+## F5-02 — correspondencia editorial de Q3, Q4 y Q5
+
+Se reprodujo una discrepancia real entre la tabla de preguntas congelada en [SIGMA-FINAL §2](FINAL-EXPERIMENT-CAMPAIGN.md) y las tres filas constantes de `write_report` en la fuente de análisis c543. El protocolo asigna Q3 a layout/ramas, Q4 a parámetros/reutilización de trabajo y Q5 a anomalías estadísticas. El reporte c543 asignaba Q3 a reutilización/memoria, mezclaba layout en Q4 y agrupaba ramas/difusión bajo Q5. La entrega preliminar conservada reproduce esas filas en las líneas 190–192 de `scientific-report.md`, SHA256 `7e4850f86c51ef7ccd3f843072eae55364ba38015cc8902a936005a4e8fbba1d`.
+
+Es un defecto de presentación: puede atribuir evidencia a una pregunta distinta de la congelada. No se reprodujo un error numérico asociado; las etiquetas aparecen únicamente en seis strings de `write_report`, no en los estimadores. Al corte de esta comprobación, `paper/manuscript.md` §11 referencia el protocolo y conserva sus límites, pero no contiene una correspondencia Q1–Q6 explícita ni una errata de estas etiquetas.
+
+El autor corrigió sólo las constantes Q3/Q4/Q5 en una identidad nueva, sin sobrescribir c543 ni sus freezes, tags o preliminar. Como revisor diferente del autor, se verificaron independientemente:
+
+| Objeto | Identidad o comprobación |
+|---|---|
+| Fuente anterior, preservada | `c5434ae0a4c61d5597ed8f8ffce69d0e856a3872`; archivo SHA256 `98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39` |
+| Fuente editorial nueva | Commit `ad235425af6fae59c7ba287948482a38d60631eb`; tag anotado `sigma-final-analysis-amendment-20261212-v2`, pelado y cotejado con ese commit |
+| Archivo nuevo | `experiments/final_analysis.py`, SHA256 `57b80cf0f6c882f48ff8e72f2ccfbe334213c9dafc3cf9fc0e7f61b343ac4e93`; coincide con el blob del commit |
+| Alcance del commit | Únicamente `experiments/final_analysis.py` |
+| AST completo | Idéntico a c543 al restaurar exactamente los tres nodos Constant string Q3/Q4/Q5 dentro de `write_report`; ninguna otra diferencia de AST |
+| Bytes completos de fuente | Idénticos a c543 salvo las tres sustituciones de texto; Q1/Q2/Q6, firmas, cálculos, labels numéricos y demás funciones permanecen iguales |
+
+La tabla nueva conserva estas correspondencias:
+
+| Pregunta | Evidencia asignada por el reporte corregido | Límite conservado |
+|---|---|---|
+| Q3 — layout y ramas | F08/F09, celdas HIST/LAYOUT/BRANCH y contrastes D1 pareados | Layouts values-only y adaptativos son distintos; difusión no establece independencia de ramas |
+| Q4 — parámetros y reutilización | F06/F07/F11, PARAM, `tmto_groups` y B8 | Uniformidad y grinding son preguntas distintas; faltan los conteos conjuntos; Pareto mantiene anchura/estrategia/presupuesto comparables y trabajo histórico separado |
+| Q5 — anomalías estadísticas | F14, STAT-01 y screening D1 separado | Proporciones raw descriptivas, sin calibración global; los tests no establecen seguridad |
+
+### Reproducción de reporte, sin repetir inferencia
+
+La prueba independiente terminó con exit 0 a las **21:34:15.242049 UTC**. Ejecutó una sola llamada a `write_report` de la fuente nueva con el JSON numérico preliminar ya guardado, SHA256 `e0b20e783e535cc75fd32003bbaed7ad4237bfd2c5415f304e3c9281eeef08b0`, `supplemental=None` y el índice de figuras del reporte preliminar. No ejecutó `r15_analysis`, adquisición, bootstrap, `render_figures` ni regeneración de imágenes.
+
+La salida nueva y aislada `/tmp/sigma-f5-Q-label-editorial-review-v2/report-only/scientific-report.md`, SHA256 `3f6bf6054cef814dce8d623045b603816fb588c5e9691d5fbf0a8e763cd615d4`, difiere del reporte preliminar **exclusivamente en las líneas 190, 191 y 192**, con las sustituciones Q3/Q4/Q5 comprobadas. La igualdad del resto se verificó byte a byte; los inputs, ambas fuentes y el reporte preliminar conservaron sus hashes antes y después. Este Markdown es una prueba de presentación con entradas incompletas, no una nueva entrega científica final ni sustitución del preliminar custodiado.
+
+```bash
+/tmp/sigma-framework-final-data/venv/bin/python -I -B \
+  /tmp/sigma-f5-Q-label-editorial-review-v2/check_editorial_delta.py \
+  > /tmp/sigma-f5-Q-label-editorial-review-v2/editorial-review.log 2>&1
+```
+
+| Evidencia independiente | SHA256 |
+|---|---|
+| [Script de revisión editorial](/tmp/sigma-f5-Q-label-editorial-review-v2/check_editorial_delta.py) | `13095d09ced51a9af7e17dae442e54f8cae9fa71e7a3e11e1c43bdc6978fd2dd` |
+| [Prueba independiente de AST, bytes y reporte](/tmp/sigma-f5-Q-label-editorial-review-v2/independent-editorial-review.json) | `e6eebce206ef9881e017728adf3d3b8e686f868485e2e89aef8d4c502c385154` |
+| [Log](/tmp/sigma-f5-Q-label-editorial-review-v2/editorial-review.log) | `55abce1cfa4e257c55c60b1d456b4763e0feb73c8e63eaaef3ec5a3b073eddb2` |
+| [Reporte de prueba aislado](/tmp/sigma-f5-Q-label-editorial-review-v2/report-only/scientific-report.md) | `3f6bf6054cef814dce8d623045b603816fb588c5e9691d5fbf0a8e763cd615d4` |
+
+La [prueba del autor](/tmp/sigma-framework-final-data/analysis-editorial-v2-validation/root-editorial-delta-proof.json), SHA256 `a8d9788fe16d059885b8c7e7888d14924c777dc45114d75f48958129857b34b9`, registra el mismo alcance y sus checks Ruff/formato. La revisión independiente no usa esa afirmación como sustituto de sus propias comparaciones. La versión anterior del acta, SHA256 `93081fa7bb255af5bca5115fb62ae4d7ca3a6522de855e6609f83fb353d65e1b`, queda preservada byte a byte en `/tmp/sigma-f5-Q-label-editorial-review-v2/final-internal-review-before-F5-02.md`.
+
+La resolución monótona de **F5-02** es `REPRODUCED` → `EDITORIAL_CORRECTION_IN_NEW_IDENTITY` → `INDEPENDENTLY_VERIFIED` → `PREPARED_AND_CUSTODIED` para la fuente/tag V2 y su integración editorial. A las **2026-12-12T21:40:15.452063+00:00**, el runner terminó la custodia de `/tmp/sigma-framework-final-data/analysis-freeze-v2`: 510 archivos y 16.878.337 bytes en `/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v2` (dispositivo 8:17) y `/var/tmp/sigma-framework-final-analysis-freeze-v2` (8:2), con readback completo según el informe de custodia. Esta revisión comprobó los hashes de manifests, inventarios y sidecars de custodia en ambas copias, y los bytes del acta `be0fda4c43713677568cac82b74156c8b37ecd77247912f704b8d9291ad6417b` y del plan V3 preservados en ellas; no repitió el readback de los 510 archivos. El manifest tiene SHA256 `663eea7dafe7c56681fd54ae8e766b8adc5e77d051b5a3461231c429d1be53bb`; el inventario, `1f76e013b3d24c66a442c1578bb0fba141aefeba6485f6488d0ee9fb6712e023`; y el [informe de custodia](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v2-custody.json), `2840c5d819e6f8d133f56414dd1a8116c742696dff1efc1c1a24b9c80f63bb67`.
+
+La referencia operativa preparada es ahora el [plan V3 editorial](/tmp/sigma-framework-final-data/final-input-plan-editorial-source-v3.json), SHA256 `b4d845d07ca392ace3537543477d6c54afbff300488660b99c7b3dd3a41f073f`. Se contrastó independientemente su derivación de V2: sólo cambian los argumentos científicos 4 y 18 hacia `/tmp/sigma-framework-final-data/analysis-source-git-v2`, la identidad de análisis a `ad235425af6fae59c7ba287948482a38d60631eb` y los metadatos editoriales/fecha. Los demás argumentos, los cinco datasets, configuraciones, cardinalidades, comando de integridad y gates anteriores/posteriores son idénticos. Conserva `commands_executed=false` y estado `PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS`; preparación y custodia no son ejecución de inferencia. Se verificaron HEAD, fuente SHA256 y estado limpio del checkout Git V2, con `.github` ausente. La [verificación de restauración](/tmp/sigma-framework-final-data/analysis-git-source-restoration-verification-v2.json), SHA256 `fb68689e7a0e914eba538316b868da8d8037bdfb94edd3389fe9d3bacc2ef2a0`, registra además 468 archivos idénticos al archive. El [control cruzado de custodia del coordinador](/tmp/sigma-framework-final-data/analysis-editorial-v2-validation/root-freeze-custody-review.json), SHA256 `9aefa43c2a4f7b84a8a58766dbe399b76b91dc1a34036ea3f74135aeea4f4f1d`, verificó los 1.020 hashes de payload de ambas copias, cuatro sidecars, 468 archivos del checkout y 225 miembros instalados, con los tags anteriores inmóviles. El plan V2 citado anteriormente queda como historia de su corte. No se modificó el wheel de adquisición, la fuente 52, las configuraciones ni los datos científicos.
+
+**No comprobado aquí:** inferencia combinada, cobertura terminal STAT/F3, gráficos finales o ejecución del plan V3. **Riesgo vigente:** usar el reporte c543 sin su errata atribuye evidencia a Q3–Q5 incorrectas; la corrección editorial no aporta resultados científicos nuevos ni un veredicto global. El acta permanece `IN_PROGRESS`.

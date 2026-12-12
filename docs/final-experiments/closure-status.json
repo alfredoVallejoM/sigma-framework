@@ -53,10 +53,25 @@
     "broken_smoke": "interrupted before NIST completion; exit143 compatible with SIGTERM, cause unknown; evidence preserved",
     "canonical_confirmatory_records": 0,
     "confirmatory_streams_acquired": 0,
+    "execution_order": "Complete benchmark window, then isolated negative smoke; confirmatory acquisition follows verified calibration and available local capacity, at most four workers",
     "full_run_estimated_days_four_workers": 22.1608,
-    "next": "Resource-scope decision pending; no confirmatory acquisition; isolated detached supervisor required",
+    "negative_control_smoke_queue": {
+      "confirmatory": false,
+      "driver_pid": 1090509,
+      "gate_completed_utc": "2026-12-12T17:53:24.772557+00:00",
+      "host_pid": 1015174,
+      "native_pid": 1090534,
+      "native_started": true,
+      "queued_utc": "2026-12-12T15:02:49.753103+00:00",
+      "status": "running-smoke",
+      "stream_id": 1000005,
+      "supervisor_sha256": "e51f1a8a103526d48e896768aa22b923abb4aa0be3050791dad39b687fe910ee"
+    },
+    "next": "Verify completion and native evidence of negative-control stream1000005, then acquire full1536 frozen streams after capacity permits",
     "pending_streams": 1536,
     "projection_status": "non-confirmatory 1MiB prefixes and one complete standard battery stream; not measured full throughput",
+    "resource_projection_limit": "Approximate22.16days at four fully available workers from1MiB Sigma prefixes and one complete standard battery stream; actual full throughput not yet measured",
+    "resource_scope": "FULL_FROZEN_MATRIX_RETAINED;1536 streams, no reduction and no external paid compute",
     "scope": "NIST STS 2.1.2 and PractRand pre0.95 under historical pre-data amendment aa298340f72f9610b6c2021dc3ac61c4f7cd3a89; TestU01 descriptive continuation, never counted as executed",
     "standard_smoke": "SHA512 64MiB completed and verified, adverse flags retained",
     "status": "ACTIVE",
@@ -64,13 +79,174 @@
     "tooling_tag": "sigma-final-stat-tooling-20261212-v2"
   },
   "F3": {
+    "B2_completion_observation": {
+      "exact_factor_and_replicate_coverage": true,
+      "expected_records": 340,
+      "latest_case_completed_utc": "2026-12-12T16:10:39.821174+00:00",
+      "observation_utc": "2026-12-12T16:16:36.428888+00:00",
+      "observed_records": 340,
+      "phase": "B2",
+      "scope": "Raw terminal status and exact17constructions x4sizes x5replications checked; final global receipt/ledger audit pending",
+      "statuses": {
+        "success": 340
+      }
+    },
+    "B3_completion_observation": {
+      "exact_factor_and_replicate_coverage": true,
+      "expected_records": 360,
+      "latest_case_completed_utc": "2026-12-12T16:34:39.486470+00:00",
+      "observation_utc": "2026-12-12T16:36:04.839418+00:00",
+      "observed_records": 360,
+      "phase": "B3",
+      "scope": "Raw terminal status and exact12constructions x2sizes x3chunks x5replications checked; final global receipt/ledger audit pending",
+      "statuses": {
+        "success": 360
+      }
+    },
+    "B4_completion_observation": {
+      "exact_factor_and_replicate_coverage": true,
+      "expected_records": 240,
+      "latest_case_completed_utc": "2026-12-12T16:36:13.785213+00:00",
+      "observation_utc": "2026-12-12T16:38:18.980196+00:00",
+      "observed_records": 240,
+      "phase": "B4",
+      "scope": "Raw terminal status and exact frozen suite x size x replicate coverage checked; final global receipt/ledger audit pending",
+      "statuses": {
+        "success": 240
+      }
+    },
+    "B5_completion_observation": {
+      "exact_factor_and_replicate_coverage": true,
+      "expected_records": 120,
+      "latest_case_completed_utc": "2026-12-12T16:36:42.744921+00:00",
+      "observation_utc": "2026-12-12T16:38:18.987014+00:00",
+      "observed_records": 120,
+      "phase": "B5",
+      "scope": "Raw terminal status and exact frozen suite x size x replicate coverage checked; final global receipt/ledger audit pending",
+      "statuses": {
+        "success": 120
+      }
+    },
+    "B6_completion_observation": {
+      "exact_factor_and_replicate_coverage": true,
+      "expected_records": 460,
+      "latest_case_completed_utc": "2026-12-12T17:05:53.850256+00:00",
+      "observation_utc": "2026-12-12T17:07:39.860720+00:00",
+      "observed_records": 460,
+      "phase": "B6",
+      "scope": "Raw terminal status and exact frozen suite x backend x size x replicate coverage checked; final global receipt/ledger audit pending",
+      "statuses": {
+        "success": 460
+      }
+    },
+    "B7_completion_observation": {
+      "exact_factor_and_replicate_coverage": true,
+      "expected_records": 108,
+      "latest_case_completed_utc": "2026-12-12T17:27:06.777319+00:00",
+      "observation_utc": "2026-12-12T17:29:24.613580+00:00",
+      "observed_records": 108,
+      "phase": "B7",
+      "scope": "Raw terminal status and exact frozen12suites x3sizes x3replications checked; final global receipt/ledger audit pending",
+      "statuses": {
+        "success": 108
+      }
+    },
+    "active_record_phase_observed": "D1",
+    "active_stage": "differential",
+    "audited_conformance_records": 1440,
+    "audited_pre_differential_records": 10528,
+    "benchmark_milestone_custody": {
+      "archive_sha256": "77fe680d920f322fa75cde87cb067890579e341e7e3eb0c71aff93e3caf566f0",
+      "bytes": 2160445,
+      "primary": "/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/milestones/f3-benchmarks-20261212T175307Z",
+      "scope": "ledger, summary, completed-phase logs and source/configuration identities; not full raw custody or final F3 PASS",
+      "secondary": "/var/tmp/sigma-framework-final-recovery/milestones/f3-benchmarks-20261212T175307Z",
+      "two_disks_readback_verified": true
+    },
+    "benchmarks": {
+      "completed_utc": "2026-12-12T17:53:07.373908+00:00",
+      "counts_by_phase": {
+        "B1": {
+          "success": 1700
+        },
+        "B2": {
+          "success": 340
+        },
+        "B3": {
+          "success": 360
+        },
+        "B4": {
+          "success": 240
+        },
+        "B5": {
+          "success": 120
+        },
+        "B6": {
+          "success": 460
+        },
+        "B7": {
+          "success": 108
+        },
+        "B8": {
+          "success": 5184
+        },
+        "C1": {
+          "success": 1056
+        },
+        "C2": {
+          "success": 384
+        },
+        "CONTROL": {
+          "success": 576
+        }
+      },
+      "ledger_root": "d1ebea8034bdbda68d1011877954074094ce91ef4b72028d962311a1514940d9",
+      "missing_records": 78336,
+      "name": "benchmarks",
+      "observed_records": 10528
+    },
     "calibration_independent_review": "PASS: 36 values, 128 pilot records and ledgers, namespace/seed/source bindings and 88864 unique RunKeys independently rechecked",
     "calibration_status": "FROZEN_AFTER_NONCONFIRMATORY_PILOT",
-    "confirmatory_records_acquired": 0,
+    "confirmatory_records_acquired": 12846,
+    "conformance": {
+      "completed_utc": "2026-12-12T14:26:00.410106+00:00",
+      "counts_by_phase": {
+        "C1": {
+          "success": 1056
+        },
+        "C2": {
+          "success": 384
+        }
+      },
+      "ledger_root": "0852eb0b8307354bfc748baf7898b242bc8f538031a2a07caf069ffdc13491ad",
+      "missing_records": 87424,
+      "name": "conformance",
+      "observed_records": 1440
+    },
     "frozen_config_canonical_sha256": "ed8c0158950d3ec4be6b731d77439dbb65f9aa70592cdd18f27acd0ec0a07cb9",
     "implementation_tests": 105,
     "independent_review": "three reproduced integrity blockers fixed and independently rechecked; no remaining blocker in reviewed scope",
-    "next": "Freeze reviewed calibrated source/config/analysis, build and verify installed wheel, preserve two disk copies and acquire confirmatory matrix",
+    "latest_record_observation": {
+      "active_record_phase": "D1",
+      "integrity_basis": "Pre-D1 ledger has10528 verified records; D1 raw counts are observational until terminal receipt/ledger audit",
+      "observed_utc": "2026-12-12T18:01:38.382654+00:00",
+      "raw_record_counts_by_phase": {
+        "B1": 1700,
+        "B2": 340,
+        "B3": 360,
+        "B4": 240,
+        "B5": 120,
+        "B6": 460,
+        "B7": 108,
+        "B8": 5184,
+        "C1": 1056,
+        "C2": 384,
+        "CONTROL": 576,
+        "D1": 2318
+      },
+      "total_atomic_raw_records": 12846
+    },
+    "next": "Complete78336 D1 cases, audit all88864 RunKeys, then preserve stable raw/receipts/environment and auxiliary acquisition evidence on two disks",
     "pilot": {
       "calibration_keys": 36,
       "calibration_sha256": "7ae75d7128d048559ff5ed802504455fdcf589aebd1ce0e847119692a4778360",
@@ -90,7 +266,25 @@
       "report_sha256": "268204bc8d286f6cd8922602973bf4fb59837d28d4c88c6b549809ee6428620b"
     },
     "planned_records": 88864,
+    "record_count_basis": "Atomic raw files at the observation timestamp; final receipt/ledger completeness audit remains pending",
     "reviewed_runner_sha256": "3d9aecccff5a1d3b733c30c47b129c84a32ac52b693a77a7295c8b765960e904",
+    "source_freeze": {
+      "artifact_sha256": "25a2a472e073290097e22ca7126292daa6bafa75a96b212eda9689b4f74037d4",
+      "config_canonical_sha256": "ed8c0158950d3ec4be6b731d77439dbb65f9aa70592cdd18f27acd0ec0a07cb9",
+      "manifest_file_sha256": "3eb1c3622bca5969bbbbd660410c0c0861e9a64c722dbc4b63180d7d435a8461",
+      "source_commit": "52c3a745184c00affccc24243ef740c261eb7d09",
+      "source_tag": "sigma-final-experiment-freeze-20261212-v1"
+    },
+    "source_freeze_custody": {
+      "bytes": 11656221,
+      "devices": [
+        "sdb1",
+        "sda2"
+      ],
+      "files": 16,
+      "inventory_sha256": "f813074504029619671c5aa5fa46e8bc3bb66af53a737a1716c9f3e5d669fac8",
+      "report_sha256": "cf963bf81f6a47f9c8ed51b054b38c4af318bfbd4c7f54c70f51ecce51d1fd8d"
+    },
     "status": "ACTIVE",
     "stress_pilot": {
       "assessment_sha256": "c7f36fe26726a4ebcbc3322b8f6565b033938586b0509de4d923f9631837aefa",
@@ -102,12 +296,79 @@
     }
   },
   "F4": {
-    "next": "Run the reviewed evidence-bound estimators after acquisition; no final result yet",
+    "analysis_amendment": {
+      "changes": "Feasible simultaneous bands, unconditional Q50/bootstrap disclosure, conservative unknown-slope intervals, accurate figure metadata, batch-event bounds and PARAM02 resolution limit",
+      "documentation_review": "runner_campanas PASS after correcting retained trace summaries and amended runpy invocation",
+      "post_review_change": "Two D1 retention metadata statements, Ruff import grouping/format and one local output type annotation; AST-equivalence proof records no calculation change",
+      "quality_recheck": {
+        "analysis_sha256": "98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39",
+        "finished_utc": "2026-12-12T18:01:07.640734+00:00",
+        "previous_failed_check": "quality-status.json",
+        "schema": "sigma-final-analysis-quality-recheck-v1",
+        "semantic_delta": "quality-recheck-semantic-delta.json",
+        "started_utc": "2026-12-12T18:00:52.861198+00:00",
+        "status": "passed",
+        "steps": [
+          {
+            "exit_code": 0,
+            "log": "/tmp/sigma-framework-final-data/quality-recheck-ruff.log",
+            "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+            "name": "ruff"
+          },
+          {
+            "exit_code": 0,
+            "log": "/tmp/sigma-framework-final-data/quality-recheck-format.log",
+            "log_sha256": "177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de",
+            "name": "format"
+          },
+          {
+            "exit_code": 0,
+            "log": "/tmp/sigma-framework-final-data/quality-recheck-mypy.log",
+            "log_sha256": "71144743c83babea384888a735db0c4daba3d4d7b7942b6839984bd5c21b52bb",
+            "name": "mypy"
+          },
+          {
+            "exit_code": 0,
+            "log": "/tmp/sigma-framework-final-data/quality-recheck-pytest.log",
+            "log_sha256": "658c590996014cee121d770b3b05fff3fe2b30d05bbb18c41ca9099d52c98206",
+            "name": "pytest"
+          },
+          {
+            "exit_code": 0,
+            "log": "/tmp/sigma-framework-final-data/quality-recheck-preflight.log",
+            "log_sha256": "0eea30fec9cfdc55bb33468ed34a65467efea85ce7ecfc878b43902f01b6a9c8",
+            "name": "preflight"
+          }
+        ]
+      },
+      "quality_supervisor_pid": 1016424,
+      "quality_supervisor_terminal": "failed on missing local output type annotation; original logs preserved",
+      "reviewed_mathematical_source_sha256": "cf1e0edd56724c96dd7ad02a39cfed3fab87da7a0f918ac1d7097d051f182b36",
+      "reviewer": "separate internal stat_tooling agent; automated engineering review, not external cryptanalysis",
+      "source_sha256": "98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39",
+      "status": "EXECUTION_VALIDATION_PASS_AWAITING_SEPARATE_SOURCE_FREEZE",
+      "unchanged_acquisition_preflight": {
+        "acquisition_runner": "/tmp/sigma-framework-final-data/venv/lib/python3.13/site-packages/experiments/final_suite.py",
+        "acquisition_source": "52c3a745184c00affccc24243ef740c261eb7d09",
+        "acquisition_wheel_sha256": "25a2a472e073290097e22ca7126292daa6bafa75a96b212eda9689b4f74037d4",
+        "analysis_sha256": "98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39",
+        "analysis_source": "/tmp/sigma-framework-r15-work/experiments/final_analysis.py",
+        "checked_at_utc": "2026-12-12T18:01:07.607135+00:00",
+        "entrypoint": "runpy.run_path(source, run_name=experiments.final_analysis)[main]",
+        "installed_acquisition_wheel_verified": true,
+        "manifest_file_sha256": "3eb1c3622bca5969bbbbd660410c0c0861e9a64c722dbc4b63180d7d435a8461",
+        "passed": true,
+        "real_statistical_inference_executed": false,
+        "schema": "sigma-final-analysis-amendment-preflight-v1",
+        "unchanged_helper_source_files": 146
+      }
+    },
+    "next": "Freeze validated amendment under a separate source tag; execute actual inference with the unchanged acquisition environment and record missing STAT coverage explicitly",
     "status": "ACTIVE"
   },
   "F5": {
-    "next": "Scientific report, complete claim ledger, evidence index and separate internal reviewer",
-    "status": "PLANNED"
+    "next": "Manuscript now records verified functional coverage and explicit analysis limits; final estimates, evidence index, complete claim ledger and separate data/output review remain pending",
+    "status": "ACTIVE"
   },
   "R15": {
     "expected": 145088,
@@ -116,15 +377,17 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T14:11:11.814066+00:00",
+  "as_of_utc": "2026-12-12T18:02:40.050426+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {
-    "confirmatory_acquisition_started": false,
+    "analysis_amendment": "59 focused tests passed; Ruff, format, mypy and original-wheel/amended-source preflight passed at 2026-12-12T18:01:07.640734+00:00",
+    "confirmatory_acquisition_started": true,
     "format": "365 files passed",
     "mypy": "298 source files passed",
     "ruff": "passed",
     "skip": "historical v2.2 release artifacts absent locally",
+    "source_commit": "52c3a745184c00affccc24243ef740c261eb7d09",
     "test_scope": "1187 full-repository tests excluding final_suite plus 105 final_suite tests",
     "tests_passed": 1292,
     "tests_skipped": 1

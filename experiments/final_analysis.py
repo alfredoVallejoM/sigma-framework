@@ -10,19 +10,19 @@ import math
 import statistics
 import subprocess
 from collections import Counter, defaultdict
-from dataclasses import asdict, fields
+from dataclasses import asdict, fields, replace
 from pathlib import Path
 from typing import Any
 
 from .common import canonical_json, derived_random, sha256_file
-from .r14_analysis import FIGURES_V3, TABLES_V3
+from .r14_analysis import FIGURES_V3 as HISTORICAL_FIGURES_V3
+from .r14_analysis import TABLES_V3
 from .r15_data import LEDGER_GENESIS, RunKeyV3
 from .r15_estimators import (
     BOOTSTRAP_REPLICATES,
     IntervalV3,
     ScalingCellV3,
     bootstrap_mean_interval_v3,
-    bootstrap_scaling_slope_interval_v3,
     bootstrap_survival_statistic_v3,
     clopper_pearson_interval_v3,
     holm_adjust_v3,
@@ -32,7 +32,17 @@ from .r15_estimators import (
     paired_bootstrap_ratio_interval_v3,
     pareto_frontier_v3,
     scaling_slope_v3,
+    simultaneous_mean_band_v3,
     zero_event_upper_bound_v3,
+)
+from .r15_estimators import (
+    _bootstrap_rng as _r15_bootstrap_rng,
+)
+from .r15_estimators import (
+    _percentile as _r15_bootstrap_percentile,
+)
+from .r15_estimators import (
+    bootstrap_scaling_slope_interval_v3 as bootstrap_scaling_slope_interval_v3,
 )
 from .r15_final_closure import (
     ENGINEERING_ATTACKS,
@@ -43,6 +53,36 @@ from .r15_final_closure import (
 from .r141_schema import ConfirmatoryRecordR141, config_from_dict_r141
 
 SCIENTIFIC_STATUSES = {"success", "no-success", "censored"}
+
+# Historical declarations remain intact; final captions describe the intervals actually computed.
+_FIGURE_METADATA: dict[str, dict[str, Any]] = {
+    "F02": {
+        "uncertainty": "pointwise 95% replicate-bootstrap rates; exact CP only for the separate binary replicate endpoint; Holm not applied",
+    },
+    "F07": {
+        "title": "Derived-parameter deviations and grinding",
+        "transform": "pointwise means of saved maximum deviations and within-replicate work ratios; paired ratio of total costs reported separately",
+        "uncertainty": "plotted pointwise 95%; simultaneous grinding mean bands and paired ratio-of-sums interval in adjacent analysis; joint multinomial band unavailable",
+    },
+    "F09": {
+        "title": "Reduced fault controls and full-width diffusion",
+        "fields": ("collision_pairs", "affected_branches", "normalized_hamming_mean"),
+        "uncertainty": "plotted pointwise 95%; simultaneous reduced mean bands in adjacent analysis when complete; D1 Holm-adjusted p-values are separate",
+    },
+    "F14": {
+        "fields": ("raw_stream_anomaly_rate",),
+        "transform": "raw stream anomaly proportions; descriptive, without calibrated battery-family p-values",
+        "uncertainty": "descriptive stream-level Clopper-Pearson 95%",
+    },
+    "F15": {
+        "title": "Local conformance and terminal coverage",
+        "attack_ids": (),
+        "transform": "terminal status counts from the supplemental local acquisition",
+    },
+}
+FIGURES_V3 = tuple(
+    replace(spec, **_FIGURE_METADATA.get(spec.figure_id, {})) for spec in HISTORICAL_FIGURES_V3
+)
 
 
 def _number(value: object) -> float:
@@ -225,7 +265,7 @@ def differential_analysis(records: list[dict[str, Any]], config: dict[str, Any])
                     if anchors and not any(anchors)
                     else None,
                 },
-                "secondary_interpretation": "one summary per message pair; positional native distances may compare different round windows; full raw traces remain in source records",
+                "secondary_interpretation": "one summary per message pair; positional native distances may compare different round windows; per-pair native, trace and branch distances and trace coverage remain in source records",
                 "trace_coverage": [
                     item["raw_metrics"]["matched_trace_coverage"]
                     for item in successful
@@ -558,7 +598,7 @@ def supplemental_analysis(
             continue
         if phase == "D1" and record["status"] == "success":
             metrics = record["raw_metrics"]
-            # Raw traces stay on disk; analysis stores one observation per message pair.
+            # Per-position distances stay on disk; inference uses one summary per message pair.
             record["raw_metrics"] = {
                 name: metrics[name]
                 for name in (
@@ -1373,6 +1413,54 @@ def _r15_cap(attack: str, cell: dict[str, Any]) -> int | None:
     return None
 
 
+def _r15_q50_pointwise_interval(times: list[int], events: list[bool], label: str) -> dict[str, Any]:
+    """Keep every historical-seed bootstrap draw, including unidentified medians."""
+    if len(times) != len(events) or not times:
+        raise ValueError("Q50 bootstrap requires equal, non-empty time/event observations")
+    n = len(times)
+    if not any(events):
+        estimates = [math.inf] * BOOTSTRAP_REPLICATES
+    elif all(events) and min(times) == max(times):
+        estimates = [float(times[0])] * BOOTSTRAP_REPLICATES
+    else:
+        rng = _r15_bootstrap_rng(label)
+        estimates = []
+        for _ in range(BOOTSTRAP_REPLICATES):
+            indices = [rng.randrange(n) for _ in range(n)]
+            draw = km_q50_v3(
+                kaplan_meier_v3(
+                    [times[index] for index in indices],
+                    [events[index] for index in indices],
+                )
+            )
+            estimates.append(float(draw) if draw is not None else math.inf)
+    finite_count = sum(math.isfinite(value) for value in estimates)
+    bounds = {
+        name: _r15_bootstrap_percentile(estimates, probability)
+        if finite_count > math.ceil(probability * (BOOTSTRAP_REPLICATES - 1))
+        else None
+        for name, probability in (("lower", 0.025), ("upper", 0.975))
+    }
+    interval = {**bounds, "level": 0.95}
+    result: dict[str, Any] = {
+        "q50_ci95": interval if all(value is not None for value in bounds.values()) else None,
+        "q50_interval_bootstrap": {
+            "bootstrap_replicates": BOOTSTRAP_REPLICATES,
+            "finite_draws": finite_count,
+            "non_estimable_draws": BOOTSTRAP_REPLICATES - finite_count,
+            "bounds": interval,
+            "label": label,
+            "rng": "experiments.r15_estimators._bootstrap_rng",
+            "non_estimable_policy": "positive infinity retained in the full percentile distribution",
+        },
+    }
+    if result["q50_ci95"] is None:
+        result["q50_interval_unavailable"] = (
+            "an unconditional Q50 bootstrap quantile is non-finite; nullable bounds and every draw are retained"
+        )
+    return result
+
+
 def _r15_survival(
     attack: str,
     cell: dict[str, Any],
@@ -1419,21 +1507,19 @@ def _r15_survival(
         "q50_ci95": None,
         "rmst_ci95": None,
     }
-    for statistic in ("q50", "rmst"):
-        if statistic == "q50" and q50 is None:
-            continue
-        try:
-            result[f"{statistic}_ci95"] = asdict(
-                bootstrap_survival_statistic_v3(
-                    times,
-                    events,
-                    statistic=statistic,
-                    tau=tau,
-                    label=f"{label}/{statistic}",
-                )
+    result.update(_r15_q50_pointwise_interval(times, events, f"{label}/q50"))
+    try:
+        result["rmst_ci95"] = asdict(
+            bootstrap_survival_statistic_v3(
+                times,
+                events,
+                statistic="rmst",
+                tau=tau,
+                label=f"{label}/rmst",
             )
-        except ValueError as exc:
-            result[f"{statistic}_interval_unavailable"] = str(exc)
+        )
+    except ValueError as exc:
+        result["rmst_interval_unavailable"] = str(exc)
     return result
 
 
@@ -1482,6 +1568,68 @@ def _r15_crossing(rows: list[dict[str, Any]], cell: dict[str, Any], label: str) 
             for metric, values in sorted(rates.items())
         },
     }
+
+
+def _r15_scaling_pointwise_interval(cells: list[ScalingCellV3], label: str) -> dict[str, Any]:
+    """Preserve the frozen draw order; an unidentified slope makes its CI unavailable."""
+    if len(cells) < 2:
+        raise ValueError("scaling bootstrap requires at least two cells")
+    observed_x = [cell.x for cell in cells]
+    if len(set(observed_x)) != len(observed_x):
+        raise ValueError("scaling x coordinates must be unique")
+    constant = all(all(cell.events) and min(cell.times) == max(cell.times) for cell in cells)
+    if constant:
+        slope = scaling_slope_v3(observed_x, [float(cell.times[0]) for cell in cells])
+        slopes = [slope] * BOOTSTRAP_REPLICATES
+    else:
+        rng = _r15_bootstrap_rng(label)
+        slopes = []
+        for _ in range(BOOTSTRAP_REPLICATES):
+            q50s: list[float] = []
+            xs: list[float] = []
+            for cell in cells:
+                n = len(cell.times)
+                indices = [rng.randrange(n) for _ in range(n)]
+                curve = kaplan_meier_v3(
+                    [cell.times[index] for index in indices],
+                    [cell.events[index] for index in indices],
+                )
+                q50 = km_q50_v3(curve)
+                if q50 is None:
+                    break
+                xs.append(cell.x)
+                q50s.append(float(q50))
+            if len(q50s) == len(cells):
+                slopes.append(scaling_slope_v3(xs, q50s))
+    unknown = BOOTSTRAP_REPLICATES - len(slopes)
+    interval = (
+        None
+        if unknown
+        else {
+            "lower": _r15_bootstrap_percentile(slopes, 0.025),
+            "upper": _r15_bootstrap_percentile(slopes, 0.975),
+            "level": 0.95,
+        }
+    )
+    result: dict[str, Any] = {
+        "ci95": interval,
+        "interval_bootstrap": {
+            "bootstrap_replicates": BOOTSTRAP_REPLICATES,
+            "finite_draws": len(slopes),
+            "non_estimable_draws": unknown,
+            "bounds": interval
+            if interval is not None
+            else {"lower": None, "upper": None, "level": 0.95},
+            "label": label,
+            "rng": "experiments.r15_estimators._bootstrap_rng",
+            "non_estimable_policy": "any unidentified slope makes the unconditional percentile interval unavailable; no sign is assigned",
+        },
+    }
+    if unknown:
+        result["interval_unavailable"] = (
+            "at least one bootstrap draw has a non-estimable Q50 and hence an unknown slope; no conditional interval is reported"
+        )
+    return result
 
 
 def _r15_scaling(
@@ -1542,9 +1690,9 @@ def _r15_scaling(
                 for x, (c, cell) in zip(xs, estimable, strict=True)
             ]
             try:
-                row["ci95"] = asdict(
-                    bootstrap_scaling_slope_interval_v3(
-                        samples, label=f"{binding}/slope/{attack}/{variant}/{k}"
+                row.update(
+                    _r15_scaling_pointwise_interval(
+                        samples, f"{binding}/slope/{attack}/{variant}/{k}"
                     )
                 )
             except ValueError as exc:
@@ -1631,6 +1779,296 @@ def _r15_tmto(
             }
         )
     return result
+
+
+def _r15_mean_bands(
+    groups: list[tuple[float, list[float]]], label: str, cell_refs: list[str]
+) -> tuple[list[dict[str, Any]], bool]:
+    constant = all(min(values) == max(values) for _, values in groups)
+    points = (
+        None
+        if constant
+        else simultaneous_mean_band_v3(
+            groups, label=label, replicates=BOOTSTRAP_REPLICATES, level=0.95
+        )
+    )
+    return [
+        {
+            "cell_ref": cell_refs[index],
+            "replicates": len(values),
+            "estimate": values[0] if points is None else points[index].estimate,
+            "lower": values[0] if points is None else points[index].lower,
+            "upper": values[0] if points is None else points[index].upper,
+            "level": 0.95,
+        }
+        for index, (_, values) in enumerate(groups)
+    ], constant
+
+
+def _r15_simultaneous_families(
+    cells: dict[tuple[str, str], dict[str, Any]],
+    records: dict[tuple[str, str], list[dict[str, Any]]],
+    binding: str,
+) -> list[dict[str, Any]]:
+    """Apply the frozen mean-band helper to complete, fixed eligible families."""
+    eligible = {
+        ("history-truncation", "full_collision_pairs"),
+        ("layout-history", "plan_collision_rate"),
+        ("deep-fold", "collision_pairs"),
+        ("deep-vector", "affected_branches"),
+        ("tmto", "online_queries"),
+        ("parameter-grinding", "net_work_ratio"),
+    }
+    unavailable = {
+        "history-crossing": "Holm cell-wise null hypotheses are unspecified; replicate-event exact intervals are reported separately",
+        "history-step": "Holm cell-wise null hypotheses are unspecified; finite-domain events are reported separately",
+        "parameter-uniformity": "the 93 joint counts required for the declared multinomial/Monte-Carlo band were not retained",
+        "parameter-correlation": "Holm is applied separately in param02_permutation_tests; this is not a mean band",
+        "statistical-controls": "raw stream anomaly flags do not reconstruct a calibrated battery-family summary",
+    }
+    families: dict[tuple[str, str], list[tuple[tuple[str, str], dict[str, Any]]]] = defaultdict(
+        list
+    )
+    for key, cell in sorted(cells.items()):
+        plan = cell["analysis"]
+        families[(plan["multiplicity_family"], plan["primary_metric"])].append((key, cell))
+    output = []
+    for (family, metric), members in sorted(families.items()):
+        label = f"{binding}/simultaneous/{family}/{metric}"
+        result: dict[str, Any] = {
+            "multiplicity_family": family,
+            "primary_metric": metric,
+            "declared_methods": sorted(
+                {cell["analysis"].get("simultaneous_band", "unspecified") for _, cell in members}
+            ),
+            "cell_refs": [f"{attack}/{cell_id}" for (attack, cell_id), _ in members],
+            "applied": False,
+            "applied_method": None,
+            "bootstrap_replicates": BOOTSTRAP_REPLICATES,
+            "level": 0.95,
+            "bootstrap_unit": "independent confirmatory replicate within each cell",
+            "label": label,
+            "bands": [],
+        }
+        if (family, metric) not in eligible:
+            result["reason"] = (
+                "Q50/RMST bands are reported separately in survival_simultaneous_families; means of raw stopped times are a different estimand"
+                if any(_r15_cap(key[0], cell) is not None for key, cell in members)
+                else unavailable.get(family, "no applicable frozen mean-band estimand")
+            )
+            output.append(result)
+            continue
+        groups: list[tuple[float, list[float]]] = []
+        incomplete = []
+        for index, (key, cell) in enumerate(members):
+            rows = sorted(records.get(key, []), key=lambda row: row["replicate_id"])
+            expected = cell["replicates"]
+            if (
+                len(rows) != expected
+                or {row["replicate_id"] for row in rows} != set(range(expected))
+                or any(row["status"] != "success" or metric not in row["metrics"] for row in rows)
+            ):
+                incomplete.append(f"{key[0]}/{key[1]}")
+                continue
+            groups.append((float(index), [_r15_number(row["metrics"][metric]) for row in rows]))
+        if incomplete:
+            result["reason"] = (
+                "incomplete scientific coverage; the frozen family is not reduced to observed cells"
+            )
+            result["unavailable_cell_refs"] = incomplete
+        elif len(groups) < 2:
+            result["reason"] = (
+                "the frozen simultaneous mean-band helper requires at least two cells"
+            )
+        else:
+            result["bands"], constant = _r15_mean_bands(groups, label, result["cell_refs"])
+            result["applied"] = True
+            result["applied_method"] = "deterministic bootstrap maximum absolute mean deviation"
+            result["degenerate_radius_zero"] = constant
+            result["estimand"] = (
+                "mean of within-replicate selected_work/baseline_work ratios; the separate paired_work_ratio is a ratio of sums"
+                if family == "parameter-grinding"
+                else "mean of the saved primary metric across independent replicates"
+            )
+        output.append(result)
+    return output
+
+
+def _r15_survival_simultaneous_families(
+    cells: dict[tuple[str, str], dict[str, Any]],
+    records: dict[tuple[str, str], list[dict[str, Any]]],
+    summaries: dict[tuple[str, str], dict[str, Any]],
+    binding: str,
+) -> list[dict[str, Any]]:
+    families: dict[tuple[str, str], list[tuple[tuple[str, str], dict[str, Any]]]] = defaultdict(
+        list
+    )
+    for key, cell in sorted(cells.items()):
+        if _r15_cap(key[0], cell) is not None:
+            plan = cell["analysis"]
+            families[(plan["multiplicity_family"], plan["primary_metric"])].append((key, cell))
+    output: list[dict[str, Any]] = []
+    for (family, metric), members in sorted(families.items()):
+        common: dict[str, Any] = {
+            "multiplicity_family": family,
+            "primary_metric": metric,
+            "declared_methods": sorted(
+                {cell["analysis"].get("simultaneous_band", "unspecified") for _, cell in members}
+            ),
+            "cell_refs": [f"{attack}/{cell_id}" for (attack, cell_id), _ in members],
+            "region_scope": "all frozen cells, including stress",
+            "applied": False,
+            "bootstrap_replicates": BOOTSTRAP_REPLICATES,
+            "level": 0.95,
+            "bootstrap_unit": "independent confirmatory replicate within each cell",
+        }
+        rmst: dict[str, Any] = {**common, "endpoint": "rmst", "bands": []}
+        q50: dict[str, Any] = {**common, "endpoint": "q50", "bands": []}
+        rmst["label"] = f"{binding}/simultaneous/{family}/{metric}/rmst"
+        q50["label"] = f"{binding}/simultaneous/{family}/{metric}/q50"
+        times: list[list[int]] = []
+        events: list[list[bool]] = []
+        taus: list[int] = []
+        observed_q50: list[object] = []
+        invalid: list[str] = []
+        invalid_rmst: list[str] = []
+        for key, cell in members:
+            ref = f"{key[0]}/{key[1]}"
+            rows = sorted(records.get(key, []), key=lambda row: row["replicate_id"])
+            expected = cell["replicates"]
+            survival = summaries.get(key, {}).get("survival")
+            if (
+                len(rows) != expected
+                or {row["replicate_id"] for row in rows} != set(range(expected))
+                or any(
+                    row["status"] not in {"success", "censored"} or metric not in row["metrics"]
+                    for row in rows
+                )
+                or not survival
+            ):
+                invalid.append(ref)
+                continue
+            cap = _r15_cap(key[0], cell)
+            cell_times = [_r15_integer(row["metrics"][metric]) for row in rows]
+            cell_events = [row["status"] == "success" for row in rows]
+            if cap is None or any(
+                time > cap
+                or (not event and time != cap)
+                or row["metrics"].get("censored") is not (not event)
+                for time, event, row in zip(cell_times, cell_events, rows, strict=True)
+            ):
+                invalid.append(ref)
+                continue
+            tau = _r15_integer(survival["tau"])
+            truncated_mean = statistics.fmean(min(time, tau) for time in cell_times)
+            if cap < tau or not math.isclose(
+                _r15_number(survival["rmst"]), truncated_mean, rel_tol=1e-12, abs_tol=1e-9
+            ):
+                invalid_rmst.append(ref)
+            times.append(cell_times)
+            events.append(cell_events)
+            taus.append(tau)
+            observed_q50.append(survival.get("q50"))
+        if invalid or len(members) < 2:
+            for result in (rmst, q50):
+                result["reason"] = (
+                    "incomplete/invalid scientific coverage or fewer than two cells; the frozen family is not reduced"
+                )
+                result["unavailable_cell_refs"] = invalid
+            output.extend((rmst, q50))
+            continue
+        if invalid_rmst:
+            rmst["reason"] = (
+                "RMST requires tau<=cap and equality of KM RMST with the mean of min(time,tau)"
+            )
+            rmst["unavailable_cell_refs"] = invalid_rmst
+        else:
+            groups = [
+                (float(index), [float(min(time, tau)) for time in cell_times])
+                for index, (cell_times, tau) in enumerate(zip(times, taus, strict=True))
+            ]
+            rmst["bands"], rmst["degenerate_radius_zero"] = _r15_mean_bands(
+                groups, rmst["label"], rmst["cell_refs"]
+            )
+            for point, tau in zip(rmst["bands"], taus, strict=True):
+                point["tau"] = tau
+            rmst["applied"] = True
+            rmst["applied_method"] = (
+                "deterministic bootstrap maximum absolute RMST deviation via mean(min(time,tau)) under administrative censoring"
+            )
+        unavailable_q50 = [
+            ref
+            for ref, estimate in zip(q50["cell_refs"], observed_q50, strict=True)
+            if estimate is None
+        ]
+        if unavailable_q50:
+            q50["reason"] = (
+                "observed Q50 is non-estimable in the complete frozen family; no cells are removed"
+            )
+            q50["unavailable_cell_refs"] = unavailable_q50
+        else:
+            estimates = [_r15_number(estimate) for estimate in observed_q50]
+            constant = all(
+                all(cell_events) and min(cell_times) == max(cell_times)
+                for cell_times, cell_events in zip(times, events, strict=True)
+            )
+            deviations = []
+            if not constant:
+                rng = derived_random(q50["label"], "q50-simultaneous-bootstrap")
+                for _ in range(BOOTSTRAP_REPLICATES):
+                    deviation = 0.0
+                    for cell_times, cell_events, estimate in zip(
+                        times, events, estimates, strict=True
+                    ):
+                        indices = [rng.randrange(len(cell_times)) for _ in cell_times]
+                        draw = km_q50_v3(
+                            kaplan_meier_v3(
+                                [cell_times[index] for index in indices],
+                                [cell_events[index] for index in indices],
+                            )
+                        )
+                        deviation = max(
+                            deviation, abs(draw - estimate) if draw is not None else math.inf
+                        )
+                    deviations.append(deviation)
+            finite_count = sum(math.isfinite(value) for value in deviations)
+            # The frozen percentile interpolates adjacent order statistics. An
+            # infinite endpoint stays non-finite, never a discarded bootstrap draw.
+            upper_index = math.ceil((BOOTSTRAP_REPLICATES - 1) * 0.95)
+            if constant:
+                radius: float | None = 0.0
+            elif finite_count > upper_index:
+                radius = _percentile(sorted(deviations), 0.95)
+            else:
+                radius = None
+            q50.update(
+                applied=True,
+                applied_method="deterministic bootstrap maximum absolute KM Q50 deviation; non-estimable draws have infinite deviation",
+                degenerate_radius_zero=constant,
+                non_estimable_draws=0 if constant else BOOTSTRAP_REPLICATES - finite_count,
+                finite_draws=BOOTSTRAP_REPLICATES if constant else finite_count,
+                finite=radius is not None,
+                radius=radius,
+                bands=[
+                    {
+                        "cell_ref": ref,
+                        "replicates": len(times[index]),
+                        "estimate": estimate,
+                        "lower": estimate - radius if radius is not None else None,
+                        "upper": estimate + radius if radius is not None else None,
+                        "level": 0.95,
+                    }
+                    for index, (ref, estimate) in enumerate(
+                        zip(q50["cell_refs"], estimates, strict=True)
+                    )
+                ],
+            )
+            if radius is None:
+                q50["reason"] = (
+                    "the 95% maximum-deviation radius is non-finite; non-estimable draws remain in the bootstrap denominator"
+                )
+        output.extend((rmst, q50))
+    return output
 
 
 def _r15_stat(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1752,6 +2190,19 @@ def r15_analysis(datasets: list[Path], configs: Path) -> dict[str, Any]:
         if _r15_cap(attack, cell) is not None:
             tau = min(tau_groups[(attack, int(cell["factors"].get("state_count", 1)))])
             summary["survival"] = _r15_survival(attack, cell, rows, tau, label)
+        if attack in {"HIST-05", "HIST-06", "LAYOUT-04", "BRANCH-05"}:
+            collision_values = [r["metrics"][metric] for r in scientific if metric in r["metrics"]]
+            if attack in {"HIST-05", "BRANCH-05"}:
+                collision_values = [_r15_integer(value) for value in collision_values]
+            elif any(not 0 <= _r15_number(value) <= 1 for value in collision_values):
+                raise ValueError("R15 collision rate must lie in [0,1]")
+            summary["replicates_with_any_collision"] = {
+                **_r15_binomial(
+                    sum(value > 0 for value in collision_values), len(collision_values)
+                ),
+                "event": "at least one saved primary collision in the complete replicate budget",
+                "interpretation": "later descriptive batch-level endpoint; not a per-pair probability or a security-bit bound",
+            }
         if attack == "HIST-01":
             summary["crossing"] = _r15_crossing(rows, cell, label)
             for name, result in summary["crossing"]["rates"].items():
@@ -1890,9 +2341,21 @@ def r15_analysis(datasets: list[Path], configs: Path) -> dict[str, Any]:
         "cells": output_cells,
         "scaling_curves": _r15_scaling(cells, records, summaries, binding),
         "tmto_groups": _r15_tmto(output_cells, records, binding),
+        "simultaneous_families": _r15_simultaneous_families(cells, records, binding),
+        "survival_simultaneous_families": _r15_survival_simultaneous_families(
+            cells, records, summaries, binding
+        ),
         "param02_permutation_tests": mi_tests,
         "param02_global_test": None,
         "param02_holm_planned_tests": planned_mi_tests,
+        "param02_holm_resolution": {
+            "permutations": 5000,
+            "minimum_attainable_adjusted_p": min(1.0, planned_mi_tests / 5001)
+            if planned_mi_tests
+            else None,
+            "resolution_allows_rejection_at_005": 0 < planned_mi_tests / 5001 <= 0.05,
+            "interpretation": "a non-rejection cannot establish absence of association; with 256 planned tests the plus-one grid prevents any Holm rejection at 5%",
+        },
         "figures": figures,
         "tables": [
             {
@@ -1921,6 +2384,7 @@ def r15_analysis(datasets: list[Path], configs: Path) -> dict[str, Any]:
             "TMTO completion is not attack success; reuse denominators differ by strategy; history queries are separate from the predeclared three-cost frontier.",
             "PARAM01 lacks the 93 joint counts, so exact joint GOF and simultaneous multinomial intervals cannot be reconstructed from saved summaries.",
             "PARAM02 MI is association; individual 5000-permutation p-values are preserved and Holm-adjusted, never averaged into a test.",
+            "For 256 planned PARAM02 tests, the smallest attainable Holm p-value is 256/5001, above 0.05; this conservative operationalization has no resolution for rejection at 5%.",
             "HIST06/LAYOUT04 save adaptive collision metrics and only unique-plan counts for fixed/values-only; complete three-way collision endpoints are unavailable.",
             "BRANCH06 first divergence is a branch index (branch_count for no difference), not a temporal divergence round; intervention events are not independent replicates.",
             "No additive security bits, constant-time, ASIC/GPU/VDF/PoSW or cryptographic-audit verdict follows from these empirical endpoints.",

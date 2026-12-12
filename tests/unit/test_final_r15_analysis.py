@@ -153,6 +153,26 @@ def test_rejects_duplicate_runkey_across_distinct_datasets(tmp_path: Path, confi
         analysis.r15_analysis(roots, configs)
 
 
+@pytest.mark.parametrize("counts", [(0, 0, 0), (1000, 0, 0)])
+def test_rare_collision_bounds_count_replicates_and_exclude_execution_errors(
+    tmp_path: Path, configs: Path, counts: tuple[int, ...]
+) -> None:
+    rows = [
+        _record(configs, "BRANCH-05", 0, {"collision_pairs": count}, replicate=index)
+        for index, count in enumerate(counts)
+    ]
+    rows.append(_record(configs, "BRANCH-05", 0, {}, status="error", replicate=3))
+    report = analysis.r15_analysis([_dataset(tmp_path, rows)], configs)
+    probability = _cell(report, "BRANCH-05")["replicates_with_any_collision"]
+    assert probability["replicates"] == 3
+    assert probability["events"] == int(any(counts))
+    assert probability["rate"] == int(any(counts)) / 3
+    if any(counts):
+        assert probability["zero_event_upper99"] is None
+    else:
+        assert probability["zero_event_upper99"] == pytest.approx(1 - 0.01 ** (1 / 3))
+
+
 def test_config_hash_is_checked_even_with_consistent_raw_receipt_ledger(
     tmp_path: Path, configs: Path
 ) -> None:
@@ -297,6 +317,9 @@ def test_param02_preserves_5000_permutation_tests_without_averaging_p(
     assert len(report["param02_permutation_tests"]) == 2
     assert report["param02_permutation_tests"][0]["p"] == 1 / 5001
     assert report["param02_permutation_tests"][0]["p_holm"] >= 1 / 5001
+    assert report["param02_holm_planned_tests"] == 256
+    assert report["param02_holm_resolution"]["minimum_attainable_adjusted_p"] == 256 / 5001
+    assert report["param02_holm_resolution"]["resolution_allows_rejection_at_005"] is False
     assert "permutation_p_candidate" not in _cell(report, "PARAM-02")["metrics"]
     bad = copy.deepcopy(metrics)
     bad["permutations"] = 4999

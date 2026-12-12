@@ -269,6 +269,25 @@ def test_frozen_fifteen_figures_render_and_bind_actual_pareto_data(tmp_path: Pat
     )
 
 
+def test_final_figure_metadata_preserves_history_and_labels_actual_endpoints() -> None:
+    from experiments.final_analysis import FIGURES_V3
+    from experiments.r14_analysis import FIGURES_V3 as historical
+
+    current = {spec.figure_id: spec for spec in FIGURES_V3}
+    original = {spec.figure_id: spec for spec in historical}
+    assert current.keys() == original.keys()
+    assert original["F02"].uncertainty == "exact 95%"
+    assert "replicate-bootstrap rates" in current["F02"].uncertainty
+    assert "joint multinomial band unavailable" in current["F07"].uncertainty
+    assert "means of saved" in current["F07"].transform
+    assert "paired ratio of total costs reported separately" in current["F07"].transform
+    assert "normalized_hamming_mean" in current["F09"].fields
+    assert current["F14"].fields == ("raw_stream_anomaly_rate",)
+    assert "without calibrated" in current["F14"].transform
+    assert "Local conformance" in current["F15"].title
+    assert current["F15"].attack_ids == ()
+
+
 def test_analysis_cli_preserves_input_and_existing_output(tmp_path: Path) -> None:
     from experiments.final_analysis import main
 

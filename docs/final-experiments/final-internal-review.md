@@ -2,6 +2,8 @@
 
 **Estado: `IN_PROGRESS`. Corte inicial: 2026-12-12 19:33:43 UTC. Adenda D1: 2026-12-12 20:09:25 UTC.**
 
+**Última ampliación: reproducción determinista de 12 muestras Sigma, 2026-12-12 20:42:53 UTC.**
+
 Los apartados anteriores a la adenda conservan el alcance y los pendientes del corte inicial. La versión previa custodiada tiene SHA256 `6962ea197ea1420dc438f17f6ae1fbe7e54bc66d155c0fdefac77ff1475a0e26`; se preserva además una copia exacta en `/tmp/sigma-f5-independent-d1-review-v1/final-internal-review-before-D1.md`. La adenda amplía las muestras a un snapshot D1 cerrado, sin cambiar las conclusiones ni presentar el estado inicial como una observación actual de las campañas.
 
 Esta acta inicia la revisión exigida por [SIGMA-FINAL §8](FINAL-EXPERIMENT-CAMPAIGN.md). La realiza el agente interno `revision_cierre`, separado de los autores del runner y del análisis revisados. Es una revisión interna automatizada sobre el mismo host y fuentes disponibles, no revisión criptográfica externa ni certificación humana independiente. La base documental inicial fue `db4bd15c699e31ad6979edae048883c1acfab2d4`, rama `r15-local-closure`.
@@ -237,3 +239,73 @@ El reporte enlaza los diez bindings de fuente/snapshot usados. Entre ellos: sele
 Un control cruzado separado del coordinador comprobó los diez bindings, las 153 selecciones/triples raw-receipt-log y sus 153 popcounts; su [prueba](/tmp/sigma-framework-final-data/root-D1-independent-review-check-v1.json) tiene SHA256 `e2e32bc221eb8bd94ee8b76a9daac8a79219f5176cfff942ddb4d93b4af13551`. No añade observaciones científicas.
 
 **No comprobado en esta adenda:** estados completos Sigma no persistidos, trayectorias recalculadas, celdas D1 completas, bootstrap e inferencia combinada final. **Riesgo vigente:** confundir checks de consistencia sobre muestras parciales con evidencia de seguridad o con PASS global. El acta permanece `IN_PROGRESS`.
+
+## Adenda de reproducción — 12 trayectorias D1 existentes
+
+El 2026-12-12 entre **20:42:02.443591 y 20:42:03.625497 UTC** se reprodujeron las métricas científicas de doce registros Sigma **ya existentes** del mismo snapshot cerrado. La selección es exactamente la submatriz de 1.024 B/uniform, réplica 6, de la selección estable de la adenda anterior: una muestra por cada una de las seis suites v2.2, tres R12 y tres R12.5. Comparten el mensaje `sigma-final-20261212-v1/input/uniform/1024/6` y el flip del bit 6.798: es un único par de mensajes aplicado a doce construcciones, no doce pares independientes. No se filtraron casos por resultados.
+
+La pasada terminó con exit 0, sin discrepancias ni reintentos: **24 llamadas al helper de motor, 19 campos científicos idénticos por registro** —228 comparaciones de campos superiores, incluidas las listas completas—. La aritmética de XOR, popcounts, distancias, ventanas, trazas, cobertura y ramas se reconstruyó con biblioteca estándar desde los estados obtenidos del motor. El motor Sigma es el mismo código congelado; esto comprueba reproducción determinista, no una implementación independiente ni nueva evidencia inferencial.
+
+La versión del acta anterior a esta ampliación, SHA256 `c887464e31f0dffad794c508908fe0f64c8e943a831e71402478bdb87fa50785`, se conserva sin cambios en `/tmp/sigma-f5-D1-trajectory-reproduction-v1/final-internal-review-before-trajectory-reproduction.md`. Las limitaciones anteriores siguen describiendo lo que permitían los datos persistidos y lo efectivamente hecho en cada corte. Esta adenda añade reevaluación sólo para estos doce casos; no transforma estados reconstruidos en bytes originales recuperados.
+
+### Motor elegido y comparación científica
+
+Se leyeron la firma y la ruta original `execute_case → _diffusion → evaluate_message` del runner `52c3a745…`. Se invocó directamente `evaluate_message(suite, data, config, factors, trace=True, backend='serial')` una vez por cada lado de cada caso. Esta ruta trabaja en memoria y devuelve digest/estados/parámetros/traza, sin la selección, temporización ni escritura de resultados de la CLI de adquisición. No se llamaron `execute_case`, `_worker`, `_diffusion` o `_distance` para adquirir o cotejar métricas.
+
+En v2.2, el propio helper original calcula `hash_bytes` y `trace_bytes` por separado para cada input; esa duplicación interna se conserva y se declara, sin presentarla como una segunda pasada de validación o como un reintento. Los anchors v2.2, ausentes de su objeto de traza, se reconstruyeron con el engine de anchor congelado, sin otra trayectoria. En v3 se tomaron los anchors del binding de la evaluación. Su booleano de cambio coincide con el raw y sus hashes coinciden además con la preparación reconstruida en la adenda previa.
+
+Antes de reevaluar se cotejaron los **147 archivos Python instalados** con los miembros del wheel original SHA256 `25a2a472e073290097e22ca7126292daa6bafa75a96b212eda9689b4f74037d4`; al finalizar sus hashes seguían iguales. El intérprete usó `-I -B`, deshabilitando escrituras de bytecode. Los 36 archivos de entrada seleccionados —doce raws, receipts y logs cerrados— conservaron sus hashes antes y después.
+
+| Grupo | Campos científicos comparados exactamente con el raw |
+|---|---|
+| Input y flip | `input_sha256`, `source_bit`; reconstrucción determinista del input y cambio comprobado de un único bit |
+| Proyección | `projection_bits`, `projection_difference_hex`, `projection_changed_bits`, `normalized_hamming` |
+| Parámetros reales | `target_round_left`, `target_round_right`, `state_count_left`, `state_count_right` |
+| Salida nativa | `output_bytes_left`, `output_bytes_right`, `native_by_position`, `native_position_same_index` |
+| Traza | `matched_trace`, `matched_trace_coverage`, `first_trace_divergence` |
+| Ramas y anchor | `branch_distances`, `anchor_changed` |
+
+La igualdad se comprobó serializando canónicamente cada campo, sin tolerancia numérica ni omitir posiciones. Incluye 33 distancias nativas, 208 entradas de traza común y 432 distancias de ramas. Los siguientes tamaños y parámetros son comprobaciones de registros individuales, no estimaciones por celda:
+
+| Suite | (t,k) izquierda → derecha | Posiciones nativas | Traza izquierda/derecha/común | Filas de ramas |
+|---|---|---:|---|---:|
+| lightweight-v2-2 | (17,3) → (17,3) | 3 | 20/20/20 | 0 |
+| reference-v2-2 | (17,3) → (17,3) | 3 | 20/20/20 | 0 |
+| simultaneous-v2-2 | (17,3) → (17,3) | 3 | 20/20/20 | 0 |
+| paranoid-wide-v2-2 | (17,3) → (17,3) | 3 | 20/20/20 | 0 |
+| paranoid-deep-v2-2 | (17,3) → (17,3) | 3 | 20/20/20 | 19 |
+| paranoid-deep-vector-v2-2 | (17,3) → (17,3) | 3 | 20/20/20 | 20 |
+| REFERENCE_IAP_V3 | (7,4) → (3,4) | 4 | 11/7/7 | 0 |
+| DEEP_V3 | (29,4) → (26,2) | 2 | 33/28/28 | 27 |
+| DEEP_VECTOR_V3 | (18,3) → (22,4) | 3 | 21/26/21 | 20 |
+| REFERENCE_IAP_HISTORY_V3 | (6,2) → (18,2) | 2 | 8/20/8 | 0 |
+| DEEP_HISTORY_V3 | (5,2) → (28,3) | 2 | 7/31/7 | 6 |
+| DEEP_VECTOR_HISTORY_V3 | (15,2) → (13,4) | 2 | 17/17/17 | 16 |
+
+En particular, se reprodujo el caso `DEEP_VECTOR_V3` de parámetros distintos `(18,3) → (22,4)` identificado en la adenda anterior: coinciden el XOR de 256 bits y sus 127 bits distintos, las tres distancias nativas, 21 entradas de traza común y 80 distancias de ramas, manteniendo `native_position_same_index=false`. Los otros cinco casos v3 también conservan los cambios de t/k; no se seleccionó sólo igualdad de parámetros.
+
+### Temporización excluida y evidencia de una sola pasada
+
+El helper de motor no devuelve temporización científica. Se excluyeron deliberadamente del raw `input_memory_preparation_time_ns`, `rss_aggregate_method`, `rss_aggregate_peak_bytes`, `rss_aggregate_samples`, `rss_method` y `rss_peak_bytes`. Los recursos propios de esta validación se registran sólo como diagnóstico: CPU de proceso total **0,597832836 s** (usuario 0,585686 s; sistema 0,012113 s) y tiempo transcurrido **1,181908116 s**, incluidos comprobaciones e I/O de la validación. No son observaciones B1–B8, no actualizan benchmarks ni sirven para inferir throughput de campaña.
+
+`evaluation-attempts.jsonl` registra exactamente 24 comienzos y 24 terminaciones de llamadas, una pareja left/right por RunKey. El controlador estaba configurado para detenerse en el primer error o discrepancia, guardar la evidencia y no reintentar. No apareció ningún error ni se escribió `first-mismatch.json`. No se emitieron nuevos raws/receipts, no se añadieron casos o seeds y no se ejecutó análisis inferencial/bootstrap.
+
+```bash
+/tmp/sigma-framework-final-data/venv/bin/python -I -B \
+  /tmp/sigma-f5-D1-trajectory-reproduction-v1/reproduce_existing_sigma_samples.py \
+  > /tmp/sigma-f5-D1-trajectory-reproduction-v1/validation.log 2>&1
+```
+
+| Evidencia | SHA256 |
+|---|---|
+| [Script de reproducción](/tmp/sigma-f5-D1-trajectory-reproduction-v1/reproduce_existing_sigma_samples.py) | `9aa831bf0f0d709448b08e59bcd49f0352f22e6c385426adc6f2c099d8fe103e` |
+| [Doce casos existentes seleccionados](/tmp/sigma-f5-D1-trajectory-reproduction-v1/selected-existing-cases.json) | `069774545cc322f28470991e935fbc7d722179a130d56ee104a5461675751b9b` |
+| [Launch y contrato de validación](/tmp/sigma-f5-D1-trajectory-reproduction-v1/launch.json) | `772cf93304b58e873481630d6b94b6c0fe5c70f13f659975c7121e3786baa121` |
+| [Bindings de los 147 archivos Python](/tmp/sigma-f5-D1-trajectory-reproduction-v1/frozen-wheel-bindings.json) | `adf76cbb3f5239b73488cb3b21d86451e137f2ced09f1309a45828f366b543af` |
+| [Registro de llamadas iniciadas/terminadas](/tmp/sigma-f5-D1-trajectory-reproduction-v1/evaluation-attempts.jsonl) | `34cdb071396aff4a9d6b38fffc5448e86bc2cc9c9ed77a09eb5fe6a838311f83` |
+| [Reporte de reproducción](/tmp/sigma-f5-D1-trajectory-reproduction-v1/trajectory-reproduction-report.json) | `bc8097aa3480481d5906dca4a726bc935d87e1cd05c74682fe8b30590237313f` |
+| [Log completo](/tmp/sigma-f5-D1-trajectory-reproduction-v1/validation.log) | `f11574def7e6552f86444283292f56ed7c34f55e49d97bca254d52a7f0273b28` |
+
+El coordinador cotejó separadamente el script, los 147 bindings de Python, los 36 bindings de entrada, la selección de doce casos/un par, los 48 eventos sin duplicados y los doce hashes canónicos de los 19 campos contra los raws originales, sin reevaluar trayectorias. La [prueba de ese control cruzado](/tmp/sigma-framework-final-data/root-D1-trajectory-review-check-v1.json) tiene SHA256 `07054be59f3560a3cd4ea591cbd41bc1fecba3b564bbfa604ce7ed9c6225cb78`.
+
+**No comprobado por esta ampliación:** una implementación independiente de Sigma, las demás trayectorias del snapshot, celdas D1 completas o inferencia combinada final. **Riesgo vigente:** la reproducción con el mismo motor puede conservar un defecto compartido; no añade evidencia de seguridad ni cambia `integrity_passed=false` del dataset parcial. El acta permanece `IN_PROGRESS` y los veredictos globales siguen pendientes.

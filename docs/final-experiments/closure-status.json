@@ -51,12 +51,12 @@
   },
   "F2": {
     "broken_smoke": "interrupted before NIST completion; exit143 compatible with SIGTERM, cause unknown; evidence preserved",
-    "canonical_confirmatory_records": 12,
+    "canonical_confirmatory_records": 24,
     "confirmatory_acquisition": {
       "controller_pid": 1105045,
       "cpu_sharing": "D1 and four native STAT workers share the four local CPUs after timing benchmarks; preliminary inference has completed; full throughput remains unmeasured",
       "external_paid_compute": false,
-      "individually_verified_records_at_observation": 12,
+      "individually_verified_records_at_observation": 24,
       "initial_worker_pids": [
         1105050,
         1105051,
@@ -65,7 +65,7 @@
       ],
       "launch_sha256": "806199929b964761dcc0da882d67afe948b5b96aaee7ac35c930b6d4095e5163",
       "next": "After all512shards complete, supervisor invokes existing exact1536 STAT auditor once; inspect and preserve both physical copies before global145088 closure",
-      "observation_utc": "2026-12-12T20:12:10.747199+00:00",
+      "observation_utc": "2026-12-12T20:48:51.672613+00:00",
       "planned_shards": 512,
       "planned_streams": 1536,
       "source_commit": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
@@ -74,16 +74,16 @@
       "status_path": "/tmp/sigma-final-stat-data/confirmatory-v2/status.json",
       "supervisor_pid": 1105030,
       "supervisor_sha256": "7006e21dd08163a65d02d62e50248c1d634795da994c90d3c2baa99aeaba7ead",
-      "terminal_raw_records_at_observation": 16,
+      "terminal_raw_records_at_observation": 24,
       "worker_pids": [
-        1140685,
-        1140796,
-        1140969,
-        1140999
+        1175245,
+        1175484,
+        1175881,
+        1175990
       ],
       "workers": 4
     },
-    "confirmatory_streams_acquired": 12,
+    "confirmatory_streams_acquired": 24,
     "execution_order": "Benchmarks completed; full negative smoke verified with two-disk custody; complete1536 frozen streams now running with4workers alongside non-benchmark D1 and preliminary inference",
     "explicit_user_resource_authorization": {
       "approximate_duration_days": 22,
@@ -208,7 +208,135 @@
       "stream_id": 1000005
     },
     "next": "After all512shards complete, supervisor invokes existing exact1536 STAT auditor once; inspect and preserve both physical copies before global145088 closure",
-    "pending_streams": 1524,
+    "next_complete_shards": {
+      "adjusted_anomaly_rate": null,
+      "cell_level_inference_claimed": false,
+      "cell_replicates_expected_each": 64,
+      "cell_replicates_observed_each": 8,
+      "closed_shards": 8,
+      "custody": {
+        "copies": [
+          "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/supplement-next-complete-shards-v2-20261212",
+          "/var/tmp/sigma-framework-final-stat-data/supplement-next-complete-shards-v2-20261212"
+        ],
+        "custody_report_sha256": "597859060dfa569ad36922dd3ff446743849b27dbdfd1b9fc713cca10fc21fde",
+        "inventory_sha256": "d1b363621e0aa471de48c95f50012c9676d0ae3e5e93582f0a402c2b0be06246",
+        "payload_bytes_per_copy": 525017,
+        "payload_files_per_copy": 79,
+        "postcopy_verification_sha256": "4d8ea07f935c32d0c84d7d2f8d478f510d0d0f3de329ada810bbd8954559c8b3",
+        "readback_verified_two_devices": true,
+        "root_all_copied_payload_and_sidecars_rechecked": true,
+        "snapshot_selected_records": 12,
+        "snapshot_selected_shards": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "global_1536_audit_performed": false,
+      "new_record_report_sha256": "c500d6f178aec64427c580f1751d4895a974656397daed040bd0a2031959cc6e",
+      "new_record_signals_by_corpus": {
+        "alternating": {
+          "nist_flagged_lines": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "practrand_FAIL_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "practrand_suspicious_counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "replicates": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "counter": {
+          "nist_flagged_lines": [
+            3,
+            1,
+            0,
+            1
+          ],
+          "practrand_FAIL_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "practrand_suspicious_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "replicates": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "ff-tail": {
+          "nist_flagged_lines": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "practrand_FAIL_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "practrand_suspicious_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "replicates": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "new_records": 12,
+      "practrand_reported_bytes_each": 67108864,
+      "previous_records_revalidated": 12,
+      "raw_indicator_definition": "bool(nist_flagged_lines or practrand_fail_count) when both batteries complete; suspicious retained separately, not part of this OR",
+      "records": 24,
+      "report": "/tmp/sigma-final-stat-data/confirmatory-v2/next-complete-shards-verification.json",
+      "report_sha256": "7662671f00c8b852e745185cc4a427ac60b1becf30789bf48524776ec2574822",
+      "root_review": "/tmp/sigma-final-stat-data/confirmatory-v2/root-next-complete-shards-review.json",
+      "root_review_sha256": "ae8db78068700abdf60999cfd26b33363109fd73db7cd3e396be784aef8229ba",
+      "source_commit": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
+      "source_wheel_installed_python_files_equal": 140,
+      "standalone_suspicious_preserved_with_raw_indicator_false": {
+        "corpus": "alternating",
+        "label": "mildly suspicious",
+        "replicate": 4,
+        "reported_p_in_log": "7.8e-5"
+      },
+      "stream_bytes_recomputed_or_stored": false,
+      "verified_utc": "2026-12-12T20:47:23.555815+00:00"
+    },
+    "pending_streams": 1512,
     "projection_status": "non-confirmatory 1MiB prefixes and one complete standard battery stream; not measured full throughput",
     "resource_projection_limit": "Approximate22.16days at four fully available workers from1MiB Sigma prefixes and one complete standard battery stream; actual full throughput not yet measured",
     "resource_scope": "FULL_FROZEN_MATRIX_RETAINED;1536 streams, no reduction and no external paid compute",
@@ -279,7 +407,7 @@
     "status": "ACTIVE",
     "tooling_source": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
     "tooling_tag": "sigma-final-stat-tooling-20261212-v2",
-    "verified_complete_shards": 4
+    "verified_complete_shards": 8
   },
   "F3": {
     "B2_completion_observation": {
@@ -412,7 +540,7 @@
     },
     "calibration_independent_review": "PASS: 36 values, 128 pilot records and ledgers, namespace/seed/source bindings and 88864 unique RunKeys independently rechecked",
     "calibration_status": "FROZEN_AFTER_NONCONFIRMATORY_PILOT",
-    "confirmatory_records_acquired": 33873,
+    "confirmatory_records_acquired": 39413,
     "conformance": {
       "completed_utc": "2026-12-12T14:26:00.410106+00:00",
       "counts_by_phase": {
@@ -434,7 +562,7 @@
     "latest_record_observation": {
       "active_record_phase": "D1",
       "integrity_basis": "Pre-D1 10528 plus19984 D1 independently audited in fixed-cutoff copy; subsequent live D1 file counts observational until terminal full88864 audit",
-      "observed_utc": "2026-12-12T20:12:10.747199+00:00",
+      "observed_utc": "2026-12-12T20:48:51.672613+00:00",
       "raw_record_counts_by_phase": {
         "B1": 1700,
         "B2": 340,
@@ -447,9 +575,9 @@
         "C1": 1056,
         "C2": 384,
         "CONTROL": 576,
-        "D1": 23345
+        "D1": 28885
       },
-      "total_atomic_raw_records": 33873
+      "total_atomic_raw_records": 39413
     },
     "next": "Complete78336 D1 cases, audit all88864 RunKeys, then preserve stable raw/receipts/environment and auxiliary acquisition evidence on two disks",
     "partial_differential_data_custody": {
@@ -713,7 +841,25 @@
       "final_combined_review_complete": false,
       "historical_families_sampled": 17,
       "historical_raw_samples": 18,
-      "latest_addendum_custody": {
+      "latest_trajectory_addendum_custody": {
+        "acta_sha256": "93081fa7bb255af5bca5115fb62ae4d7ca3a6522de855e6609f83fb353d65e1b",
+        "copies": [
+          "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-independent-review-D1-trajectories-v1",
+          "/var/tmp/sigma-framework-final-independent-review-D1-trajectories-v1"
+        ],
+        "custody_sha256": "c9e663c6337930fa1cd68a15f0b26b6dbc3c983ffc01c25fc976af7376a74950",
+        "files_including_inventory_and_custody": 48,
+        "inventory_sha256": "c4f12f6f095227c6b4d74656e3e1e1c7fcd942b0d0a7a0063240da3ba894ef3a",
+        "payload_bytes": 308381,
+        "payload_files": 46,
+        "readback_verified_two_devices": true,
+        "root_independently_rechecked_all_files": true,
+        "total_bytes_including_sidecars": 326928,
+        "verified_utc": "2026-12-12T20:47:01.114316+00:00"
+      },
+      "limits": "No complete STAT/D1, no combined final inference, no bootstrap rerun; overlapping figure groups require companion CSV identities/captions",
+      "output_report_sha256": "3618cbd7ca62faab5cc7fa4c8f831488a5342fd481f9b6f6c48d6f84d2468f02",
+      "partial_D1_consistency_review_custody": {
         "acta_sha256": "c887464e31f0dffad794c508908fe0f64c8e943a831e71402478bdb87fa50785",
         "copies": [
           "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-independent-review-partial-D1-v1",
@@ -729,8 +875,6 @@
         "total_bytes_including_sidecars": 1732911,
         "verified_utc": "2026-12-12T20:13:09.026252+00:00"
       },
-      "limits": "No complete STAT/D1, no combined final inference, no bootstrap rerun; overlapping figure groups require companion CSV identities/captions",
-      "output_report_sha256": "3618cbd7ca62faab5cc7fa4c8f831488a5342fd481f9b6f6c48d6f84d2468f02",
       "partial_D1_review": {
         "Sigma_preparation_checks_reusing_frozen_helpers": 108,
         "Sigma_trajectory_reevaluated": false,
@@ -767,6 +911,7 @@
       "path": "docs/final-experiments/final-internal-review.md",
       "pre_D1_phases_sampled": 11,
       "previous_acta_sha256_preserved_in_preliminary_custody": "6962ea197ea1420dc438f17f6ae1fbe7e54bc66d155c0fdefac77ff1475a0e26",
+      "previous_partial_D1_acta_sha256": "c887464e31f0dffad794c508908fe0f64c8e943a831e71402478bdb87fa50785",
       "previous_preliminary_acta_custody": {
         "copies": [
           "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-independent-review-preliminary-v1",
@@ -784,12 +929,50 @@
       "reproduced_defect": "F5-01: tar-only source-root lacks Git metadata; resolved operationally for preliminary by verified same-commit Git checkout",
       "reviewer": "separate revision_cierre agent, not an author of reviewed implementation",
       "sample_report_sha256": "13370a7f3920f6e09ab52d41dff87129fbac63e6d058080ec0d57298ab3ddb62",
-      "sha256": "c887464e31f0dffad794c508908fe0f64c8e943a831e71402478bdb87fa50785",
-      "status": "IN_PROGRESS"
+      "sha256": "93081fa7bb255af5bca5115fb62ae4d7ca3a6522de855e6609f83fb353d65e1b",
+      "status": "IN_PROGRESS",
+      "trajectory_reproduction": {
+        "benchmark_acquired": false,
+        "branch_distances_reproduced": 432,
+        "corpus": "uniform",
+        "existing_cases": 12,
+        "field_comparisons_including_full_arrays": 228,
+        "finished_utc": "2026-12-12T20:42:03.625497+00:00",
+        "helper_calls_completed": 24,
+        "helper_calls_started": 24,
+        "independent_Sigma_implementation": false,
+        "independent_arithmetic": true,
+        "inference_or_bootstrap_executed": false,
+        "input_bytes": 1024,
+        "installed_Python_files_verified": 147,
+        "limits": [
+          "Shared frozen Sigma implementation; this is reproducibility, not independent implementation validation.",
+          "12 suites share one existing message/flip block; no new inferential observations or cell completeness.",
+          "V2 evaluate_message internally computes digest and diagnostic trace separately; no validation retries.",
+          "Full source state bytes were recomputed for validation, not recovered original persistent state bytes.",
+          "STAT/D1 global completeness, final combined inference and security verdicts remain outside scope."
+        ],
+        "matched_trace_entries_reproduced": 208,
+        "native_positions_reproduced": 33,
+        "paired_message_blocks": 1,
+        "raw_receipt_log_bindings_verified": 36,
+        "replicate": 6,
+        "report": "/tmp/sigma-f5-D1-trajectory-reproduction-v1/trajectory-reproduction-report.json",
+        "report_sha256": "bc8097aa3480481d5906dca4a726bc935d87e1cd05c74682fe8b30590237313f",
+        "root_crosscheck": "/tmp/sigma-framework-final-data/root-D1-trajectory-review-check-v1.json",
+        "root_crosscheck_sha256": "07054be59f3560a3cd4ea591cbd41bc1fecba3b564bbfa604ce7ed9c6225cb78",
+        "scientific_fields_per_case": 19,
+        "scientific_records_emitted": false,
+        "script_sha256": "9aa831bf0f0d709448b08e59bcd49f0352f22e6c385426adc6f2c099d8fe103e",
+        "started_utc": "2026-12-12T20:42:02.443591+00:00",
+        "status": "PARTIAL_REPRODUCTION_PASSED_FINAL_REVIEW_PENDING",
+        "validation_CPU_seconds_not_benchmark": 0.597832836,
+        "validation_wall_seconds_not_benchmark": 1.181908116
+      }
     },
     "next": "Finish STAT/D1 and run exact final integrity/combined inference using V2 Git source-root plan; then update final scientific claims/manuscript/figures and separate final review",
     "reproducibility_report": {
-      "document_sha256": "529e5021db9d55e32e06df1b63300f8aca31097e30f9e54b2f8d378b54d9f79b",
+      "document_sha256": "8c22537e0a41c88ae1cb0ce4148d32c5e246263f434346a839211e339c3689b3",
       "path": "docs/final-experiments/final-reproducibility-report.md",
       "scope": "Actual recovery, identities, validation and observed execution; final combined inference and separate final review remain pending",
       "status": "IN_PROGRESS",
@@ -798,9 +981,9 @@
         "both_final_commands_match_prepared_plan": true,
         "commands_executed": false,
         "embedded_python_heredocs_parsed": 2,
-        "local_links": 63,
+        "local_links": 71,
         "mutable_blocks_stop_on_failure": true,
-        "validation_path": "/tmp/sigma-framework-final-data/reproduction-document-validation-explicit-resource-confirmation.json"
+        "validation_path": "/tmp/sigma-framework-final-data/reproduction-document-validation-trajectories-and-24STAT.json"
       }
     },
     "status": "ACTIVE"
@@ -814,7 +997,7 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T20:34:39+00:00",
+  "as_of_utc": "2026-12-12T20:51:16+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

@@ -431,7 +431,7 @@
     },
     "next": "Manuscript now records verified functional coverage and explicit analysis limits; final estimates, evidence index, complete claim ledger and separate data/output review remain pending",
     "reproducibility_report": {
-      "document_sha256": "ae96486e155d7a2a005a76944c2578081e644dc5b4333384204b6e8a738e4ed9",
+      "document_sha256": "9fcd10072aa250ed802e827e1db380a08007b33625c975424231207983d59f06",
       "path": "docs/final-experiments/final-reproducibility-report.md",
       "scope": "Actual recovery, identities, validation and observed execution; final combined inference and separate final review remain pending",
       "status": "IN_PROGRESS",
@@ -439,7 +439,7 @@
         "bash_syntax_blocks": 5,
         "both_final_commands_match_prepared_plan": true,
         "commands_executed": false,
-        "local_links": 28,
+        "local_links": 29,
         "mutable_blocks_stop_on_failure": true
       }
     },
@@ -452,7 +452,7 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T18:30:38.019276+00:00",
+  "as_of_utc": "2026-12-12T18:37:46.753218+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {
@@ -460,6 +460,18 @@
     "confirmatory_acquisition_started": true,
     "format": "365 files passed",
     "mypy": "298 source files passed",
+    "required_semantic_checks": {
+      "codec_count": 13,
+      "finished_utc": "2026-12-12T18:36:34.702599+00:00",
+      "fuzz_iterations_per_codec": 10000,
+      "independent_R12_R125_corpus_checks": true,
+      "report_path": "/tmp/sigma-framework-final-data/semantic-validation-20261212/report.json",
+      "report_sha256": "5ad1ead52fcf1c6732819cdf9f45c7644fc37ccc2f02b64ffa8a35d913c8f22e",
+      "scripts_identical_to_acquisition_source": true,
+      "status": "PASSED",
+      "total_mutations": 130000,
+      "v22_baseline": true
+    },
     "ruff": "passed",
     "skip": "historical v2.2 release artifacts absent locally",
     "source_commit": "52c3a745184c00affccc24243ef740c261eb7d09",

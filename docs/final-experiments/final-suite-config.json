@@ -1,5 +1,5 @@
 {
-  "acquisition_status": "PROSPECTIVE_NOT_APPROVED; source/wheel/lock and pilot limits must be frozen by manifest before run",
+  "acquisition_status": "FROZEN_DESIGN_PENDING_FINAL_SOURCE_WHEEL_TAG_COPIES_AND_PREFLIGHT; confirmatory acquisition not approved",
   "analysis": {
     "bootstrap_replicates": 10000,
     "contrast_families": {
@@ -398,7 +398,7 @@
     "uniform": "child seed = derived_random(master_seed, message_id).randbytes(32); concatenate SHAKE256(seed || uint64be block index).digest(65536), truncate to requested length; independent of execution chunk size"
   },
   "cost_controls": {
-    "calibration_status": "PENDING_NONCONFIRMATORY_PILOT",
+    "calibration_status": "FROZEN_AFTER_NONCONFIRMATORY_PILOT",
     "concat_algorithms": [
       "SHA512",
       "SHA3-512",
@@ -420,7 +420,44 @@
     "planned": 576,
     "repetitions": 16,
     "timing_repetitions": 3,
-    "wall_iterations": {}
+    "wall_iterations": {
+      "DEEP_HISTORY_V3/1048576/concat-four": 5,
+      "DEEP_HISTORY_V3/1048576/iterated-sha512": 25,
+      "DEEP_HISTORY_V3/4096/concat-four": 1784,
+      "DEEP_HISTORY_V3/4096/iterated-sha512": 6986,
+      "DEEP_HISTORY_V3/64/concat-four": 5029,
+      "DEEP_HISTORY_V3/64/iterated-sha512": 8398,
+      "DEEP_V3/1048576/concat-four": 5,
+      "DEEP_V3/1048576/iterated-sha512": 31,
+      "DEEP_V3/4096/concat-four": 1558,
+      "DEEP_V3/4096/iterated-sha512": 6375,
+      "DEEP_V3/64/concat-four": 9392,
+      "DEEP_V3/64/iterated-sha512": 15661,
+      "DEEP_VECTOR_HISTORY_V3/1048576/concat-four": 6,
+      "DEEP_VECTOR_HISTORY_V3/1048576/iterated-sha512": 35,
+      "DEEP_VECTOR_HISTORY_V3/4096/concat-four": 1136,
+      "DEEP_VECTOR_HISTORY_V3/4096/iterated-sha512": 4241,
+      "DEEP_VECTOR_HISTORY_V3/64/concat-four": 4652,
+      "DEEP_VECTOR_HISTORY_V3/64/iterated-sha512": 7641,
+      "DEEP_VECTOR_V3/1048576/concat-four": 9,
+      "DEEP_VECTOR_V3/1048576/iterated-sha512": 58,
+      "DEEP_VECTOR_V3/4096/concat-four": 533,
+      "DEEP_VECTOR_V3/4096/iterated-sha512": 2814,
+      "DEEP_VECTOR_V3/64/concat-four": 2446,
+      "DEEP_VECTOR_V3/64/iterated-sha512": 3948,
+      "REFERENCE_IAP_HISTORY_V3/1048576/concat-four": 4,
+      "REFERENCE_IAP_HISTORY_V3/1048576/iterated-sha512": 28,
+      "REFERENCE_IAP_HISTORY_V3/4096/concat-four": 745,
+      "REFERENCE_IAP_HISTORY_V3/4096/iterated-sha512": 2687,
+      "REFERENCE_IAP_HISTORY_V3/64/concat-four": 3071,
+      "REFERENCE_IAP_HISTORY_V3/64/iterated-sha512": 5407,
+      "REFERENCE_IAP_V3/1048576/concat-four": 5,
+      "REFERENCE_IAP_V3/1048576/iterated-sha512": 27,
+      "REFERENCE_IAP_V3/4096/concat-four": 558,
+      "REFERENCE_IAP_V3/4096/iterated-sha512": 2053,
+      "REFERENCE_IAP_V3/64/concat-four": 1821,
+      "REFERENCE_IAP_V3/64/iterated-sha512": 3744
+    }
   },
   "differential": {
     "additional": "matched-round traces if obtainable without semantic change; no envelope bytes",
@@ -773,10 +810,48 @@
     }
   ],
   "performance_planned": 8512,
+  "pilot_evidence": {
+    "limits_decision": {
+      "rationale": "retain existing conservative case limits; pilot observed maximum complete case duration 110.905 seconds, sampled aggregate RSS 464822272 bytes and 2GiB logical scratch; no evidence of impractical cost justifying a matrix reduction; one observation is not a worst-case proof",
+      "rss_bytes": 4294967296,
+      "wall_seconds": 1800,
+      "workers_max": 4
+    },
+    "runner_sha256": "3d9aecccff5a1d3b733c30c47b129c84a32ac52b693a77a7295c8b765960e904",
+    "smoke": {
+      "calibration_keys": 36,
+      "config_sha256": "d2330737037a1910b671b7ffce7d697c7e3790a1d4de898a5c72220b43c2563a",
+      "control_calibration_file_sha256": "7ae75d7128d048559ff5ed802504455fdcf589aebd1ce0e847119692a4778360",
+      "environment_file_sha256": "88f0ef1bc49daadcc1bef9ca44a56c40116a8d74a28fad366a096b87eabfd0b7",
+      "interpretation": "independent non-confirmatory execution checks and three-repetition medians for wall-budget calibration; not final observations",
+      "ledger_file_sha256": "97897372d3bb97c68cce6948738c77df6afb56ffc7ad52222b0f0a986c12eb1c",
+      "ledger_root": "8e8be018a83b92e7bd1036646f573dd76d74c50c6503724ea622965163f5450a",
+      "manifest_file_sha256": "762abe898153bc2dc4be8c268607d9f823c037420f38c39766d794298cd62b12",
+      "namespace": "sigma-final-20261212-pilot-v1",
+      "records": 121,
+      "summary_file_sha256": "0cf59ddd376d7f086047413e5320bae4a2de710ad7eacfd5bbd99240d8180f2e",
+      "workspace": "/tmp/sigma-framework-final-pilot-v1"
+    },
+    "source_commit": "36e4dafbadf93e8b0197cff35c4321e83a501841",
+    "stress": {
+      "artifact_inventory_file_sha256": "1dede2e6276e26e9591fbf47c8e0915fc2cf2c0cfbb297da64bb1e5f4123333e",
+      "assessment_file_sha256": "c7f36fe26726a4ebcbc3322b8f6565b033938586b0509de4d923f9631837aefa",
+      "config_sha256": "044f4260990ac122888c3820ba5a7cb97f8ce2de09c7e944e7ae4cb0d1176c7a",
+      "environment_file_sha256": "aeaaa06c339236db2da51f02d20a7444c18ca69f01e6498483d42b9507b8aa34",
+      "interpretation": "one independent non-confirmatory observation per stress case; sampled RSS/disk peaks; B7 time instrumented; no simultaneous STAT workload",
+      "ledger_file_sha256": "c5a0dd93badba7d72ca4a10a91db0216516c364d00626f76943b4d6625a18a18",
+      "ledger_root": "7981ad7c818b3ee0ad7cfe85626e0430498273c52eca805cb3cc82c27bfe82d4",
+      "manifest_file_sha256": "6959d07bdeaee71e9567940202973637df7ac51d90432ac1ddbb8957f43b3f3a",
+      "namespace": "sigma-final-20261212-stress-pilot-v1",
+      "records": 7,
+      "summary_file_sha256": "12ae11bf17d333d465d24fc22cb45262009fab3e9db7899b491e675146818c9f",
+      "workspace": "/tmp/sigma-framework-final-stress-pilot-v1"
+    }
+  },
   "pilot_namespace": "sigma-final-20261212-pilot-v1",
   "same_input_across_suites": true,
   "schema": "sigma-final-suite-config-v1",
-  "status": "prospective matrix; freeze config+source before reading new data",
+  "status": "prospective design, calibration and limits frozen from independent pilots before final acquisition",
   "suites": {
     "non_hash_evidence_envelope": "EXPLICIT_AUDIT_V3 (verification only)",
     "pairings": [

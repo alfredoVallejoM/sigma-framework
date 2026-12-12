@@ -401,6 +401,7 @@ def test_controls_use_real_capture_and_require_frozen_wall_calibration(
     assert metrics["primitive_calls"]
     assert metrics["call_difference"] == 0
     assert metrics["instrumentation_outside_timing"] is True
+    config["cost_controls"]["wall_iterations"] = {}
     wall = suite._case(config, "CONTROL", {**factors, "condition": "wall-budget"}, 0)
     with pytest.raises(ValueError, match="calibration"):
         suite.execute_case(wall, config, tmp_path, tmp_path)

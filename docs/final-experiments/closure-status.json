@@ -64,16 +64,45 @@
     "tooling_tag": "sigma-final-stat-tooling-20261212-v2"
   },
   "F3": {
+    "calibration_independent_review": "PASS: 36 values, 128 pilot records and ledgers, namespace/seed/source bindings and 88864 unique RunKeys independently rechecked",
+    "calibration_status": "FROZEN_AFTER_NONCONFIRMATORY_PILOT",
     "confirmatory_records_acquired": 0,
+    "frozen_config_canonical_sha256": "ed8c0158950d3ec4be6b731d77439dbb65f9aa70592cdd18f27acd0ec0a07cb9",
     "implementation_tests": 105,
     "independent_review": "three reproduced integrity blockers fixed and independently rechecked; no remaining blocker in reviewed scope",
-    "next": "Detached non-confirmatory pilot, stress calibration, freeze source/wheel/config/analysis before acquisition",
+    "next": "Freeze reviewed calibrated source/config/analysis, build and verify installed wheel, preserve two disk copies and acquire confirmatory matrix",
+    "pilot": {
+      "calibration_keys": 36,
+      "calibration_sha256": "7ae75d7128d048559ff5ed802504455fdcf589aebd1ce0e847119692a4778360",
+      "integrity_passed": true,
+      "ledger_root": "8e8be018a83b92e7bd1036646f573dd76d74c50c6503724ea622965163f5450a",
+      "namespace": "sigma-final-20261212-pilot-v1",
+      "records": 121
+    },
+    "pilot_custody": {
+      "bytes": 715876,
+      "devices": [
+        "sdb1",
+        "sda2"
+      ],
+      "files": 411,
+      "inventory_sha256": "505eeab64886b8b5e132d9ac1b35e86db3033201c7553f4c5210001c1c8a38b2",
+      "report_sha256": "268204bc8d286f6cd8922602973bf4fb59837d28d4c88c6b549809ee6428620b"
+    },
     "planned_records": 88864,
     "reviewed_runner_sha256": "3d9aecccff5a1d3b733c30c47b129c84a32ac52b693a77a7295c8b765960e904",
-    "status": "ACTIVE"
+    "status": "ACTIVE",
+    "stress_pilot": {
+      "assessment_sha256": "c7f36fe26726a4ebcbc3322b8f6565b033938586b0509de4d923f9631837aefa",
+      "integrity_passed": true,
+      "interpretation": "One observation per selected case, not confirmatory estimates; no basis to reduce the matrix",
+      "ledger_root": "7981ad7c818b3ee0ad7cfe85626e0430498273c52eca805cb3cc82c27bfe82d4",
+      "namespace": "sigma-final-20261212-stress-pilot-v1",
+      "records": 7
+    }
   },
   "F4": {
-    "next": "Finish and review locked analysis integration; no final result yet",
+    "next": "Run the reviewed evidence-bound estimators after acquisition; no final result yet",
     "status": "ACTIVE"
   },
   "F5": {
@@ -87,7 +116,7 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T13:53:43.314688+00:00",
+  "as_of_utc": "2026-12-12T14:11:11.814066+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

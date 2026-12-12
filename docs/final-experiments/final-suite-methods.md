@@ -3,10 +3,11 @@
 Este documento describe los adaptadores de `experiments/final_suite.py` y el
 diseño efectivo de [final-suite-config.json](final-suite-config.json), bajo la
 autoridad de [FINAL-EXPERIMENT-CAMPAIGN.md](FINAL-EXPERIMENT-CAMPAIGN.md) y
-[final-campaign.json](final-campaign.json). Es un método prospectivo: no contiene
-resultados de adquisición, no declara un piloto ejecutado y no autoriza la
-adquisición final. Los límites de proceso y la calibración wall-budget aún deben
-revisarse y congelarse después del piloto independiente.
+[final-campaign.json](final-campaign.json). El diseño, los límites y la
+calibración wall-budget quedan fijados en esta versión antes de consumir datos
+finales. La evidencia medida de este documento pertenece exclusivamente a dos
+pilotos independientes; no autoriza la adquisición final, que sigue pendiente
+de fuente final, wheel, tag, copias verificadas y preflight.
 
 ## Alcance e identidades
 
@@ -210,8 +211,9 @@ controlador observa RSS agregado y termina el grupo de procesos si supera el
 techo configurado. Son controles distintos y de resolución distinta. Timeout,
 salida anómala y cancelación conservan log, estado y coste consumido disponible.
 Los temporales se limpian después de guardar el log; no son un dataset paralelo.
-Los valores actuales de wall/RSS son límites de preparación y aún requieren
-decisión prospectiva después del piloto.
+Tras los pilotos independientes se conservan los límites de 1.800 s por caso,
+4 GiB de espacio de direcciones/RSS agregado y cuatro workers como máximo. La
+decisión y su evidencia se fijan en el JSON antes de la adquisición final.
 
 ### Contadores de primitivas
 
@@ -300,11 +302,81 @@ Errores, N/A, timeout y cancelación se presentan con cobertura; no se transform
 automáticamente en censura válida o evidencia de seguridad. Las conclusiones
 requieren primero cobertura e integridad, y preservan resultados nulos/adversos.
 
+## Pilotos independientes y decisión de límites
+
+Ambos pilotos se ejecutaron con fuente
+`36e4dafbadf93e8b0197cff35c4321e83a501841` y SHA-256 del runner
+`3d9aecccff5a1d3b733c30c47b129c84a32ac52b693a77a7295c8b765960e904`.
+Usaron namespaces/master seeds independientes del namespace final, Python 3.13,
+el lock declarado, `OPENBLAS_NUM_THREADS=1` y `OMP_NUM_THREADS=1`. La ventana se
+reservó después de STAT, sin una ejecución STAT simultánea; no se presupone que
+el sistema operativo careciera de otra actividad. Se conservan snapshots de
+host, logs, recibos y ledgers fuera de Git.
+
+El smoke `sigma-final-20261212-pilot-v1`, en
+`/tmp/sigma-framework-final-pilot-v1`, terminó con 121/121 registros de éxito e
+integridad verificada. Incluye las 36 calibraciones suite/tamaño/control. El
+fichero `control-calibration.json`, SHA-256
+`7ae75d7128d048559ff5ed802504455fdcf589aebd1ce0e847119692a4778360`,
+se incorporó íntegramente a `cost_controls.wall_iterations`; el estado es
+`FROZEN_AFTER_NONCONFIRMATORY_PILOT`. Su ledger es
+`8e8be018a83b92e7bd1036646f573dd76d74c50c6503724ea622965163f5450a`.
+La calibración usa las medianas de tres repeticiones por combinación para fijar
+iteraciones aproximadas, sin garantizar igualdad de wall-time posterior.
+
+El estrés `sigma-final-20261212-stress-pilot-v1`, en
+`/tmp/sigma-framework-final-stress-pilot-v1`, terminó con 7/7 registros de éxito
+e integridad verificada, entre 13:59:27 y 14:03:16 UTC del 12 de diciembre de
+2026. Estos son tiempos de la operación medida, excluyendo preparación y
+warmups; cada fila contiene **una sola observación**:
+
+| Caso | Entrada | Wall s | CPU total s | RSS agregado muestreado MiB |
+| --- | ---: | ---: | ---: | ---: |
+| B2 SHA512 | 64 MiB | 0,104 | 0,104 | 30,1 |
+| B2 REFERENCE_IAP_HISTORY_V3, t=5/k=4 | 64 MiB | 2,778 | 2,770 | 33,2 |
+| B2 DEEP_HISTORY_V3, t=31/k=4 | 1 GiB | 51,694 | 45,984 | 33,2 |
+| B7 DEEP_VECTOR_HISTORY_V3, t=5/k=4, instrumentado | 1 GiB | 50,497 | 43,675 | 33,1 |
+| B6 DEEP_VECTOR_HISTORY_V3, process-4, t=31/k=2 | 64 MiB | 3,228 | 3,574 | 443,3 |
+| B8 REFERENCE_IAP_HISTORY_V3, t=30/k=4 | 1 MiB | 0,067 | 0,067 | 30,8 |
+| B2 simultaneous-v2-2, t=17/k=3 | 1 GiB | 14,966 | 14,899 | 28,5 |
+
+El caso completo más largo consumió 110,905 s, incluyendo preparación y warmup.
+El máximo RSS agregado observado fue 464.822.272 bytes. B7 registró
+4.124.607 bytes de pico Python y 1 GiB de spool lógico. El observador operacional
+de disco, separado del worker y muestreado cada 0,5 s, inspeccionó archivos de
+scratch y descriptores de descendientes, incluidos temporales borrados,
+deduplicados por dispositivo/inode: observó 2 GiB lógicos como máximo por
+input+snapshot/spool, con 2.147.491.840 bytes asignados muestreados. Ningún input
+individual excedió 1 GiB. La observación de disco añade una pequeña actividad
+externa declarada y no convierte el máximo muestreado en pico exacto.
+
+La selección B8 real inspeccionó 170 candidatos en 5,153 s y cubrió los nueve
+estratos con 16 entradas distintas por estrato; ese coste se conserva aparte de
+los 0,067 s del hash elegido. El digest lógico de esa selección es
+`80a0ef1c22325f83033ce4a2527444d91e837fa4acfb668880a284b4435e18ea`.
+
+El informe `stress-assessment.json` tiene SHA-256
+`c7f36fe26726a4ebcbc3322b8f6565b033938586b0509de4d923f9631837aefa`;
+el inventario `stress-artifact-hashes.json`,
+`1dede2e6276e26e9591fbf47c8e0915fc2cf2c0cfbb297da64bb1e5f4123333e`;
+y el ledger de estrés,
+`7981ad7c818b3ee0ad7cfe85626e0430498273c52eca805cb3cc82c27bfe82d4`.
+Los hashes y bindings adicionales se conservan en `pilot_evidence` del diseño.
+
+Se mantienen 1.800 s, 4 GiB y cuatro workers con la matriz íntegra de 88.864
+registros. No se observó un coste impracticable que justifique recortarla. Una
+observación por caso no establece un peor caso, intervalo de confianza ni p95;
+el tiempo B7 instrumentado conserva su alcance específico. Los registros de
+piloto no se incorporan a estimadores confirmatorios ni se utilizan para escoger
+endpoints por el signo de sus resultados.
+
 ## Freeze y ejecución reproducible
 
 Antes de adquisición final deben revisarse y fijarse fuente/commit, adaptadores,
-config canónico, corpus, seeds, análisis, límites por proceso, las calibraciones,
-wheel y lock. Las pruebas unitarias utilizan datos sintéticos. `smoke` utiliza
+config canónico, corpus, seeds, análisis, wheel y lock, y verificarse las copias
+de evidencia y el preflight. Los límites y las calibraciones indicados arriba
+quedan fijados prospectivamente; la fuente final y su wheel/tag siguen a cargo
+del coordinador. Las pruebas unitarias utilizan datos sintéticos. `smoke` utiliza
 el namespace de piloto y produce config, manifiesto, registros y calibraciones
 separados; su diseño actual contiene 121 casos, 36 de calibración. Ninguno es
 una observación confirmatoria.

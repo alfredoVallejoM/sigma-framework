@@ -340,6 +340,28 @@
       "report_sha256": "268204bc8d286f6cd8922602973bf4fb59837d28d4c88c6b549809ee6428620b"
     },
     "planned_records": 88864,
+    "pre_differential_data_custody": {
+      "F3_global_integrity_passed": false,
+      "archive_bytes": 22020427,
+      "archive_members_readback_verified_per_copy": 31628,
+      "archive_sha256": "e55bce114945b93c8fd47549d5d87e4784120d55798cc80de7ec5939b1cd35b7",
+      "b8_caches": 18,
+      "closed_case_logs": 10528,
+      "copies": [
+        "/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/milestones/f3-pre-differential-data-20261212T185314Z",
+        "/var/tmp/sigma-framework-final-recovery/milestones/f3-pre-differential-data-20261212T185314Z"
+      ],
+      "custody_report_sha256": "6033cc45f51f715dc8d8756188f8b3ae2cdf30e6b8121b9eb5470f01e77d6669",
+      "independent_partial_audit_reproduced_original_milestone": true,
+      "inventory_sha256": "0ffe53ad11d0b571b2a1ad09338cfba4ee833c80a0ad5ca326f6e164465155d4",
+      "ledger_root": "d1ebea8034bdbda68d1011877954074094ce91ef4b72028d962311a1514940d9",
+      "missing_D1_records": 78336,
+      "raw_records": 10528,
+      "receipts": 10528,
+      "records": 10528,
+      "scope": "Complete stable pre-D1 raw/receipts/logs and required auxiliary evidence only; D1 acquisition remains active",
+      "verified_utc": "2026-12-12T18:54:48.350738+00:00"
+    },
     "record_count_basis": "Atomic raw files at the observation timestamp; final receipt/ledger completeness audit remains pending",
     "reviewed_runner_sha256": "3d9aecccff5a1d3b733c30c47b129c84a32ac52b693a77a7295c8b765960e904",
     "source_freeze": {
@@ -495,7 +517,7 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T18:46:48.721175+00:00",
+  "as_of_utc": "2026-12-12T19:00:09.726782+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

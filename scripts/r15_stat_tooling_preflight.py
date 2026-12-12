@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_TAG = "sigma-v3-r14-freeze-v1"
 BASE_SOURCE_COMMIT = "80214afde29b3596af83265e18c1e2926e14dd2f"
 BASE_SOURCE_TREE = "ca1da75d6409f39a8a1f1b6fa4afea42830781e1"
-STAT_TAG = "sigma-final-stat-tooling-20261212-v1"
-STAT_TOOLING_ID = "sigma-final-stat-tooling-20261212-v1"
+STAT_TAG = "sigma-final-stat-tooling-20261212-v2"
+STAT_TOOLING_ID = "sigma-final-stat-tooling-20261212-v2"
 BASE_CONFIG_MANIFEST_SHA256 = "a8b1b4c9d3a2218e284605a2be02165a2ae36d2a0a8f0aed3223a3b41d6d59e3"
 BASE_PREREGISTRATION_SHA256 = "34b256560c74fde95a0d788894d4f27ff4b13b7eadba318321840cf5fe5a7c2a"
 BASE_DEPENDENCY_LOCK_SHA256 = "80a64b9564aead53a5a0abe69adae7c431741948c9cd6eeab280544a5a3b3ba2"
@@ -203,6 +203,7 @@ def build_stat_execution_manifest(
         "source_tree": source_tree,
         "artifact_sha256": sha256_file(artifact),
         "config_manifest_sha256": BASE_CONFIG_MANIFEST_SHA256,
+        "stat_config_sha256": sha256_file(config_root / "stat-01.json"),
         "preregistration_sha256": BASE_PREREGISTRATION_SHA256,
         "dependency_lock_sha256": BASE_DEPENDENCY_LOCK_SHA256,
         "external_tools_sha256": sha256_file(tools_manifest),

@@ -220,6 +220,32 @@ def _verified_evidence(
     return paths
 
 
+def _verify_record_bindings(
+    record: dict[str, Any],
+    *,
+    execution: dict[str, Any],
+    execution_sha256: str,
+    config_sha256: str,
+    claims: tuple[str, ...],
+    campaign_id: str = "confirmatory-v3-r141-stat",
+) -> None:
+    expected = {
+        "attack_id": "STAT-01",
+        "campaign_id": campaign_id,
+        "claim_ids": list(claims),
+        "code_commit": execution["source_commit"],
+        "execution_manifest_sha256": execution_sha256,
+        "config_sha256": config_sha256,
+        **{
+            field: execution[field]
+            for field in ("artifact_sha256", "preregistration_sha256", "dependency_lock_sha256")
+        },
+    }
+    for field, value in expected.items():
+        if record.get(field) != value:
+            raise ValueError(f"STAT record provenance mismatch: {field}")
+
+
 def audit_and_merge_stat(
     *,
     shards_root: Path,
@@ -240,6 +266,8 @@ def audit_and_merge_stat(
     cells = {str(cell["cell_id"]): cell for cell in config["cells"]}
     execution_sha256 = sha256_file(execution_manifest_path)
     config_sha256 = sha256_file(config_root / "stat-01.json")
+    if execution.get("stat_config_sha256") != config_sha256:
+        raise ValueError("STAT config differs from the pre-data execution manifest")
     observed: dict[str, dict[str, Any]] = {}
     evidence_by_key: dict[str, tuple[Path, Path, Path]] = {}
     shard_keys: dict[Path, list[RunKeyV3]] = defaultdict(list)
@@ -251,21 +279,13 @@ def audit_and_merge_stat(
         run_key = key.stable_id
         if run_key in observed or run_key not in expected_ids:
             raise RuntimeError(f"duplicate or unexpected STAT RunKey: {run_key}")
-        if (
-            record["attack_id"] != "STAT-01"
-            or record["campaign_id"] != "confirmatory-v3-r141-stat"
-            or record["claim_ids"] != config["claims"]
-        ):
-            raise ValueError("record is not STAT-01 confirmatory data")
-        for field in ("artifact_sha256", "preregistration_sha256", "dependency_lock_sha256"):
-            if record[field] != execution.get(field):
-                raise ValueError(f"STAT {field} mismatch")
-        if (
-            record["code_commit"] != execution.get("source_commit")
-            or record["execution_manifest_sha256"] != execution_sha256
-            or record["config_sha256"] != config_sha256
-        ):
-            raise ValueError("STAT source/execution/config mismatch")
+        _verify_record_bindings(
+            record,
+            execution=execution,
+            execution_sha256=execution_sha256,
+            config_sha256=config_sha256,
+            claims=tuple(config["claims"]),
+        )
         if record["metrics"].get("adjusted_anomaly_rate") is not None:
             raise ValueError("per-stream adjusted anomaly rate must remain aggregate-only")
         evidence_by_key[run_key] = _verified_evidence(path, record, cells[key.cell_id])

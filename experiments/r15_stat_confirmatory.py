@@ -16,14 +16,24 @@ from typing import Any
 
 from .common import sha256_file
 from .r13_schema import ResourceBudget
-from .r15_data import RunKeyV3, atomic_write_record_v3, build_ledger_v3
+from .r15_data import (
+    RunKeyV3,
+    atomic_write_record_v3,
+    build_ledger_v3,
+    receipt_path_v3,
+    record_path_v3,
+)
 from .r15_stat_adapters import StreamHasherV3, StreamIdentityV3, derive_stream_seed_v3
 from .r15_stat_dataset import (
+    _load_record,
     _nist_completed,
     _nist_flagged_lines,
     _practrand_completed,
     _practrand_counts,
     _practrand_reported_bytes,
+    _verified_evidence,
+    _verify_record_bindings,
+    expected_stat_runkeys,
 )
 from .r15_stat_streams import StatStreamGeneratorV3
 from .r141_schema import ConfirmatoryRecordR141, TerminalStatusR141, config_from_dict_r141
@@ -136,6 +146,7 @@ def run_stat_shard(
     shard_index: int,
     shard_count: int,
     construction: str | None = None,
+    resume: bool = False,
 ) -> dict[str, object]:
     if shard_count <= 0 or not 0 <= shard_index < shard_count:
         raise ValueError("invalid shard index/count")
@@ -153,6 +164,12 @@ def run_stat_shard(
         raise ValueError("STAT runner requires STAT-01 config")
 
     config_sha256 = sha256_file(config_path)
+    if (
+        execution.get("stat_config_sha256") != config_sha256
+        or execution.get("freeze_id") != config.freeze_id
+    ):
+        raise ValueError("STAT config/freeze differs from its pre-data execution manifest")
+    expected_ids = {key.stable_id for key in expected_stat_runkeys(config_path.parent)}
     execution_sha256 = sha256_file(execution_manifest_path)
     selected = _selected_runs(
         config,
@@ -164,6 +181,7 @@ def run_stat_shard(
     keys: list[RunKeyV3] = []
     statuses: dict[str, int] = {}
     logs_root = output_root / "logs"
+    resumed = 0
     tools = {entry["battery_id"]: entry for entry in execution["tool_entries"]}
     for battery, binary in (("nist-sts", nist_binary), ("practrand", practrand_binary)):
         if tools[battery]["binary_sha256"] != sha256_file(binary):
@@ -172,6 +190,34 @@ def run_stat_shard(
     for cell, replicate_id in selected:
         factors = cell["factors"]
         cell_id = str(cell["cell_id"])
+        key = RunKeyV3(str(execution["freeze_id"]), "STAT-01", cell_id, replicate_id)
+        if key.stable_id not in expected_ids:
+            raise ValueError("STAT selected RunKey is outside the frozen configuration")
+        record_path = record_path_v3(output_root, key)
+        if record_path.exists() or receipt_path_v3(output_root, key).exists():
+            if not resume:
+                raise FileExistsError(
+                    "STAT RunKey already exists; verified resume must be explicit"
+                )
+            previous, previous_key = _load_record(record_path)
+            if previous_key != key or previous["status"] != "success":
+                raise ValueError("STAT existing RunKey requires review before resume")
+            _verify_record_bindings(
+                previous,
+                execution=execution,
+                execution_sha256=execution_sha256,
+                config_sha256=config_sha256,
+                claims=config.claims,
+                campaign_id=STAT_CAMPAIGN_ID,
+            )
+            _verified_evidence(record_path, previous, cell)
+            keys.append(key)
+            statuses["success"] = statuses.get("success", 0) + 1
+            resumed += 1
+            continue
+        evidence_root = logs_root / cell_id
+        if evidence_root.exists() and any(evidence_root.glob(f"{replicate_id:08d}-*")):
+            raise ValueError("STAT orphan retained evidence requires review before resume")
         stream_id = replicate_id
         identity = StreamIdentityV3(
             freeze_id=str(execution["freeze_id"]),
@@ -332,6 +378,7 @@ def run_stat_shard(
         "shard_count": shard_count,
         "selected_run_units": len(selected),
         "written_records": len(keys),
+        "resumed_records": resumed,
         "statuses": statuses,
         "ledger_root": ledger["root_sha256"],
     }
@@ -349,6 +396,7 @@ def main() -> int:
     parser.add_argument("--shard-index", type=int, required=True)
     parser.add_argument("--shard-count", type=int, required=True)
     parser.add_argument("--construction")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     try:
@@ -362,6 +410,7 @@ def main() -> int:
             shard_index=args.shard_index,
             shard_count=args.shard_count,
             construction=args.construction,
+            resume=args.resume,
         )
     except (OSError, RuntimeError, TypeError, ValueError, json.JSONDecodeError) as exc:
         parser.error(str(exc))

@@ -89,6 +89,7 @@ def _execution(tmp_path: Path) -> tuple[Path, Path, Path]:
                 "confirmatory_unlocked": True,
                 "external_batteries": ["nist-sts", "practrand"],
                 "freeze_id": dataset.R141_FREEZE_ID,
+                "stat_config_sha256": sha256_file(tmp_path / "configs/stat-01.json"),
                 "source_commit": "a" * 40,
                 "artifact_sha256": "b" * 64,
                 "preregistration_sha256": "c" * 64,
@@ -356,7 +357,7 @@ def test_preflight_only_allows_the_known_workflow_deletions(
         practrand_binary=practrand,
     )
     assert result["confirmatory_unlocked"] is True
-    assert result["tag"] == "sigma-final-stat-tooling-20261212-v1"
+    assert result["tag"] == "sigma-final-stat-tooling-20261212-v2"
     removed.remove(".github/workflows/ci.yml")
     with pytest.raises(RuntimeError, match="unexpected files"):
         preflight.build_stat_execution_manifest(
@@ -367,3 +368,84 @@ def test_preflight_only_allows_the_known_workflow_deletions(
             nist_binary=nist,
             practrand_binary=practrand,
         )
+
+
+def _resume(tmp_path: Path, manifest: Path, shard: Path) -> dict[str, object]:
+    return runner.run_stat_shard(
+        config_path=tmp_path / "configs/stat-01.json",
+        execution_manifest_path=manifest,
+        nist_binary=tmp_path / "assess",
+        nist_root=tmp_path,
+        practrand_binary=tmp_path / "RNG_test",
+        output_root=shard,
+        shard_index=0,
+        shard_count=192,
+        construction="SHA512",
+        resume=True,
+    )
+
+
+def test_stat_resume_skips_only_fully_verified_success(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, manifest, shard = _shard(tmp_path, monkeypatch)
+    before = {str(path): path.read_bytes() for path in shard.glob("raw/**/*.json")}
+
+    def never_generate(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("a verified stream must not be generated or tested again")
+
+    monkeypatch.setattr(runner, "_write_stream", never_generate)
+    result = _resume(tmp_path, manifest, shard)
+    assert result["resumed_records"] == 1
+    assert before == {str(path): path.read_bytes() for path in shard.glob("raw/**/*.json")}
+
+
+@pytest.mark.parametrize("invalid", ["timeout", "sidecar", "source"])
+def test_stat_resume_rejects_failed_tampered_or_other_source_data(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, invalid: str
+) -> None:
+    _, manifest, shard = _shard(
+        tmp_path, monkeypatch, timeout="nist" if invalid == "timeout" else None
+    )
+    if invalid == "sidecar":
+        path = next(shard.glob("logs/**/*-stream.json"))
+        path.write_text(path.read_text() + "changed")
+    elif invalid == "source":
+        value = json.loads(manifest.read_bytes())
+        value["source_commit"] = "e" * 40
+        manifest.write_text(json.dumps(value))
+    with pytest.raises(ValueError):
+        _resume(tmp_path, manifest, shard)
+
+
+def test_stat_existing_record_requires_explicit_resume(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, manifest, shard = _shard(tmp_path, monkeypatch)
+    with pytest.raises(FileExistsError, match="explicit"):
+        runner.run_stat_shard(
+            config_path=tmp_path / "configs/stat-01.json",
+            execution_manifest_path=manifest,
+            nist_binary=tmp_path / "assess",
+            nist_root=tmp_path,
+            practrand_binary=tmp_path / "RNG_test",
+            output_root=shard,
+            shard_index=0,
+            shard_count=192,
+            construction="SHA512",
+        )
+
+
+def test_stat_resume_preserves_orphan_evidence_for_review(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, manifest, shard = _shard(tmp_path, monkeypatch)
+    record_path = next(shard.glob("raw/**/*.json"))
+    receipt_path = shard / "receipts" / record_path.relative_to(shard / "raw")
+    record_path.unlink()
+    receipt_path.unlink()
+    evidence = next(shard.glob("logs/**/*-stream.json"))
+    before = evidence.read_bytes()
+    with pytest.raises(ValueError, match="orphan"):
+        _resume(tmp_path, manifest, shard)
+    assert evidence.read_bytes() == before

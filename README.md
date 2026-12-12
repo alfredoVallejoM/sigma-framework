@@ -1,5 +1,7 @@
 # Sigma Framework
 
+> **Plan rector desde 2026-12-12 — SIGMA-FINAL:** [campaña final de experimentos](docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md), [matriz estructurada](docs/final-experiments/final-campaign.json) e [inventario de rescate R15](docs/final-experiments/r15-artifact-inventory.json). Recuperar los artefactos antes del 20 de diciembre. El objetivo activo es cerrar evidencia científica y medir las doce suites; los carriles de producto quedan fuera del cierre. R15 no tiene PASS final. No activar Actions.
+
 Sigma is an experimental Python framework for canonical wide-input hash
 commitments, input-reinjected iteration and multi-state digests.
 
@@ -18,42 +20,23 @@ implementation, conformance corpora and versioned adversarial reviews. The R12
 construction is preserved rather than silently rewritten and is now also an
 ablation baseline for measuring the effect of historical feedback.
 
-## Sigma v3 research status
+## Current research status — SIGMA-FINAL (2026-12-12)
 
 | Layer | Status |
 |---|---|
-| R0–R12 engineering/conformance | PASS recorded |
-| R12.5 historical feedback | **PASS** — candidate `5ac306bb…` |
-| R13 formal security & cryptanalysis | **PASS** — candidate `8a71de3d…` |
-| R14.1 execution/publication/data refreeze | **ACTIVE before data** |
-| R15 confirmatory scientific campaign | **blocked until R14.1 PASS + exact tag** |
-| R16 external reproduction/review | pending |
-| independent cryptographic audit | not performed |
-| production-security claim | not made |
+| R0–R14.1 | Historical engineering/conformance and freeze gates recorded; no cryptographic audit |
+| R15 W1 / Amendment | Historical audit PASS, recovery/revalidation required |
+| R15 W2 / W3A | All expected shards listed, merge/audit failed on receipt identity |
+| R15 STAT | Acquisition not verified; tooling/source/battery scope reconciliation required |
+| R15 overall | INCOMPLETE, not inferred from workflow success |
+| SIGMA-FINAL full-width experiments | PLANNED, not executed |
+| Product stages | FROZEN / OUT OF SCOPE for scientific closure |
+| R16 independent reproduction and external review | Pending, separate from internal closure |
+| Production-security claim | Not made |
 
-Current governing documents:
+The only active execution authority is the [SIGMA-FINAL plan](docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md). Historical plans and frozen R15 protocol remain technical/evidentiary references, not competing work queues.
 
-- [R14 experimental freeze plan](docs/r14-experimental-freeze-plan.md)
-- [R14 traceability](docs/traceability-v3-r14.md)
-- [R14 adversarial review](docs/adversarial-reviews/R14.md)
-- [R15 confirmatory campaign plan](docs/r15-confirmatory-campaign-plan.md)
-- [R15 traceability](docs/traceability-v3-r15.md)
-- [R13 adversarial review](docs/adversarial-reviews/R13.md)
-- [R12.5 byte-exact specification](specification/sigma-v3-r12-5-history.md)
-- [R12.5 implementation traceability](docs/traceability-v3-r12-5.md)
-- [R12.5 adversarial review](docs/adversarial-reviews/R12-5.md)
-- [R12.5 history-feedback plan](docs/sigma-v3-r12-5-history-feedback-plan.md)
-- [R14 experimental freeze plan](docs/r14-experimental-freeze-plan.md)
-- [R14 traceability](docs/traceability-v3-r14.md)
-- [cryptographic/scientific paper validation plan](docs/paper-cryptographic-validation-plan-v3.md)
-- [v3 assessment and development plan](docs/assessment-and-development-plan-v3-2026-09-19.md)
-- [R12 traceability](docs/traceability-v3-r12.md)
-- [R12 adversarial review](docs/adversarial-reviews/R12.md)
-- [R12 byte-exact specification](specification/sigma-v3.md)
-
-The core research object after R12.5 is the full trajectory state
-`Z_i = (H_i, S_i)`: the public state `S_i` may collide without implying that
-two distinct historical trajectories have coalesced.
+The core research object after R12.5 is the full trajectory state `Z_i = (H_i, S_i)`: the public state `S_i` may collide without implying that two distinct historical trajectories have coalesced.
 
 ## Frozen v2.2 baseline
 

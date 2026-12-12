@@ -1,0 +1,521 @@
+{
+  "schema": "sigma-final-experiment-program-v1",
+  "id": "SIGMA-FINAL-20261212",
+  "status": "PLANNED_NOT_EXECUTED",
+  "authority": "docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md",
+  "branch": "r15-local-closure",
+  "controller_parent": "576d393e44504bc013991bd055974bc46e80c289",
+  "scope": {
+    "science_only": true,
+    "no_actions": true,
+    "no_force_push": true,
+    "no_new_suites": true,
+    "no_product_gates": true,
+    "product_stages": "FROZEN_OUT_OF_SCOPE",
+    "r16": "external validation, not internal closure gate"
+  },
+  "sources": {
+    "r12_5": "5ac306bb23acae0e0a4ef03eb56b3062343c2127",
+    "r13": "8a71de3d350ea8215c481e16c9eadbeed54066ef",
+    "r15_base": {
+      "tag": "sigma-v3-r14-freeze-v1",
+      "commit": "80214afde29b3596af83265e18c1e2926e14dd2f"
+    },
+    "amendment": {
+      "tag": "sigma-v3-r15-internal-amendment-v1",
+      "commit": "108f0434a07d85fd6798b1bdb1d306a6cb3293cf"
+    },
+    "stat": {
+      "historical_local_commit": "16f363004284d7d2e50bb86b4c63e6d63db78694",
+      "remote_branch": "r15-stat-tooling-v1",
+      "remote_head": "795397c77d8423fa608e4e45ce1b69bd6f0de74b",
+      "status": "resolve exact source or pre-data tooling amendment; no acquisition verified"
+    },
+    "historical_v22": "bfb43ce2a8eda6dfe508419a58d19b0a339fd65b",
+    "product": "23583ebb414caa3a954d7ca879d4d6d21054665a",
+    "ix0": "8112b35a71bbfc96020cbf4aa8591176838ab6e1"
+  },
+  "r15": {
+    "protocol": "experiments/preregistration-v3-r141.md",
+    "local_plan": "experiments/r15-local-campaigns.json",
+    "mandatory_units": 145088,
+    "mandatory_families": 18,
+    "blocks": [
+      {
+        "id": "W1",
+        "units": 8256,
+        "shards": 24,
+        "status": "historical_audit_pass",
+        "run": 35599194732,
+        "artifact": 10637704680
+      },
+      {
+        "id": "W2",
+        "units": 49664,
+        "shards": 576,
+        "status": "shards_listed_merge_failed",
+        "run": 35589380107
+      },
+      {
+        "id": "W3A",
+        "units": 74240,
+        "shards": 240,
+        "status": "shards_listed_merge_failed",
+        "run": 35592806736
+      },
+      {
+        "id": "AMEND",
+        "units": 11392,
+        "shards": 384,
+        "status": "historical_audit_pass",
+        "run": 35599571652,
+        "artifact": 10660455099
+      },
+      {
+        "id": "STAT",
+        "units": 1536,
+        "shards": 512,
+        "status": "acquisition_not_verified"
+      }
+    ],
+    "exploratory_excluded": [
+      "PARAM-04",
+      "PARAM-05",
+      "PARAM-06"
+    ],
+    "stat": {
+      "streams": 1536,
+      "bytes_per_stream": 67108864,
+      "logical_bytes": 103079215104,
+      "constructions": [
+        "SHA512",
+        "SHA3-512",
+        "BLAKE2b-512",
+        "SHAKE256-512",
+        "R12.5-wide",
+        "R12.5-deep",
+        "R12.5-vector",
+        "broken-control"
+      ],
+      "corpora": [
+        "counter",
+        "ff-tail",
+        "alternating"
+      ],
+      "replicates_per_cell": 64,
+      "local_batteries": [
+        "NIST STS 2.1.2",
+        "PractRand pre0.95"
+      ],
+      "historical_prereg_additionally_requires": [
+        "TestU01 SmallCrush",
+        "TestU01 Crush"
+      ],
+      "scope_discrepancy": "verify documented pre-data amendment or report original STAT partial; never silently equate 2 and 4 batteries"
+    }
+  },
+  "suites": {
+    "v22": [
+      "lightweight-v2-2",
+      "reference-v2-2",
+      "simultaneous-v2-2",
+      "paranoid-wide-v2-2",
+      "paranoid-deep-v2-2",
+      "paranoid-deep-vector-v2-2"
+    ],
+    "r12": [
+      "REFERENCE_IAP_V3",
+      "DEEP_V3",
+      "DEEP_VECTOR_V3"
+    ],
+    "r125": [
+      "REFERENCE_IAP_HISTORY_V3",
+      "DEEP_HISTORY_V3",
+      "DEEP_VECTOR_HISTORY_V3"
+    ],
+    "standard": [
+      "SHA256",
+      "SHA512",
+      "SHA3-512",
+      "BLAKE2b-512",
+      "SHAKE256-512"
+    ],
+    "pairings": [
+      [
+        "REFERENCE_IAP_V3",
+        "REFERENCE_IAP_HISTORY_V3"
+      ],
+      [
+        "DEEP_V3",
+        "DEEP_HISTORY_V3"
+      ],
+      [
+        "DEEP_VECTOR_V3",
+        "DEEP_VECTOR_HISTORY_V3"
+      ]
+    ],
+    "non_hash_evidence_envelope": "EXPLICIT_AUDIT_V3 (verification only)"
+  },
+  "supplemental": {
+    "namespace": "sigma-final-20261212-v1",
+    "status": "prospective matrix; freeze config+source before reading new data",
+    "master_seed_label": "sigma-final-20261212-v1/public-seed",
+    "same_input_across_suites": true,
+    "no_r15_seed_reuse": true,
+    "differential": {
+      "id": "D1",
+      "suites": [
+        "lightweight-v2-2",
+        "reference-v2-2",
+        "simultaneous-v2-2",
+        "paranoid-wide-v2-2",
+        "paranoid-deep-v2-2",
+        "paranoid-deep-vector-v2-2",
+        "REFERENCE_IAP_V3",
+        "DEEP_V3",
+        "DEEP_VECTOR_V3",
+        "REFERENCE_IAP_HISTORY_V3",
+        "DEEP_HISTORY_V3",
+        "DEEP_VECTOR_HISTORY_V3",
+        "SHA256",
+        "SHA512",
+        "SHA3-512",
+        "BLAKE2b-512",
+        "SHAKE256-512"
+      ],
+      "input_bytes": [
+        64,
+        1024,
+        4096
+      ],
+      "corpora": [
+        "uniform",
+        "counter",
+        "alternating"
+      ],
+      "pairs_per_cell": 512,
+      "expected_pairs": 78336,
+      "projection_bits": 256,
+      "primary_metric": "normalized Hamming distance of first 256 raw output bits; preserve native per-state and length metrics separately",
+      "additional": "matched-round traces if obtainable without semantic change; no envelope bytes"
+    },
+    "performance": [
+      {
+        "id": "B1",
+        "operation": "full-memory",
+        "suites": [
+          "lightweight-v2-2",
+          "reference-v2-2",
+          "simultaneous-v2-2",
+          "paranoid-wide-v2-2",
+          "paranoid-deep-v2-2",
+          "paranoid-deep-vector-v2-2",
+          "REFERENCE_IAP_V3",
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "REFERENCE_IAP_HISTORY_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3",
+          "SHA256",
+          "SHA512",
+          "SHA3-512",
+          "BLAKE2b-512",
+          "SHAKE256-512"
+        ],
+        "input_bytes": [
+          0,
+          64,
+          4096,
+          1048576,
+          67108864
+        ],
+        "repetitions": 20,
+        "warmups": 2,
+        "planned": 1700
+      },
+      {
+        "id": "B2",
+        "operation": "full-file-hot",
+        "suites": [
+          "lightweight-v2-2",
+          "reference-v2-2",
+          "simultaneous-v2-2",
+          "paranoid-wide-v2-2",
+          "paranoid-deep-v2-2",
+          "paranoid-deep-vector-v2-2",
+          "REFERENCE_IAP_V3",
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "REFERENCE_IAP_HISTORY_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3",
+          "SHA256",
+          "SHA512",
+          "SHA3-512",
+          "BLAKE2b-512",
+          "SHAKE256-512"
+        ],
+        "input_bytes": [
+          4096,
+          1048576,
+          67108864,
+          1073741824
+        ],
+        "repetitions": 5,
+        "warmups": 1,
+        "planned": 340
+      },
+      {
+        "id": "B3",
+        "operation": "stream-finalize",
+        "suites": [
+          "lightweight-v2-2",
+          "reference-v2-2",
+          "simultaneous-v2-2",
+          "paranoid-wide-v2-2",
+          "paranoid-deep-v2-2",
+          "paranoid-deep-vector-v2-2",
+          "REFERENCE_IAP_V3",
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "REFERENCE_IAP_HISTORY_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3"
+        ],
+        "input_bytes": [
+          1048576,
+          67108864
+        ],
+        "chunk_bytes": [
+          4096,
+          65536,
+          1048576
+        ],
+        "repetitions": 5,
+        "warmups": 1,
+        "planned": 360
+      },
+      {
+        "id": "B4",
+        "operation": "full-verify",
+        "suites": [
+          "lightweight-v2-2",
+          "reference-v2-2",
+          "simultaneous-v2-2",
+          "paranoid-wide-v2-2",
+          "paranoid-deep-v2-2",
+          "paranoid-deep-vector-v2-2",
+          "REFERENCE_IAP_V3",
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "REFERENCE_IAP_HISTORY_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3"
+        ],
+        "input_bytes": [
+          4096,
+          1048576
+        ],
+        "repetitions": 10,
+        "warmups": 2,
+        "planned": 240
+      },
+      {
+        "id": "B5",
+        "operation": "structure-only-v3",
+        "suites": [
+          "REFERENCE_IAP_V3",
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "REFERENCE_IAP_HISTORY_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3"
+        ],
+        "input_bytes": [
+          4096,
+          1048576
+        ],
+        "repetitions": 10,
+        "warmups": 2,
+        "planned": 120
+      },
+      {
+        "id": "B6",
+        "operation": "parallel-deep-or-tree",
+        "v22_tree": {
+          "suites": [
+            "simultaneous-v2-2"
+          ],
+          "backends": [
+            "serial",
+            "process-2",
+            "process-4"
+          ]
+        },
+        "v3_deep": {
+          "suites": [
+            "DEEP_V3",
+            "DEEP_VECTOR_V3",
+            "DEEP_HISTORY_V3",
+            "DEEP_VECTOR_HISTORY_V3"
+          ],
+          "backends": [
+            "serial",
+            "thread-2",
+            "thread-4",
+            "process-2",
+            "process-4"
+          ]
+        },
+        "input_bytes": [
+          1048576,
+          67108864
+        ],
+        "repetitions": 10,
+        "warmups": 1,
+        "planned": 460
+      },
+      {
+        "id": "B7",
+        "operation": "isolated-memory-spool",
+        "suites": [
+          "lightweight-v2-2",
+          "reference-v2-2",
+          "simultaneous-v2-2",
+          "paranoid-wide-v2-2",
+          "paranoid-deep-v2-2",
+          "paranoid-deep-vector-v2-2",
+          "REFERENCE_IAP_V3",
+          "DEEP_V3",
+          "DEEP_VECTOR_V3",
+          "REFERENCE_IAP_HISTORY_V3",
+          "DEEP_HISTORY_V3",
+          "DEEP_VECTOR_HISTORY_V3"
+        ],
+        "input_bytes": [
+          1048576,
+          67108864,
+          1073741824
+        ],
+        "repetitions": 3,
+        "planned": 108
+      },
+      {
+        "id": "B8",
+        "operation": "depth-window-cost",
+        "v22": {
+          "suites": [
+            "lightweight-v2-2",
+            "reference-v2-2",
+            "simultaneous-v2-2",
+            "paranoid-wide-v2-2",
+            "paranoid-deep-v2-2",
+            "paranoid-deep-vector-v2-2"
+          ],
+          "t": [
+            2,
+            17,
+            32
+          ],
+          "k": [
+            2,
+            3,
+            4
+          ]
+        },
+        "v3": {
+          "suites": [
+            "REFERENCE_IAP_V3",
+            "DEEP_V3",
+            "DEEP_VECTOR_V3",
+            "REFERENCE_IAP_HISTORY_V3",
+            "DEEP_HISTORY_V3",
+            "DEEP_VECTOR_HISTORY_V3"
+          ],
+          "t_bins": [
+            [
+              2,
+              11
+            ],
+            [
+              12,
+              21
+            ],
+            [
+              22,
+              32
+            ]
+          ],
+          "k": [
+            2,
+            3,
+            4
+          ],
+          "selection_cap_per_suite_size": 32768
+        },
+        "input_bytes": [
+          64,
+          4096,
+          1048576
+        ],
+        "repetitions_per_cell": 16,
+        "planned": 5184
+      }
+    ],
+    "performance_planned": 8512,
+    "controls": {
+      "cost_matched": "supplemental paired comparison using four-primitive concatenation and repeated SHA-512; work matching in primitive bytes/calls and wall-time separate; frozen before measurement",
+      "resource_bounds": {
+        "workers_max": 4,
+        "max_single_input_bytes": 1073741824,
+        "stat_initial_workers": 1,
+        "stat_tool_dirs_isolated": true
+      },
+      "application_benchmarks": "reuse exploratory if available; no three-host dependency"
+    }
+  },
+  "gates": [
+    {
+      "id": "F0",
+      "depends": [],
+      "exit": "artifact inventory and two independent verified copies; missing explicitly logged"
+    },
+    {
+      "id": "F1",
+      "depends": [
+        "F0"
+      ],
+      "exit": "W1/W2/W3A/amendment exact verified RunKeys, manifests, ledgers or explicit unresolved gaps; no re-run unless needed"
+    },
+    {
+      "id": "F2",
+      "depends": [
+        "F0"
+      ],
+      "exit": "STAT acquisition and audit or explicit original/local scope incomplete verdict"
+    },
+    {
+      "id": "F3",
+      "depends": [
+        "F0"
+      ],
+      "exit": "all supplemental rows terminal with reproducibility and integrity; no favorable-result requirement"
+    },
+    {
+      "id": "F4",
+      "depends": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "exit": "locked estimators, interval tables, claim ledger and adverse results; dataset integrity separate from science"
+    },
+    {
+      "id": "F5",
+      "depends": [
+        "F4"
+      ],
+      "exit": "scientific report, explicit limitations, independent recheck of closure, immutable evidence index; no product dependency"
+    }
+  ]
+}

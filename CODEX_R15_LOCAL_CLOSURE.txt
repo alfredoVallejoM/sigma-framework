@@ -1,3 +1,13 @@
+SIGMA-FINAL — CURRENT CODEX HANDOFF (2026-12-12)
+
+Authority: docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md
+Machine-readable design: docs/final-experiments/final-campaign.json
+Urgent artifact inventory: docs/final-experiments/r15-artifact-inventory.json
+
+Work only on r15-local-closure. FIRST preserve remote R15 artifacts before 2026-12-20, verify independent copies and reconcile inventory. Reuse W1 and Amendment, audit W2/W3A; rerun only invalid/missing RunKeys. Resolve STAT tooling and protocol-scope discrepancy before data. Then execute prospective complement, locked analysis and report. Never enable Actions. No product tasks. Read full plan before execution. Original handoff below remains historical technical reference; its instruction to rerun all waves is superseded by recovery-first policy. Frozen protocol and identities remain authoritative for R15.
+
+--- HISTORICAL HANDOFF (preserved verbatim) ---
+
 R15 LOCAL CLOSURE — CODEX HANDOFF
 
 You are operating inside the sigma-framework repository.

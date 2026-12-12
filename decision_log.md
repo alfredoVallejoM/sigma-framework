@@ -267,3 +267,8 @@ No cambian streams, seeds, RunKeys, tamaños, baterías, cargas ni interpretaci�
 estadística. Cambian sólo la clasificación del estado del proceso externo y
 anotaciones de tipos del auditor. La identidad corregida se registra en
 `experiments/r15-local-campaigns.json` antes de ejecutar STAT-01.
+
+
+## 2026-12-12 — SIGMA-FINAL: cierre de la investigación, no plataforma
+
+Se adopta `docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md` como única cola activa. R15 conserva su protocolo y fuentes; recuperación antes que repetición; nueva matriz complementaria separada para las seis suites v2.2 y seis v3. BASE/ST/SV/SA/REL/PX/IX/ML/NR/AX quedan congelados fuera de alcance, R16 externo no bloquea el cierre interno. No habilitar Actions. R15 PASS exige integridad y alcance histórico; cierre interno puede documentar faltantes o resultados negativos. La publicación de este plan no implica adquisición, backup ni validación de nuevos datos.

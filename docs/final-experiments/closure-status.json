@@ -52,22 +52,55 @@
   "F2": {
     "broken_smoke": "interrupted before NIST completion; exit143 compatible with SIGTERM, cause unknown; evidence preserved",
     "canonical_confirmatory_records": 0,
+    "confirmatory_acquisition": {
+      "controller_pid": 1105045,
+      "cpu_sharing": "D1 and preliminary analysis remain active after benchmark isolation gate; all four STAT workers share the four local CPUs; full-throughput duration remains unmeasured",
+      "external_paid_compute": false,
+      "launch_sha256": "806199929b964761dcc0da882d67afe948b5b96aaee7ac35c930b6d4095e5163",
+      "next": "After all512shards complete, supervisor invokes existing exact1536 STAT auditor once; inspect and preserve both physical copies before global145088 closure",
+      "observation_utc": "2026-12-12T18:14:54.164164+00:00",
+      "planned_shards": 512,
+      "planned_streams": 1536,
+      "source_commit": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
+      "started_utc": "2026-12-12T18:13:42.874973+00:00",
+      "status": "RUNNING",
+      "status_path": "/tmp/sigma-final-stat-data/confirmatory-v2/status.json",
+      "supervisor_pid": 1105030,
+      "supervisor_sha256": "7006e21dd08163a65d02d62e50248c1d634795da994c90d3c2baa99aeaba7ead",
+      "terminal_raw_records_at_observation": 0,
+      "worker_pids": [
+        1105050,
+        1105051,
+        1105052,
+        1105053
+      ],
+      "workers": 4
+    },
     "confirmatory_streams_acquired": 0,
-    "execution_order": "Complete benchmark window, then isolated negative smoke; confirmatory acquisition follows verified calibration and available local capacity, at most four workers",
+    "execution_order": "Benchmarks completed; full negative smoke verified with two-disk custody; complete1536 frozen streams now running with4workers alongside non-benchmark D1 and preliminary inference",
     "full_run_estimated_days_four_workers": 22.1608,
     "negative_control_smoke_queue": {
-      "confirmatory": false,
-      "driver_pid": 1090509,
-      "gate_completed_utc": "2026-12-12T17:53:24.772557+00:00",
-      "host_pid": 1015174,
-      "native_pid": 1090534,
-      "native_started": true,
-      "queued_utc": "2026-12-12T15:02:49.753103+00:00",
-      "status": "running-smoke",
-      "stream_id": 1000005,
-      "supervisor_sha256": "e51f1a8a103526d48e896768aa22b923abb4aa0be3050791dad39b687fe910ee"
+      "bytes_per_custody_copy": 83941171,
+      "completed_utc": "2026-12-12T18:09:48.001007+00:00",
+      "copies": [
+        "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/supplement-pilot-v2-1000005",
+        "/var/tmp/sigma-framework-final-stat-data/supplement-pilot-v2-1000005"
+      ],
+      "custody_report_sha256": "655659fd960551f66898327194c645d3f8611ace4b4a43fd516f87e9c9c3a749",
+      "files_per_custody_copy": 270,
+      "generated_stream_bytes": 67108864,
+      "global_auditor_rejected_out_of_plan_key": true,
+      "inventory_sha256": "4c40873aa55087300f6dffc7d4b82bfbe2e77ad6ac781facae56aa7663efff56",
+      "negative_control_detected": true,
+      "nist_completed_sequences": 512,
+      "nist_flagged_lines": 160,
+      "practrand_fail_count": 41,
+      "practrand_reported_bytes": 1048576,
+      "practrand_suspicious_count": 5,
+      "status": "COMPLETE_NONCONFIRMATORY",
+      "stream_id": 1000005
     },
-    "next": "Verify completion and native evidence of negative-control stream1000005, then acquire full1536 frozen streams after capacity permits",
+    "next": "After all512shards complete, supervisor invokes existing exact1536 STAT auditor once; inspect and preserve both physical copies before global145088 closure",
     "pending_streams": 1536,
     "projection_status": "non-confirmatory 1MiB prefixes and one complete standard battery stream; not measured full throughput",
     "resource_projection_limit": "Approximate22.16days at four fully available workers from1MiB Sigma prefixes and one complete standard battery stream; actual full throughput not yet measured",
@@ -207,7 +240,7 @@
     },
     "calibration_independent_review": "PASS: 36 values, 128 pilot records and ledgers, namespace/seed/source bindings and 88864 unique RunKeys independently rechecked",
     "calibration_status": "FROZEN_AFTER_NONCONFIRMATORY_PILOT",
-    "confirmatory_records_acquired": 12846,
+    "confirmatory_records_acquired": 16250,
     "conformance": {
       "completed_utc": "2026-12-12T14:26:00.410106+00:00",
       "counts_by_phase": {
@@ -229,7 +262,7 @@
     "latest_record_observation": {
       "active_record_phase": "D1",
       "integrity_basis": "Pre-D1 ledger has10528 verified records; D1 raw counts are observational until terminal receipt/ledger audit",
-      "observed_utc": "2026-12-12T18:01:38.382654+00:00",
+      "observed_utc": "2026-12-12T18:14:54.164164+00:00",
       "raw_record_counts_by_phase": {
         "B1": 1700,
         "B2": 340,
@@ -242,9 +275,9 @@
         "C1": 1056,
         "C2": 384,
         "CONTROL": 576,
-        "D1": 2318
+        "D1": 5722
       },
-      "total_atomic_raw_records": 12846
+      "total_atomic_raw_records": 16250
     },
     "next": "Complete78336 D1 cases, audit all88864 RunKeys, then preserve stable raw/receipts/environment and auxiliary acquisition evidence on two disks",
     "pilot": {
@@ -298,7 +331,18 @@
   "F4": {
     "analysis_amendment": {
       "changes": "Feasible simultaneous bands, unconditional Q50/bootstrap disclosure, conservative unknown-slope intervals, accurate figure metadata, batch-event bounds and PARAM02 resolution limit",
+      "custody": {
+        "bundle_sha256": "d3f019a84c9583c1087b48bcf8384699e9ca5676e3a4332cc9f62fee953c9b88",
+        "bytes": 16194295,
+        "files": 491,
+        "inventory_sha256": "d517e3fe032eeff3199d5a4ee5c606c46db95b9ae40352a5b716798abfd9bf5a",
+        "primary": "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v1",
+        "report_sha256": "71c9a92105ab8e438c4f18eaf381691b14905e93163a906f83dab06bb7984f87",
+        "secondary": "/var/tmp/sigma-framework-final-analysis-freeze-v1",
+        "two_physical_disks_readback_verified": true
+      },
       "documentation_review": "runner_campanas PASS after correcting retained trace summaries and amended runpy invocation",
+      "freeze_manifest_sha256": "1552ec35011148a752dd13cce749f7a6b300a340448749f782b08ba66ab50c38",
       "post_review_change": "Two D1 retention metadata statements, Ruff import grouping/format and one local output type annotation; AST-equivalence proof records no calculation change",
       "quality_recheck": {
         "analysis_sha256": "98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39",
@@ -345,8 +389,10 @@
       "quality_supervisor_terminal": "failed on missing local output type annotation; original logs preserved",
       "reviewed_mathematical_source_sha256": "cf1e0edd56724c96dd7ad02a39cfed3fab87da7a0f918ac1d7097d051f182b36",
       "reviewer": "separate internal stat_tooling agent; automated engineering review, not external cryptanalysis",
+      "source_commit": "c5434ae0a4c61d5597ed8f8ffce69d0e856a3872",
       "source_sha256": "98373a7c9892630b23a4726ee26ca5384d374adffb6d4d405b0be2c13afe7e39",
-      "status": "EXECUTION_VALIDATION_PASS_AWAITING_SEPARATE_SOURCE_FREEZE",
+      "source_tag": "sigma-final-analysis-amendment-20261212-v1",
+      "status": "VALIDATED_AND_SEPARATELY_FROZEN",
       "unchanged_acquisition_preflight": {
         "acquisition_runner": "/tmp/sigma-framework-final-data/venv/lib/python3.13/site-packages/experiments/final_suite.py",
         "acquisition_source": "52c3a745184c00affccc24243ef740c261eb7d09",
@@ -363,7 +409,15 @@
         "unchanged_helper_source_files": 146
       }
     },
-    "next": "Freeze validated amendment under a separate source tag; execute actual inference with the unchanged acquisition environment and record missing STAT coverage explicitly",
+    "next": "Inspect preliminary internal estimates when complete; final combined inference must include audited STAT and supplemental terminal data, then separate internal output review",
+    "preliminary_internal_analysis": {
+      "child_pid": 1099589,
+      "scope": "143552 audited internal records; STAT absent and F3 not supplied; explicitly incomplete, not final closure",
+      "source_commit": "c5434ae0a4c61d5597ed8f8ffce69d0e856a3872",
+      "started_utc": "2026-12-12T18:05:41.055919+00:00",
+      "status": "RUNNING",
+      "supervisor_pid": 1099588
+    },
     "status": "ACTIVE"
   },
   "F5": {
@@ -377,7 +431,7 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T18:02:40.050426+00:00",
+  "as_of_utc": "2026-12-12T18:15:42.923545+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

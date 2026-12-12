@@ -1,0 +1,190 @@
+# Informe de reproducibilidad SIGMA-FINAL — en curso
+
+Este informe entrega el artefacto de reproducibilidad exigido por [F5, §8 del plan](FINAL-EXPERIMENT-CAMPAIGN.md#8-f5--entrega-y-cierre-definitivo). Documenta evidencia obtenida y una reproducción concreta preparada; no es el acta de revisión final. Su corte operativo usa las observaciones de adquisición del 12 de diciembre de 2026 registradas en [closure-status.json](closure-status.json), la consulta posterior de procesos del host a las 18:21 UTC y el plan de entradas preparado a las 18:21:55 UTC.
+
+**Estado: R15 incompleto; investigación y reproducción final en curso.** Hay 143.552 RunKeys internos originales auditados. Faltan los 1.536 STAT auditados, completar y auditar los 88.864 casos del complemento F3, terminar la inferencia combinada y realizar su revisión interna final. R16 permanece abierto como revisión externa; no es un requisito de aceptación editorial que bloquee por sí mismo el cierre interno previsto en el plan. Este informe no declara PASS de R15, validación de seguridad ni resultados científicos finales.
+
+## Qué se ha reproducido y qué demuestra
+
+| Nivel | Evidencia actual | Alcance de la comprobación |
+| --- | --- | --- |
+| Recuperación F0 | 1.231 ZIP publicados; 1.224 directorios de shards, en dos dispositivos físicos | Disponibilidad y SHA256 frente a los digests publicados; no demuestra corrección científica |
+| Identidad e integridad F1 | 143.552/143.552 RunKeys internos originales, sin duplicados | Bundles originales, configuraciones, fuentes/wheels, seeds, hash interno, bytes canónicos, receipts, selección de shards y ledgers |
+| Ejecución F3 parcial | 10.528 registros auditados, todos `success`, antes de D1 | C1/C2 y B1–B8/CONTROL completados; `success` y cobertura de ejecución no son un veredicto de rendimiento o seguridad |
+| Ejecución F2 | Negativo no confirmatorio completado; matriz STAT completa iniciada | Herramientas, logs y resultados adversos preservados; aún no existe el dataset STAT confirmatorio auditado |
+| Identidad y validación del análisis | Fuente enmendada congelada, 59 pruebas focalizadas y cinco gates de calidad pasados | Aceptación de implementación; no sustituye ejecutar la inferencia sobre todos los datos finales |
+| Inferencia F4/F5 | Preliminar interno lanzado; comandos combinados preparados, sin ejecutar | Sin resultados finales aceptados, ledger científico de claims terminado ni acta de revisión final |
+
+La evidencia reducida histórica sigue sometida a sus anchuras, presupuestos, modelos y endpoints originales. Los namespaces de pilotos, controles de humo y adquisición final son distintos. Los resultados v2.2/R12/R12.5 conservan su condición histórica; ni la recuperación de bytes ni el complemento a anchura real autorizan extrapolar seguridad más allá de lo medido.
+
+## Recuperación de originales y custodia
+
+F0 terminó su verificación de custodia a las 12:53:55 UTC. Se reconciliaron los 1.231 artefactos publicados con 1.238 entradas remotas: las siete restantes eran ajenas al inventario científico publicado. Los 1.224 shards se distribuyen en W1: 24, W2: 576, W3A: 240 y Amendment: 384. Los ZIP y sus extracciones originales permanecen separados de los datasets derivados auditados.
+
+Las dos raíces de custodia son `/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery` (HDD, sdb1) y `/var/tmp/sigma-framework-final-recovery` (SSD, sda2). [recovery-report.json](/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/recovery-report.json) registra la descarga, reconciliación y verificación en ambos discos; `records/ID.json` vincula cada ZIP, digest y extracción. [f1-audit-report.json](/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/f1-audit-report.json) registra la auditoría completa, sus bundles, comandos, hashes de módulos y resultados por campaña.
+
+F1 terminó a las 13:12:41 UTC. Se usó el bundle original de **cada** campaña: artefactos 10620158696, 10634150758, 10634929922 y 10638370961, respectivamente. W1/W2/W3A proceden de `80214afde29b3596af83265e18c1e2926e14dd2f`; Amendment, de `108f0434a07d85fd6798b1bdb1d306a6cb3293cf`. Los wheels particulares y raíces de ledger constan en el informe y en los cuatro summaries; no se sustituyeron por bundles locales nuevos. La comparación histórica incorrecta de `receipt.run_key` con un campo ausente del raw R14.1 se resolvió derivando la identidad de sus cuatro campos canónicos, sin modificar los originales, con regresiones de BRANCH-05 y RED-02.
+
+Los datos auditados también existen en ambos discos. El intento derivado parcial sobre HDD y sus logs se conservaron al trasladar la fusión al SSD por coste de I/O; no constituye un dataset final alternativo. Los logs reales de F1 y su driver se conservan en [recovery/audit-logs](/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/audit-logs). La primera línea de cada `wave1-audit.log`, `wave2-audit.log`, `wave3a-audit.log` y `amendment-audit.log` registra el comando ejecutado; `f1-audit-driver.py` documenta además la comprobación previa de todos los originales y la construcción de vistas mediante symlinks. Repetir una fusión requiere una salida derivada nueva, no sobrescribir estos resultados ni los raws originales.
+
+## Fuentes congeladas y entorno
+
+Hay tres identidades con funciones diferentes:
+
+| Función | Fuente/tag | Evidencia conservada |
+| --- | --- | --- |
+| Adquisición del complemento F3 | `52c3a745184c00affccc24243ef740c261eb7d09`, `sigma-final-experiment-freeze-20261212-v1` | `freeze/execution-manifest.json`, wheel, bundle, archive, configuración y preflight originales |
+| Análisis enmendado | `c5434ae0a4c61d5597ed8f8ffce69d0e856a3872`, `sigma-final-analysis-amendment-20261212-v1` | `analysis-freeze-v1/analysis-manifest.json`, fuente, bundle/archive y logs de validación |
+| Adquisición STAT | `41e7585cab2b1a9a96052f21985ab2ed16ba004c`, `sigma-final-stat-tooling-20261212-v2` | Manifiestos de ejecución/herramientas y `confirmatory-v2/launch.json` |
+
+La fuente histórica STAT `16f363004284d7d2e50bb86b4c63e6d63db78694` no pudo recuperarse durante esta ejecución. Se aplicó la alternativa de tooling corregido con identidad nueva autorizada por el plan; no se atribuyen los datos a ese commit inaccesible. El [plan local](../../experiments/r15-local-campaigns.json) conserva ambas identidades. Entre el tooling local v1 y v2 cambiaron únicamente el runner, auditor, preflight y sus pruebas: el generador, corpus, configuraciones y seeds quedaron intactos. La [comprobación AST](/tmp/sigma-final-stat-data/pilot-final-source-equivalence.json) conserva la equivalencia de diez funciones de selección, escritura, ejecución de baterías y lectura de evidencia. El bundle v2, fijado antes de adquirir los streams confirmatorios, está preservado en [HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/final-tooling-v2/stat-tooling-source.bundle) y [SSD](/var/tmp/sigma-framework-final-stat-data/final-tooling-v2/stat-tooling-source.bundle); su SHA256 es `464f79654053dd35a9f2b31b63b712ed221b3a0d6ccd164f3cc5ed29d924e7b4`.
+
+El wheel de adquisición F3 conserva su SHA256 `25a2a472…`; la configuración canónica, `ed8c0158…`. El archivo de análisis enmendado conserva `98373a7c…`. Las identidades completas y la distinción entre hash de bytes y hash JSON canónico están en los manifiestos y sus informes de custodia, no se infieren del nombre de una ruta.
+
+El freeze de adquisición está preservado en [HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-supplement-freeze) y [SSD](/var/tmp/sigma-framework-final-supplement-freeze), con `freeze-file-inventory.json` y `freeze-custody-report.json`. Su manifiesto de bytes es `3eb1c362…`. El freeze del análisis tiene copias completas de 491 archivos y 16.194.295 bytes en [HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v1) y [SSD](/var/tmp/sigma-framework-final-analysis-freeze-v1). Se releyeron todos los 490 archivos referenciados y el manifiesto `1552ec35…`, además de verificar bundle/tag/commit. Sus [inventario](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v1-inventory.json) e [informe de custodia](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v1-custody.json) son sidecars y no alteran el freeze.
+
+Se conservó el fallo original de mypy por una anotación local ausente en `output`, su log y el gate fallido. El recheck terminó a las 18:01:07 UTC: Ruff, formato, mypy, pytest (**59 passed in 11.54s**) y preflight pasaron. La evidencia AST registra que la corrección de tipo y formato no cambió cálculos. La [nota de estado separada](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-analysis-freeze-v1-status-note.json) aclara que algunos campos anidados de `analysis_amendment` preservan historia de preparación; el resultado vigente es `validation.status=passed` y `quality/quality-recheck-status.json`.
+
+La custodia verificó que el wheel instalado de adquisición seguía intacto: 225 archivos comparados contra su wheel y 146 módulos Python auxiliares iguales en la fuente enmendada. El análisis nuevo **se ejecuta desde el archivo congelado mediante `runpy`, usando el entorno original**, sin instalar otro wheel ni sustituir sus helpers.
+
+El entorno registrado usa CPython **3.13.18**. `freeze/r14-v3-py313.txt` fija las dependencias de análisis y `freeze/installed-requirements.txt` conserva todas las versiones resueltas y la referencia al wheel; entre ellas NumPy 2.4.4, SciPy 1.17.1, Matplotlib 3.10.9 y argon2-cffi 25.1.0. OpenSSL, CPU/ISA, afinidad, almacenamiento y estado de la máquina constan en `acquisition/environment.json`. Los límites F3 congelados son 1.800 s por caso, 4 GiB y un máximo de cuatro workers; las medidas instrumentadas de primitivas se mantienen separadas de los endpoints temporizados.
+
+La restauración **no es completamente offline**: no se archivaron todas las wheels de terceros ni el intérprete como un repositorio offline autocontenido. Se necesita Python exacto y los pins en el cache de uv o en un índice disponible. El manifiesto conserva `artifact_path` y `dependency_lock_path` absolutos bajo `/tmp/sigma-framework-final-data/freeze`; `installed-requirements.txt` también referencia allí el wheel. Debe restaurarse esa ruta en una sesión aislada o verificarla si ya existe. No se corrigen las rutas editando manifiestos, raws o receipts.
+
+## Ejecuciones y límites al corte observado
+
+El gate de benchmarks terminó a las **17:53:07 UTC** con 10.528 registros: C1=1.056, C2=384; B1=1.700, B2=340, B3=360, B4=240, B5=120, B6=460, B7=108, B8=5.184 y CONTROL=576. Todos constan como `success` y sus RunKeys corresponden exactamente al diseño de esas fases. Se preservaron antes de que D1 pudiera reemplazar el ledger/resumen: [snapshot HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/milestones/f3-benchmarks-20261212T175307Z) y [snapshot SSD](/var/tmp/sigma-framework-final-recovery/milestones/f3-benchmarks-20261212T175307Z). El paquete de 2.160.445 bytes incluye ledger, resumen, logs completos de ambas etapas terminadas, entrada del supervisor y procedencia. Es custodia del hito, no de todo el raw F3.
+
+El snapshot deja `integrity_passed=false` y 78.336 casos D1 pendientes: su PASS se limita a la ejecución e integridad de las fases completadas. A las 18:14:54 UTC se observaron 5.722 raws D1 y 16.250 raws totales; son conteos de archivos atómicos, aún sin el gate global de receipts/ledger de 88.864 casos. Una consulta **del host**, no sólo del sandbox ni de JSON de estado, confirmó a las 18:21 UTC el supervisor PID 988785 y el proceso D1 PID 1090298. Es una observación temporal, no garantía de continuidad posterior.
+
+El preliminar F4 comenzó a las **18:05:41 UTC** con los 143.552 registros originales auditados, **sin STAT ni F3**. Se observaron en el host sus PIDs 1099588/1099589 a las 18:21 UTC. [Su lanzamiento](/tmp/sigma-framework-final-data/analysis-internal-preliminary-launch.json), [estado](/tmp/sigma-framework-final-data/analysis-internal-preliminary-status.json) y log documentan entradas y salida `analysis-internal-preliminary-v1`. Omitir STAT y el complemento es una limitación explícita de este preliminar; no puede presentarse como la inferencia combinada final.
+
+La matriz STAT completa se inició a las **18:13:42 UTC**: **1.536 streams, 512 shards, cuatro workers**, sin reducir la matriz. Al corte de las **18:14:54 UTC había cero registros terminales confirmatorios**; esto no se convierte en un conteo actualizado por el mero transcurso del tiempo. La consulta del host de las 18:21 UTC encontró supervisor PID 1105030, controlador PID 1105045 y los cuatro workers PID 1105050–1105053. [launch.json](/tmp/sigma-final-stat-data/confirmatory-v2/launch.json) conserva comandos, cwd, entorno, fuentes y gates; [status.json](/tmp/sigma-final-stat-data/confirmatory-v2/status.json) registra el check inicial pasado y la adquisición en curso. El supervisor prevé una auditoría exacta de STAT una vez terminados los 512 shards. No se relanza mientras existe la ejecución real.
+
+La [observación de aislamiento de las 18:24:47 UTC](/tmp/sigma-final-stat-data/confirmatory-v2/runtime-isolation-observation-20261212T1824Z.json) añade evidencia del controlador: cuatro workers vinculados a cuatro procesos NIST nativos vivos, cuatro directorios de trabajo distintos y binario/argumento `1048576` verificados. Es evidencia operacional de aislamiento, sin afirmar streams completados ni actualizar el conteo confirmatorio.
+
+El negativo **1000005** terminó como ejecución **no confirmatoria** a las 18:09:48 UTC. Se generaron 64 MiB, NIST STS completó 512 secuencias y PractRand terminó anticipadamente tras reportar 1 MiB: completar este smoke no significa que PractRand consumiera los 64 MiB. Se conservaron 160 líneas marcadas por NIST, 41 FAIL y cinco suspicious de PractRand, además de logs y verificación independiente; no se convirtieron en un resultado favorable. El auditor global rechazó su RunKey fuera del plan, como debía. Hay [copia HDD](/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/supplement-pilot-v2-1000005) y [copia SSD](/var/tmp/sigma-framework-final-stat-data/supplement-pilot-v2-1000005), 270 archivos y 83.941.171 bytes por copia. El control estándar SHA512 completo también conserva sus flags adversos. El smoke negativo anterior interrumpido antes de completar NIST y con exit 143 permanece como intento fallido de causa no establecida.
+
+El alcance efectivo de baterías es **NIST STS 2.1.2 y PractRand pre0.95**, bajo la enmienda histórica anterior a datos `aa298340…`. **TestU01 no se ejecutó**; sigue siendo continuación descriptiva y no cuenta como batería adquirida. La proyección aproximada de 22,16 días a cuatro workers procede de prefijos y una batería estándar; no mide throughput confirmatorio completo. D1, inferencia preliminar y STAT comparten ahora las cuatro CPU locales después de terminar los benchmarks temporizados. No se usa cómputo externo pagado.
+
+## Entradas finales concretas y comandos preparados
+
+[final-input-plan.json](/tmp/sigma-framework-final-data/final-input-plan.json), preparado a las 18:21:55 UTC, conserva argumentos exactos, hashes de configuraciones, summaries y ledgers, además de gates anteriores y posteriores. Su estado es `PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS`. La preparación recompuso las cuatro cadenas de ledger y contrastó sus summaries: 143.552 claves únicas, faltantes exactamente los 1.536 STAT, sin releer raws para esa preparación.
+
+Los **cinco** datasets finales previstos son estos; los cuatro internos son los originales recuperados, no intentos locales de adquisición:
+
+| Dataset | Ruta final | Unidades |
+| --- | --- | ---: |
+| W1 | `/var/tmp/sigma-framework-final-recovery/audited/wave1` | 8.256 auditadas |
+| W2 | `/var/tmp/sigma-framework-final-recovery/audited/wave2` | 49.664 auditadas |
+| W3A | `/var/tmp/sigma-framework-final-recovery/audited/wave3a` | 74.240 auditadas |
+| Amendment | `/var/tmp/sigma-framework-final-recovery/audited/amendment` | 11.392 auditadas |
+| STAT | `/tmp/sigma-framework-r15-local-data/datasets/stat` | 1.536 esperadas; dataset auditado aún pendiente |
+
+Las configuraciones R15 se toman del bundle original W1 recuperado, cuyo `stat-01.json` y manifiesto también están ligados al plan de entradas. **No** se usa `final-suite-config.json` como configuración R15, ni se sustituyen los cuatro datasets internos por `/tmp/sigma-framework-r15-local-data/datasets/{wave1,wave2,wave3a,amendment}` o por shards de intentos anteriores. El complemento F3 de 88.864 casos entra por `--suite-workspace`, separado de los 145.088 RunKeys R15.
+
+Los siguientes comandos son instrucciones revisadas, **no ejecutadas para redactar este informe**. Los de cierre/inferencia sólo se ejecutarán después de completar STAT y su auditoría exacta, completar D1 y la auditoría F3 global, conservar ambos conjuntos estables en dos discos, verificar las identidades originales y reservar salidas nuevas. `final-input-plan.json` es la referencia de los argumentos completos.
+
+### Restauración y comprobación de identidad
+
+[REPRODUCE.txt](/tmp/sigma-framework-final-data/REPRODUCE.txt) documenta la restauración del freeze y el entorno en una sesión separada; el original anterior a la enmienda también está preservado en `analysis-freeze-v1/REPRODUCE-acquisition-original.txt`. Verificar los inventarios antes de instalar. Para el análisis, este comando sólo lee el paquete de custodia:
+
+```bash
+python3 - <<'PY'
+import hashlib, json
+from pathlib import Path
+root = Path('/var/tmp/sigma-framework-final-analysis-freeze-v1')
+manifest = root / 'analysis-manifest.json'
+assert hashlib.sha256(manifest.read_bytes()).hexdigest() == '1552ec35011148a752dd13cce749f7a6b300a340448749f782b08ba66ab50c38'
+for name, expected in json.loads(manifest.read_bytes())['files'].items():
+    assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, name
+print('490 archivos referenciados y manifiesto verificados')
+PY
+```
+
+En una reproducción separada, después de restaurar/verificar la ruta absoluta del freeze y con un destino de entorno nuevo:
+
+```bash
+set -e
+REPRO_FREEZE=/tmp/sigma-framework-final-data/freeze
+REPRO_ENV=/tmp/sigma-framework-final-reproduction-venv
+test ! -e "$REPRO_ENV"
+/home/alfred/.local/bin/uv --cache-dir /tmp/sigma-uv-cache venv --python 3.13.18 "$REPRO_ENV"
+/home/alfred/.local/bin/uv --cache-dir /tmp/sigma-uv-cache pip install --python "$REPRO_ENV/bin/python" --no-deps --requirement "$REPRO_FREEZE/installed-requirements.txt"
+```
+
+La falta de cache o índice impide restaurar esas dependencias; no autoriza a cambiar pins. **No ejecutar `freeze/preflight.py`: es el constructor que vuelve a escribir manifiesto e informe.** Se conserva su `preflight.json` original. La comprobación posterior de la enmienda es el gate preservado en `quality/quality-recheck-status.json`, no reconstruir el freeze ni reemplazar el entorno de adquisición activo.
+
+### Auditorías sobre datos estables
+
+El comando F3 siguiente exige los 88.864 casos y se aplica a una copia íntegra estable restaurada para reproducción, nunca al workspace que todavía escribe D1. Escribe su ledger/resumen en esa copia; no adquiere casos:
+
+```bash
+set -e
+"$REPRO_ENV/bin/python" -I -m experiments.final_suite audit \
+  --config "$REPRO_FREEZE/final-suite-config.json" \
+  --workspace /tmp/sigma-framework-final-reproduction-acquisition \
+  --manifest "$REPRO_FREEZE/execution-manifest.json"
+```
+
+La auditoría STAT ya está programada como paso posterior del supervisor. Su comando registrado, para una reproducción preparada y tras terminar la adquisición, es:
+
+```bash
+set -e
+cd /tmp/sigma-framework-r15-work
+/tmp/sigma-framework-r15-local-data/venvs/controller/bin/python -m scripts.run_r15_local audit \
+  --workspace /tmp/sigma-framework-r15-local-data --campaign stat
+```
+
+Este comando no reemplaza los cuatro datasets internos originales ni autoriza a relanzar `run` indiscriminadamente. Errores, timeout, huérfanos e intentos incompletos requieren revisión conservando evidencia; los resultados adversos no se borran ni se cambian por nuevos resultados favorables.
+
+### Integridad R15 e inferencia combinada, pendientes de los gates
+
+Las variables siguientes corresponden a las rutas reales del plan final. La inferencia emplea el **venv original de adquisición** con la **fuente enmendada congelada**:
+
+```bash
+set -e
+FINAL_PY=/tmp/sigma-framework-final-data/venv/bin/python
+RECOVERY=/var/tmp/sigma-framework-final-recovery
+R15_CONFIGS=/home/alfred/Documentos/python/sigma-framework-r15-local-data/recovery/runs/35558201523/10620158696-r15-internal-unlock-bundle/configs
+STAT_DATA=/tmp/sigma-framework-r15-local-data/datasets/stat
+ANALYSIS_SOURCE=/tmp/sigma-framework-final-data/analysis-freeze-v1/source
+FINAL_FREEZE=/tmp/sigma-framework-final-data/freeze
+SUITE_DATA=/tmp/sigma-framework-final-data/acquisition
+R15_OUTPUT=/tmp/sigma-framework-final-data/r15-integrity-final-v1
+ANALYSIS_OUTPUT=/tmp/sigma-framework-final-data/analysis-complete-v1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONUNBUFFERED=1
+export MPLCONFIGDIR=/tmp/sigma-framework-final-reproduction-matplotlib
+test ! -e "$R15_OUTPUT"
+test ! -e "$ANALYSIS_OUTPUT"
+
+"$FINAL_PY" -I -m experiments.r15_final_closure \
+  --dataset "$RECOVERY/audited/wave1" \
+  --dataset "$RECOVERY/audited/wave2" \
+  --dataset "$RECOVERY/audited/wave3a" \
+  --dataset "$RECOVERY/audited/amendment" \
+  --dataset "$STAT_DATA" --configs "$R15_CONFIGS" \
+  --output "$R15_OUTPUT" --report "$R15_OUTPUT/audit-report.json"
+
+"$FINAL_PY" -I -c 'import runpy,sys; source=sys.argv.pop(1); raise SystemExit(runpy.run_path(source,run_name="experiments.final_analysis")["main"]())' \
+  "$ANALYSIS_SOURCE/experiments/final_analysis.py" \
+  --dataset "$RECOVERY/audited/wave1" \
+  --dataset "$RECOVERY/audited/wave2" \
+  --dataset "$RECOVERY/audited/wave3a" \
+  --dataset "$RECOVERY/audited/amendment" \
+  --dataset "$STAT_DATA" --configs "$R15_CONFIGS" \
+  --source-root "$ANALYSIS_SOURCE" --suite-workspace "$SUITE_DATA" \
+  --suite-config "$FINAL_FREEZE/final-suite-config.json" \
+  --suite-manifest "$FINAL_FREEZE/execution-manifest.json" \
+  --output "$ANALYSIS_OUTPUT"
+```
+
+La segunda orden no debe ejecutarse si falla el gate de integridad previo. Los outputs deben ser nuevos y separados de todos los inputs. En otra máquina se restauran primero los inputs y las rutas requeridas; no se ejecuta este bloque sobre una adquisición viva. No se invoca el análisis mediante `python -m experiments.final_analysis`, porque eso cargaría la versión de análisis del wheel de adquisición en lugar del archivo enmendado.
+
+## Inferencia y revisión que aún faltan
+
+La metodología de referencia es [final-analysis-methods.md](final-analysis-methods.md), con las decisiones posteriores a datos identificadas como tales. Se mantienen los endpoints y unidades, los grupos TMTO comparables, las exclusiones de stress de pendientes y la no estimabilidad cuando corresponde. Los p-valores no conservados no se reconstruyen ni se inventa una corrección global entre baterías; PARAM-02 conserva su resolución de 5.000 permutaciones. D1 conserva distancias por par/posición/rama y cobertura de trazas comunes, sin afirmar que se archivaron todos los estados nativos.
+
+Quedan pendientes terminar y custodiar STAT/D1, verificar los cinco datasets y el complemento, ejecutar el combinado, inspeccionar estimandos y resultados adversos, terminar las 15 figuras/9 tablas y el ledger de 20 claims, y actualizar el manuscrito con sus condiciones y límites. Deben conservarse `evidence-index.json`, outputs e inventarios junto al informe. Un revisor interno diferente del autor debe comprobar muestras de cada familia, seeds, manifests, RunKeys, estimandos y gráficas regeneradas, y registrar defectos y resolución. Esa revisión final aún no se ha realizado.
+
+La integridad R15 exige 145.088/145.088 RunKeys, 18 familias e identidad/alcance exactos. El veredicto de integridad, el cierre interno de los objetivos científicos y R16 externo son decisiones distintas. Ninguna de ellas se adelanta por haber completado un smoke, aprobado pruebas de software o recuperado los artefactos históricos.

@@ -421,7 +421,28 @@
     "status": "ACTIVE"
   },
   "F5": {
+    "final_input_assembly": {
+      "four_original_internal_ledger_chains_rechecked": true,
+      "internal_records_bound": 143552,
+      "missing_exactly_STAT_RunKeys": 1536,
+      "path": "/tmp/sigma-framework-final-data/final-input-plan.json",
+      "sha256": "c91ff4a778624129d6d6eb9a0f053d992045ad7d6d2ac345292c0af48d1aa16d",
+      "status": "PREPARED_NOT_EXECUTED_WAITING_FOR_REQUIRED_ACQUISITIONS"
+    },
     "next": "Manuscript now records verified functional coverage and explicit analysis limits; final estimates, evidence index, complete claim ledger and separate data/output review remain pending",
+    "reproducibility_report": {
+      "document_sha256": "ae96486e155d7a2a005a76944c2578081e644dc5b4333384204b6e8a738e4ed9",
+      "path": "docs/final-experiments/final-reproducibility-report.md",
+      "scope": "Actual recovery, identities, validation and observed execution; final combined inference and separate final review remain pending",
+      "status": "IN_PROGRESS",
+      "validation": {
+        "bash_syntax_blocks": 5,
+        "both_final_commands_match_prepared_plan": true,
+        "commands_executed": false,
+        "local_links": 28,
+        "mutable_blocks_stop_on_failure": true
+      }
+    },
     "status": "ACTIVE"
   },
   "R15": {
@@ -431,7 +452,7 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T18:15:42.923545+00:00",
+  "as_of_utc": "2026-12-12T18:30:38.019276+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

@@ -85,6 +85,19 @@
     },
     "confirmatory_streams_acquired": 12,
     "execution_order": "Benchmarks completed; full negative smoke verified with two-disk custody; complete1536 frozen streams now running with4workers alongside non-benchmark D1 and preliminary inference",
+    "explicit_user_resource_authorization": {
+      "approximate_duration_days": 22,
+      "complete_design_reply": "Completar el dise\u00f1o \u00edntegro",
+      "duration_is_estimate_not_guaranteed_deadline": true,
+      "external_paid_compute_authorized": false,
+      "local_workers": 4,
+      "planned_shards": 512,
+      "planned_streams": 1536,
+      "prolonged_local_run_reply": "Ejecutar STAT \u00edntegro, unos 22 d\u00edas",
+      "recorded_utc": "2026-12-12T20:34:39+00:00",
+      "scientific_matrix_changed": false,
+      "source": "Explicit user replies in this conversation"
+    },
     "first_canonical_records": {
       "both_native_batteries_completed": true,
       "complete_shards_at_milestone": 0,
@@ -776,7 +789,7 @@
     },
     "next": "Finish STAT/D1 and run exact final integrity/combined inference using V2 Git source-root plan; then update final scientific claims/manuscript/figures and separate final review",
     "reproducibility_report": {
-      "document_sha256": "fb7f2a460d945c5e6c897478991676738ef12e58e81feb2d58f69cb432cf8a52",
+      "document_sha256": "529e5021db9d55e32e06df1b63300f8aca31097e30f9e54b2f8d378b54d9f79b",
       "path": "docs/final-experiments/final-reproducibility-report.md",
       "scope": "Actual recovery, identities, validation and observed execution; final combined inference and separate final review remain pending",
       "status": "IN_PROGRESS",
@@ -787,7 +800,7 @@
         "embedded_python_heredocs_parsed": 2,
         "local_links": 63,
         "mutable_blocks_stop_on_failure": true,
-        "validation_path": "/tmp/sigma-framework-final-data/reproduction-document-validation-partial-D1-v3.json"
+        "validation_path": "/tmp/sigma-framework-final-data/reproduction-document-validation-explicit-resource-confirmation.json"
       }
     },
     "status": "ACTIVE"
@@ -801,7 +814,7 @@
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T20:12:10.747199+00:00",
+  "as_of_utc": "2026-12-12T20:34:39+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

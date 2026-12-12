@@ -89,6 +89,8 @@ El negativo **1000005** terminó como ejecución **no confirmatoria** a las 18:0
 
 El alcance efectivo de baterías es **NIST STS 2.1.2 y PractRand pre0.95**, bajo la enmienda histórica anterior a datos `aa298340…`. **TestU01 no se ejecutó**; sigue siendo continuación descriptiva y no cuenta como batería adquirida. La proyección aproximada de 22,16 días a cuatro workers procede de prefijos y una batería estándar; no mide throughput confirmatorio completo. D1, inferencia preliminar y STAT compartieron las cuatro CPU locales durante su intervalo concurrente, después de terminar los benchmarks temporizados. No se usa cómputo externo pagado.
 
+El usuario confirmó expresamente tanto **«Completar el diseño íntegro»** como **«Ejecutar STAT íntegro, unos 22 días»**; la confirmación quedó registrada a las 20:34:39 UTC en `closure-status.json`. Se conserva la matriz de 1.536 streams y 512 shards con cuatro trabajadores locales. La duración sigue siendo una estimación aproximada, sin fecha garantizada de terminación; esta autorización de ocupación prolongada no cambia fuentes, semillas, endpoints ni exige nueva adquisición de casos ya válidos.
+
 ## Entradas finales concretas y comandos preparados
 
 [final-input-plan.json](/tmp/sigma-framework-final-data/final-input-plan.json), preparado a las 18:21:55 UTC, permanece inmutable con SHA256 `c91ff4a778624129d6d6eb9a0f053d992045ad7d6d2ac345292c0af48d1aa16d`. Conserva hashes de configuraciones, summaries y ledgers, además de gates anteriores y posteriores. Su preparación recompuso las cuatro cadenas de ledger y contrastó sus summaries: 143.552 claves únicas, faltantes exactamente los 1.536 STAT, sin releer raws para esa preparación.

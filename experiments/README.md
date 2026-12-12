@@ -1,5 +1,37 @@
 # Reproducible experiment harness
 
+## R15 local execution
+
+The [local campaign plan](r15-local-campaigns.json) and
+[handoff](../CODEX_R15_LOCAL_CLOSURE.txt) fix the source commits, configuration,
+phase order and expected RunKeys. Prepare their isolated Python 3.13 environments
+and bundles outside the Git working tree before starting the supervisor:
+
+```console
+PYTHON_BIN=/path/to/controller-venv/bin/python R15_WORKERS=2 \
+  bash scripts/run_r15_supervisor.sh /path/to/r15-local-data
+```
+
+Run this command from the repository root. The supervisor checks each campaign,
+resumes its shards, audits its dataset, then performs final closure and writes
+`r15-extraction.json`. STAT always uses one worker. A shard is reused only after
+its report, exact RunKeys, raw records, receipts and ledger have been checked;
+recorded implementation errors stop execution and retain their evidence.
+Audits replace an existing dataset only after the new audit passes.
+
+To execute an available subset while another source or tool is pending, append
+campaign names, for example `wave1 wave2 wave3a amendment engineering`. The
+supervisor preserves their declared order and leaves final closure pending.
+`r15-supervisor.log` and `r15-supervisor.state` record progress in the workspace.
+Engineering remains exploratory and never counts toward mandatory R15 PASS.
+
+For already audited datasets, regenerate the final extraction with:
+
+```console
+python -m scripts.extract_r15_local --workspace /path/to/r15-local-data \
+  --output /path/to/r15-local-data/r15-extraction.json
+```
+
 ## Sigma v3 R13 design harness
 
 R13 adds a separate, disposable attack-design layer for Sigma v3/R12.5:

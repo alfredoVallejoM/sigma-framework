@@ -66,15 +66,15 @@ def validate(root: Path, plan: dict[str, Any]) -> dict[str, Any]:
     workflows = []
     if workflow_root.exists():
         workflows = sorted(
-            str(path.relative_to(root))
-            for path in workflow_root.iterdir()
-            if path.is_file()
+            str(path.relative_to(root)) for path in workflow_root.rglob("*") if path.is_file()
         )
     if workflows:
         raise RuntimeError(f"GitHub Actions workflows are present: {workflows}")
 
     expected = plan["expected_run_units"]
-    mandatory = sum(int(expected[name]) for name in ("wave1", "wave2", "wave3a", "amendment", "stat"))
+    mandatory = sum(
+        int(expected[name]) for name in ("wave1", "wave2", "wave3a", "amendment", "stat")
+    )
     if mandatory != int(expected["mandatory_total"]) or mandatory != 145088:
         raise RuntimeError("mandatory RunKey cardinality drifted")
 
@@ -132,9 +132,7 @@ def _append_tasks(tasks: list[dict[str, Any]], plan: dict[str, Any]) -> None:
 
     item = campaigns["amendment"]
     phase_map = {
-        str(key): index
-        for index, phase in enumerate(item["phases"], start=1)
-        for key in phase
+        str(key): index for index, phase in enumerate(item["phases"], start=1) for key in phase
     }
     for job in item["jobs"]:
         key = str(job["key"])
@@ -199,22 +197,39 @@ def tasks(plan: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def status(plan: dict[str, Any], workspace: Path) -> dict[str, Any]:
+    from scripts.run_r15_local import shard_complete, task_output_dir
+
     expanded = tasks(plan)
     expected: dict[str, int] = {}
     for item in expanded:
         campaign = str(item["campaign"])
         expected[campaign] = expected.get(campaign, 0) + 1
 
-    complete: dict[str, int] = {}
-    for campaign in expected:
-        root = workspace / "shards" / campaign
-        complete[campaign] = len(list(root.glob("**/shard-report.json"))) if root.exists() else 0
+    complete = {name: 0 for name in expected}
+    for item in expanded:
+        if shard_complete(task_output_dir(workspace, item), item, workspace):
+            complete[str(item["campaign"])] += 1
 
     datasets = {}
     for campaign in expected:
         root = workspace / "datasets" / campaign
-        datasets[campaign] = sorted(path.name for path in root.glob("*summary.json")) if root.exists() else []
+        datasets[campaign] = (
+            sorted(path.name for path in root.glob("*summary.json")) if root.exists() else []
+        )
 
+    final = workspace / "datasets" / "final"
+    try:
+        summary = json.loads((final / "r15-final-summary.json").read_text(encoding="utf-8"))
+        final_ready = (
+            isinstance(summary, dict)
+            and summary.get("integrity_passed") is True
+            and summary.get("mandatory_expected_run_units") == 145_088
+            and summary.get("mandatory_observed_run_units") == 145_088
+            and (final / "r15-final-ledger.json").is_file()
+            and (final / "r15-locked-analysis-surface.json").is_file()
+        )
+    except (OSError, UnicodeError, ValueError):
+        final_ready = False
     return {
         "workspace": str(workspace),
         "campaigns": {
@@ -226,7 +241,7 @@ def status(plan: dict[str, Any], workspace: Path) -> dict[str, Any]:
             for name in expected
         },
         "final_summary": str(workspace / "datasets" / "final" / "r15-final-summary.json"),
-        "final_ready": (workspace / "datasets" / "final" / "r15-final-summary.json").is_file(),
+        "final_ready": final_ready,
     }
 
 
@@ -257,10 +272,7 @@ def main() -> int:
         return 0
 
     if args.command == "status":
-        workspace = (
-            args.workspace
-            or (root.parent / f"{root.name}-r15-local-data")
-        ).resolve()
+        workspace = (args.workspace or (root.parent / f"{root.name}-r15-local-data")).resolve()
         print(json.dumps(status(plan, workspace), indent=2, sort_keys=True))
         return 0
 

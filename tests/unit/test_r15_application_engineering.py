@@ -97,4 +97,5 @@ def test_engineering_audit_accepts_exact_64_record_fixture(tmp_path: Path) -> No
     assert report["confirmatory"] is False
     assert report["counts_toward_r15_pass"] is False
     assert report["expected_records"] == report["observed_records"] == 64
+    assert isinstance(report["ledger_root"], str)
     assert len(report["ledger_root"]) == 64

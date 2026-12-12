@@ -88,7 +88,7 @@ def _construct_record(value: dict[str, Any]) -> ConfirmatoryRecordR141:
         phase=str(value["phase"]),
         declared=ResourceBudget(**value["declared"]),
         observed=ResourceBudget(**value["observed"]),
-        status=value["status"],  # type: ignore[arg-type]
+        status=value["status"],
         metrics=dict(value["metrics"]),
         censor_reason=value["censor_reason"],
         error_class=value["error_class"],
@@ -254,7 +254,9 @@ def _analysis_surface(
             "transform": figure.transform,
             "uncertainty": figure.uncertainty,
             "records": selected,
-            "classification": "exploratory-engineering" if exploratory else "mandatory-confirmatory",
+            "classification": "exploratory-engineering"
+            if exploratory
+            else "mandatory-confirmatory",
             "excluded_from_r15_pass": exploratory,
         }
 
@@ -329,9 +331,7 @@ def close_r15(
     (output_root / "r15-final-ledger.json").write_bytes(canonical_json(ledger) + b"\n")
 
     analysis = _analysis_surface(config_root=config_root, records=observed)
-    (output_root / "r15-locked-analysis-surface.json").write_bytes(
-        canonical_json(analysis) + b"\n"
-    )
+    (output_root / "r15-locked-analysis-surface.json").write_bytes(canonical_json(analysis) + b"\n")
 
     summary = {
         "schema": "sigma-v3-r15-final-closure-v1",

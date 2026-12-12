@@ -51,14 +51,14 @@
   },
   "F2": {
     "broken_smoke": "interrupted before NIST completion; exit143 compatible with SIGTERM, cause unknown; evidence preserved",
-    "canonical_confirmatory_records": 0,
+    "canonical_confirmatory_records": 4,
     "confirmatory_acquisition": {
       "controller_pid": 1105045,
       "cpu_sharing": "D1 and preliminary analysis remain active after benchmark isolation gate; all four STAT workers share the four local CPUs; full-throughput duration remains unmeasured",
       "external_paid_compute": false,
       "launch_sha256": "806199929b964761dcc0da882d67afe948b5b96aaee7ac35c930b6d4095e5163",
       "next": "After all512shards complete, supervisor invokes existing exact1536 STAT auditor once; inspect and preserve both physical copies before global145088 closure",
-      "observation_utc": "2026-12-12T18:14:54.164164+00:00",
+      "observation_utc": "2026-12-12T18:42:30.545768+00:00",
       "planned_shards": 512,
       "planned_streams": 1536,
       "source_commit": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
@@ -67,7 +67,7 @@
       "status_path": "/tmp/sigma-final-stat-data/confirmatory-v2/status.json",
       "supervisor_pid": 1105030,
       "supervisor_sha256": "7006e21dd08163a65d02d62e50248c1d634795da994c90d3c2baa99aeaba7ead",
-      "terminal_raw_records_at_observation": 0,
+      "terminal_raw_records_at_observation": 4,
       "worker_pids": [
         1105050,
         1105051,
@@ -76,8 +76,49 @@
       ],
       "workers": 4
     },
-    "confirmatory_streams_acquired": 0,
+    "confirmatory_streams_acquired": 4,
     "execution_order": "Benchmarks completed; full negative smoke verified with two-disk custody; complete1536 frozen streams now running with4workers alongside non-benchmark D1 and preliminary inference",
+    "first_canonical_records": {
+      "both_native_batteries_completed": true,
+      "complete_shards_at_milestone": 0,
+      "construction": "SHA512",
+      "corpus": "counter",
+      "custody": {
+        "bytes_per_copy": 179838,
+        "copies": [
+          "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/supplement-first-confirmatory-v2-20261212",
+          "/var/tmp/sigma-framework-final-stat-data/supplement-first-confirmatory-v2-20261212"
+        ],
+        "files_per_copy": 29,
+        "inventory_sha256": "680162bbe93c3f5830d1ab3dd967f47c1644a78debac66f824e1d5a70fc2d832",
+        "report_sha256": "43ee7be06d3c0e12e663dc642118e68ede8051e3316f8d5756a95ff6d922912c",
+        "two_devices_readback_verified": true
+      },
+      "global_1536_audit_performed": false,
+      "nist_flagged_lines": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "practrand_reported_bytes": [
+        67108864,
+        67108864,
+        67108864,
+        67108864
+      ],
+      "records": 4,
+      "replicates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "report_path": "/tmp/sigma-final-stat-data/confirmatory-v2/first-record-verification.json",
+      "report_sha256": "2db58de10decd496d97ef7a06ee64d3e9b3781d7fe3df68ee7d6c3b1041f7de8",
+      "temporary_stream_bytes_recomputed_or_retained": false,
+      "verified_utc": "2026-12-12T18:42:30.545768+00:00"
+    },
     "full_run_estimated_days_four_workers": 22.1608,
     "negative_control_smoke_queue": {
       "bytes_per_custody_copy": 83941171,
@@ -101,7 +142,7 @@
       "stream_id": 1000005
     },
     "next": "After all512shards complete, supervisor invokes existing exact1536 STAT auditor once; inspect and preserve both physical copies before global145088 closure",
-    "pending_streams": 1536,
+    "pending_streams": 1532,
     "projection_status": "non-confirmatory 1MiB prefixes and one complete standard battery stream; not measured full throughput",
     "resource_projection_limit": "Approximate22.16days at four fully available workers from1MiB Sigma prefixes and one complete standard battery stream; actual full throughput not yet measured",
     "resource_scope": "FULL_FROZEN_MATRIX_RETAINED;1536 streams, no reduction and no external paid compute",
@@ -431,7 +472,7 @@
     },
     "next": "Manuscript now records verified functional coverage and explicit analysis limits; final estimates, evidence index, complete claim ledger and separate data/output review remain pending",
     "reproducibility_report": {
-      "document_sha256": "9fcd10072aa250ed802e827e1db380a08007b33625c975424231207983d59f06",
+      "document_sha256": "ae0574a0fb7c218b45dad432bc293458f1b3537a5a4e75690cc5b8648838f890",
       "path": "docs/final-experiments/final-reproducibility-report.md",
       "scope": "Actual recovery, identities, validation and observed execution; final combined inference and separate final review remain pending",
       "status": "IN_PROGRESS",
@@ -439,20 +480,22 @@
         "bash_syntax_blocks": 5,
         "both_final_commands_match_prepared_plan": true,
         "commands_executed": false,
-        "local_links": 29,
+        "local_links": 32,
         "mutable_blocks_stop_on_failure": true
       }
     },
     "status": "ACTIVE"
   },
   "R15": {
+    "STAT_global_dataset_audit": "PENDING",
     "expected": 145088,
-    "pending_STAT": 1536,
+    "individually_verified_STAT": 4,
+    "pending_STAT": 1532,
     "status": "INCOMPLETE",
     "verified_internal": 143552
   },
   "R16": "OPEN_EXTERNAL_REVIEW",
-  "as_of_utc": "2026-12-12T18:37:46.753218+00:00",
+  "as_of_utc": "2026-12-12T18:46:48.721175+00:00",
   "authority_commit": "acb2b251fd741b615bf9eb3e429ad8c663e695c7",
   "campaign": "SIGMA-FINAL-20261212",
   "implementation_validation": {

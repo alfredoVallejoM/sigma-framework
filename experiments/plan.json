@@ -1,0 +1,1203 @@
+{
+  "schema": "sigma-paper-experimental-plan-v1",
+  "plan_id": "SIGMA-PAPER",
+  "date": "2026-12-14",
+  "status": "APPROVED_DESIGN_PENDING_IMPLEMENTATION_AND_PREFLIGHT",
+  "authority": "docs/SIGMA-PAPER-PLAN.md",
+  "branch": "paper/sigma",
+  "base_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+  "scope": {
+    "preserve_existing_math_and_wire": true,
+    "reuse_validated_code": true,
+    "new_scientific_acquisitions": true,
+    "historical_data_excluded_from_new_estimators": true,
+    "no_actions": true,
+    "no_force_push": true,
+    "no_merge_product": true,
+    "no_stat_stream_campaign": true,
+    "no_pow_kdf_or_product_gates": true,
+    "release_requires_user_authorization": true
+  },
+  "public_suites": [
+    {
+      "name": "Sigma-Wide",
+      "api": "WIDE",
+      "cli": "wide",
+      "wire_id": 801,
+      "state_bits": 512,
+      "history_bits": 512,
+      "branches": 1,
+      "scalar_fold": false,
+      "existing_descriptor": "REFERENCE_IAP_HISTORY_V3"
+    },
+    {
+      "name": "Sigma-Deep",
+      "api": "DEEP",
+      "cli": "deep",
+      "wire_id": 803,
+      "state_bits": 512,
+      "history_bits": 512,
+      "branches": 4,
+      "scalar_fold": true,
+      "existing_descriptor": "DEEP_HISTORY_V3"
+    },
+    {
+      "name": "Sigma-DeepVector",
+      "api": "DEEP_VECTOR",
+      "cli": "deep-vector",
+      "wire_id": 804,
+      "state_bits": 2048,
+      "history_bits": 512,
+      "branches": 4,
+      "scalar_fold": false,
+      "existing_descriptor": "DEEP_VECTOR_HISTORY_V3"
+    }
+  ],
+  "official_parameters": {
+    "anchor_and_joint_primitives": [
+      "SHA-512",
+      "SHA3-512",
+      "BLAKE2b-512",
+      "SHAKE256-512"
+    ],
+    "history_primitive": "SHA3-512",
+    "scalar_state_and_fold": "SHA-512",
+    "t_min": 2,
+    "t_max": 32,
+    "k_min": 2,
+    "k_max": 4,
+    "parameter_source": "binding-derived SHAKE256 rejection sampling",
+    "layout": "canonical history-adaptive layout",
+    "wire": "preserve existing byte-exact construction; new API names only"
+  },
+  "controls": [
+    "HashChain",
+    "BindingOnly",
+    "HistoryFeedback",
+    "HiddenState",
+    "AnchorOnly",
+    "PersistentOnly",
+    "DirectXOF",
+    "ScalarFold",
+    "WideFold",
+    "ComponentOnly",
+    "IteratedHash-Calls",
+    "IteratedHash-Time"
+  ],
+  "randomization": {
+    "seed_bits": 256,
+    "master_and_block_seed_manifest_required": true,
+    "freeze_before_confirmatory": true,
+    "independent_contexts": 40,
+    "domain_separation": [
+      "pilot",
+      "confirmatory",
+      "context",
+      "message",
+      "flip",
+      "intervention",
+      "permutation",
+      "timing-order",
+      "bootstrap"
+    ],
+    "pairing": "same inputs and context within treatments; no run identifier or candidate counter inserted in transition after initialization",
+    "rng": "SHAKE256 domain-separated deterministic byte stream with rejection sampling; manifest records explicit encodings; distinct pilot seeds"
+  },
+  "statistics": {
+    "familywise_alpha": 0.05,
+    "primary_tests": 9,
+    "correction": "Holm",
+    "conservative_alpha": 0.005555555555555556,
+    "ordinary_ci": 0.95,
+    "rare_event_one_sided_ci": 0.99,
+    "bootstrap_resamples": 10000,
+    "binomial": {
+      "n": 40,
+      "q0": 0.5,
+      "q_design": 0.8,
+      "critical_successes_bonferroni": 29,
+      "p_at_critical": 0.003213288047845708,
+      "power_at_design": 0.9124947640779942
+    },
+    "tost": {
+      "n": 400,
+      "margin_bits": 4,
+      "design_mean_difference": 0,
+      "design_sd_bits": 18,
+      "power_normal_t_model": 0.940876003238438,
+      "p_value": "max(one-sided p-values)"
+    },
+    "hypotheses": [
+      {
+        "id": "H1",
+        "source": "T1",
+        "selection": {
+          "n": 8,
+          "h": 8
+        },
+        "unit": "context",
+        "statistic": "C_history / C_binding",
+        "predicate": "C_binding > 0 and 2*C_history <= C_binding",
+        "test": "one-sided exact binomial"
+      },
+      {
+        "id": "H2",
+        "source": "T1",
+        "selection": {
+          "n": 8,
+          "h": 8
+        },
+        "unit": "context",
+        "statistic": "C_history / C_hidden",
+        "predicate": "C_history > 0 and C_hidden > 0 and C_hidden <= 2*C_history and C_history <= 2*C_hidden",
+        "test": "one-sided exact binomial",
+        "interpretation": "consistency of factor-two interval, not global equivalence"
+      },
+      {
+        "id": "H3",
+        "source": "W",
+        "selection": {
+          "binding": "fixed",
+          "n": 8,
+          "h": 8,
+          "k": 2
+        },
+        "unit": "context",
+        "statistic": "C_history / C_binding",
+        "predicate": "C_binding > 0 and 2*C_history <= C_binding",
+        "test": "one-sided exact binomial"
+      },
+      {
+        "id": "H4",
+        "source": "W",
+        "selection": {
+          "binding": "derived",
+          "n": 4,
+          "k": 2,
+          "construction": "HistoryFeedback"
+        },
+        "unit": "context",
+        "statistic": "C_anchor_window / C_anchor",
+        "predicate": "C_anchor > 0 and 2*C_anchor_window <= C_anchor",
+        "test": "one-sided exact binomial",
+        "interpretation": "quantifies a refinement already guaranteed nonincreasing by projection"
+      },
+      {
+        "id": "H5",
+        "source": "W",
+        "selection": {
+          "binding": "derived",
+          "n": 4,
+          "k": 3,
+          "construction": "HistoryFeedback"
+        },
+        "unit": "context",
+        "statistic": "C_anchor_window / C_anchor_xof",
+        "predicate": "C_anchor_xof > 0 and C_anchor_window < 2*C_anchor_xof",
+        "test": "one-sided exact binomial"
+      },
+      {
+        "id": "H6",
+        "source": "D3",
+        "unit": "base-state",
+        "statistic": "mean of 12 off-diagonal normalized Hamming distances of VectorCoupled",
+        "predicate": "sum(off_diagonal_changed_bits) > 12*512/4",
+        "test": "one-sided exact binomial"
+      },
+      {
+        "id": "H7",
+        "source": "D1",
+        "selection": {
+          "suite": "Sigma-Wide",
+          "reference": "SHAKE256-512",
+          "bytes": 128,
+          "corpus": "uniform"
+        },
+        "unit": "message pair",
+        "statistic": "changed_bits_sigma_minus_changed_bits_xof",
+        "test": "paired TOST",
+        "margin_bits": 4,
+        "planned_pairs": 400
+      },
+      {
+        "id": "H8",
+        "source": "D1",
+        "selection": {
+          "suite": "Sigma-Deep",
+          "reference": "SHAKE256-512",
+          "bytes": 128,
+          "corpus": "uniform"
+        },
+        "unit": "message pair",
+        "statistic": "changed_bits_sigma_minus_changed_bits_xof",
+        "test": "paired TOST",
+        "margin_bits": 4,
+        "planned_pairs": 400
+      },
+      {
+        "id": "H9",
+        "source": "D1",
+        "selection": {
+          "suite": "Sigma-DeepVector",
+          "reference": "SHAKE256-512",
+          "bytes": 128,
+          "corpus": "uniform"
+        },
+        "unit": "message pair",
+        "statistic": "changed_bits_sigma_minus_changed_bits_xof",
+        "test": "paired TOST",
+        "margin_bits": 4,
+        "planned_pairs": 400
+      }
+    ],
+    "unresolved_counts": "zero reference denominator is non-favorable; H2 requires both positive. Missing/invalid independent blocks invalidate primary contrast rather than removing them; missing primary p=1 for family adjustment with status unavailable, never evidence of null.",
+    "secondary": "descriptive/pointwise 95% unless explicitly simultaneous; no post-hoc confirmatory claims"
+  },
+  "reduced_model": {
+    "scope": "concrete truncated SHA-512/SHA3-512/SHAKE256 model with typed frames; not production suite nor actual digest attack",
+    "contexts_bytes": 32,
+    "candidate_encoding": "u16be",
+    "bit_encoding": "first n bits of digest (MSB first), unsigned big-endian ceil(n/8) bytes with unused high bits zero; widths in frame",
+    "frame": "domain-separated length-delimited typed fields, see plan; no candidate after init",
+    "visible_primitive": "SHA-512",
+    "history_primitive": "SHA3-512",
+    "hidden_primitive": "SHAKE256",
+    "fixed_layout": true
+  },
+  "batteries": {
+    "C": {
+      "C1": {
+        "suites": [
+          "Sigma-Wide",
+          "Sigma-Deep",
+          "Sigma-DeepVector"
+        ],
+        "sizes": [
+          0,
+          1,
+          71,
+          72,
+          73,
+          127,
+          128,
+          129,
+          135,
+          136,
+          137,
+          4095,
+          4096,
+          4097,
+          1048575,
+          1048576,
+          1048577
+        ],
+        "contexts_per_size": 2,
+        "planned": 102,
+        "reference": "independent stdlib implementation; full typed vector and digest, streaming hashes for bulky intermediates plus exact reproducible recipes"
+      },
+      "C2": {
+        "routes": [
+          {
+            "kind": "bytes",
+            "backend": "serial"
+          },
+          {
+            "kind": "file",
+            "snapshot": true
+          },
+          {
+            "kind": "reader",
+            "chunk_bytes": 4096
+          },
+          {
+            "kind": "reader",
+            "chunk_bytes": 65536
+          },
+          {
+            "kind": "incremental",
+            "chunk_bytes": 4096
+          },
+          {
+            "kind": "incremental",
+            "chunk_bytes": 1048576
+          }
+        ],
+        "planned_base": 612,
+        "one_byte_sizes": [
+          0,
+          1,
+          71,
+          72,
+          73,
+          127,
+          128,
+          129,
+          135,
+          136,
+          137
+        ],
+        "one_byte_planned": 66,
+        "parallel": {
+          "suites": [
+            "Sigma-Deep",
+            "Sigma-DeepVector"
+          ],
+          "sizes": [
+            0,
+            1,
+            71,
+            72,
+            73,
+            127,
+            128,
+            129,
+            135,
+            136,
+            137,
+            4095,
+            4096,
+            4097,
+            1048575,
+            1048576,
+            1048577
+          ],
+          "context_index": 0,
+          "backends": [
+            "thread-2",
+            "thread-4",
+            "process-2",
+            "process-4"
+          ],
+          "planned": 136
+        }
+      },
+      "C3": {
+        "negative_classes": 16,
+        "negative_per_suite": 16,
+        "parsers": [
+          "context",
+          "binding",
+          "history",
+          "layout-plan",
+          "window",
+          "digest"
+        ],
+        "mutation_classes": [
+          "truncate",
+          "extend",
+          "identifier",
+          "field-count",
+          "length",
+          "duplicate-or-order",
+          "value",
+          "boundary"
+        ],
+        "mutations_per_class": 256
+      }
+    },
+    "T": {
+      "T1": {
+        "contexts": 40,
+        "n": 8,
+        "h": [
+          6,
+          8,
+          10
+        ],
+        "round_index": 2,
+        "binding": "fixed-16-bit",
+        "layout": "fixed",
+        "treatments": [
+          "BindingOnly",
+          "HistoryFeedback",
+          "HiddenState"
+        ],
+        "binding_only_once_per_context_h": true,
+        "enumerate_all_histories": true
+      },
+      "T2": {
+        "contexts": 40,
+        "n": 8,
+        "h": 8,
+        "round_index": 2,
+        "binding_bits": 8,
+        "binding_values": 256,
+        "history": "fixed",
+        "layout": "fixed",
+        "treatments": [
+          "HashChain",
+          "BindingOnly",
+          "HistoryFeedback"
+        ],
+        "chain_once_per_context": true
+      }
+    },
+    "W": {
+      "contexts": 40,
+      "candidates": 4096,
+      "t": 2,
+      "h": "n",
+      "binding_bits": 16,
+      "anchor_bits": 4,
+      "joint_internal_bits": 12,
+      "dynamics": [
+        "BindingOnly",
+        "HistoryFeedback",
+        "HiddenState"
+      ],
+      "rows": [
+        {
+          "binding": "fixed",
+          "n": 4,
+          "k": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "transitions": 5
+        },
+        {
+          "binding": "fixed",
+          "n": 8,
+          "k": [
+            1,
+            2
+          ],
+          "transitions": 3
+        },
+        {
+          "binding": "fixed",
+          "n": 16,
+          "k": [
+            1
+          ],
+          "transitions": 2
+        },
+        {
+          "binding": "derived",
+          "n": 4,
+          "k": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "transitions": 5
+        },
+        {
+          "binding": "derived",
+          "n": 8,
+          "k": [
+            1,
+            2
+          ],
+          "transitions": 3
+        }
+      ],
+      "xof": {
+        "bits": 16,
+        "prefix_bits": [
+          4,
+          8,
+          12,
+          16
+        ]
+      },
+      "anchor_window_cells": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "permutations_per_context": 16,
+      "search_series": [
+        {
+          "kind": "window",
+          "binding": "fixed",
+          "n": 4,
+          "k": 4,
+          "construction": "BindingOnly"
+        },
+        {
+          "kind": "window",
+          "binding": "fixed",
+          "n": 4,
+          "k": 4,
+          "construction": "HistoryFeedback"
+        },
+        {
+          "kind": "window",
+          "binding": "fixed",
+          "n": 4,
+          "k": 4,
+          "construction": "HiddenState"
+        },
+        {
+          "kind": "xof",
+          "bits": 16,
+          "label": "XOF control for (4,4)"
+        },
+        {
+          "kind": "window",
+          "binding": "fixed",
+          "n": 8,
+          "k": 2,
+          "construction": "BindingOnly"
+        },
+        {
+          "kind": "window",
+          "binding": "fixed",
+          "n": 8,
+          "k": 2,
+          "construction": "HistoryFeedback"
+        },
+        {
+          "kind": "window",
+          "binding": "fixed",
+          "n": 8,
+          "k": 2,
+          "construction": "HiddenState"
+        },
+        {
+          "kind": "xof",
+          "bits": 16,
+          "label": "XOF control for (8,2)"
+        },
+        {
+          "kind": "anchor-window",
+          "binding": "derived",
+          "n": 4,
+          "k": 3,
+          "construction": "BindingOnly"
+        },
+        {
+          "kind": "anchor-window",
+          "binding": "derived",
+          "n": 4,
+          "k": 3,
+          "construction": "HistoryFeedback"
+        },
+        {
+          "kind": "anchor-window",
+          "binding": "derived",
+          "n": 4,
+          "k": 3,
+          "construction": "HiddenState"
+        },
+        {
+          "kind": "anchor",
+          "bits": 4
+        },
+        {
+          "kind": "anchor-xof",
+          "anchor_bits": 4,
+          "xof_bits": 12
+        }
+      ],
+      "second_preimage": "exact finite-domain survival conditional on class size; uniform random order without replacement, not an adaptive attack"
+    },
+    "D": {
+      "D1": {
+        "suites": [
+          "Sigma-Wide",
+          "Sigma-Deep",
+          "Sigma-DeepVector",
+          "SHA-512",
+          "SHAKE256-512"
+        ],
+        "projection_bits": 512,
+        "flip_bits": 1,
+        "rows": [
+          {
+            "bytes": 128,
+            "corpus": "uniform",
+            "pairs": 400
+          },
+          {
+            "bytes": 128,
+            "corpus": "structured",
+            "pairs": 100
+          },
+          {
+            "bytes": 8192,
+            "corpus": "uniform",
+            "pairs": 100
+          },
+          {
+            "bytes": 8192,
+            "corpus": "structured",
+            "pairs": 100
+          }
+        ],
+        "structured_corpus": "16-byte pseudorandom prefix + u64be(counter) + 0xAA,0x55 repeating fill",
+        "projection": "first 512 bits of first public state; raw standard digest; no header",
+        "retain": "states/history/branch outputs and absolute indices; D2 derived from same traces"
+      },
+      "D3": {
+        "base_states": 40,
+        "source": "first 40 preselected left inputs of primary DeepVector D1 cell",
+        "index": 2,
+        "components": 4,
+        "bits_per_component": 512,
+        "flip_bits": 1,
+        "treatments": [
+          "VectorCoupled",
+          "ComponentOnly"
+        ],
+        "binding_and_history": "fixed within block; same bit interventions, same branch primitive; component-only consumes just its own component and common metadata"
+      },
+      "D4": {
+        "contexts": 40,
+        "frames_per_context": 4096,
+        "branches": 4,
+        "branch_bits": 4,
+        "scenarios": [
+          "Healthy",
+          "ConstantBranch",
+          "CorrelatedBranches"
+        ],
+        "outputs": [
+          {
+            "name": "ScalarFold",
+            "bits": 4
+          },
+          {
+            "name": "VectorOutput",
+            "bits": 16
+          },
+          {
+            "name": "WideFold",
+            "bits": 16
+          }
+        ],
+        "fold": "one SHA-512 result per scenario, prefix truncations; exact integer counts",
+        "healthy": "four concrete independently framed standard primitives; no claim of independence"
+      }
+    },
+    "A": {
+      "A1": {
+        "suites": [
+          "Sigma-Wide",
+          "Sigma-Deep",
+          "Sigma-DeepVector"
+        ],
+        "contexts": 40,
+        "messages_per_context": 40,
+        "bytes": 128,
+        "strata": {
+          "low": {
+            "r_max": 6
+          },
+          "high": {
+            "r_min": 32
+          }
+        },
+        "preserve_joint_counts": 93
+      },
+      "A2": {
+        "selection": "first candidate with r<=6 in each A1 block, compare first unscreened candidate, no result-based changes",
+        "reuse_preparations": true,
+        "include_all_screening_cost": true,
+        "empty_block": "censored"
+      },
+      "A3": {
+        "contexts": 40,
+        "rows": [
+          {
+            "base_bytes": [
+              1,
+              3
+            ],
+            "histories_per_context": 256
+          },
+          {
+            "base_bytes": [
+              64,
+              256
+            ],
+            "histories_per_context": 2
+          }
+        ],
+        "treatments": [
+          "Fixed",
+          "ValuesOnly",
+          "Adaptive"
+        ],
+        "fields": 5,
+        "measure_time_in": "P4"
+      }
+    },
+    "P": {
+      "matrix": [
+        {
+          "id": "P1",
+          "suites": [
+            "Sigma-Wide",
+            "Sigma-Deep",
+            "Sigma-DeepVector",
+            "SHA-512",
+            "SHA3-512",
+            "BLAKE2b-512",
+            "SHAKE256-512"
+          ],
+          "sizes": [
+            128,
+            8192,
+            1048576,
+            67108864
+          ],
+          "blocks": 20,
+          "planned": 560
+        },
+        {
+          "id": "P2",
+          "suites": [
+            "Sigma-Wide",
+            "Sigma-Deep",
+            "Sigma-DeepVector"
+          ],
+          "sizes": [
+            128,
+            8192,
+            1048576
+          ],
+          "blocks": 20,
+          "controls": [
+            "SHAKE256-matched-raw-window"
+          ],
+          "planned": 180
+        },
+        {
+          "id": "P3",
+          "suites": [
+            "Sigma-Wide",
+            "Sigma-Deep",
+            "Sigma-DeepVector"
+          ],
+          "sizes": [
+            128,
+            1048576
+          ],
+          "blocks": 20,
+          "controls": [
+            "AnchorOnly",
+            "PersistentOnly",
+            "IteratedHash-Calls",
+            "IteratedHash-Time"
+          ],
+          "planned": 480
+        },
+        {
+          "id": "P4",
+          "suites": [
+            "Sigma-Wide",
+            "Sigma-Deep",
+            "Sigma-DeepVector"
+          ],
+          "sizes": [
+            8192
+          ],
+          "blocks": 20,
+          "conditions": [
+            {
+              "r": 5,
+              "t": 4,
+              "k": 2
+            },
+            {
+              "r": 5,
+              "t": 2,
+              "k": 4
+            },
+            {
+              "r": 13,
+              "t": 12,
+              "k": 2
+            },
+            {
+              "r": 13,
+              "t": 10,
+              "k": 4
+            },
+            {
+              "r": 33,
+              "t": 32,
+              "k": 2
+            },
+            {
+              "r": 33,
+              "t": 30,
+              "k": 4
+            }
+          ],
+          "base_treatment": "HistoryAdaptive",
+          "additional_ablations": {
+            "r": 13,
+            "t": 12,
+            "k": 2,
+            "treatments": [
+              "BindingFixed",
+              "HistoryFixed"
+            ]
+          },
+          "planned": 480
+        },
+        {
+          "id": "P5",
+          "suites": [
+            "Sigma-Wide",
+            "Sigma-Deep",
+            "Sigma-DeepVector",
+            "SHA-512"
+          ],
+          "sizes": [
+            262144,
+            16777216,
+            268435456
+          ],
+          "blocks": 5,
+          "spool_ram_bytes": 1048576,
+          "execution": "isolated-file-hot-cache-documented",
+          "planned": 60
+        },
+        {
+          "id": "P6",
+          "suites": [
+            "Sigma-Wide",
+            "Sigma-Deep",
+            "Sigma-DeepVector"
+          ],
+          "sizes": [
+            262144,
+            16777216
+          ],
+          "chunk_bytes": [
+            4096,
+            1048576
+          ],
+          "blocks": 5,
+          "spool_ram_bytes": 1048576,
+          "planned": 60
+        },
+        {
+          "id": "P7",
+          "suites": [
+            "Sigma-Wide",
+            "Sigma-Deep",
+            "Sigma-DeepVector"
+          ],
+          "sizes": [
+            8192,
+            1048576
+          ],
+          "operations": [
+            "structure",
+            "full"
+          ],
+          "blocks": 20,
+          "planned": 240
+        },
+        {
+          "id": "P8",
+          "suites": [
+            "Sigma-Deep",
+            "Sigma-DeepVector"
+          ],
+          "sizes": [
+            128,
+            1048576
+          ],
+          "backends": [
+            "serial",
+            "thread-2",
+            "thread-4",
+            "process-2",
+            "process-4"
+          ],
+          "blocks": 20,
+          "planned": 400
+        }
+      ],
+      "ordinary_timing": "paired randomized independent process blocks, uncontended host, warmups separate",
+      "lot_target_ns": 100000000,
+      "lot_min_iterations": 1,
+      "lot_max_iterations": 8192,
+      "warmups": 2,
+      "instrumentation": {
+        "suites": [
+          "Sigma-Wide",
+          "Sigma-Deep",
+          "Sigma-DeepVector"
+        ],
+        "sizes": [
+          128,
+          8192,
+          1048576,
+          67108864
+        ],
+        "blocks": 20,
+        "planned": 240
+      },
+      "selection_control_time": "pilot calibrates fixed workload rule before acquisition, actual measured ratio retained",
+      "memory": "isolated RSS and aggregate child RSS when supported, spool highwater, read bytes; descriptive 5 replicates; no cold-cache claim",
+      "parameter_strata": "forced research mode only; not canonical public digests"
+    }
+  },
+  "counts": {
+    "C": {
+      "reference_vectors": 102,
+      "implementation_evaluations": 814,
+      "negative_cases": 48,
+      "mutations": 12288
+    },
+    "T": {
+      "T1": 107640,
+      "T2": 20520,
+      "total": 128160
+    },
+    "W": {
+      "trajectories": 2457600,
+      "logical_transitions": 8847360,
+      "max_transition_primitive_calls": 11796480,
+      "xof_evaluations": 163840,
+      "permuted_searches": 8320
+    },
+    "D": {
+      "D1_pairs": 3500,
+      "D1_total_evaluations": 7000,
+      "D1_sigma_evaluations": 4200,
+      "D1_reference_evaluations": 2800,
+      "D3_transitions": 400,
+      "D4_base_vectors": 163840,
+      "D4_frame_scenarios": 491520,
+      "D4_representations": 1474560,
+      "D4_max_primitive_calls": 1146880
+    },
+    "A": {
+      "preparations": 4800,
+      "max_continuations": 240,
+      "layouts_reduced": 61440,
+      "layouts_complete": 480,
+      "layouts_total": 61920
+    },
+    "P": {
+      "timed": 2460,
+      "instrumentation": 240
+    }
+  },
+  "budgets": {
+    "cpu_minutes": {
+      "pilot": 20,
+      "C": 15,
+      "T": 15,
+      "W": 120,
+      "D": 90,
+      "A": 25,
+      "P": 160,
+      "report": 35
+    },
+    "cpu_total_minutes": 480,
+    "wall_minutes": 240,
+    "max_workers": 4,
+    "retained_bytes": 2147483648,
+    "projection_fraction": 0.75,
+    "no_automatic_extension": true,
+    "exclusive_timing": [
+      "P",
+      "A2",
+      "A1 preparation timing"
+    ],
+    "scratch": "separately bounded and preflighted; proposed 2 GiB scratch, one large input at a time; no automatic deletion of committed evidence"
+  },
+  "pilot": {
+    "T": {
+      "contexts": 2,
+      "all_conditions": true
+    },
+    "W": {
+      "contexts": 2,
+      "candidates": 256,
+      "all_conditions": true
+    },
+    "D1": {
+      "pairs_per_algorithm": 16
+    },
+    "A1": {
+      "preparations_per_suite": 40
+    },
+    "P1": {
+      "blocks": 3,
+      "all_cells": true
+    },
+    "P5": {
+      "runs_per_construction": 1,
+      "bytes": 268435456
+    },
+    "P8": {
+      "blocks": 1,
+      "all_backends": true
+    },
+    "report": "synthetic fixtures; exercise all panels and primary tests",
+    "rule": "full worst-case operation-count/cost projection includes I/O, warmups, logs, stats; fix inefficiency, do not change samples silently; stop dispatch if unfit"
+  },
+  "figures": [
+    {
+      "id": "F1",
+      "stem": "sigma_architecture",
+      "panels": [
+        "binding",
+        "history",
+        "three dynamics"
+      ],
+      "source": [
+        "specification",
+        "C"
+      ]
+    },
+    {
+      "id": "F2",
+      "stem": "trajectory_separation",
+      "panels": [
+        "visible persistence",
+        "matched hidden state",
+        "coalescence",
+        "binding"
+      ],
+      "source": [
+        "T",
+        "W"
+      ]
+    },
+    {
+      "id": "F3",
+      "stem": "window_discrimination",
+      "panels": [
+        "refinement",
+        "equal width",
+        "anchor comparison",
+        "generic search"
+      ],
+      "source": [
+        "W"
+      ]
+    },
+    {
+      "id": "F4",
+      "stem": "structural_dependency",
+      "panels": [
+        "Hamming",
+        "rounds",
+        "intervention matrix",
+        "fold",
+        "degradation"
+      ],
+      "source": [
+        "D"
+      ]
+    },
+    {
+      "id": "F5",
+      "stem": "computational_performance",
+      "panels": [
+        "latency",
+        "throughput",
+        "memory/spool",
+        "speedup"
+      ],
+      "source": [
+        "P1",
+        "P5",
+        "P6",
+        "P7",
+        "P8"
+      ]
+    },
+    {
+      "id": "F6",
+      "stem": "structural_cost_adaptivity",
+      "panels": [
+        "decomposition",
+        "depth/window",
+        "history/layout",
+        "parameter selection"
+      ],
+      "source": [
+        "A",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "id": "F7",
+      "stem": "algorithm_tradeoffs",
+      "panels": [
+        "latency/RSS",
+        "latency/evidence bytes",
+        "reduced work/discrimination"
+      ],
+      "source": [
+        "W",
+        "P"
+      ]
+    }
+  ],
+  "tables": [
+    "construction_and_conformance",
+    "structural_and_statistical_evaluation",
+    "computational_evaluation"
+  ],
+  "output_formats": [
+    "csv",
+    "json",
+    "svg",
+    "pdf",
+    "png-300dpi"
+  ],
+  "campaigns": [
+    {
+      "id": "S1",
+      "depends": [],
+      "state": "PLANNED",
+      "exit": "normative spec and clean byte-equivalent public core with reference, regression and install/CLI tests"
+    },
+    {
+      "id": "S2",
+      "depends": [
+        "S1"
+      ],
+      "state": "PLANNED",
+      "exit": "implemented and reviewed frozen design, fixtures, new runner and statistics/figures; no historical runtime dependency"
+    },
+    {
+      "id": "S3",
+      "depends": [
+        "S1",
+        "S2"
+      ],
+      "state": "PLANNED",
+      "exit": "pilot passes resource gates, exact coverage or explicit incomplete status, audit and figures"
+    },
+    {
+      "id": "S4",
+      "depends": [
+        "S3"
+      ],
+      "state": "PLANNED",
+      "exit": "claims/evidence consistency, manuscript, installable artifacts and reproduction package; separate review, release authorization"
+    }
+  ]
+}

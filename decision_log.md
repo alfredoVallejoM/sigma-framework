@@ -272,3 +272,8 @@ anotaciones de tipos del auditor. La identidad corregida se registra en
 ## 2026-12-12 — SIGMA-FINAL: cierre de la investigación, no plataforma
 
 Se adopta `docs/final-experiments/FINAL-EXPERIMENT-CAMPAIGN.md` como única cola activa. R15 conserva su protocolo y fuentes; recuperación antes que repetición; nueva matriz complementaria separada para las seis suites v2.2 y seis v3. BASE/ST/SV/SA/REL/PX/IX/ML/NR/AX quedan congelados fuera de alcance, R16 externo no bloquea el cierre interno. No habilitar Actions. R15 PASS exige integridad y alcance histórico; cierre interno puede documentar faltantes o resultados negativos. La publicación de este plan no implica adquisición, backup ni validación de nuevos datos.
+
+
+## 2026-12-14 — SIGMA-PAPER: edición científica y librería limpia
+
+En paper/sigma, docs/SIGMA-PAPER-PLAN.md y experiments/plan.json son la única autoridad de trabajo activo. Se preserva la construcción byte-exacta de las tres suites oficiales, sus dominios y vectores; nombres Sigma-Wide, Sigma-Deep, Sigma-DeepVector. Se conserva código y tests válidos, sin arrastrar campañas de producto ni antiguos runners como dependencias. Los datos históricos se mantienen en sus fuentes y no se reutilizan como observaciones del diseño nuevo. S1 consolida especificación, análisis, API y migración; S2 implementa seis baterías nuevas; S3 adquiere sólo tras revisión y piloto dentro de presupuesto; S4 entrega artículo y paquete. No Actions, no reanudación de STAT, no merge/release sin autorización. Los borradores de S1 no equivalen a conformidad acreditada.

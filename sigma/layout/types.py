@@ -1,17 +1,17 @@
-"""Validated, serializable Sigma v3 layout plans."""
+"""Validated, serializable Sigma layout plans."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import IntEnum
 
-from sigma.spec.codec_v3 import decode_record, encode_record
+from sigma.spec.codec import decode_record, encode_record
 from sigma.spec.encoding import DecodeError, decode_tlv, decode_uint, encode_tlv, encode_uint
-from sigma.spec.ids_v3 import BindingFieldIdV3, LayoutKindV3
+from sigma.spec.ids import BindingFieldId, LayoutKind
 
 _PLACEMENT_MAGIC = b"SIGMA3LP"
 _PLAN_MAGIC = b"SIGMA3PL"
-_REQUIRED_FIELDS = frozenset(BindingFieldIdV3)
+_REQUIRED_FIELDS = frozenset(BindingFieldId)
 
 
 class _PlacementField(IntEnum):
@@ -28,12 +28,12 @@ class _PlanField(IntEnum):
 
 @dataclass(frozen=True)
 class LayoutPlacement:
-    field: BindingFieldIdV3
+    field: BindingFieldId
     slot: int
 
     def __post_init__(self) -> None:
-        if not isinstance(self.field, BindingFieldIdV3):
-            raise TypeError("field must be BindingFieldIdV3")
+        if not isinstance(self.field, BindingFieldId):
+            raise TypeError("field must be BindingFieldId")
         if isinstance(self.slot, bool) or not isinstance(self.slot, int):
             raise TypeError("slot must be int")
         if not 0 <= self.slot <= (1 << 64) - 1:
@@ -56,7 +56,7 @@ class LayoutPlacement:
             allowed_tags=frozenset(int(field) for field in _PlacementField),
         )
         try:
-            field = BindingFieldIdV3(decode_uint(fields[_PlacementField.FIELD], 2))
+            field = BindingFieldId(decode_uint(fields[_PlacementField.FIELD], 2))
         except ValueError as exc:
             raise DecodeError("unknown binding field identifier") from exc
         return cls(field, decode_uint(fields[_PlacementField.SLOT], 8))
@@ -64,15 +64,15 @@ class LayoutPlacement:
 
 @dataclass(frozen=True)
 class LayoutPlan:
-    kind: LayoutKindV3
+    kind: LayoutKind
     round_index: int
     base_length: int
     placements: tuple[LayoutPlacement, ...]
 
     def __post_init__(self) -> None:
-        if not isinstance(self.kind, LayoutKindV3):
-            raise TypeError("kind must be LayoutKindV3")
-        if self.kind is LayoutKindV3.INIT and self.round_index != 0:
+        if not isinstance(self.kind, LayoutKind):
+            raise TypeError("kind must be LayoutKind")
+        if self.kind is LayoutKind.INIT and self.round_index != 0:
             raise ValueError("initial layout must use round_index zero")
         for name, value in (("round_index", self.round_index), ("base_length", self.base_length)):
             if isinstance(value, bool) or not isinstance(value, int):
@@ -127,7 +127,7 @@ class LayoutPlan:
             LayoutPlacement.from_bytes(placement_map[index]) for index in range(1, count + 1)
         )
         try:
-            kind = LayoutKindV3(decode_uint(fields[_PlanField.KIND], 2))
+            kind = LayoutKind(decode_uint(fields[_PlanField.KIND], 2))
             return cls(
                 kind,
                 decode_uint(fields[_PlanField.ROUND_INDEX], 8),

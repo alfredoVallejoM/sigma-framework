@@ -1,12 +1,12 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sigma-framework"
 version = "3.0.0a1"
 authors = [{ name = "Alfredo Vallejo Martín" }]
-description = "Experimental framework for canonical wide-input hash combiners"
+description = "Input-bound multi-state hashing with historical feedback"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "AGPL-3.0-or-later"
@@ -22,19 +22,14 @@ test = [
     "pytest>=8",
     "hypothesis>=6.100",
     "coverage[toml]>=7.6",
-    "argon2-cffi>=23.1",
-    "cryptography>=44",
 ]
 quality = ["mypy>=1.10", "ruff>=0.9", "build>=1.2"]
 analysis = ["matplotlib>=3.8", "numpy>=1.26", "scipy>=1.12"]
-kdf = ["argon2-cffi>=23.1"]
 fuzz = ["atheris"]
 mutation = ["mutmut>=3"]
-signatures = ["cryptography>=44"]
 
 [project.scripts]
-sigmahash = "sigma.cli_v2:main"
-sigmahash-v2 = "sigma.cli_v2:main"
+sigmahash = "sigma.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -51,7 +46,7 @@ precision = 2
 show_missing = true
 
 [tool.setuptools.packages.find]
-include = ["sigma*", "experiments*", "reference*"]
+include = ["sigma*"]
 
 [tool.ruff]
 target-version = "py310"

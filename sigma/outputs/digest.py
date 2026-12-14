@@ -1,154 +1,278 @@
-"""Canonical multi-state digest container for Sigma v2."""
+"""Canonical Sigma evidence and deliberately separated verification APIs."""
 
-import json
-import re
+from __future__ import annotations
+
+import hmac
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from enum import IntEnum
 
-from sigma.spec.context import SigmaContextV2, validate_registered_context
-from sigma.spec.encoding import DecodeError, decode_uint, encode_uint
-from sigma.spec.ids import DIGEST_MAGIC
-from sigma.suites.registry import get_suite
+from sigma.binding import (
+    PersistentBinding,
+    PublicTrajectoryHeader,
+    TrajectoryWindow,
+    derive_length_signature,
+    derive_trajectory_parameters,
+)
+from sigma.crypto.primitives import domain_tag
+from sigma.rounds.evaluate import evaluate
+from sigma.rounds.trajectory import (
+    DeepEvaluation,
+    DeepVectorEvaluation,
+    WideEvaluation,
+    WindowEvaluation,
+)
+from sigma.sources import CanonicalSource
+from sigma.spec.codec import decode_record, encode_record, validate_record_prefix
+from sigma.spec.context import Context
+from sigma.spec.encoding import DecodeError, encode_uint
+from sigma.spec.ids import DomainId, EvidenceId, OutputProfileId
+
+_DIGEST_MAGIC = b"SIGMA3DG"
+_AUDIT_MAGIC = b"SIGMA3EA"
+
+
+class _DigestField(IntEnum):
+    PROFILE = 1
+    DOMAIN = 2
+    CONTEXT = 3
+    HEADER = 4
+    WINDOW = 5
+
+
+class _AuditField(IntEnum):
+    SUITE = 1
+    PROFILE = 2
+    DOMAIN = 3
+    DIGEST = 4
+    BINDING = 5
 
 
 @dataclass(frozen=True)
-class SigmaDigestV2:
-    """A self-describing digest, not a digital signature."""
-
-    context: SigmaContextV2
-    states: Tuple[bytes, ...]
+class Digest:
+    context: Context
+    header: PublicTrajectoryHeader
+    window: TrajectoryWindow
 
     def __post_init__(self) -> None:
-        if not isinstance(self.context, SigmaContextV2):
-            raise TypeError("context must be SigmaContextV2")
-        validate_registered_context(self.context)
-        if len(self.states) != self.context.state_count:
-            raise ValueError("number of states must equal context.state_count")
-        if not self.states:
-            raise ValueError("at least one state is required")
-        if not all(isinstance(state, bytes) for state in self.states):
-            raise TypeError("states must contain bytes")
-        expected_size = get_suite(self.context.suite_id).state_size
-        if any(len(state) != expected_size for state in self.states):
-            raise ValueError(
-                f"every state must contain exactly {expected_size} bytes for the selected suite"
-            )
+        if not isinstance(self.context, Context):
+            raise TypeError("context must be Context")
+        if not isinstance(self.header, PublicTrajectoryHeader):
+            raise TypeError("header must be PublicTrajectoryHeader")
+        if not isinstance(self.window, TrajectoryWindow):
+            raise TypeError("window must be TrajectoryWindow")
+        if self.context.output_profile is not OutputProfileId.IMPLICIT_J:
+            raise ValueError("Digest requires IMPLICIT_J context")
+        if self.header.anchor.suite_id != self.context.suite_id:
+            raise ValueError("header and context suites differ")
+        expected_length_signature = derive_length_signature(
+            self.context,
+            self.header.cardinality,
+        )
+        if self.header.length_signature != expected_length_signature:
+            raise ValueError("header length signature does not match context")
+        if self.header.parameters != self.window.parameters:
+            raise ValueError("header and window parameters differ")
+        if any(len(state) != self.context.state_size for state in self.window.states):
+            raise ValueError("window state size does not match context")
 
     def to_bytes(self) -> bytes:
-        context_bytes = self.context.to_bytes()
-        encoded_states = b"".join(encode_uint(len(state), 2) + state for state in self.states)
-        return (
-            DIGEST_MAGIC
-            + encode_uint(len(context_bytes), 4)
-            + context_bytes
-            + encode_uint(len(self.states), 2)
-            + encoded_states
+        return encode_record(
+            _DIGEST_MAGIC,
+            (
+                (_DigestField.PROFILE, encode_uint(OutputProfileId.IMPLICIT_J, 2)),
+                (_DigestField.DOMAIN, domain_tag(DomainId.EVIDENCE)),
+                (_DigestField.CONTEXT, self.context.to_bytes()),
+                (_DigestField.HEADER, self.header.to_bytes()),
+                (_DigestField.WINDOW, self.window.to_bytes()),
+            ),
         )
 
-    def hex(self) -> str:
-        return self.to_bytes().hex()
+    @classmethod
+    def from_bytes(cls, data: bytes) -> Digest:
+        validate_record_prefix(
+            data,
+            magic=_DIGEST_MAGIC,
+            expected_fields=(
+                (
+                    int(_DigestField.PROFILE),
+                    encode_uint(OutputProfileId.IMPLICIT_J, 2),
+                ),
+                (
+                    int(_DigestField.DOMAIN),
+                    domain_tag(DomainId.EVIDENCE),
+                ),
+            ),
+        )
+        fields = decode_record(
+            data,
+            magic=_DIGEST_MAGIC,
+            allowed_tags=frozenset(int(field) for field in _DigestField),
+        )
+        try:
+            if fields[_DigestField.PROFILE] != encode_uint(OutputProfileId.IMPLICIT_J, 2):
+                raise ValueError("unexpected output profile")
+            if fields[_DigestField.DOMAIN] != domain_tag(DomainId.EVIDENCE):
+                raise ValueError("unexpected evidence domain")
+            return cls(
+                Context.from_bytes(fields[_DigestField.CONTEXT]),
+                PublicTrajectoryHeader.from_bytes(fields[_DigestField.HEADER]),
+                TrajectoryWindow.from_bytes(fields[_DigestField.WINDOW]),
+            )
+        except DecodeError:
+            raise
+        except (KeyError, TypeError, ValueError) as exc:
+            raise DecodeError("invalid Sigma digest") from exc
 
-    def to_json(self, *, indent: Optional[int] = None) -> str:
-        """Encode a presentation wrapper around the canonical binary digest."""
 
-        return json.dumps(
-            {"binary": self.hex(), "format": "sigma-v2"},
-            sort_keys=True,
-            separators=(",", ":") if indent is None else None,
-            indent=indent,
+@dataclass(frozen=True)
+class ExplicitAuditEvidence:
+    """Separate audit envelope; never confused with the IMPLICIT_J digest."""
+
+    digest: Digest
+    binding: PersistentBinding
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.digest, Digest):
+            raise TypeError("digest must be Digest")
+        if not isinstance(self.binding, PersistentBinding):
+            raise TypeError("binding must be PersistentBinding")
+        header = self.digest.header
+        if (
+            header.anchor != self.binding.anchor
+            or header.cardinality != self.binding.cardinality
+            or header.length_signature != self.binding.length_signature
+        ):
+            raise ValueError("explicit binding does not match public header")
+        if (
+            derive_trajectory_parameters(self.digest.context, self.binding)
+            != self.digest.header.parameters
+        ):
+            raise ValueError("explicit binding derives different trajectory parameters")
+
+    def to_bytes(self) -> bytes:
+        return encode_record(
+            _AUDIT_MAGIC,
+            (
+                (_AuditField.SUITE, encode_uint(EvidenceId.EXPLICIT_AUDIT, 2)),
+                (_AuditField.PROFILE, encode_uint(OutputProfileId.EXPLICIT_BINDING, 2)),
+                (
+                    _AuditField.DOMAIN,
+                    domain_tag(DomainId.EXPLICIT_EVIDENCE),
+                ),
+                (_AuditField.DIGEST, self.digest.to_bytes()),
+                (_AuditField.BINDING, self.binding.to_bytes()),
+            ),
         )
 
-    def metadata(self) -> Dict[str, Any]:
-        return {
-            "anchor_profile": self.context.anchor_profile.name,
-            "application_context_hex": self.context.application_context.hex(),
-            "branches": [branch.name for branch in self.context.branches],
-            "challenge_hex": self.context.challenge.hex(),
-            "chunk_size": self.context.chunk_size,
-            "format": "sigma-v2",
-            "round_profile": self.context.round_profile.name,
-            "salt_hex": self.context.salt.hex(),
-            "state_count": self.context.state_count,
-            "state_size": len(self.states[0]),
-            "states_hex": [state.hex() for state in self.states],
-            "suite_id": int(self.context.suite_id),
-            "suite_family": get_suite(self.context.suite_id).suite_family,
-            "wire_frozen": get_suite(self.context.suite_id).wire_frozen,
-            "vectors_frozen": get_suite(self.context.suite_id).vectors_frozen,
-            "suite_stable": get_suite(self.context.suite_id).suite_stable,
-            "security_reviewed": get_suite(self.context.suite_id).security_reviewed,
-            "deprecated_suite": get_suite(self.context.suite_id).deprecated,
-            "suite_name": get_suite(self.context.suite_id).name,
-            "target_round": self.context.target_round,
-        }
-
     @classmethod
-    def from_json(cls, encoded: str) -> "SigmaDigestV2":
-        if not isinstance(encoded, str):
-            raise TypeError("JSON digest must be text")
-
-        def unique_object(pairs):
-            result = {}
-            for key, value in pairs:
-                if key in result:
-                    raise DecodeError(f"duplicate JSON key: {key}")
-                result[key] = value
-            return result
-
+    def from_bytes(cls, data: bytes) -> ExplicitAuditEvidence:
+        validate_record_prefix(
+            data,
+            magic=_AUDIT_MAGIC,
+            expected_fields=(
+                (
+                    int(_AuditField.SUITE),
+                    encode_uint(EvidenceId.EXPLICIT_AUDIT, 2),
+                ),
+                (
+                    int(_AuditField.PROFILE),
+                    encode_uint(OutputProfileId.EXPLICIT_BINDING, 2),
+                ),
+                (
+                    int(_AuditField.DOMAIN),
+                    domain_tag(DomainId.EXPLICIT_EVIDENCE),
+                ),
+            ),
+        )
+        fields = decode_record(
+            data,
+            magic=_AUDIT_MAGIC,
+            allowed_tags=frozenset(int(field) for field in _AuditField),
+        )
         try:
-            value = json.loads(encoded, object_pairs_hook=unique_object)
-        except (json.JSONDecodeError, UnicodeError) as exc:
-            raise DecodeError(f"invalid digest JSON: {exc}") from exc
-        if not isinstance(value, dict) or set(value) != {"binary", "format"}:
-            raise DecodeError("digest JSON must contain only binary and format")
-        if value["format"] != "sigma-v2":
-            raise DecodeError("unsupported JSON digest format")
-        binary = value["binary"]
-        if not isinstance(binary, str) or re.fullmatch(r"[0-9a-f]+", binary) is None:
-            raise DecodeError("binary digest must be non-empty lowercase hexadecimal")
-        if len(binary) % 2:
-            raise DecodeError("binary digest hexadecimal length must be even")
-        return cls.from_bytes(bytes.fromhex(binary))
+            if fields[_AuditField.SUITE] != encode_uint(EvidenceId.EXPLICIT_AUDIT, 2):
+                raise ValueError("unexpected explicit audit suite")
+            if fields[_AuditField.PROFILE] != encode_uint(OutputProfileId.EXPLICIT_BINDING, 2):
+                raise ValueError("unexpected audit profile")
+            if fields[_AuditField.DOMAIN] != domain_tag(DomainId.EXPLICIT_EVIDENCE):
+                raise ValueError("unexpected evidence domain")
+            return cls(
+                Digest.from_bytes(fields[_AuditField.DIGEST]),
+                PersistentBinding.from_bytes(fields[_AuditField.BINDING]),
+            )
+        except DecodeError:
+            raise
+        except (KeyError, TypeError, ValueError) as exc:
+            raise DecodeError("invalid explicit audit evidence") from exc
 
-    @classmethod
-    def from_bytes(cls, data: bytes) -> "SigmaDigestV2":
-        if not isinstance(data, bytes):
-            raise TypeError("digest encoding must be bytes")
-        header_size = len(DIGEST_MAGIC) + 4
-        if len(data) < header_size or not data.startswith(DIGEST_MAGIC):
-            raise DecodeError("invalid or truncated digest magic")
-        context_length = decode_uint(data[len(DIGEST_MAGIC) : header_size], 4)
-        context_end = header_size + context_length
-        if context_end + 2 > len(data):
-            raise DecodeError("truncated digest context")
-        context = SigmaContextV2.from_bytes(data[header_size:context_end])
-        try:
-            suite = get_suite(context.suite_id)
-            suite.validate_context(context)
-        except ValueError as exc:
-            raise DecodeError(f"context does not match its suite: {exc}") from exc
-        count = decode_uint(data[context_end : context_end + 2], 2)
-        if count != context.state_count:
-            raise DecodeError("digest state count differs from context")
-        offset = context_end + 2
-        states: List[bytes] = []
-        for _ in range(count):
-            if offset + 2 > len(data):
-                raise DecodeError("truncated state length")
-            state_size = decode_uint(data[offset : offset + 2], 2)
-            offset += 2
-            if state_size != suite.state_size:
-                raise DecodeError(
-                    f"state size must be exactly {suite.state_size} bytes for the selected suite"
-                )
-            end = offset + state_size
-            if end > len(data):
-                raise DecodeError("truncated state")
-            states.append(data[offset:end])
-            offset = end
-        if offset != len(data):
-            raise DecodeError("trailing bytes after digest")
-        try:
-            return cls(context=context, states=tuple(states))
-        except (TypeError, ValueError) as exc:
-            raise DecodeError(f"invalid digest: {exc}") from exc
+
+@dataclass(frozen=True)
+class StructureVerification:
+    evidence: Digest
+    structure_valid: bool = True
+    message_binding_verified: bool = False
+
+
+Evaluation = WideEvaluation | DeepEvaluation | DeepVectorEvaluation | WindowEvaluation
+
+
+def digest_from_evaluation(evaluation: Evaluation) -> Digest:
+    if not isinstance(
+        evaluation,
+        (
+            WideEvaluation,
+            WindowEvaluation,
+            WindowEvaluation,
+            DeepEvaluation,
+            DeepVectorEvaluation,
+        ),
+    ):
+        raise TypeError("evaluation must be a Sigma evaluation")
+    return Digest(evaluation.context, evaluation.header, evaluation.window)
+
+
+def verify_structure(data: bytes) -> StructureVerification:
+    """Parse syntax only; this never makes a message-binding claim."""
+
+    return StructureVerification(Digest.from_bytes(data))
+
+
+def verify_prepared(evaluation: Evaluation, evidence: Digest) -> bool:
+    expected = digest_from_evaluation(evaluation).to_bytes()
+    return hmac.compare_digest(expected, evidence.to_bytes())
+
+
+def _evaluate_for_context(context: Context, source: CanonicalSource) -> WindowEvaluation:
+    return evaluate(context, source, retain_trace=False)
+
+
+def verify_full(source: CanonicalSource, evidence: Digest, *, expected_context: Context) -> bool:
+    """Recompute binding and the complete public window from canonical bytes."""
+
+    if not isinstance(source, CanonicalSource):
+        raise TypeError("source must be CanonicalSource")
+    if not isinstance(evidence, Digest):
+        raise TypeError("evidence must be Digest")
+    if not isinstance(expected_context, Context):
+        raise TypeError("expected_context must be Context")
+    if evidence.context != expected_context:
+        return False
+    evaluation = _evaluate_for_context(expected_context, source)
+    return verify_prepared(evaluation, evidence)
+
+
+def verify_explicit_full(
+    source: CanonicalSource, evidence: ExplicitAuditEvidence, *, expected_context: Context
+) -> bool:
+    """Verify both public trajectory and the explicitly published internal binding."""
+
+    if not isinstance(evidence, ExplicitAuditEvidence):
+        raise TypeError("evidence must be ExplicitAuditEvidence")
+    if not isinstance(expected_context, Context):
+        raise TypeError("expected_context must be Context")
+    if evidence.digest.context != expected_context:
+        return False
+    evaluation = _evaluate_for_context(expected_context, source)
+    return hmac.compare_digest(
+        evaluation.prepared.binding.to_bytes(), evidence.binding.to_bytes()
+    ) and verify_prepared(evaluation, evidence.digest)

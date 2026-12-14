@@ -1,0 +1,12 @@
+{
+  "source": "experiments/runner.py",
+  "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+  "source_sha256": "ddeb22c1549594f9a62d504a97a5f3ddd7c1f2e5ff266278e940a304ed841fe0",
+  "treatment": "replace historical campaign dispatcher with the frozen paper plan; atomic/hash/resume contracts retained, IDs and budget accounting replaced",
+  "historical_source_preserved_in_git": true,
+  "destination": "experiments/runner.py",
+  "tests": [
+    "tests/unit/test_paper_runner.py"
+  ],
+  "active_scientific_data_reused": false
+}

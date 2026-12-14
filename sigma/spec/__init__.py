@@ -1,23 +1,6 @@
-"""Canonical, versioned data model for Sigma v2."""
+"""Canonical Sigma context and identifiers."""
 
-from .context import SigmaContextV2, parse_context, validate_registered_context
-from .ids import (
-    AlgorithmId,
-    AnchorProfileId,
-    EvidenceType,
-    OutputProfileId,
-    RoundProfileId,
-    SuiteId,
-)
+from .context import Context
+from .ids import Suite
 
-__all__ = [
-    "AlgorithmId",
-    "AnchorProfileId",
-    "EvidenceType",
-    "OutputProfileId",
-    "RoundProfileId",
-    "SigmaContextV2",
-    "SuiteId",
-    "parse_context",
-    "validate_registered_context",
-]
+__all__ = ["Context", "Suite"]

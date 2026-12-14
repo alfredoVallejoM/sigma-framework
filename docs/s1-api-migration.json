@@ -1,0 +1,248 @@
+{
+  "active_import_closure_checked": [
+    "sigma/api.py",
+    "sigma/cli.py",
+    "sigma/binding",
+    "sigma/crypto",
+    "sigma/layout",
+    "sigma/spec",
+    "sigma/suites",
+    "sigma/outputs",
+    "sigma/sources"
+  ],
+  "authority_commit": "a30fcd0ce63273884e57bef1a3250fdee866402c",
+  "base_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+  "canonical_core_agent_confirmed_no_dependency": true,
+  "limitations": [
+    "No acquisition or pilot has been executed for the new design.",
+    "Historical tests and data remain preserved in the base commit and external custody; no historical observation is promoted to new evidence."
+  ],
+  "public_api": [
+    "Suite.WIDE",
+    "Suite.DEEP",
+    "Suite.DEEP_VECTOR",
+    "Context.for_suite",
+    "Digest.to_bytes/from_bytes",
+    "hash_bytes",
+    "hash_file",
+    "hash_reader",
+    "Hasher.update/checkpoint/finalize/close",
+    "evaluate",
+    "verify_structure",
+    "verify(expected_context=...)"
+  ],
+  "replacement_reason": "one common preserved mathematical implementation, clean three-suite public API and sigma-only wheel; no historical scientific campaign runtime dependencies",
+  "retirement_approved_by_coordinator": true,
+  "rows": [
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/v2.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "974e6fed32f6c5d0fe1206bc938eaf9dc8e53b122a2eed82efb44115183198ff",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [
+        "sigma/api.py",
+        "sigma/__init__.py"
+      ],
+      "source": "sigma/v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "90722f4a3f0bf3fa9b5024d071d56af4b9bb3fd8663f9b27f4581632ad8fb275",
+      "tests": [
+        "tests/unit/test_sigma_api.py",
+        "tests/integration/test_sigma_cli.py"
+      ],
+      "treatment": "replace broad historical facade with only three canonical suites and shared core; exclude application APIs"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/presets.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2489cb4d62b5043e68a3778133d9d2e444b7fd02b0c52f0eccf3be9be4a48d11",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [
+        "sigma/cli.py"
+      ],
+      "source": "sigma/cli_v2.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "316768154292a32d32ebd1ebdee402aff8e13ccb4a847383e9661fe4418945f9",
+      "tests": [
+        "tests/integration/test_sigma_cli.py"
+      ],
+      "treatment": "retire historical CLI; public CLI delegates canonical API and requires explicit expected verification context"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/incremental.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1532d330b486d90c347af7ecc5f1dc18cecf1c4e686e8e4b1e5e30cd37495153",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [
+        "sigma/sources/incremental.py",
+        "sigma/api.py"
+      ],
+      "source": "sigma/incremental_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "36e1a7e1094ec562bae9607c779c6c97a50cccc03db407a342b31986ee02b2d4",
+      "tests": [
+        "tests/unit/test_v3_io.py",
+        "tests/unit/test_sigma_api.py"
+      ],
+      "treatment": "direct extraction and import/type renaming; spool/checkpoint/finalize/close contracts retained"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [
+        "sigma/sources/io.py",
+        "sigma/api.py"
+      ],
+      "source": "sigma/io_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c1903e18505eb9a33e8a9749588ac17d210f32d0206af46f0f35250307df2a51",
+      "tests": [
+        "tests/unit/test_v3_io.py",
+        "tests/unit/test_sigma_api.py"
+      ],
+      "treatment": "direct extraction and import/type renaming; file snapshot, mmap, reader spool and cancellation retained"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/anchors/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "626ac247162931674c63cd9e88c25b6480d113bea6a9d065d689d4d2e6fd6f43",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/anchors/base.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "5f4dc5081eab642b93168611c190cb43ab36afb00b32c2782d8519ab62d64a31",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/anchors/branches.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "162b06f35ad6bb743f35a16381e09a3b51c5d98bbe068b3b91c8f93c6be01086",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/anchors/cross_wide.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c2655b97d0eb1e8b854edc0fc08aec96ab7a9bf7d31ac97c8f355270d389f473",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/anchors/stream_wide.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e3c272ca8d0a314438ca321f76608adf880afbca1b9d877e09095e88c0163d9c",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/anchors/tree_wide.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "da340491b647aa03609251fb64f02e4c0c6e987f6bf477ed84f29c5a27c63e94",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/applications/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2b474db0d8c02f108ad28da0d5656aeb62dd11f5e90962f29038e84c1934fdfc",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/applications/kdf_argon2id.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "86ce149f82f4ec18f30709e79f140772b5e82b6509f60339da4750350fb82bdb",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/applications/kdf_argon2id_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c7d699edf6b27ac8ebff5ed3dcff6f68896ec1f0eb74926b015adfa278569a17",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/applications/pow.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "9cfbd9c1a446d6c75d26605b160c821f312efed0932ca8db0c7ab502464e6e8e",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/applications/pow_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "8e8bac31efd27855660069198b1113611677a8e2c8cf56135de1fc522f9c9d49",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/applications/signed.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "edcec9c258ab244c0e851ae1658a82e52864b6d491ea4b74c35c2d333edc85f3",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    },
+    {
+      "contract": "preserve active function/wire; historical IDs not exposed or reinterpreted",
+      "destination": [],
+      "source": "sigma/applications/signed_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "f644d879bac1948f85967eb07dc9f22780f60cd9a8ddaa8d25aeadf67036b4c7",
+      "tests": [],
+      "treatment": "retain historical implementation in preserved base commit; outside three active suites and excluded from normal package"
+    }
+  ],
+  "schema": "sigma-paper-s1-api-migration-v1",
+  "scope": "public API, CLI and normal package; complementary core inventory maintained separately",
+  "validation": {
+    "api_cli_tests_after_window_path_change": "18 passed in 1.79s",
+    "final_installation": "pending coordinator full gate; not claimed passed",
+    "ordinary_full_pytest": "381 passed,1 migrated snapshot test setup failure; corrected and focused6pass, see s1-test-migration.json",
+    "quality": "ruff check/format passed and mypy over api,cli,version passed"
+  }
+}

@@ -1,4 +1,4 @@
-"""Causal history commitments and effective round bindings for Sigma v3 R12.5."""
+"""Causal history commitments and effective round bindings for Sigma."""
 
 from __future__ import annotations
 
@@ -7,20 +7,20 @@ from enum import IntEnum
 
 from sigma.binding.types import MAX_U64, PersistentBinding
 from sigma.crypto.primitives import hash_bytes
-from sigma.spec.codec_v3 import decode_record, encode_record
-from sigma.spec.context_v3 import SigmaContextV3
+from sigma.spec.codec import decode_record, encode_record
+from sigma.spec.context import Context
 from sigma.spec.encoding import DecodeError, decode_uint, encode_uint
-from sigma.spec.ids import AlgorithmId
-from sigma.spec.ids_v3 import (
-    ALGORITHM_OUTPUT_SIZE_V3,
-    DomainIdV3,
-    TrajectoryProfileIdV3,
+from sigma.spec.ids import (
+    ALGORITHM_OUTPUT_SIZE,
+    AlgorithmId,
+    DomainId,
+    TrajectoryProfileId,
 )
 from sigma.spec.transcript import encode_transcript
 
 _HISTORY_MAGIC = b"SIG3HIST"
 _ROUND_BINDING_MAGIC = b"SIG3RDBD"
-HISTORY_ALGORITHM_V3 = AlgorithmId.SHA3_512
+HISTORY_ALGORITHM = AlgorithmId.SHA3_512
 
 
 class _HistoryField(IntEnum):
@@ -34,7 +34,7 @@ class _RoundBindingField(IntEnum):
 
 
 @dataclass(frozen=True)
-class HistoryCommitmentV3:
+class HistoryCommitment:
     """Commitment to the strict trajectory prefix before one round."""
 
     round_index: int
@@ -47,7 +47,7 @@ class HistoryCommitmentV3:
             raise ValueError("round_index is out of range")
         if not isinstance(self.digest, bytes):
             raise TypeError("history digest must be bytes")
-        if len(self.digest) != ALGORITHM_OUTPUT_SIZE_V3:
+        if len(self.digest) != ALGORITHM_OUTPUT_SIZE:
             raise ValueError("history digest must match algorithm output size")
 
     def to_bytes(self) -> bytes:
@@ -60,7 +60,7 @@ class HistoryCommitmentV3:
         )
 
     @classmethod
-    def from_bytes(cls, data: bytes) -> "HistoryCommitmentV3":
+    def from_bytes(cls, data: bytes) -> "HistoryCommitment":
         fields = decode_record(
             data,
             magic=_HISTORY_MAGIC,
@@ -76,17 +76,17 @@ class HistoryCommitmentV3:
 
 
 @dataclass(frozen=True)
-class RoundBindingV3:
+class RoundBinding:
     """Effective round binding: persistent input identity plus causal history."""
 
     persistent: PersistentBinding
-    history: HistoryCommitmentV3
+    history: HistoryCommitment
 
     def __post_init__(self) -> None:
         if not isinstance(self.persistent, PersistentBinding):
             raise TypeError("persistent must be PersistentBinding")
-        if not isinstance(self.history, HistoryCommitmentV3):
-            raise TypeError("history must be HistoryCommitmentV3")
+        if not isinstance(self.history, HistoryCommitment):
+            raise TypeError("history must be HistoryCommitment")
 
     def to_bytes(self) -> bytes:
         return encode_record(
@@ -98,7 +98,7 @@ class RoundBindingV3:
         )
 
     @classmethod
-    def from_bytes(cls, data: bytes) -> "RoundBindingV3":
+    def from_bytes(cls, data: bytes) -> "RoundBinding":
         fields = decode_record(
             data,
             magic=_ROUND_BINDING_MAGIC,
@@ -107,7 +107,7 @@ class RoundBindingV3:
         try:
             return cls(
                 PersistentBinding.from_bytes(fields[_RoundBindingField.PERSISTENT]),
-                HistoryCommitmentV3.from_bytes(fields[_RoundBindingField.HISTORY]),
+                HistoryCommitment.from_bytes(fields[_RoundBindingField.HISTORY]),
             )
         except DecodeError:
             raise
@@ -116,12 +116,12 @@ class RoundBindingV3:
 
 
 def _validate_history_context(
-    context: SigmaContextV3,
+    context: Context,
     binding: PersistentBinding,
 ) -> None:
-    if not isinstance(context, SigmaContextV3):
-        raise TypeError("context must be SigmaContextV3")
-    if context.trajectory_profile is not TrajectoryProfileIdV3.HISTORY_FEEDBACK:
+    if not isinstance(context, Context):
+        raise TypeError("context must be Context")
+    if context.trajectory_profile is not TrajectoryProfileId.HISTORY_FEEDBACK:
         raise ValueError("context does not use history feedback")
     if not isinstance(binding, PersistentBinding):
         raise TypeError("binding must be PersistentBinding")
@@ -129,33 +129,33 @@ def _validate_history_context(
         raise ValueError("binding and context suites differ")
 
 
-def history_seed_v3(
-    context: SigmaContextV3,
+def history_seed(
+    context: Context,
     binding: PersistentBinding,
-) -> HistoryCommitmentV3:
+) -> HistoryCommitment:
     """Create H_0. No previous state exists at genesis."""
 
     _validate_history_context(context, binding)
     transcript = encode_transcript(
-        DomainIdV3.HISTORY_SEED,
+        DomainId.HISTORY_SEED,
         (
             (1, context.to_bytes()),
             (2, binding.to_bytes()),
         ),
     )
-    return HistoryCommitmentV3(
+    return HistoryCommitment(
         0,
-        hash_bytes(HISTORY_ALGORITHM_V3, DomainIdV3.HISTORY_SEED, transcript),
+        hash_bytes(HISTORY_ALGORITHM, DomainId.HISTORY_SEED, transcript),
     )
 
 
-def history_step_v3(
-    context: SigmaContextV3,
+def history_step(
+    context: Context,
     binding: PersistentBinding,
-    history: HistoryCommitmentV3,
+    history: HistoryCommitment,
     round_index: int,
     state: bytes,
-) -> HistoryCommitmentV3:
+) -> HistoryCommitment:
     """Advance H_i to H_(i+1) after round i consumed S_i.
 
     H_i commits to the strict past S_0..S_(i-1). The update consumes S_i only
@@ -163,8 +163,8 @@ def history_step_v3(
     """
 
     _validate_history_context(context, binding)
-    if not isinstance(history, HistoryCommitmentV3):
-        raise TypeError("history must be HistoryCommitmentV3")
+    if not isinstance(history, HistoryCommitment):
+        raise TypeError("history must be HistoryCommitment")
     if isinstance(round_index, bool) or not isinstance(round_index, int):
         raise TypeError("round_index must be int")
     if not 0 <= round_index < MAX_U64:
@@ -177,7 +177,7 @@ def history_step_v3(
         raise ValueError("state width does not match context")
 
     transcript = encode_transcript(
-        DomainIdV3.HISTORY_STEP,
+        DomainId.HISTORY_STEP,
         (
             (1, context.to_bytes()),
             (2, binding.to_bytes()),
@@ -186,16 +186,16 @@ def history_step_v3(
             (5, state),
         ),
     )
-    return HistoryCommitmentV3(
+    return HistoryCommitment(
         round_index + 1,
-        hash_bytes(HISTORY_ALGORITHM_V3, DomainIdV3.HISTORY_STEP, transcript),
+        hash_bytes(HISTORY_ALGORITHM, DomainId.HISTORY_STEP, transcript),
     )
 
 
 __all__ = [
-    "HISTORY_ALGORITHM_V3",
-    "HistoryCommitmentV3",
-    "RoundBindingV3",
-    "history_seed_v3",
-    "history_step_v3",
+    "HISTORY_ALGORITHM",
+    "HistoryCommitment",
+    "RoundBinding",
+    "history_seed",
+    "history_step",
 ]

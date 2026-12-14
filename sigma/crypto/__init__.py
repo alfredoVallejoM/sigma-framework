@@ -1,4 +1,4 @@
-"""Shared cryptographic primitives for Sigma v3."""
+"""Shared cryptographic primitives for Sigma."""
 
 from .primitives import HashAccumulator, ShakeReader, hash_bytes
 

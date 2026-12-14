@@ -1,4 +1,4 @@
-"""Two-pass preparation of the Sigma v3 persistent binding."""
+"""Two-pass preparation of the Sigma persistent binding."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from sigma.binding.types import (
-    AnchorV3,
+    Anchor,
     CardinalityDescriptor,
     JointSignature,
     LengthSignature,
@@ -15,8 +15,8 @@ from sigma.binding.types import (
 )
 from sigma.crypto.primitives import HashAccumulator, hash_bytes
 from sigma.sources import CanonicalSource, SourceChangedError
-from sigma.spec.context_v3 import SigmaContextV3
-from sigma.spec.ids_v3 import DomainIdV3
+from sigma.spec.context import Context
+from sigma.spec.ids import DomainId
 from sigma.spec.transcript import TranscriptWriter, encode_transcript
 
 
@@ -27,7 +27,7 @@ class MessageSink(Protocol):
 
 
 @dataclass(frozen=True)
-class PreparedBindingV3:
+class PreparedBinding:
     """Binding plus the operational identity of its canonical source bytes."""
 
     binding: PersistentBinding
@@ -49,22 +49,22 @@ class _FanoutSink:
             sink.update(data)
 
 
-def derive_length_signature_v3(
-    context: SigmaContextV3, cardinality: CardinalityDescriptor
+def derive_length_signature(
+    context: Context, cardinality: CardinalityDescriptor
 ) -> LengthSignature:
     """Recompute the context-bound canonical length signature."""
 
-    if not isinstance(context, SigmaContextV3):
-        raise TypeError("context must be SigmaContextV3")
+    if not isinstance(context, Context):
+        raise TypeError("context must be Context")
     if not isinstance(cardinality, CardinalityDescriptor):
         raise TypeError("cardinality must be CardinalityDescriptor")
     transcript = encode_transcript(
-        DomainIdV3.LENGTH_SIGNATURE,
+        DomainId.LENGTH_SIGNATURE,
         ((1, context.to_bytes()), (2, cardinality.to_bytes())),
     )
     return LengthSignature(
         cardinality,
-        hash_bytes(context.length_algorithm, DomainIdV3.LENGTH_SIGNATURE, transcript),
+        hash_bytes(context.length_algorithm, DomainId.LENGTH_SIGNATURE, transcript),
     )
 
 
@@ -103,30 +103,23 @@ def _write_message_transcript(
     return consistency_digest.digest()
 
 
-def prepare_input_v3(
-    context: SigmaContextV3,
-    source: CanonicalSource,
-    *,
-    second_pass_sink: MessageSink | None = None,
-) -> PreparedBindingV3:
-    """Compute binding and source identity in exactly two source replays."""
+def prepare_anchor(context: Context, source: CanonicalSource) -> tuple[Anchor, bytes]:
+    """Compute only the shared first pass and its operational source identity."""
 
-    if not isinstance(context, SigmaContextV3):
-        raise TypeError("context must be SigmaContextV3")
+    if not isinstance(context, Context):
+        raise TypeError("context must be Context")
     if not isinstance(source, CanonicalSource):
         raise TypeError("source must be CanonicalSource")
-    if second_pass_sink is not None and not callable(getattr(second_pass_sink, "update", None)):
-        raise TypeError("second_pass_sink must provide update(bytes)")
 
     cardinality = CardinalityDescriptor(source.byte_length)
     context_bytes = context.to_bytes()
     cardinality_bytes = cardinality.to_bytes()
 
     anchor_hashes = tuple(
-        HashAccumulator(algorithm, DomainIdV3.ANCHOR_BRANCH)
+        HashAccumulator(algorithm, DomainId.ANCHOR_BRANCH)
         for algorithm in context.anchor_algorithms
     )
-    anchor_writer = TranscriptWriter(_FanoutSink(anchor_hashes), DomainIdV3.ANCHOR_BRANCH)
+    anchor_writer = TranscriptWriter(_FanoutSink(anchor_hashes), DomainId.ANCHOR_BRANCH)
     anchor_writer.write_bytes(1, context_bytes)
     anchor_writer.write_bytes(2, cardinality_bytes)
     anchor_source_digest = _write_message_transcript(
@@ -137,20 +130,43 @@ def prepare_input_v3(
         chunk_size=context.chunk_size,
     )
     anchor_writer.finish()
-    anchor = AnchorV3(
+    anchor = Anchor(
         context.suite_id,
         cardinality.byte_length,
         context.anchor_algorithms,
         tuple(value.digest() for value in anchor_hashes),
     )
 
-    length_signature = derive_length_signature_v3(context, cardinality)
+    return anchor, anchor_source_digest
+
+
+def prepare_input(
+    context: Context,
+    source: CanonicalSource,
+    *,
+    second_pass_sink: MessageSink | None = None,
+) -> PreparedBinding:
+    """Compute binding and source identity in exactly two source replays."""
+
+    if not isinstance(context, Context):
+        raise TypeError("context must be Context")
+    if not isinstance(source, CanonicalSource):
+        raise TypeError("source must be CanonicalSource")
+    if second_pass_sink is not None and not callable(getattr(second_pass_sink, "update", None)):
+        raise TypeError("second_pass_sink must provide update(bytes)")
+
+    anchor, anchor_source_digest = prepare_anchor(context, source)
+    cardinality = CardinalityDescriptor(anchor.message_length)
+    context_bytes = context.to_bytes()
+    cardinality_bytes = cardinality.to_bytes()
+
+    length_signature = derive_length_signature(context, cardinality)
 
     joint_hashes = tuple(
-        HashAccumulator(algorithm, DomainIdV3.JOINT_SIGNATURE)
+        HashAccumulator(algorithm, DomainId.JOINT_SIGNATURE)
         for algorithm in context.joint_algorithms
     )
-    joint_writer = TranscriptWriter(_FanoutSink(joint_hashes), DomainIdV3.JOINT_SIGNATURE)
+    joint_writer = TranscriptWriter(_FanoutSink(joint_hashes), DomainId.JOINT_SIGNATURE)
     joint_writer.write_bytes(1, context_bytes)
     joint_writer.write_bytes(2, cardinality_bytes)
     joint_source_digest = _write_message_transcript(
@@ -171,18 +187,18 @@ def prepare_input_v3(
         tuple(value.digest() for value in joint_hashes),
     )
 
-    return PreparedBindingV3(
+    return PreparedBinding(
         PersistentBinding(anchor, cardinality, length_signature, joint_signature),
         anchor_source_digest,
     )
 
 
-def prepare_binding_v3(
-    context: SigmaContextV3,
+def prepare_binding(
+    context: Context,
     source: CanonicalSource,
     *,
     second_pass_sink: MessageSink | None = None,
 ) -> PersistentBinding:
     """Compatibility helper returning only the prepared persistent binding."""
 
-    return prepare_input_v3(context, source, second_pass_sink=second_pass_sink).binding
+    return prepare_input(context, source, second_pass_sink=second_pass_sink).binding

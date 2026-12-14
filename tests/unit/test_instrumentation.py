@@ -1,49 +1,76 @@
-from sigma.anchors import CrossWide
-from sigma.backends import MultiprocessingTreeBackend
-from sigma.instrumentation import capture_oracle_inputs
-from sigma.presets import lightweight_v2_2, paranoid_deep_v2_2, simultaneous_v2_2
-from sigma.rounds import Deep, ThreadedDeepBranchBackend
-from sigma.v2 import hash_bytes
+import dataclasses
+
+import pytest
+
+from sigma import Context, Suite, hash_bytes
+from sigma.backends import ProcessDeepBranchBackend, ThreadDeepBranchBackend
+from sigma.crypto.primitives import HashAccumulator, ShakeReader, domain_tag
+from sigma.instrumentation import (
+    active_capture,
+    active_counters,
+    capture_oracle_inputs,
+    count_primitives,
+)
+from sigma.spec.ids import AlgorithmId, DomainId
 
 
-def test_oracle_capture_is_opt_in_and_preserves_digest() -> None:
-    context = lightweight_v2_2(target_round=1, state_count=2)
+def test_capture_is_opt_in_and_preserves_digest() -> None:
+    context = Context.for_suite(Suite.WIDE)
     expected = hash_bytes(b"message", context)
+    assert active_capture() is None
     with capture_oracle_inputs() as captured:
         actual = hash_bytes(b"message", context)
     assert actual == expected
     assert captured
-    assert any(item.data.startswith(b"SIGMADST") for item in captured)
-    assert any(item.data.startswith(b"SIGMADST\x00\x01") for item in captured)
+    assert all(item.data.startswith(b"SIGMA3DS") for item in captured)
+    assert active_capture() is None
 
 
-def test_nested_oracle_capture_is_isolated() -> None:
-    context = lightweight_v2_2()
-    with capture_oracle_inputs() as outer:
+def test_nested_capture_and_counters_are_isolated() -> None:
+    context = Context.for_suite(Suite.WIDE)
+    with capture_oracle_inputs() as outer, count_primitives() as outer_counts:
         hash_bytes(b"outer-1", context)
-        with capture_oracle_inputs() as inner:
+        before = (len(outer), outer_counts.counts)
+        with capture_oracle_inputs() as inner, count_primitives() as inner_counts:
             hash_bytes(b"inner", context)
+        assert (len(outer), outer_counts.counts) == before
         hash_bytes(b"outer-2", context)
-    assert inner
-    assert all(item.data != b"inner" for item in outer)
+    assert inner and inner_counts.counts
+    assert len(outer) > before[0]
+    assert active_counters() is None
 
 
-def test_multiprocessing_tree_capture_is_complete_and_deterministic() -> None:
-    context = simultaneous_v2_2(target_round=1, state_count=1)
-    payload = b"x" * (context.chunk_size + 1)
-    with capture_oracle_inputs() as first:
-        hash_bytes(payload, context, MultiprocessingTreeBackend(2))
-    with capture_oracle_inputs() as second:
-        hash_bytes(payload, context, MultiprocessingTreeBackend(2))
-    assert first == second
-    assert len(first) >= len(context.branches) * 3
+def test_counters_measure_streamed_domain_bytes_and_actual_xof_expansions() -> None:
+    with count_primitives() as counters:
+        accumulator = HashAccumulator(AlgorithmId.SHA512, DomainId.JOINT_SIGNATURE)
+        accumulator.update(b"ab")
+        accumulator.update(b"c")
+        accumulator.digest()
+        reader = ShakeReader(DomainId.PARAMETER_DERIVATION, b"xy")
+        reader.read(1)
+        reader.read(100)
+    fixed, xof = counters.counts
+    assert (fixed.calls, fixed.input_bytes, fixed.output_bytes) == (1, 13, 64)
+    assert (xof.calls, xof.input_bytes, xof.output_bytes) == (2, 24, 192)
+    for item in counters.counts:
+        assert all(not isinstance(getattr(item, f.name), bytes) for f in dataclasses.fields(item))
 
 
-def test_threaded_deep_capture_matches_serial_branch_order() -> None:
-    context = paranoid_deep_v2_2(target_round=2, state_count=2)
-    anchor = CrossWide.compute(context, (b"thread-capture",))
-    with capture_oracle_inputs() as serial:
-        Deep(context).evaluate_digest(anchor)
-    with capture_oracle_inputs() as threaded:
-        Deep(context, ThreadedDeepBranchBackend(4)).evaluate_digest(anchor)
-    assert threaded == serial
+@pytest.mark.parametrize("backend", [ThreadDeepBranchBackend(2), ProcessDeepBranchBackend(2)])
+def test_worker_measurements_and_capture_match_serial_order(backend) -> None:
+    context = Context.for_suite(Suite.DEEP_VECTOR, salt=b"worker-instrumentation")
+    with capture_oracle_inputs() as serial_inputs, count_primitives() as serial_counts:
+        serial = hash_bytes(b"backend-equality", context)
+    with capture_oracle_inputs() as parallel_inputs, count_primitives() as parallel_counts:
+        parallel = hash_bytes(b"backend-equality", context, backend=backend)
+    assert serial == parallel
+    assert serial_inputs == parallel_inputs
+    assert serial_counts.counts == parallel_counts.counts
+    assert sum(item.calls for item in parallel_counts.counts) == len(parallel_inputs)
+    assert sum(item.input_bytes for item in parallel_counts.counts) == sum(
+        len(item.data) for item in parallel_inputs
+    )
+    assert all(
+        item.data[:10] == domain_tag(DomainId(int.from_bytes(item.data[8:10], "big")))
+        for item in parallel_inputs
+    )

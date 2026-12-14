@@ -1,68 +1,102 @@
-@inproceedings{boneh-boyen-2006,
-  author = {Dan Boneh and Xavier Boyen},
-  title = {On the Impossibility of Efficiently Combining Collision Resistant Hash Functions},
-  booktitle = {Advances in Cryptology---CRYPTO 2006},
-  series = {LNCS},
-  volume = {4117},
-  pages = {570--583},
-  year = {2006}
+@misc{lucks-2004,
+  author = {Stefan Lucks},
+  title = {Design Principles for Iterated Hash Functions},
+  howpublished = {Cryptology {ePrint} Archive, Paper 2004/253},
+  year = {2004},
+  url = {https://eprint.iacr.org/2004/253},
+  note = {Manuscript dated 29 September 2004}
 }
 
-@misc{biham-dunkelman-haifa,
+@inproceedings{joux-2004,
+  author = {Antoine Joux},
+  title = {Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions},
+  booktitle = {Advances in Cryptology---CRYPTO 2004},
+  series = {Lecture Notes in Computer Science},
+  volume = {3152},
+  pages = {306--316},
+  publisher = {Springer},
+  year = {2004},
+  doi = {10.1007/978-3-540-28628-8_19},
+  url = {https://link.springer.com/chapter/10.1007/978-3-540-28628-8_19}
+}
+
+@inproceedings{fischlin-lehmann-pietrzak-2008,
+  author = {Marc Fischlin and Anja Lehmann and Krzysztof Pietrzak},
+  title = {Robust Multi-Property Combiners for Hash Functions Revisited},
+  booktitle = {Automata, Languages and Programming---ICALP 2008, Part II},
+  series = {Lecture Notes in Computer Science},
+  volume = {5126},
+  pages = {655--666},
+  publisher = {Springer},
+  year = {2008},
+  doi = {10.1007/978-3-540-70583-3_53},
+  url = {https://www.cryptoplexity.informatik.tu-darmstadt.de/media/crypt/publications_1/fischlinmulti-revisited2008.pdf},
+  note = {Author-hosted full version; proceedings metadata identifies the preliminary version}
+}
+
+@inproceedings{biham-dunkelman-haifa,
   author = {Eli Biham and Orr Dunkelman},
-  title = {A Framework for Iterative Hash Functions---HAIFA},
-  year = {2007},
-  howpublished = {IACR ePrint 2007/278}
+  title = {A Framework for Iterative Hash Functions---{HAIFA}},
+  booktitle = {Second NIST Cryptographic Hash Workshop},
+  year = {2006},
+  url = {https://csrc.nist.rip/groups/ST/hash/documents/DUNKELMAN_NIST3.pdf},
+  note = {Archived workshop manuscript; distinct from the later ePrint 2007/278 record}
+}
+
+@techreport{nist-sp800-185,
+  author = {John Kelsey and Shu-jen Chang and Ray Perlner},
+  title = {{SHA-3} Derived Functions: {cSHAKE}, {KMAC}, {TupleHash}, and {ParallelHash}},
+  institution = {National Institute of Standards and Technology},
+  number = {Special Publication 800-185},
+  year = {2016},
+  month = dec,
+  doi = {10.6028/NIST.SP.800-185},
+  url = {https://csrc.nist.gov/pubs/sp/800/185/final}
+}
+
+@techreport{fips180-4,
+  author = {{National Institute of Standards and Technology}},
+  title = {Secure Hash Standard ({SHS})},
+  institution = {National Institute of Standards and Technology},
+  number = {FIPS 180-4},
+  year = {2015},
+  month = aug,
+  doi = {10.6028/NIST.FIPS.180-4},
+  url = {https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf}
+}
+
+@techreport{fips202,
+  author = {{National Institute of Standards and Technology}},
+  title = {{SHA-3} Standard: Permutation-Based Hash and Extendable-Output Functions},
+  institution = {National Institute of Standards and Technology},
+  number = {FIPS 202},
+  year = {2015},
+  month = aug,
+  doi = {10.6028/NIST.FIPS.202},
+  url = {https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf}
+}
+
+@misc{rfc7693,
+  author = {M.-J. Saarinen and J.-P. Aumasson},
+  title = {The {BLAKE2} Cryptographic Hash and Message Authentication Code ({MAC})},
+  howpublished = {RFC 7693},
+  year = {2015},
+  month = nov,
+  doi = {10.17487/RFC7693},
+  url = {https://www.rfc-editor.org/rfc/rfc7693},
+  note = {Informational RFC}
 }
 
 @inproceedings{cohen-pietrzak-2018,
   author = {Bram Cohen and Krzysztof Pietrzak},
   title = {Simple Proofs of Sequential Work},
-  booktitle = {EUROCRYPT 2018},
-  series = {LNCS},
+  booktitle = {Advances in Cryptology---EUROCRYPT 2018, Part II},
+  series = {Lecture Notes in Computer Science},
   volume = {10821},
   pages = {451--467},
-  year = {2018}
-}
-
-@misc{rfc6962,
-  author = {Ben Laurie and Adam Langley and Emilia Kasper},
-  title = {Certificate Transparency},
-  howpublished = {RFC 6962},
-  year = {2013},
-  doi = {10.17487/RFC6962}
-}
-
-@misc{rfc7693,
-  author = {Markku-Juhani Saarinen and Jean-Philippe Aumasson},
-  title = {The BLAKE2 Cryptographic Hash and Message Authentication Code},
-  howpublished = {RFC 7693},
-  year = {2015},
-  doi = {10.17487/RFC7693}
-}
-
-@misc{rfc9106,
-  author = {Alex Biryukov and Daniel Dinu and Dmitry Khovratovich and Simon Josefsson},
-  title = {Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications},
-  howpublished = {RFC 9106},
-  year = {2021},
-  doi = {10.17487/RFC9106}
-}
-
-@techreport{fips180-4,
-  author = {{National Institute of Standards and Technology}},
-  title = {Secure Hash Standard},
-  institution = {NIST},
-  number = {FIPS 180-4},
-  year = {2015},
-  doi = {10.6028/NIST.FIPS.180-4}
-}
-
-@techreport{fips202,
-  author = {{National Institute of Standards and Technology}},
-  title = {SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions},
-  institution = {NIST},
-  number = {FIPS 202},
-  year = {2015},
-  doi = {10.6028/NIST.FIPS.202}
+  publisher = {Springer},
+  year = {2018},
+  doi = {10.1007/978-3-319-78375-8_15},
+  url = {https://link.springer.com/chapter/10.1007/978-3-319-78375-8_15},
+  note = {Preprint: Cryptology ePrint Archive, Paper 2018/183}
 }

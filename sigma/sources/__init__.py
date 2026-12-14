@@ -1,4 +1,4 @@
-"""Replayable canonical byte sources for Sigma v3."""
+"""Replayable canonical byte sources for Sigma."""
 
 from sigma.sources.canonical import (
     BytesSource,

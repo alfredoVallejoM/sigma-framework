@@ -61,13 +61,13 @@ Record SIGMACT3:
 | 7 | joint profile u16 | 8 | layout profile u16 |
 | 9 | trajectory profile u16 | 10 | anchor algorithms u16seq |
 | 11 | joint algorithms u16seq | 12 | state algo u16 |
-| 13 | branch count u16 | 14 | chunk size u32 |
+| 13 | branch count u16 = 4 | 14 | chunk size u32 |
 | 15 | state size u16 | 16/17 | t_min/t_max u32 |
 | 18/19 | k_min/k_max u16 | 20 | salt bytes |
 | 21 | challenge bytes | 22 | application context bytes |
 | 23 | length algo u16 | | |
 
-Cada campo de descriptor coincide exactamente con la suite registrada; salt, challenge y application_context <=4096 bytes cada uno. C denota el record canónico completo. Ningún argumento de scheduling entra en C.
+Cada campo de descriptor coincide exactamente con la suite registrada; salt, challenge y application_context <=4096 bytes cada uno. El campo branch count vale 4 en las tres suites, también en Wide: cuenta los algoritmos de ancla y no las evaluaciones visibles de su transición escalar. C denota el record canónico completo. Ningún argumento de scheduling entra en C.
 
 ## 3. Binding persistente
 
@@ -90,7 +90,7 @@ IDs de campos para colocación: anchor 0301, cardinality 0302, length signature 
 
 ## 4. Parámetros derivados
 
-seed=TR(PARAMETER_DERIVATION,{1:C,2:P}). Cursor SHAKE256 de DST(PARAMETER_DERIVATION)||seed. Para muestrear [a,b], w=b-a+1, n mínimo de bytes que puede representar w-1 según contrato de reader; space=2^(8n), limit=space-(space mod w); leer n bytes hasta x<limit, retornar a+x mod w. Para intervalo singleton aplicar el contrato del muestreador existente (revisar en S1; no cambiar consumo de cursor). Extraer t en [2,32] y luego k en [2,4] del mismo cursor. Parámetros = record(SIGMA3TP,{1:u64(t),2:u64(k)}). La uniformidad es propiedad condicionada a fuente ideal, no una prueba empírica de XOF.
+seed=TR(PARAMETER_DERIVATION,{1:C,2:P}). Cursor SHAKE256 de DST(PARAMETER_DERIVATION)||seed. Para muestrear [a,b], w=b-a+1, n=max(1,ceil(bit_length(w-1)/8)) bytes; space=2^(8n), limit=space-(space mod w); leer n bytes hasta x<limit, retornar a+x mod w. Un intervalo singleton consume un byte del cursor aunque sólo pueda devolver su único valor. Extraer t en [2,32] y luego k en [2,4] del mismo cursor. Parámetros = record(SIGMA3TP,{1:u64(t),2:u64(k)}). La uniformidad es propiedad condicionada a fuente ideal, no una prueba empírica de XOF.
 
 ## 5. Inicialización y colocación
 
@@ -157,7 +157,7 @@ Digest = record(SIGMA3DG,{1:u16(0x0301),2:DST(EVIDENCE),3:C,4:Header,5:Window})
 Audit = record(SIGMA3EA,{1:u16(0x0302),2:u16(0x0302),3:DST(EXPLICIT_EVIDENCE),4:Digest,5:P})
 ```
 
-Rechazar incoherencias entre context/header/parameters/ventana, anchuras o conteos. verify_structure sólo parsea y verifica coherencia interna, no message-binding. verify_prepared compara evaluación ya calculada y evidencia. verify full recompone P,H, trayectoria y ventana desde M; interfaz pública comprueba expected_context/suite cuando se exige, no aceptar contexto cambiado silenciosamente. Audit full compara también P explícito. No publicar J/H como independencia adicional ni llamar al audit una suite.
+Rechazar incoherencias entre context/header/parameters/ventana, anchuras o conteos. verify_structure sólo parsea y verifica coherencia interna, no message-binding. verify_prepared compara evaluación ya calculada y evidencia. verify full recompone P,H, trayectoria y ventana desde M; la interfaz pública exige expected_context como argumento explícito y comprueba su igualdad y la suite antes de recomputar; no aceptar contexto cambiado silenciosamente. Audit full compara también P explícito. No publicar J/H como independencia adicional ni llamar al audit una suite.
 
 ## 10. Ejecución
 

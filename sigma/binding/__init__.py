@@ -1,22 +1,23 @@
-"""Typed Sigma v3 persistent-identity and history-feedback objects."""
+"""Typed Sigma persistent-identity and history-feedback objects."""
 
 from .history import (
-    HISTORY_ALGORITHM_V3,
-    HistoryCommitmentV3,
-    RoundBindingV3,
-    history_seed_v3,
-    history_step_v3,
+    HISTORY_ALGORITHM,
+    HistoryCommitment,
+    RoundBinding,
+    history_seed,
+    history_step,
 )
 from .parameters import ByteReader, derive_trajectory_parameters, sample_uniform
 from .prepare import (
     MessageSink,
-    PreparedBindingV3,
-    derive_length_signature_v3,
-    prepare_binding_v3,
-    prepare_input_v3,
+    PreparedBinding,
+    derive_length_signature,
+    prepare_anchor,
+    prepare_binding,
+    prepare_input,
 )
 from .types import (
-    AnchorV3,
+    Anchor,
     CardinalityDescriptor,
     JointSignature,
     LengthSignature,
@@ -27,25 +28,26 @@ from .types import (
 )
 
 __all__ = [
-    "HISTORY_ALGORITHM_V3",
-    "AnchorV3",
+    "HISTORY_ALGORITHM",
+    "Anchor",
     "ByteReader",
     "CardinalityDescriptor",
-    "HistoryCommitmentV3",
+    "HistoryCommitment",
     "JointSignature",
     "LengthSignature",
     "MessageSink",
     "PersistentBinding",
-    "PreparedBindingV3",
+    "PreparedBinding",
     "PublicTrajectoryHeader",
-    "RoundBindingV3",
+    "RoundBinding",
     "TrajectoryParameters",
     "TrajectoryWindow",
-    "derive_length_signature_v3",
+    "derive_length_signature",
     "derive_trajectory_parameters",
-    "history_seed_v3",
-    "history_step_v3",
-    "prepare_binding_v3",
-    "prepare_input_v3",
+    "history_seed",
+    "history_step",
+    "prepare_anchor",
+    "prepare_binding",
+    "prepare_input",
     "sample_uniform",
 ]

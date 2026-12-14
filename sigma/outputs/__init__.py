@@ -1,5 +1,5 @@
-"""Versioned Sigma digest objects."""
+"""Canonical Sigma evidence."""
 
-from .digest import SigmaDigestV2
+from .digest import Digest, ExplicitAuditEvidence
 
-__all__ = ["SigmaDigestV2"]
+__all__ = ["Digest", "ExplicitAuditEvidence"]

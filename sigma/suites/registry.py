@@ -1,194 +1,219 @@
-"""Closed, versioned suite definitions.
-
-A suite fixes the mathematical construction. Runtime execution choices never
-appear here and therefore cannot alter its digest.
-"""
+"""Closed suite descriptors for the Sigma type system."""
 
 from dataclasses import dataclass
-from typing import Dict, Tuple
+from types import MappingProxyType
 
-from sigma.spec.context import SigmaContextV2
 from sigma.spec.ids import (
     AlgorithmId,
     AnchorProfileId,
+    CardinalityProfileId,
+    DomainId,
+    EvidenceId,
+    InputProfileId,
+    JointProfileId,
+    LayoutProfileId,
     OutputProfileId,
     RoundProfileId,
-    SuiteId,
+    Suite,
+    TrajectoryProfileId,
 )
 
 
 @dataclass(frozen=True)
 class SuiteDescriptor:
-    suite_id: SuiteId
-    name: str
+    suite_id: Suite
+    input_profile: InputProfileId
     anchor_profile: AnchorProfileId
     round_profile: RoundProfileId
     output_profile: OutputProfileId
-    branches: Tuple[AlgorithmId, ...]
+    cardinality_profile: CardinalityProfileId
+    joint_profile: JointProfileId
+    layout_profile: LayoutProfileId
+    trajectory_profile: TrajectoryProfileId
+    anchor_algorithms: tuple[AlgorithmId, ...]
+    joint_algorithms: tuple[AlgorithmId, ...]
+    length_algorithm: AlgorithmId
     state_algorithm: AlgorithmId
+    chunk_size: int
     state_size: int
-    anchor_component_size: int = 64
-    tree_chunk_size: int = 0
-    suite_family: str = "v2-2"
-    evidence_version: int = 2
-    wire_frozen: bool = False
-    vectors_frozen: bool = False
-    suite_stable: bool = False
-    security_reviewed: bool = False
-    deprecated: bool = False
+    t_min: int
+    t_max: int
+    k_min: int
+    k_max: int
 
     def __post_init__(self) -> None:
-        if not self.branches or len(set(self.branches)) != len(self.branches):
-            raise ValueError("suite branches must be non-empty and unique")
-        if self.anchor_component_size <= 0 or self.state_size <= 0:
-            raise ValueError("suite component and state sizes must be positive")
-        if self.anchor_profile is AnchorProfileId.TREE_WIDE:
-            if self.tree_chunk_size <= 0:
-                raise ValueError("TreeWide suites require a positive tree chunk size")
-        elif self.tree_chunk_size != 0:
-            raise ValueError("non-tree suites must not define a tree chunk size")
-        expected_state_size = (
-            self.anchor_component_size * len(self.branches)
-            if self.round_profile is RoundProfileId.DEEP_VECTOR
-            else self.anchor_component_size
+        enum_fields = (
+            ("suite_id", self.suite_id, Suite),
+            ("input_profile", self.input_profile, InputProfileId),
+            ("anchor_profile", self.anchor_profile, AnchorProfileId),
+            ("round_profile", self.round_profile, RoundProfileId),
+            ("output_profile", self.output_profile, OutputProfileId),
+            ("cardinality_profile", self.cardinality_profile, CardinalityProfileId),
+            ("joint_profile", self.joint_profile, JointProfileId),
+            ("layout_profile", self.layout_profile, LayoutProfileId),
+            ("trajectory_profile", self.trajectory_profile, TrajectoryProfileId),
+            ("length_algorithm", self.length_algorithm, AlgorithmId),
+            ("state_algorithm", self.state_algorithm, AlgorithmId),
         )
-        if self.state_size != expected_state_size:
-            raise ValueError("suite state size does not match its round profile")
+        for name, value, expected_type in enum_fields:
+            if not isinstance(value, expected_type):
+                raise TypeError(f"{name} must be {expected_type.__name__}")
+        for name, algorithms in (
+            ("anchor_algorithms", self.anchor_algorithms),
+            ("joint_algorithms", self.joint_algorithms),
+        ):
+            if not isinstance(algorithms, tuple) or not algorithms:
+                raise ValueError(f"{name} must be a non-empty tuple")
+            if any(not isinstance(algorithm, AlgorithmId) for algorithm in algorithms):
+                raise TypeError(f"{name} must contain AlgorithmId values")
+            if len(algorithms) != len(set(algorithms)):
+                raise ValueError(f"{name} must contain unique values")
+        for name, number, minimum, maximum in (
+            ("chunk_size", self.chunk_size, 1, 1 << 30),
+            ("state_size", self.state_size, 1, 4096),
+            ("t_min", self.t_min, 0, 1_000_000),
+            ("t_max", self.t_max, 0, 1_000_000),
+            ("k_min", self.k_min, 1, 64),
+            ("k_max", self.k_max, 1, 64),
+        ):
+            if isinstance(number, bool) or not isinstance(number, int):
+                raise TypeError(f"{name} must be int")
+            if not minimum <= number <= maximum:
+                raise ValueError(f"{name} is out of range")
+        if self.t_min > self.t_max:
+            raise ValueError("target round range is invalid")
+        if self.k_min > self.k_max:
+            raise ValueError("state count range is invalid")
 
-    def validate_context(self, context: SigmaContextV2) -> None:
-        expected = {
-            "suite_id": self.suite_id,
-            "anchor_profile": self.anchor_profile,
-            "round_profile": self.round_profile,
-            "output_profile": self.output_profile,
-            "branches": self.branches,
-        }
-        for field, value in expected.items():
-            if getattr(context, field) != value:
-                raise ValueError(f"context {field} does not match suite {self.name}")
-        if context.chunk_size != self.tree_chunk_size:
-            raise ValueError(
-                f"context chunk_size must be {self.tree_chunk_size} for suite {self.name}"
-            )
 
-
-REFERENCE_BRANCHES = (
+REFERENCE_ALGORITHMS = (
     AlgorithmId.SHA512,
     AlgorithmId.SHA3_512,
     AlgorithmId.BLAKE2B_512,
     AlgorithmId.SHAKE256_512,
 )
-LIGHTWEIGHT_BRANCHES = REFERENCE_BRANCHES[:2]
 
-REFERENCE_STREAM_WIDE_V2_2 = SuiteDescriptor(
-    suite_id=SuiteId.REFERENCE_STREAM_WIDE_V2_2,
-    name="reference-stream-wide-v2-2",
+
+WIDE = SuiteDescriptor(
+    suite_id=Suite.WIDE,
+    input_profile=InputProfileId.CANONICAL_BYTES,
     anchor_profile=AnchorProfileId.STREAM_WIDE,
     round_profile=RoundProfileId.WIDE_ONCE,
-    output_profile=OutputProfileId.MULTI_STATE,
-    branches=REFERENCE_BRANCHES,
-    state_algorithm=AlgorithmId.SHA3_512,
+    output_profile=OutputProfileId.IMPLICIT_J,
+    cardinality_profile=CardinalityProfileId.BYTE_LENGTH,
+    joint_profile=JointProfileId.VECTOR,
+    layout_profile=LayoutProfileId.SHAKE256_HISTORY_REJECTION,
+    trajectory_profile=TrajectoryProfileId.HISTORY_FEEDBACK,
+    anchor_algorithms=REFERENCE_ALGORITHMS,
+    joint_algorithms=REFERENCE_ALGORITHMS,
+    length_algorithm=AlgorithmId.SHA3_512,
+    state_algorithm=AlgorithmId.SHA512,
+    chunk_size=1 << 20,
     state_size=64,
-    evidence_version=2,
-    suite_family="v2-2",
-    wire_frozen=True,
-    vectors_frozen=True,
-    suite_stable=True,
+    t_min=2,
+    t_max=32,
+    k_min=2,
+    k_max=4,
 )
 
-LIGHTWEIGHT_STREAM_WIDE_V2_2 = SuiteDescriptor(
-    suite_id=SuiteId.LIGHTWEIGHT_STREAM_WIDE_V2_2,
-    name="lightweight-stream-wide-v2-2",
+DEEP = SuiteDescriptor(
+    suite_id=Suite.DEEP,
+    input_profile=InputProfileId.CANONICAL_BYTES,
     anchor_profile=AnchorProfileId.STREAM_WIDE,
-    round_profile=RoundProfileId.WIDE_ONCE,
-    output_profile=OutputProfileId.MULTI_STATE,
-    branches=LIGHTWEIGHT_BRANCHES,
-    state_algorithm=AlgorithmId.SHA3_512,
-    state_size=64,
-    evidence_version=2,
-    suite_family="v2-2",
-    wire_frozen=True,
-    vectors_frozen=True,
-    suite_stable=True,
-)
-
-SIMULTANEOUS_TREE_WIDE_V2_2 = SuiteDescriptor(
-    suite_id=SuiteId.SIMULTANEOUS_TREE_WIDE_V2_2,
-    name="simultaneous-tree-wide-v2-2",
-    anchor_profile=AnchorProfileId.TREE_WIDE,
-    round_profile=RoundProfileId.WIDE_ONCE,
-    output_profile=OutputProfileId.MULTI_STATE,
-    branches=REFERENCE_BRANCHES,
-    state_algorithm=AlgorithmId.SHA3_512,
-    state_size=64,
-    tree_chunk_size=65_536,
-    evidence_version=2,
-    suite_family="v2-2",
-    wire_frozen=True,
-    vectors_frozen=True,
-    suite_stable=True,
-)
-
-PARANOID_CROSS_WIDE_V2_2 = SuiteDescriptor(
-    suite_id=SuiteId.PARANOID_CROSS_WIDE_V2_2,
-    name="paranoid-cross-wide-v2-2",
-    anchor_profile=AnchorProfileId.CROSS_WIDE,
-    round_profile=RoundProfileId.WIDE_ONCE,
-    output_profile=OutputProfileId.MULTI_STATE,
-    branches=REFERENCE_BRANCHES,
-    state_algorithm=AlgorithmId.SHA3_512,
-    state_size=64,
-    evidence_version=2,
-    suite_family="v2-2",
-    wire_frozen=True,
-    vectors_frozen=True,
-    suite_stable=True,
-)
-
-PARANOID_DEEP_V2_2 = SuiteDescriptor(
-    suite_id=SuiteId.PARANOID_DEEP_V2_2,
-    name="paranoid-deep-v2-2",
-    anchor_profile=AnchorProfileId.CROSS_WIDE,
     round_profile=RoundProfileId.DEEP,
-    output_profile=OutputProfileId.MULTI_STATE,
-    branches=REFERENCE_BRANCHES,
-    state_algorithm=AlgorithmId.SHA3_512,
+    output_profile=OutputProfileId.IMPLICIT_J,
+    cardinality_profile=CardinalityProfileId.BYTE_LENGTH,
+    joint_profile=JointProfileId.VECTOR,
+    layout_profile=LayoutProfileId.SHAKE256_HISTORY_REJECTION,
+    trajectory_profile=TrajectoryProfileId.HISTORY_FEEDBACK,
+    anchor_algorithms=REFERENCE_ALGORITHMS,
+    joint_algorithms=REFERENCE_ALGORITHMS,
+    length_algorithm=AlgorithmId.SHA3_512,
+    state_algorithm=AlgorithmId.SHA512,
+    chunk_size=1 << 20,
     state_size=64,
-    evidence_version=2,
-    suite_family="v2-2",
-    wire_frozen=True,
-    vectors_frozen=True,
-    suite_stable=True,
+    t_min=2,
+    t_max=32,
+    k_min=2,
+    k_max=4,
 )
 
-PARANOID_DEEP_VECTOR_V2_2 = SuiteDescriptor(
-    suite_id=SuiteId.PARANOID_DEEP_VECTOR_V2_2,
-    name="paranoid-deep-vector-v2-2",
-    anchor_profile=AnchorProfileId.CROSS_WIDE,
+DEEP_VECTOR = SuiteDescriptor(
+    suite_id=Suite.DEEP_VECTOR,
+    input_profile=InputProfileId.CANONICAL_BYTES,
+    anchor_profile=AnchorProfileId.STREAM_WIDE,
     round_profile=RoundProfileId.DEEP_VECTOR,
-    output_profile=OutputProfileId.MULTI_STATE,
-    branches=REFERENCE_BRANCHES,
-    state_algorithm=AlgorithmId.SHA3_512,
-    state_size=64 * len(REFERENCE_BRANCHES),
-    evidence_version=2,
-    suite_family="v2-2",
-    wire_frozen=True,
-    vectors_frozen=True,
-    suite_stable=True,
+    output_profile=OutputProfileId.IMPLICIT_J,
+    cardinality_profile=CardinalityProfileId.BYTE_LENGTH,
+    joint_profile=JointProfileId.VECTOR,
+    layout_profile=LayoutProfileId.SHAKE256_HISTORY_REJECTION,
+    trajectory_profile=TrajectoryProfileId.HISTORY_FEEDBACK,
+    anchor_algorithms=REFERENCE_ALGORITHMS,
+    joint_algorithms=REFERENCE_ALGORITHMS,
+    length_algorithm=AlgorithmId.SHA3_512,
+    state_algorithm=AlgorithmId.SHA512,
+    chunk_size=1 << 20,
+    state_size=len(REFERENCE_ALGORITHMS) * 64,
+    t_min=2,
+    t_max=32,
+    k_min=2,
+    k_max=4,
 )
 
-_SUITES: Dict[SuiteId, SuiteDescriptor] = {
-    REFERENCE_STREAM_WIDE_V2_2.suite_id: REFERENCE_STREAM_WIDE_V2_2,
-    LIGHTWEIGHT_STREAM_WIDE_V2_2.suite_id: LIGHTWEIGHT_STREAM_WIDE_V2_2,
-    SIMULTANEOUS_TREE_WIDE_V2_2.suite_id: SIMULTANEOUS_TREE_WIDE_V2_2,
-    PARANOID_CROSS_WIDE_V2_2.suite_id: PARANOID_CROSS_WIDE_V2_2,
-    PARANOID_DEEP_V2_2.suite_id: PARANOID_DEEP_V2_2,
-    PARANOID_DEEP_VECTOR_V2_2.suite_id: PARANOID_DEEP_VECTOR_V2_2,
-}
+_SUITES = MappingProxyType(
+    {
+        WIDE.suite_id: WIDE,
+        DEEP.suite_id: DEEP,
+        DEEP_VECTOR.suite_id: DEEP_VECTOR,
+    }
+)
 
 
-def get_suite(suite_id: SuiteId) -> SuiteDescriptor:
+@dataclass(frozen=True)
+class EvidenceEnvelopeDescriptor:
+    suite_id: EvidenceId
+    output_profile: OutputProfileId
+    domain: DomainId
+    inner_output_profile: OutputProfileId
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.suite_id, EvidenceId):
+            raise TypeError("suite_id must be EvidenceId")
+        if not isinstance(self.output_profile, OutputProfileId):
+            raise TypeError("output_profile must be OutputProfileId")
+        if not isinstance(self.domain, DomainId):
+            raise TypeError("domain must be DomainId")
+        if not isinstance(self.inner_output_profile, OutputProfileId):
+            raise TypeError("inner_output_profile must be OutputProfileId")
+
+
+EXPLICIT_AUDIT_ENVELOPE = EvidenceEnvelopeDescriptor(
+    suite_id=EvidenceId.EXPLICIT_AUDIT,
+    output_profile=OutputProfileId.EXPLICIT_BINDING,
+    domain=DomainId.EXPLICIT_EVIDENCE,
+    inner_output_profile=OutputProfileId.IMPLICIT_J,
+)
+
+_EVIDENCE_ENVELOPES = MappingProxyType(
+    {
+        EXPLICIT_AUDIT_ENVELOPE.suite_id: EXPLICIT_AUDIT_ENVELOPE,
+    }
+)
+
+
+def get_suite(suite_id: Suite) -> SuiteDescriptor:
+    if not isinstance(suite_id, Suite):
+        raise TypeError("suite must be Suite")
     try:
         return _SUITES[suite_id]
     except KeyError as exc:
-        raise ValueError(f"unsupported suite: {suite_id!r}") from exc
+        raise ValueError("unregistered Sigma suite") from exc
+
+
+def get_evidence_envelope(
+    suite_id: EvidenceId,
+) -> EvidenceEnvelopeDescriptor:
+    try:
+        return _EVIDENCE_ENVELOPES[suite_id]
+    except KeyError as exc:
+        raise ValueError("unregistered Sigma evidence envelope") from exc

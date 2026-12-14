@@ -1,0 +1,3578 @@
+{
+  "authority": "docs/SIGMA-PAPER-PLAN.md",
+  "base_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+  "historical_data_used_as_new_observations": false,
+  "historical_sources_preserved": true,
+  "limitations": [
+    "S2 estimator/runner tests are implemented with their extracted new runtime; old campaign tests do not constitute a gate for the new protocol.",
+    "Historical algorithm KATs are not relabelled as current suite KATs."
+  ],
+  "new_or_migrated_test_modules": [
+    {
+      "contracts": [
+        "test_independent_reference_matches_history_suites",
+        "test_generated_history_differential",
+        "test_independent_reference_still_never_imports_sigma"
+      ],
+      "destination": "tests/differential/test_sigma_reference.py",
+      "sha256": "dbcc83874feb5cb5a34249b9bf17cb3563284a55147aa4aaaac664b3f850fa4d"
+    },
+    {
+      "contracts": [
+        "test_coverage_fuzz_target_dispatches_every_codec",
+        "test_coverage_fuzz_target_enforces_input_budget",
+        "test_corpus_contains_one_selected_valid_seed_per_parser"
+      ],
+      "destination": "tests/integration/test_fuzz_atheris.py",
+      "sha256": "85aaedfd56402033122c482ca0ddbe5c8033c66c221815eaf2528f2928ab9ac8"
+    },
+    {
+      "contracts": [
+        "test_codec_mutation_fuzz_harness_smoke"
+      ],
+      "destination": "tests/integration/test_fuzz_codecs.py",
+      "sha256": "5edc227ee7e8784057b22982e66c4d92257f7d056af3a21c718abc39b9910b4f"
+    },
+    {
+      "contracts": [
+        "test_release_artifacts_contain_auditable_hashes",
+        "test_publishable_release_requires_clean_exact_tag",
+        "test_research_archive_is_reproducible_and_hashes_sources"
+      ],
+      "destination": "tests/integration/test_release_artifacts.py",
+      "sha256": "48e772f5bdec6d6b3caa6a628023c0f7d087af2171c8e907e911a056e7d56b5e"
+    },
+    {
+      "contracts": [
+        "test_cli_hash_inspect_verify",
+        "test_cli_requires_explicit_expected_context_and_canonical_suite",
+        "test_cli_context_mismatch_does_not_read_message",
+        "test_cli_rejects_malformed_evidence_and_preserves_existing_output"
+      ],
+      "destination": "tests/integration/test_sigma_cli.py",
+      "sha256": "7b35dd0f0bd829573131e630c2f4e903ec91ebf203f81dfca845a127a329401f"
+    },
+    {
+      "contracts": [
+        "test_every_digest_byte_is_parser_or_full_verifier_bound"
+      ],
+      "destination": "tests/integration/test_sigma_verify_bindings.py",
+      "sha256": "1feb2cdc22ca46478241b5d1abcc711739b98e016b0d5a3ae917f32f40e0a2f4"
+    },
+    {
+      "contracts": [
+        "test_registered_context_round_trip_property",
+        "test_digest_round_trip_and_full_verification_property",
+        "test_six_parsers_do_not_raise_unclassified_exceptions",
+        "test_numeric_context_fields_never_coerce_other_types"
+      ],
+      "destination": "tests/property/test_sigma_codecs.py",
+      "sha256": "506e8a2c55b8d65b8d6a8824406f3b9679eeaa0bfff948f3a26ff36d494bfac0"
+    },
+    {
+      "contracts": [
+        "test_every_public_codec_rejects_all_truncated_prefixes",
+        "test_every_public_codec_rejects_trailing_bytes",
+        "test_every_public_codec_rejects_wrong_magic",
+        "test_every_tlv_schema_rejects_unknown_and_duplicate_tags",
+        "test_integer_decoder_rejects_unregistered_widths",
+        "test_integer_decoder_rejects_non_bytes"
+      ],
+      "destination": "tests/specification/test_codec_closure.py",
+      "sha256": "c5bb3fbdf42aed8be738cb42877ad21b14d70eec7dc0b1b88abf791a1ba1ea82"
+    },
+    {
+      "contracts": [
+        "test_active_authorities_and_public_suite_names_are_present",
+        "test_all_active_local_markdown_links_resolve"
+      ],
+      "destination": "tests/specification/test_documentation_status.py",
+      "sha256": "478cf89e6bc1f25a9b5709ad40b3bb7be0570a3a7a6540a806506cae90d9a4a4"
+    },
+    {
+      "contracts": [
+        "test_paper_contains_required_architecture_and_evaluation_sections"
+      ],
+      "destination": "tests/specification/test_paper_claims.py",
+      "sha256": "b5347a06b9afbce62d24a3ef1adbac3b4c15a58ce16333e8ea66b2e1ad0380f7"
+    },
+    {
+      "contracts": [
+        "test_active_security_analysis_contains_all_ten_named_obligations"
+      ],
+      "destination": "tests/specification/test_security_analysis.py",
+      "sha256": "75db6a7a1ea3ca0cee13f9a703296f1756841425ee08f38098c5e9aab72e2c92"
+    },
+    {
+      "contracts": [
+        "test_deep_backends_are_byte_identical",
+        "test_deep_scalar_folds_and_vector_preserves_all_components",
+        "test_component_failures_are_controlled",
+        "test_profiles_and_evaluations_cannot_be_confused_or_forged"
+      ],
+      "destination": "tests/unit/test_backends.py",
+      "sha256": "34801a3cd5daaf62ce7b4f98a94d082e1762c73abbdddbedd1e29378d35dbc1e"
+    },
+    {
+      "contracts": [
+        "test_digest_round_trip_and_structure_makes_no_binding_claim",
+        "test_digest_rejects_header_bound_to_another_context",
+        "test_full_verification_recomputes_header_and_entire_window",
+        "test_implicit_digest_excludes_j_and_explicit_envelope_is_separate",
+        "test_explicit_envelope_rejects_joint_signature_with_different_parameters",
+        "test_explicit_full_rejects_mutated_j_even_when_parameters_collide",
+        "test_digest_parser_rejects_unknown_duplicate_order_and_downgrade",
+        "test_invalid_digest_profile_is_rejected_before_full_body_slice",
+        "test_explicit_wire_rejects_malformed_discriminators_and_tlv",
+        "test_explicit_wire_has_registered_suite_and_distinct_domain"
+      ],
+      "destination": "tests/unit/test_digest.py",
+      "sha256": "fdc6aa8cbec1f736f547dd67ce3d3d1fdcf4996f84385bfc5704e2c1821758ef"
+    },
+    {
+      "contracts": [
+        "test_private_snapshot_is_immutable_after_source_change",
+        "test_stable_source_rejects_file_changes",
+        "test_public_file_hash_preserves_canonical_bytes",
+        "test_non_regular_files_are_rejected"
+      ],
+      "destination": "tests/unit/test_file_snapshot.py",
+      "sha256": "6eacb77ef66ff7670396ff4826f8e0898ef36ef84c2e40000cd67fc360742afe"
+    },
+    {
+      "contracts": [
+        "test_init_frame_is_streaming_and_chunk_invariant"
+      ],
+      "destination": "tests/unit/test_framing.py",
+      "sha256": "e2927cbf88c114db27d798cfbdf9b9019c77f2d5725d66d06ecdac9c8883d873"
+    },
+    {
+      "contracts": [
+        "test_history_suites_use_distinct_registered_profiles",
+        "test_history_commitment_and_round_binding_round_trip",
+        "test_history_is_causal_and_tracks_strict_past",
+        "test_same_visible_state_with_different_history_never_has_same_round_frame",
+        "test_history_layout_contains_all_five_effective_binding_fields",
+        "test_same_full_dynamic_state_reproduces_identical_frame",
+        "test_same_history_with_different_visible_state_changes_round_frame",
+        "test_mutating_any_prior_state_changes_future_history",
+        "test_persistent_binding_substitution_cannot_preserve_round_frame",
+        "test_history_from_another_suite_is_rejected",
+        "test_history_parser_rejects_every_truncated_prefix",
+        "test_deep_vector_history_consumes_the_complete_previous_vector",
+        "test_history_step_rejects_replay_under_wrong_round_index",
+        "test_all_history_families_keep_one_history_per_state",
+        "test_history_digest_full_verification_recomputes_feedback",
+        "test_history_deep_thread_backend_is_mathematically_identical",
+        "test_history_evaluations_are_factory_only"
+      ],
+      "destination": "tests/unit/test_history_feedback.py",
+      "sha256": "89bdd17d79357cb120266f8cfda656300adc021f8dc073e02b408335727ccde7"
+    },
+    {
+      "contracts": [
+        "test_history_commitment_rejects_invalid_construction",
+        "test_history_and_round_binding_parsers_reject_malformed_wire",
+        "test_round_binding_rejects_invalid_components",
+        "test_history_seed_rejects_nonhistory_context_and_suite_mismatch",
+        "test_history_step_rejects_malformed_transition",
+        "test_history_layout_placement_rejects_invalid_values",
+        "test_history_layout_parser_and_plan_invariants_reject_bad_inputs",
+        "test_history_layout_derivation_rejects_wrong_context_binding_and_indices",
+        "test_history_placement_helpers_reject_type_length_and_replay_errors",
+        "test_history_round_frame_rejects_bad_state_history_and_layout",
+        "test_history_vector_frame_rejects_empty_and_wrong_width_vectors",
+        "test_history_deep_branch_frame_rejects_bad_position_algorithm_and_profile",
+        "test_history_deep_fold_frame_rejects_wrong_profile_and_branch_shape"
+      ],
+      "destination": "tests/unit/test_history_negative.py",
+      "sha256": "e12777031de0dd52c53797e8e8e64cd41d742cf8f8d37a615f6106c8cc8afeb6"
+    },
+    {
+      "contracts": [
+        "test_capture_is_opt_in_and_preserves_digest",
+        "test_nested_capture_and_counters_are_isolated",
+        "test_counters_measure_streamed_domain_bytes_and_actual_xof_expansions",
+        "test_worker_measurements_and_capture_match_serial_order"
+      ],
+      "destination": "tests/unit/test_instrumentation.py",
+      "sha256": "c3e8e0521ce886bba73c3f72641c0f247175ff07b7c2bd16e317173b488e4234"
+    },
+    {
+      "contracts": [
+        "test_bytes_file_mmap_spool_and_incremental_are_identical",
+        "test_incremental_checkpoints_are_real_prefix_digests",
+        "test_multiprocess_reader_matches_canonical_vector_and_cleans_children",
+        "test_stable_file_detects_and_mmap_snapshot_isolates_toctou",
+        "test_empty_mmap_file_is_a_valid_canonical_source",
+        "test_cancellation_is_checked_before_and_during_io",
+        "test_cancelled_incremental_finalization_releases_spool",
+        "test_process_cancellation_is_controlled_and_cleans_workers",
+        "test_incremental_and_reader_resource_limits_are_enforced"
+      ],
+      "destination": "tests/unit/test_io.py",
+      "sha256": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2"
+    },
+    {
+      "contracts": [
+        "test_layout_is_deterministic_bounded_sorted_and_kind_separated",
+        "test_placement_is_chunk_invariant_and_measures_original_slots",
+        "test_placement_is_injective_for_supported_mutations",
+        "test_layout_and_placement_reject_invalid_inputs"
+      ],
+      "destination": "tests/unit/test_layout.py",
+      "sha256": "93aa3a8d73943b6631dadb13640fad0d678f1ceabc64bb04a3467b03dfc90f64"
+    },
+    {
+      "contracts": [
+        "test_wheel_gate_rejects_research_modules_and_path_escape",
+        "test_plan_arithmetic_does_not_authorize_acquisition"
+      ],
+      "destination": "tests/unit/test_library_gate.py",
+      "sha256": "585e40041612d563a012ece7b2643a264717c6baba92f177a4bf358d5c619e69"
+    },
+    {
+      "contracts": [
+        "test_context_rejects_non_integer_numeric_fields",
+        "test_unsigned_encoder_rejects_implicit_numeric_coercion",
+        "test_backend_and_reader_reject_non_integer_controls",
+        "test_cardinality_rejects_invalid_message_length",
+        "test_trajectory_parameters_reject_invalid_round_indices",
+        "test_numeric_bounds_are_rejected_before_work"
+      ],
+      "destination": "tests/unit/test_numeric_validation.py",
+      "sha256": "7c9249e25024daf652dc4d9baa16b864ed463771a743fb1a870a791bbbac01d8"
+    },
+    {
+      "contracts": [
+        "test_frame_has_count_uint64_lengths_and_unambiguous_empty_fields",
+        "test_msb_truncation_and_padded_integer_encoding",
+        "test_input_binding_and_init_match_independent_primitives",
+        "test_successors_use_old_state_and_hidden_xof_split_crosses_byte_boundary",
+        "test_equal_full_conditions_coalesce_without_candidate_tags",
+        "test_t_blocks_enumerate_interventions_once_and_retain_negative_counts"
+      ],
+      "destination": "tests/unit/test_paper_reduced.py",
+      "sha256": "343a89aebdc34e75c3d3a68bb7a9d381b3c80e5fe2aba70b942f37c53f5085ee"
+    },
+    {
+      "contracts": [
+        "test_domains_and_typed_fields_separate_inputs",
+        "test_stream_and_messages_are_independent_of_read_boundaries",
+        "test_rejection_does_not_reduce_rejected_bytes_modulo_bound"
+      ],
+      "destination": "tests/unit/test_paper_seeds.py",
+      "sha256": "33f0dc94c2ab6d8fa1c6f1b5cf171f6e090eb56beb4cb89cd0015a4397bf9577"
+    },
+    {
+      "contracts": [
+        "test_maximal_trace_and_memoization_match_uncached_reproduction",
+        "test_prefix_windows_refine_classes_and_anchor_xof_share_inputs",
+        "test_class_and_crossing_counts_match_exhaustive_pair_enumeration",
+        "test_crossings_with_real_exposure_exclude_different_bindings",
+        "test_complete_w_row_recipe_shares_xof_and_exact_operation_counts",
+        "test_finite_survival_matches_all_targets_and_without_replacement_orders",
+        "test_permutations_search_existing_tables_and_preserve_no_match",
+        "test_invalid_domains_and_table_shapes_fail_before_evaluation"
+      ],
+      "destination": "tests/unit/test_paper_windows.py",
+      "sha256": "462c0d42d81ae8a5ecaec2ce1a99eb60007fb568bf98db146e621418d6a99aec"
+    },
+    {
+      "contracts": [
+        "test_uniform_sampler_exhaustively_balances_small_ranges",
+        "test_uniform_sampler_rejects_tail_and_preserves_cursor_order",
+        "test_uniform_sampler_supports_multibyte_and_singleton_ranges",
+        "test_uniform_sampler_rejects_invalid_ranges",
+        "test_parameter_derivation_is_deterministic_bounded_and_input_bound",
+        "test_parameter_derivation_uses_one_cursor_t_then_k_with_rejections",
+        "test_parameter_derivation_validates_public_types"
+      ],
+      "destination": "tests/unit/test_parameters.py",
+      "sha256": "e258a28fed37f1ade9eea68e750b920da7cbd2f77c6cf129ba4a118d76f14345"
+    },
+    {
+      "contracts": [
+        "test_transcript_constructor_and_byte_helpers_reject_wrong_types",
+        "test_all_v3_domain_tags_and_outputs_are_distinct",
+        "test_hash_accumulator_is_chunk_invariant",
+        "test_sha512_wrapper_matches_standard_primitive",
+        "test_primitive_known_answers",
+        "test_shake_reader_is_chunk_invariant_and_bounded",
+        "test_streaming_transcript_matches_materialized_encoding",
+        "test_transcript_known_answer_bytes",
+        "test_transcript_rejects_invalid_fields",
+        "test_transcript_is_poisoned_after_partial_field",
+        "test_transcript_is_poisoned_when_iterable_or_sink_fails",
+        "test_transcript_rejects_duplicate_or_out_of_order_tags",
+        "test_transcript_cannot_continue_after_finish"
+      ],
+      "destination": "tests/unit/test_primitives_transcript.py",
+      "sha256": "21151569f0df3ba74e271befbf2186feb9ded0665ea704cd29bb82a622eea315"
+    },
+    {
+      "contracts": [
+        "test_incremental_limit_rejects_before_mutating_prefix",
+        "test_execution_spool_policy_does_not_change_digest_bytes",
+        "test_invalid_spool_policy_is_rejected"
+      ],
+      "destination": "tests/unit/test_resource_policy.py",
+      "sha256": "f20cf45df248eb7c34393f30315aa69bdb044ba19f2df999fd2085c89311a14a"
+    },
+    {
+      "contracts": [
+        "test_public_suites_context_and_digest_are_strict_and_immutable",
+        "test_public_input_routes_share_the_canonical_digest",
+        "test_verify_requires_expected_context_before_recomputation",
+        "test_structure_is_not_full_message_verification"
+      ],
+      "destination": "tests/unit/test_sigma_api.py",
+      "sha256": "13b31ad285fad4d16f173fcfc3f678b1457f94ad1bbebd7cc5834ccf781e42b1"
+    },
+    {
+      "contracts": [
+        "test_binding_is_identical_for_bytes_file_and_stream",
+        "test_preparation_uses_two_replays_and_can_share_second_pass",
+        "test_failed_second_pass_sink_aborts_and_its_state_is_not_transactional",
+        "test_stable_file_detects_mutation_between_replays",
+        "test_stable_file_detects_mutation_during_preparation",
+        "test_spool_is_bounded_and_cleaned_up",
+        "test_empty_sources_and_declared_cardinality_mismatch",
+        "test_preparation_rejects_changed_custom_source"
+      ],
+      "destination": "tests/unit/test_sources_binding.py",
+      "sha256": "5001e26861bb555ffcac3d783c33ded6e90176f4ab572bfa5af58988decf9163"
+    },
+    {
+      "contracts": [
+        "test_integer_overflow_is_rejected",
+        "test_integer_width_is_closed",
+        "test_integer_codec_exact_boundaries",
+        "test_tlv_requires_strict_order_and_unique_tags",
+        "test_tlv_tag_and_value_boundaries_are_exact",
+        "test_tlv_field_length_budget_accepts_limit_and_rejects_next_byte",
+        "test_tlv_rejects_unknown_and_truncated_fields",
+        "test_tlv_rejects_every_truncated_header_and_noncanonical_order",
+        "test_u16_sequence_and_domain_boundaries"
+      ],
+      "destination": "tests/unit/test_spec_encoding.py",
+      "sha256": "7afa533607e3c5fe4d279b9f02c72ac65dca48b3de0bb3529c6ea3158c480790"
+    },
+    {
+      "contracts": [
+        "test_wide_once_is_deterministic_and_window_is_exact_tail",
+        "test_wide_once_is_source_independent_and_input_sensitive",
+        "test_evaluation_rejects_cross_message_artifacts",
+        "test_factory_only_evaluation_does_not_retain_or_replay_source",
+        "test_context_component_mutation_matrix_changes_trajectory"
+      ],
+      "destination": "tests/unit/test_trajectory.py",
+      "sha256": "e02ce4055a20849a9efb035dcf5cdc502a999763d9dcfb267f9774072eb3a44b"
+    },
+    {
+      "contracts": [
+        "test_context_v3_round_trip_and_separates_derived_parameters",
+        "test_context_v3_rejects_inverted_ranges_and_branch_mismatch",
+        "test_cardinality_round_trip",
+        "test_binding_types_round_trip_and_enforce_redundancy",
+        "test_components_must_match_registered_algorithm_width",
+        "test_public_header_excludes_joint_signature",
+        "test_window_enforces_state_count",
+        "test_layout_plan_requires_all_fields_in_canonical_order",
+        "test_v3_records_reject_trailing_bytes",
+        "test_v3_records_reject_magic_version_missing_and_unknown_fields",
+        "test_v3_records_reject_duplicate_and_out_of_order_fields",
+        "test_semantically_invalid_wire_is_normalized_to_decode_error",
+        "test_context_rejects_unknown_suite_identifier",
+        "test_envelope_suite_cannot_be_used_for_context_or_binding",
+        "test_byte_sequences_reject_truncation_and_trailing_data",
+        "test_small_record_codec_rejects_invalid_types_and_bounds",
+        "test_byte_sequence_encoder_rejects_invalid_items_and_bounds",
+        "test_record_size_is_rejected_before_tlv_parsing",
+        "test_suite_registry_is_immutable",
+        "test_suite_descriptor_rejects_invalid_construction",
+        "test_record_encoder_and_decoder_share_size_limit"
+      ],
+      "destination": "tests/unit/test_types.py",
+      "sha256": "d20ad1616efe6baeb7de84404c12fc953919a5403911974268b04bc1d6a4ed99"
+    },
+    {
+      "contracts": [
+        "test_package_metadata_has_one_source_value",
+        "test_version_axes_match_actual_record_codec_and_canonical_suite_names",
+        "test_withdrawn_suite_identifiers_are_not_runtime_members"
+      ],
+      "destination": "tests/unit/test_versioning.py",
+      "sha256": "7f9f2a838f9f62642628db36f97e7998aa1017d90259e48f935f565d13829307"
+    },
+    {
+      "contracts": [
+        "test_window_only_uses_the_same_trajectory_and_retains_only_public_states",
+        "test_factory_does_not_repeat_explicit_trace_validation",
+        "test_window_path_rejects_nonboolean_selection_and_preserves_thread_semantics",
+        "test_verification_rejects_unexpected_context_before_replaying_source"
+      ],
+      "destination": "tests/unit/test_window_evaluation.py",
+      "sha256": "0a1e171dc9f64df10a1662916a3944808be61bbb476322771b06347b288db6ea"
+    },
+    {
+      "contracts": [
+        "test_r125_corpus_covers_all_history_suites_and_kats",
+        "test_r125_corpus_matches_productive_digest_and_history"
+      ],
+      "destination": "tests/vectors/test_sigma_vectors.py",
+      "sha256": "6fc01ffe9716d2ec99155ae6e011560b3b63d5cbd87d983c8a1edb0a1c71691c"
+    }
+  ],
+  "review_method": "module imports and test contracts inspected; generic boundary/I/O/resource/parser properties read and migrated; core owner separately preserves active semantic/reference/corpus regressions",
+  "rows": [
+    {
+      "contracts": [
+        "test_adapter_and_partition_canonicality",
+        "test_parallel_backend_matches_anchor_and_transcript",
+        "test_authenticated_parameters_change_digest",
+        "test_trace_is_reproducible"
+      ],
+      "destination": [
+        "tests/unit/test_sigma_api.py",
+        "tests/unit/test_io.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_io.py": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2",
+        "tests/unit/test_sigma_api.py": "13b31ad285fad4d16f173fcfc3f678b1457f94ad1bbebd7cc5834ccf781e42b1"
+      },
+      "imports": [
+        "io",
+        "os",
+        "random",
+        "pytest",
+        "sigma.backends",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/differential/test_all_presets.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "89ebc18caec1edbe3e1d3cb44e38b3b4dd55780060e53c8e63c97ec4c584b77b",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_independent_pow_all_predicates",
+        "test_independent_pow_framing_and_evaluation",
+        "test_independent_kdf_binding_after_argon2_stage",
+        "test_independent_kdf_covers_every_registered_composition",
+        "test_independent_signed_commitment_and_signature",
+        "test_independent_signed_commitment_covers_every_v22_suite"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "pytest",
+        "cryptography.hazmat.primitives.asymmetric.ed25519",
+        "reference.independent_applications",
+        "sigma.applications.kdf_argon2id",
+        "sigma.applications.pow",
+        "sigma.applications.signed",
+        "sigma.presets"
+      ],
+      "reason": "exclusively retired PoW/KDF/signature composition; outside this plan and current runtime",
+      "source": "tests/differential/test_independent_applications.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7f705ffa2d6929842a2ff1a58434fac5f29840d0cae4184257f719e555aac180",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_independent_deep_vector_matches_every_intermediate"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "pytest",
+        "reference.independent_v22",
+        "sigma.anchors",
+        "sigma.presets",
+        "sigma.rounds"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/differential/test_independent_deep_vector.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e6502a7fdc20f6e68dfae4f7606229d9db92554bf403a2cd951c6f3028a2a383",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_independent_sequential_suites_match_every_intermediate",
+        "test_independent_tree_suite_matches_every_intermediate"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "pytest",
+        "reference.independent_v22",
+        "sigma.anchors",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.spec",
+        "sigma.spec.ids",
+        "sigma.suites.registry"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/differential/test_independent_v22_suites.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e3a0d0f6d83839a2638bf13ec7fd87668560e483c3982592ff90a7d98406a9c1",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_independent_v3_matches_every_executable_suite",
+        "test_independent_v3_generated_differential",
+        "test_independent_v3_never_imports_sigma"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "ast",
+        "pathlib",
+        "pytest",
+        "hypothesis",
+        "reference.independent_v3",
+        "sigma.outputs.digest_v3",
+        "sigma.rounds.deep_v3",
+        "sigma.rounds.framing_v3",
+        "sigma.rounds.wide_once_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3",
+        "sigma.v3"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/differential/test_independent_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e23b9ca844bd2101a2e712d8b99763b88fc1669a3d315387cf9e4f11e88d7694",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_independent_reference_matches_history_suites",
+        "test_generated_history_differential",
+        "test_independent_reference_still_never_imports_sigma"
+      ],
+      "destination": [
+        "tests/differential/test_sigma_reference.py"
+      ],
+      "destination_sha256": {
+        "tests/differential/test_sigma_reference.py": "dbcc83874feb5cb5a34249b9bf17cb3563284a55147aa4aaaac664b3f850fa4d"
+      },
+      "imports": [
+        "__future__",
+        "ast",
+        "pathlib",
+        "pytest",
+        "hypothesis",
+        "reference.independent_v3",
+        "sigma.binding",
+        "sigma.outputs.digest_v3",
+        "sigma.rounds.history_framing_v3",
+        "sigma.rounds.history_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3",
+        "sigma.v3"
+      ],
+      "reason": "preserved active historical feedback differential contracts under canonical imports",
+      "removed_contracts": [],
+      "source": "tests/differential/test_independent_v3_history.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "afa0f22f3da6aceab43e78dc929a125231a1b825869ed38515843aa1acc01b92",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_serial_and_multiprocessing_transcripts_match",
+        "test_backend_identity_is_not_serialized",
+        "test_worker_limits",
+        "test_boolean_worker_count_is_rejected",
+        "test_multiprocessing_backend_rejects_non_tree_suite",
+        "test_file_serial_and_mmap_workers_are_identical"
+      ],
+      "destination": [
+        "tests/unit/test_backends.py",
+        "tests/unit/test_io.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_backends.py": "34801a3cd5daaf62ce7b4f98a94d082e1762c73abbdddbedd1e29378d35dbc1e",
+        "tests/unit/test_io.py": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2"
+      },
+      "imports": [
+        "os",
+        "pytest",
+        "sigma.backends",
+        "sigma.presets",
+        "sigma.spec",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/differential/test_tree_backends.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "09f846a69e6c2f84717e16217a024101cbdcda11e62c134aca1a9f457975b6af",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_every_v22_adapter_is_digest_invariant",
+        "test_tree_backends_match_context_anchor_evidence_states_and_digest",
+        "test_deep_branch_schedulers_match_every_intermediate",
+        "test_anchor_backend_contract_preserves_canonical_evidence"
+      ],
+      "destination": [
+        "tests/unit/test_backends.py",
+        "tests/unit/test_io.py",
+        "tests/unit/test_sigma_api.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_backends.py": "34801a3cd5daaf62ce7b4f98a94d082e1762c73abbdddbedd1e29378d35dbc1e",
+        "tests/unit/test_io.py": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2",
+        "tests/unit/test_sigma_api.py": "13b31ad285fad4d16f173fcfc3f678b1457f94ad1bbebd7cc5834ccf781e42b1"
+      },
+      "imports": [
+        "io",
+        "os",
+        "random",
+        "pytest",
+        "sigma.anchors",
+        "sigma.backends",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/differential/test_v22_backend_matrix.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "5fec3c5934d7a4a4880f2a847b5d757d3d692f32c2073e7140b599039f04a54d",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_cli_hash_inspect_and_verify_round_trip",
+        "test_cli_file_hash_and_verification",
+        "test_cli_canonical_binary_output_and_digest_file",
+        "test_cli_requires_digest_or_digest_file",
+        "test_cli_benchmark_emits_raw_observations",
+        "test_cli_rejects_invalid_backend_combination",
+        "test_cli_supports_v22_typed_evidence_suite",
+        "test_cli_supports_deep_vector"
+      ],
+      "destination": [
+        "tests/integration/test_sigma_cli.py"
+      ],
+      "destination_sha256": {
+        "tests/integration/test_sigma_cli.py": "7b35dd0f0bd829573131e630c2f4e903ec91ebf203f81dfca845a127a329401f"
+      },
+      "imports": [
+        "json",
+        "os",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "pytest",
+        "sigma.outputs"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/integration/test_cli_v2.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "3e409a7ed83a09fd90dd303a5e75cabf0c2d55edebff43e492712db83667fe99",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_distribution_export_preserves_groups_indices_and_bytes",
+        "test_distribution_export_rejects_non_distribution_run"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "csv",
+        "gzip",
+        "hashlib",
+        "json",
+        "pytest",
+        "scripts.export_distribution_streams"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/integration/test_distribution_export.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a364cc36503fe7ff428a74dd88d80e9cc5e5bc4eea8adfca165ca68a65e8c0ab",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_task_planner_rejects_ambiguous_partition_contract",
+        "test_exp01_runner_writes_raw_summary_and_manifest",
+        "test_runner_partitions_tasks_and_resume_does_not_repeat_them",
+        "test_resume_rejects_tampered_task_artifacts",
+        "test_runner_rejects_invalid_task_value_before_creating_output",
+        "test_runner_distinguishes_timeout_and_right_censoring",
+        "test_runner_blocks_invalid_confirmatory_binding_before_execution"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "csv",
+        "gzip",
+        "json",
+        "os",
+        "subprocess",
+        "sys",
+        "time",
+        "pathlib",
+        "pytest",
+        "experiments.runner",
+        "scripts.estimate_campaign_budget"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/integration/test_experiment_runner.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a6a58a1ef5e85a942c13fa3059264d765757baa84398760147d367e93eb8505a",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_coverage_fuzz_target_dispatches_every_codec",
+        "test_coverage_fuzz_target_enforces_input_budget",
+        "test_corpus_contains_one_selected_valid_seed_per_parser"
+      ],
+      "destination": [
+        "tests/integration/test_fuzz_atheris.py"
+      ],
+      "destination_sha256": {
+        "tests/integration/test_fuzz_atheris.py": "85aaedfd56402033122c482ca0ddbe5c8033c66c221815eaf2528f2928ab9ac8"
+      },
+      "imports": [
+        "os",
+        "scripts.fuzz_atheris"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/integration/test_fuzz_atheris.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "85aaedfd56402033122c482ca0ddbe5c8033c66c221815eaf2528f2928ab9ac8",
+      "treatment": "retained"
+    },
+    {
+      "contracts": [
+        "test_codec_mutation_fuzz_harness_smoke"
+      ],
+      "destination": [
+        "tests/integration/test_fuzz_codecs.py"
+      ],
+      "destination_sha256": {
+        "tests/integration/test_fuzz_codecs.py": "5edc227ee7e8784057b22982e66c4d92257f7d056af3a21c718abc39b9910b4f"
+      },
+      "imports": [
+        "scripts.fuzz_codecs"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/integration/test_fuzz_codecs.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1c7583c1607a40c1a40d26d206bcebafb002c7ffe77a36e8dd36beb256dad364",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_checkpoint_is_provisional_and_does_not_finalize",
+        "test_empty_incremental_finalization_is_canonical_and_nonzero",
+        "test_finalization_is_unique",
+        "test_tree_profile_rejects_incremental_checkpoint_api",
+        "test_realtime_policy_uses_the_same_v22_streamwide_suite"
+      ],
+      "destination": [
+        "tests/unit/test_io.py",
+        "tests/unit/test_sigma_api.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_io.py": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2",
+        "tests/unit/test_sigma_api.py": "13b31ad285fad4d16f173fcfc3f678b1457f94ad1bbebd7cc5834ccf781e42b1"
+      },
+      "imports": [
+        "pytest",
+        "sigma.incremental",
+        "sigma.presets",
+        "sigma.spec",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/integration/test_incremental_v2.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "30dd3b2f7c01e2a90355e4332e4e5cdcac071fab05e8418b30dfe911f783fae9",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_release_artifacts_contain_auditable_hashes",
+        "test_publishable_release_requires_clean_exact_tag"
+      ],
+      "destination": [
+        "tests/integration/test_release_artifacts.py"
+      ],
+      "destination_sha256": {
+        "tests/integration/test_release_artifacts.py": "48e772f5bdec6d6b3caa6a628023c0f7d087af2171c8e907e911a056e7d56b5e"
+      },
+      "imports": [
+        "hashlib",
+        "json",
+        "subprocess",
+        "sys",
+        "pathlib",
+        "sigma.version"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/integration/test_release_artifacts.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "df4620dfa07b3199fae45b6fdea67889a00873b0ea4b7457eb69e9715593d609",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_all_streaming_entry_points_are_canonical",
+        "test_hash_text_is_explicit_utf8",
+        "test_full_verification_binds_message_and_context",
+        "test_corrupted_state_fails_full_verification",
+        "test_every_digest_byte_is_parser_or_verifier_bound",
+        "test_adjacent_verification_is_explicitly_local",
+        "test_reader_rejects_invalid_buffer_size"
+      ],
+      "destination": [
+        "tests/unit/test_sigma_api.py",
+        "tests/integration/test_sigma_verify_bindings.py"
+      ],
+      "destination_sha256": {
+        "tests/integration/test_sigma_verify_bindings.py": "1feb2cdc22ca46478241b5d1abcc711739b98e016b0d5a3ae917f32f40e0a2f4",
+        "tests/unit/test_sigma_api.py": "13b31ad285fad4d16f173fcfc3f678b1457f94ad1bbebd7cc5834ccf781e42b1"
+      },
+      "imports": [
+        "io",
+        "pytest",
+        "sigma.anchors",
+        "sigma.outputs",
+        "sigma.rounds",
+        "sigma.spec",
+        "sigma.spec.encoding",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/integration/test_v2_api.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "62aa3e11fe4e57d3e7ff8ca5e72647cc6de66af7e2e3bc618b84a531236e07fb",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_registered_context_round_trip_property",
+        "test_digest_and_evidence_round_trip_property",
+        "test_public_parsers_reject_arbitrary_bytes_without_unclassified_crashes",
+        "test_kdf_record_round_trip_property",
+        "test_numeric_context_fields_never_coerce_other_types"
+      ],
+      "destination": [
+        "tests/property/test_sigma_codecs.py"
+      ],
+      "destination_sha256": {
+        "tests/property/test_sigma_codecs.py": "506e8a2c55b8d65b8d6a8824406f3b9679eeaa0bfff948f3a26ff36d494bfac0"
+      },
+      "imports": [
+        "collections.abc",
+        "contextlib",
+        "pytest",
+        "hypothesis",
+        "sigma.anchors",
+        "sigma.applications.kdf_argon2id",
+        "sigma.applications.signed",
+        "sigma.outputs",
+        "sigma.presets",
+        "sigma.spec",
+        "sigma.spec.encoding",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/property/test_v22_codecs.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "4a856effc4eddfbe2e7be83b775bf30f1ff9de22f7669db28dc13099a89de7d5",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_every_public_codec_rejects_all_truncated_prefixes",
+        "test_every_public_codec_rejects_trailing_bytes",
+        "test_every_public_codec_rejects_wrong_magic",
+        "test_every_tlv_schema_rejects_unknown_and_duplicate_tags",
+        "test_integer_decoder_rejects_unregistered_widths",
+        "test_integer_decoder_rejects_non_bytes"
+      ],
+      "destination": [
+        "tests/specification/test_codec_closure.py"
+      ],
+      "destination_sha256": {
+        "tests/specification/test_codec_closure.py": "c5bb3fbdf42aed8be738cb42877ad21b14d70eec7dc0b1b88abf791a1ba1ea82"
+      },
+      "imports": [
+        "pytest",
+        "scripts.fuzz_codecs",
+        "sigma.spec.encoding"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/specification/test_codec_closure.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c5735cba8b47ce2cc3e86558705f6e2ea7599880c08346933eead9c5410212b4",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_current_status_and_normative_documentation_cover_v22",
+        "test_superseded_historical_audits_are_absent",
+        "test_all_local_markdown_links_resolve"
+      ],
+      "destination": [
+        "tests/specification/test_documentation_status.py"
+      ],
+      "destination_sha256": {
+        "tests/specification/test_documentation_status.py": "478cf89e6bc1f25a9b5709ad40b3bb7be0570a3a7a6540a806506cae90d9a4a4"
+      },
+      "imports": [
+        "re",
+        "pathlib"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/specification/test_documentation_status.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "91dca32df8efdad18f0c0f4f0a97f472a85c6a0d4a073e67993f7fba1b731976",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_paper_contains_required_sections_and_no_retired_claims",
+        "test_paper_excludes_pilots_and_records_external_review_gate"
+      ],
+      "destination": [
+        "tests/specification/test_paper_claims.py"
+      ],
+      "destination_sha256": {
+        "tests/specification/test_paper_claims.py": "b5347a06b9afbce62d24a3ef1adbac3b4c15a58ce16333e8ea66b2e1ad0380f7"
+      },
+      "imports": [
+        "pathlib"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/specification/test_paper_claims.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d34a58f6aa3aafe1215a903fc033c4269b58d803c5058858aac29206fde29ae9",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_security_analysis_contains_every_v22_formal_obligation",
+        "test_security_analysis_preserves_required_limitations"
+      ],
+      "destination": [
+        "tests/specification/test_security_analysis.py"
+      ],
+      "destination_sha256": {
+        "tests/specification/test_security_analysis.py": "75db6a7a1ea3ca0cee13f9a703296f1756841425ee08f38098c5e9aab72e2c92"
+      },
+      "imports": [
+        "pathlib"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/specification/test_security_analysis.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a998b98b3b2211312c56372b23633cc1439c2a42fdd95bbe7d85b40384227b81",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_frozen_v22_semantic_assets_are_unchanged",
+        "test_local_release_artifacts_match_inventory",
+        "test_baseline_manifest_rejects_unsafe_paths",
+        "test_manifest_completeness_detects_an_unprotected_file"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "pathlib",
+        "pytest",
+        "scripts.check_v22_baseline"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/specification/test_v22_baseline_freeze.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2db163dd6829d8db95a8ad82e80345062b74a29c74f92dfd06a3c43a9f3f7c6c",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_registered_primitive_configuration",
+        "test_branch_full_and_incremental_updates_match",
+        "test_branch_finalization_is_single_use"
+      ],
+      "destination": [
+        "tests/unit/test_primitives_transcript.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_primitives_transcript.py": "21151569f0df3ba74e271befbf2186feb9ded0665ea704cd29bb82a622eea315"
+      },
+      "imports": [
+        "hashlib",
+        "pytest",
+        "sigma.anchors.branches",
+        "sigma.spec.ids"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_branches.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "b66b8cbb77e3bde726ff46f16390b8aec587b243c0ef4569280e6f373d9fe1f3",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_freeze_binds_human_review_protocol_and_configs",
+        "test_freeze_rejects_draft_naive_timestamp_and_tampering"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "json",
+        "pathlib",
+        "pytest",
+        "experiments.common",
+        "experiments.freeze"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_campaign_freeze.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "ab8032b41e10a4f87cefcd921cd153335db3c03e1e95c8f59c106f246596cd4d",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_pilot_orchestrator_discovers_only_current_validated_configs",
+        "test_confirmatory_orchestrator_requires_a_verified_freeze"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "pathlib",
+        "pytest",
+        "experiments.reproduce_all"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_campaign_orchestrator.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d6d8b0e5e947f07967eff85c5716abdf4438317ee2e1eeeb5ece72f2e08ab2d4",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_cross_wide_retains_roots_and_adds_connections",
+        "test_every_cross_connection_depends_on_complete_root_vector",
+        "test_cross_wide_is_chunk_boundary_independent",
+        "test_cross_suite_digest_differs_from_stream_suite"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "sigma.anchors",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.spec",
+        "sigma.v2"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/unit/test_cross_wide.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2145d5b62e708b5eb6f4364198c815c4338eaf65464e3c8684e777c906e272e6",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_deep_evaluates_every_branch_at_every_transition",
+        "test_trace_enforces_resource_policy_before_work",
+        "test_deep_reinjects_cross_anchor",
+        "test_deep_and_wide_are_separate_suites_and_verify_fully",
+        "test_deep_rolling_evaluation_matches_full_trace",
+        "test_deep_rolling_memory_does_not_retain_round_branches",
+        "test_deep_threaded_backend_is_identical_for_every_worker_count",
+        "test_deep_normalizes_backend_completion_order_before_fold",
+        "test_deep_rejects_malformed_backend_results"
+      ],
+      "destination": [
+        "tests/unit/test_backends.py",
+        "tests/unit/test_window_evaluation.py",
+        "tests/unit/test_history_feedback.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_backends.py": "34801a3cd5daaf62ce7b4f98a94d082e1762c73abbdddbedd1e29378d35dbc1e",
+        "tests/unit/test_history_feedback.py": "89bdd17d79357cb120266f8cfda656300adc021f8dc073e02b408335727ccde7",
+        "tests/unit/test_window_evaluation.py": "0a1e171dc9f64df10a1662916a3944808be61bbb476322771b06347b288db6ea"
+      },
+      "imports": [
+        "gc",
+        "statistics",
+        "tracemalloc",
+        "pytest",
+        "sigma.anchors",
+        "sigma.policy",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.v2",
+        "sigma.rounds.deep_math"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_deep.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "5e1e87c76df8121a7720cf9551d1ba2a9be22e559579abf25dc03c9e406e6d34",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_deep_vector_is_a_distinct_wide_state_suite",
+        "test_every_next_component_consumes_the_complete_previous_vector",
+        "test_deep_vector_trace_publishes_components_without_a_fold",
+        "test_deep_vector_rolling_matches_trace_and_none_retains_nothing",
+        "test_deep_vector_rolling_memory_is_bounded_in_depth",
+        "test_deep_vector_rejects_wrong_anchor_and_vector_width",
+        "test_deep_vector_frozen_intermediate_vector"
+      ],
+      "destination": [
+        "tests/unit/test_backends.py",
+        "tests/unit/test_window_evaluation.py",
+        "tests/unit/test_history_negative.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_backends.py": "34801a3cd5daaf62ce7b4f98a94d082e1762c73abbdddbedd1e29378d35dbc1e",
+        "tests/unit/test_history_negative.py": "e12777031de0dd52c53797e8e8e64cd41d742cf8f8d37a615f6106c8cc8afeb6",
+        "tests/unit/test_window_evaluation.py": "0a1e171dc9f64df10a1662916a3944808be61bbb476322771b06347b288db6ea"
+      },
+      "imports": [
+        "gc",
+        "json",
+        "statistics",
+        "tracemalloc",
+        "pathlib",
+        "pytest",
+        "sigma.anchors",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.spec.ids",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_deep_vector.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "82367cc26c3cca7572b3ab95402e5cafbc4a3af3482ea30d427d6b0daaf91ce3",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_digest_round_trip_preserves_complete_states",
+        "test_digest_json_is_a_strict_presentation_wrapper",
+        "test_digest_metadata_is_complete_and_non_ambiguous",
+        "test_digest_requires_context_state_count",
+        "test_digest_requires_equal_nonempty_states",
+        "test_digest_constructor_rejects_non_suite_state_width",
+        "test_digest_constructor_accepts_suite_state_width",
+        "test_digest_parser_rejects_non_suite_state_width",
+        "test_digest_parser_rejects_count_downgrade",
+        "test_digest_parser_rejects_trailing_bytes",
+        "test_digest_parser_rejects_corrupted_magic",
+        "test_every_truncated_digest_prefix_is_rejected"
+      ],
+      "destination": [
+        "tests/unit/test_digest.py",
+        "tests/unit/test_types.py",
+        "tests/specification/test_codec_closure.py"
+      ],
+      "destination_sha256": {
+        "tests/specification/test_codec_closure.py": "c5bb3fbdf42aed8be738cb42877ad21b14d70eec7dc0b1b88abf791a1ba1ea82",
+        "tests/unit/test_digest.py": "fdc6aa8cbec1f736f547dd67ce3d3d1fdcf4996f84385bfc5704e2c1821758ef",
+        "tests/unit/test_types.py": "d20ad1616efe6baeb7de84404c12fc953919a5403911974268b04bc1d6a4ed99"
+      },
+      "imports": [
+        "pytest",
+        "sigma.outputs",
+        "sigma.spec",
+        "sigma.spec.encoding",
+        "sigma.spec.ids"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_digest_codec.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "6623a4d365997af4329410d308647a0efd589453b21abd61682f6741c19f8db5",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_v22_evidence_round_trip_is_strict_and_suite_bound",
+        "test_evidence_types_are_explicit_and_distinct",
+        "test_v22_digest_round_trip_and_verification",
+        "test_v22_rounds_reject_legacy_or_cross_suite_evidence",
+        "test_every_truncated_evidence_prefix_is_rejected",
+        "test_evidence_header_mutations_are_rejected",
+        "test_evidence_rejects_trailing_and_tlv_confusion",
+        "test_evidence_rejects_unknown_algorithm_and_component_length"
+      ],
+      "destination": [
+        "tests/unit/test_digest.py",
+        "tests/unit/test_types.py",
+        "tests/specification/test_codec_closure.py"
+      ],
+      "destination_sha256": {
+        "tests/specification/test_codec_closure.py": "c5bb3fbdf42aed8be738cb42877ad21b14d70eec7dc0b1b88abf791a1ba1ea82",
+        "tests/unit/test_digest.py": "fdc6aa8cbec1f736f547dd67ce3d3d1fdcf4996f84385bfc5704e2c1821758ef",
+        "tests/unit/test_types.py": "d20ad1616efe6baeb7de84404c12fc953919a5403911974268b04bc1d6a4ed99"
+      },
+      "imports": [
+        "dataclasses",
+        "pytest",
+        "sigma.anchors",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.spec.encoding",
+        "sigma.spec.ids",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_evidence_codec.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "5d1406c045e052a821774869d1c1453786a17f4117d6a475cc64457c93da79dd",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_fold_vector_campaign_models_segments_faults_and_widths",
+        "test_constant_fold_collides_immediately"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp18_deep_vector"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_deep_vector_campaign.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7a63ab1265d20b0c162ee1a087ef9a46a3f3172a44dbae91d4f8f8cb597f58fe",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_dependency_experiment_covers_message_anchor_state_index_and_context",
+        "test_dependency_structural_interventions_are_never_noops"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp05_dependencies"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_dependencies.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "30c703e13afba1cb840ca0520024b8247eac6ffe747fc7385b95bfa4880e1af3",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_depth_experiment_records_exact_adaptive_levels_and_work",
+        "test_revised_depth_counts_vector_work_span_and_speedup"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp06_depth"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_depth.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "81456c8a4c8112ab32b5ca74c69b8e8e5b1fb63cdb774870d056687a2d7fbdfb",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_gamma_survival_known_special_cases",
+        "test_distribution_experiment_publishes_every_p_value",
+        "test_revised_distribution_keeps_states_and_streams_separate",
+        "test_distribution_rejects_empty_stream_grid"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "math",
+        "pytest",
+        "experiments.exp08_distribution"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_distribution.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7603a8cfca3f38d66208bd58c40a697c94f2f61b34d7c295000b0cbdfe89682f",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_kdf_campaign_compares_registered_modes_at_same_argon_budget"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "importlib.util",
+        "pytest",
+        "experiments.exp12_kdf"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_kdf_campaign.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "311ed27f03ee8f386b176c17dfff00ce923f8e4453cace60cdd7bca7c14a6358",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_exp01_large_path_streams_without_semantic_divergence"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "os",
+        "pytest",
+        "experiments.exp01_canonicality"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_large_file.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2672127e2d6e22eeccd54d25d9c472516dd30e9ec2e82161abb53adba59247b2",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_memory_model_selection_distinguishes_constant_and_linear",
+        "test_memory_experiment_uses_fresh_process_and_records_scope",
+        "test_memory_experiment_models_depth_and_trace_policy_separately",
+        "test_revised_memory_experiment_covers_final_modes"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp10_memory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_memory.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c60b5f991e43afeb00b226aae1cce92b92542975f9f0d03b55828d5523ad8ce4",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_fault_study_detects_every_sampled_fault",
+        "test_revised_fault_study_covers_structural_and_round_faults"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp14_faults"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_optional.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "0e44f334c05de5391c0f7d86cb2ae9baa4ee74d15de6fb950032b00b812124bc",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_performance_experiment_separates_operations_and_reports_intervals",
+        "test_revised_performance_covers_deep_vector_and_local_verification",
+        "test_file_cold_records_the_required_cache_control"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "os",
+        "pytest",
+        "experiments.exp09_performance"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_performance.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "19634bc63951fcdc99f078b7dcb70f91f67204cadf43ef06c8b66ef247542310",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_pow_campaign_exercises_protocol_attacks_and_reused_challenges",
+        "test_pow_campaign_preserves_right_censoring",
+        "test_pow_campaign_reports_candidate_parallelism"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp11_pow"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_pow_campaign.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "89a5257780e59a2910f68618b2bf85ff9649a7ec1c641efadb56462c1594321f",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_precomputation_campaign_covers_registered_attackers",
+        "test_stationary_direct_table_is_fully_reusable_across_anchors"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp17_precomputation"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_precomputation.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "89da251f859771fb363a52e557b12bc243bfdf250ba178f774b7002c9d448dc3",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_preimage_campaign_separates_games_attackers_and_query_classes",
+        "test_second_preimage_never_uses_uniform_target"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp20_preimages"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_preimages.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1fa7aee6151deed844aacf4c15e5d559b088e5c7cc2f233cfbe51b8f4d5baf7a",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_sac_experiment_separates_layers_and_builds_bit_matrix",
+        "test_revised_sac_separates_modes_in_summary"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp07_sac"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_sac.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "b7fd45b027b0aea3fd9a8670652e11407b8538061c0d2a05fe2f72ecfd4cab7c",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_every_final_pilot_has_a_closed_current_schema",
+        "test_schema_rejects_unknown_missing_wrong_version_and_task_override",
+        "test_effective_task_rejects_invalid_v22_values_before_execution",
+        "test_exp20_effective_tasks_reject_semantically_empty_cells",
+        "test_confirmatory_schema_requires_v22_artifact_and_preregistered_fields"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "json",
+        "pathlib",
+        "pytest",
+        "experiments.runner",
+        "experiments.schema"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_schema.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "00d4a6fd8b564a2abff59ad6689a153d43e70ecf708595cef03b7a737a9aca3f",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_signed_reuse_separates_anchor_state_and_verification_work"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp19_signed_reuse"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_experiment_signed_reuse.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "87681976be687cbc81b776c8255598dc78344d00f35e0392f01a69dcc1038920",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_extraction_preserves_acceptance_results_metrics_and_provenance",
+        "test_extraction_rejects_incomplete_or_misclassified_results",
+        "test_extraction_cli_writes_outside_git_and_prints_required_paths",
+        "test_supervisor_runs_every_campaign_audit_and_extraction_in_order",
+        "test_supervisor_stops_after_campaign_failure",
+        "test_supervisor_termination_stops_the_campaign_process_group",
+        "test_supervisor_selected_campaigns_preserve_order_and_leave_final_pending",
+        "test_supervisor_rejects_invalid_selection"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "os",
+        "signal",
+        "subprocess",
+        "sys",
+        "time",
+        "contextlib",
+        "pathlib",
+        "pytest",
+        "scripts.extract_r15_local",
+        "scripts.run_r15_local"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_extract_r15_local.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2739d943bb31b4810315e81639deadb5eec160ad779dc6fbb42e13bc4664a81e",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_file_hash_returns_auditable_source_identity",
+        "test_stable_open_rejects_concurrent_file_changes",
+        "test_private_snapshot_is_immutable_after_source_change_detection",
+        "test_file_facade_rejects_source_change_during_backend_work",
+        "test_file_facade_passes_one_snapshot_to_multiprocessing_backend",
+        "test_non_regular_files_are_rejected"
+      ],
+      "destination": [
+        "tests/unit/test_file_snapshot.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_file_snapshot.py": "6eacb77ef66ff7670396ff4826f8e0898ef36ef84c2e40000cd67fc360742afe"
+      },
+      "imports": [
+        "os",
+        "pathlib",
+        "pytest",
+        "sigma.anchors",
+        "sigma.backends",
+        "sigma.backends.base",
+        "sigma.file_snapshot",
+        "sigma.presets",
+        "sigma.v2"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/unit/test_file_snapshot.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a90f8e6752d023fe9e8f64bbbd12764f69489e2c8074788ab35e88d67bac66ed",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_d1_uses_pairs_and_preserves_unmatched_and_failed_coverage",
+        "test_d1_rejects_mismatched_distance_and_duplicate_pair",
+        "test_performance_excludes_timeout_and_does_not_invent_p95_interval",
+        "test_backend_speedup_pairs_messages_and_separates_worker_efficiency",
+        "test_native_diffusion_summarizes_at_message_level_and_keeps_window_condition",
+        "test_cost_matching_retains_real_sigma_bytes_and_unmeasured_coverage",
+        "test_depth_cost_uses_observed_parameters_without_calling_it_marginal_cost",
+        "test_loader_keeps_nested_conformance_checks_and_distinguishes_file_hash",
+        "test_frozen_fifteen_figures_render_and_bind_actual_pareto_data",
+        "test_final_figure_metadata_preserves_history_and_labels_actual_endpoints",
+        "test_analysis_cli_preserves_input_and_existing_output"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "copy",
+        "hashlib",
+        "json",
+        "pathlib",
+        "typing",
+        "pytest",
+        "experiments.common",
+        "experiments.final_analysis",
+        "experiments",
+        "experiments.r15_data",
+        "experiments.r14_analysis"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_final_analysis.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "b5057dd6d10537ab8d3426cdb4d0ddbf63935d63424bdfbaa0ddb10675a31323",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_original_record_pairs_bind_bytes_ledger_configs_and_partial_coverage",
+        "test_rejects_tampered_dataset_evidence",
+        "test_rejects_duplicate_runkey_across_distinct_datasets",
+        "test_rare_collision_bounds_count_replicates_and_exclude_execution_errors",
+        "test_config_hash_is_checked_even_with_consistent_raw_receipt_ledger",
+        "test_survival_keeps_error_timeout_outside_scientific_censoring",
+        "test_crossing_uses_replicates_and_drops_zero_exposure_rates",
+        "test_scaling_does_not_promote_stress_or_select_estimable_subset",
+        "test_tmto_preserves_strategy_width_and_completion_semantics",
+        "test_param02_preserves_5000_permutation_tests_without_averaging_p",
+        "test_scaling_fits_full_prespecified_curve_and_never_drops_unestimable_point",
+        "test_analysis_seed_identity_is_independent_of_storage_path",
+        "test_stat_flags_are_per_battery_descriptive_and_never_calibrated_pvalues"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "copy",
+        "json",
+        "shutil",
+        "dataclasses",
+        "pathlib",
+        "typing",
+        "pytest",
+        "experiments.final_analysis",
+        "experiments.common",
+        "experiments.r13_schema",
+        "experiments.r15_data",
+        "experiments.r141_schema",
+        "scripts.prepare_r141_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_final_r15_analysis.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1fa65b2e9caeacb75752941c964d8d26a63e2e8cffea500e40a772e509de8f23",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_fixed_family_combines_attacks_in_stable_order_with_ten_thousand_draws",
+        "test_constant_cells_have_exact_zero_radius_without_resampling",
+        "test_partial_or_failed_cell_does_not_reduce_the_frozen_family",
+        "test_unavailable_or_differently_implemented_method_remains_explicit",
+        "test_parameter_grinding_band_is_mean_of_within_replicate_ratios",
+        "test_r15_analysis_exposes_simultaneous_families_without_changing_primary_intervals",
+        "test_rmst_mean_identity_handles_administrative_censoring_ties_and_zero",
+        "test_invalid_rmst_conditions_do_not_produce_a_band",
+        "test_constant_fully_observed_q50_has_zero_radius_without_random_draws",
+        "test_q50_non_estimable_draws_remain_in_the_maximum_deviation_distribution",
+        "test_pointwise_q50_keeps_every_draw_with_the_exact_historical_rng",
+        "test_scaling_interval_keeps_unknown_slopes_and_the_frozen_rng_break_order"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "copy",
+        "json",
+        "pathlib",
+        "typing",
+        "pytest",
+        "experiments.final_analysis",
+        "experiments.r15_estimators"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_final_simultaneous.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "87d12aa4c0b831c7f6aaf48931e8a8a05eeb345fe9609884ed5dbd1e6699608f",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_frozen_plan_has_every_required_case_once",
+        "test_execution_randomizes_whole_paired_blocks",
+        "test_config_rejects_bool_and_nonfinite_limits",
+        "test_config_rejects_changed_counts_or_namespace",
+        "test_v3_process_primitive_counts_are_explicitly_unavailable",
+        "test_inputs_are_chunk_invariant_and_pair_ids_exclude_suite",
+        "test_all_seventeen_diffusion_adapters_publish_raw_projection",
+        "test_conformance_and_independent_consumers_cover_twelve_suites",
+        "test_corruptions_follow_full_verify_guarantees",
+        "test_benchmark_operations_have_separate_native_metrics",
+        "test_b8_selection_is_bounded_distinct_and_cached",
+        "test_missing_b8_stratum_has_terminal_na",
+        "test_selector_rejects_resealed_wrong_identity_and_indices",
+        "test_b8_auditor_binds_exact_candidate_and_logical_selection",
+        "test_b8_logical_digest_ignores_timing_but_detects_resealed_selection_change",
+        "test_controls_use_real_capture_and_require_frozen_wall_calibration",
+        "test_auditor_rejects_resealed_false_identity_or_empty_success",
+        "test_auditor_rejects_receipt_schema_and_path_even_with_correct_hash",
+        "test_auditor_rejects_self_inconsistent_resealed_diffusion",
+        "test_success_requires_phase_specific_checks_and_measurements",
+        "test_resume_rejects_acquisition_invariant_drift",
+        "test_copied_dataset_can_be_audited_but_not_extended",
+        "test_auditor_accepts_exact_cases_and_rejects_tamper",
+        "test_auditor_reports_missing_cases_without_false_pass",
+        "test_resume_rejects_environment_from_another_manifest",
+        "test_new_workspace_records_openssl_isa_and_storage",
+        "test_manifest_cannot_authorize_unreviewed_acquisition",
+        "test_manifest_rejects_wrong_installed_dependency",
+        "test_isolated_worker_retains_error_and_timeout_evidence",
+        "test_resume_verifies_record_and_preserves_failed_data"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "copy",
+        "hashlib",
+        "json",
+        "shutil",
+        "collections",
+        "pathlib",
+        "types",
+        "typing",
+        "pytest",
+        "experiments",
+        "experiments.common",
+        "experiments.r15_data"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_final_suite.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "491ab72df3801fd3aebc0219d509a32afe6e3120bacc45eaf6f6ab12e396c4c2",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_reduced_history_config_validates_ranges",
+        "test_r12_and_r125_queries_expose_the_ablation_exactly",
+        "test_reduced_trace_is_deterministic_and_has_correct_window",
+        "test_reduced_trace_rejects_unknown_construction_and_candidate",
+        "test_history_map_shows_fixed_binding_ablation_and_full_state_profile",
+        "test_history_map_refuses_infeasible_exhaustive_width",
+        "test_visible_crossing_finder_only_returns_distinct_histories",
+        "test_full_state_collision_finder_reports_true_equal_pairs",
+        "test_crossing_search_rejects_invalid_round"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pytest",
+        "experiments.history_reduced",
+        "experiments.reduced_oracle"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_history_reduced.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a7bf366a9309aa06b6467ac918915e75871cd71980a4763a2fe4d1f189aaa2cb",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_oracle_capture_is_opt_in_and_preserves_digest",
+        "test_nested_oracle_capture_is_isolated",
+        "test_multiprocessing_tree_capture_is_complete_and_deterministic",
+        "test_threaded_deep_capture_matches_serial_branch_order"
+      ],
+      "destination": [
+        "tests/unit/test_instrumentation.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_instrumentation.py": "c3e8e0521ce886bba73c3f72641c0f247175ff07b7c2bd16e317173b488e4234"
+      },
+      "imports": [
+        "sigma.anchors",
+        "sigma.backends",
+        "sigma.instrumentation",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.v2"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/unit/test_instrumentation.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "424454fd9eaefb6502e2a3251d663f8bfa7bcfd9f77a4a7c37a504bd88daeaf0",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_kdf_parameters_are_canonical_and_validated",
+        "test_argon2_composition_hides_base_and_binds_parameters",
+        "test_kdf_record_rejects_unregistered_suites",
+        "test_derived_key_validates_secret_length",
+        "test_kdf_record_rejects_salt_and_parameter_binding_mismatches",
+        "test_default_kdf_policy_rejects_weak_profile_before_argon",
+        "test_kdf_composition_verifies_the_recorded_v22_preset",
+        "test_kdf_rejects_unregistered_composition_preset",
+        "test_kdf_rejects_context_policy_before_argon2_work"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "importlib.util",
+        "pickle",
+        "pytest",
+        "sigma.applications.kdf_argon2id",
+        "sigma.policy",
+        "sigma.presets",
+        "sigma.spec.encoding",
+        "sigma.v2"
+      ],
+      "reason": "exclusively retired PoW/KDF/signature composition; outside this plan and current runtime",
+      "source": "tests/unit/test_kdf_argon2id.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "9e9e143dfca214180f341b731d91080311133a68832270312431e9c5ae2ea72c",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_context_rejects_non_integer_numeric_fields",
+        "test_unsigned_encoder_rejects_implicit_numeric_coercion",
+        "test_backend_and_reader_reject_non_integer_controls",
+        "test_anchor_evidence_rejects_invalid_message_length",
+        "test_round_engines_reject_invalid_indices",
+        "test_trace_controls_reject_non_integer_values",
+        "test_numeric_bounds_are_rejected_before_work"
+      ],
+      "destination": [
+        "tests/unit/test_numeric_validation.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_numeric_validation.py": "7c9249e25024daf652dc4d9baa16b864ed463771a743fb1a870a791bbbac01d8"
+      },
+      "imports": [
+        "io",
+        "pytest",
+        "sigma.anchors",
+        "sigma.backends",
+        "sigma.presets",
+        "sigma.rounds",
+        "sigma.spec",
+        "sigma.spec.encoding",
+        "sigma.v2",
+        "sigma.validation"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/unit/test_numeric_validation.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a883ce43a8100f4a71fdce6280a4e08718856f03049e4aae54664054065716bc",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_pow_solver_and_full_verifier",
+        "test_pow_binds_protocol_parameters",
+        "test_pow_rejects_invalid_dual_state_and_nonce",
+        "test_pow_context_is_explicitly_bound_to_active_v22_suite",
+        "test_pow_rejects_invalid_nonce_types_and_bounds",
+        "test_pow_solver_rejects_invalid_numeric_inputs",
+        "test_pow_parameters_reject_non_integer_numeric_fields",
+        "test_pow_predicate_rejects_malformed_state_width_without_crashing",
+        "test_pow_policy_rejects_before_nonce_search_and_verification",
+        "test_parallel_pow_solver_partitions_nonce_batches_and_verifies"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "dataclasses",
+        "pytest",
+        "sigma.applications.pow",
+        "sigma.outputs",
+        "sigma.policy",
+        "sigma.spec",
+        "sigma.spec.ids"
+      ],
+      "reason": "exclusively retired PoW/KDF/signature composition; outside this plan and current runtime",
+      "source": "tests/unit/test_pow.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "46472c9afbb11d0c935bf2ddc3d6292fb0824ebf52e342ca4300faef422388bb",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_prepare_requires_human_freeze_and_emits_closed_configs"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "json",
+        "pathlib",
+        "pytest",
+        "experiments.schema",
+        "scripts.prepare_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_prepare_confirmatory.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "6da3288a61a98fcccb0a0cf8d8251b2da6b6a1b924f7e30550b74f483292320d",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_active_presets_are_exact_and_produce_distinct_digests",
+        "test_preset_semantics_match_names",
+        "test_simultaneous_backend_is_an_execution_choice",
+        "test_stream_preset_supports_explicit_finalization",
+        "test_unknown_preset_is_rejected",
+        "test_reference_v22_preset_exposes_the_registered_reference_suite",
+        "test_deep_vector_preset_has_its_own_wide_state_suite",
+        "test_v22_mathematical_sizes_are_owned_by_suite_descriptor"
+      ],
+      "destination": [
+        "tests/unit/test_sigma_api.py",
+        "tests/unit/test_types.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_sigma_api.py": "13b31ad285fad4d16f173fcfc3f678b1457f94ad1bbebd7cc5834ccf781e42b1",
+        "tests/unit/test_types.py": "d20ad1616efe6baeb7de84404c12fc953919a5403911974268b04bc1d6a4ed99"
+      },
+      "imports": [
+        "pytest",
+        "sigma.backends",
+        "sigma.incremental",
+        "sigma.presets",
+        "sigma.spec.ids",
+        "sigma.suites.registry",
+        "sigma.v2"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_presets.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c2cb2d0f718b0163d8f8fbb067ad0d3a6d00a756000eeaed20f829047247403d",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_r13_attack_ids_are_unique_and_registry_is_total",
+        "test_every_attack_publishes_complete_resource_vector",
+        "test_statistical_batteries_are_not_theorem_evidence",
+        "test_core_paper_attacks_are_registered",
+        "test_attack_lookup_rejects_unknown_id",
+        "test_attack_spec_rejects_incomplete_or_misclassified_entries"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pytest",
+        "experiments.r13_attack_registry"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r13_attack_registry.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "cf53db6cf723cf39beb33c801f9f26d4e720121b4cca9c4f88aad3642c077be4",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r13_registry_is_closed_and_claim_linked",
+        "test_same_persistent_crossing_is_a_clean_r12_vs_r125_ablation",
+        "test_history_collision_and_truncation_profiles_are_exhaustive",
+        "test_history_adaptive_layout_ablation_changes_layout_family",
+        "test_parameter_distribution_and_cheapest_stratum_are_bounded",
+        "test_parameter_correlation_and_fixed_cost_mitigation_are_explicit",
+        "test_kdf_early_rejection_accounts_every_guess_and_saved_rounds",
+        "test_pow_nonce_grinding_reports_selected_cost_without_security_claim",
+        "test_reduced_collision_preimage_second_preimage_and_multi_target_interfaces",
+        "test_tmto_registry_strategies_return_explicit_resource_counts",
+        "test_branch_failure_controls_expose_fold_bottleneck_and_vector_width",
+        "test_r13_design_pilot_harness_is_deterministic_schema_complete_and_nonconfirmatory",
+        "test_r13_model_guards_refuse_infeasible_or_invalid_inputs"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pytest",
+        "experiments.branch_failures_v3",
+        "experiments.history_attackers_v3",
+        "experiments.history_reduced",
+        "experiments.parameter_grinding_v3",
+        "experiments.r13_attack_registry",
+        "experiments.r13_pilots",
+        "experiments.reduced_oracle",
+        "experiments.tmto_v3",
+        "experiments.trajectory_attacks_v3"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r13_attackers.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "fca6b4914b492157fab22153b3cfebaaf76e2c5cf3240333ad226a84c831d7be",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_resource_budget_requires_nonnegative_resources_and_positive_p_u",
+        "test_attack_record_serialization_is_canonical_and_keeps_null_result_separate",
+        "test_censoring_and_errors_are_not_encoded_as_no_success",
+        "test_observed_resources_cannot_exceed_preregistered_budget",
+        "test_unknown_attack_identifier_is_rejected"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pytest",
+        "experiments.r13_schema"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r13_schema.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "3d1c760fb7dd47cb58a0b0804e2c91b0c3096d43519d532035564a843637c8ae",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r141_protocol_gate_is_predata_and_publication_scale",
+        "test_r141_attack_cells_are_nonempty_and_unique",
+        "test_r141_generated_configs_include_manifest_and_index",
+        "test_r141_seed_derivation_is_domain_separated",
+        "test_survival_estimators_preserve_censoring",
+        "test_zero_event_99_percent_bound_is_stricter_than_95",
+        "test_holm_and_pareto_are_deterministic",
+        "test_r141_confirmatory_record_binds_new_freeze_and_execution_manifest",
+        "test_frozen_scaling_estimators_are_deterministic"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "experiments.r13_schema",
+        "experiments.r15_estimators",
+        "experiments.r141_protocol",
+        "experiments.r141_schema",
+        "scripts.check_r141_protocol",
+        "scripts.prepare_r141_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r141_protocol.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "4cca2326561319db9db236e1d06c002c0eb34aa9c0d08db278809704b6c04e9e",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r14_covers_every_claim_and_r13_attack_once",
+        "test_confirmatory_cells_are_closed_and_budgeted",
+        "test_frozen_configs_are_exactly_regenerable",
+        "test_preregistration_is_explicitly_frozen",
+        "test_confirmatory_seed_is_deterministic_and_domain_separated",
+        "test_confirmatory_record_rejects_seed_and_resource_tampering",
+        "test_config_schema_rejects_wrong_namespace",
+        "test_synthetic_analysis_covers_all_predeclared_surfaces",
+        "test_campaign_index_declares_no_confirmatory_execution",
+        "test_authoritative_r14_freeze_gate_is_reproducible"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "dataclasses",
+        "pathlib",
+        "pytest",
+        "experiments.freeze",
+        "experiments.r13_attack_registry",
+        "experiments.r13_schema",
+        "experiments.r14_analysis",
+        "experiments.r14_protocol",
+        "experiments.r14_schema",
+        "scripts.check_r14_freeze",
+        "scripts.prepare_v3_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r14_freeze.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "83050e0c9ae8e45a13aa02e4f951883311c6efae93ecceeb116dfc6c115b6c04",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r15_g_locked_analysis_shadow_is_deterministic",
+        "test_r15_h_audit_shadow_detects_all_fixture_tampering",
+        "test_analysis_shadow_hash_is_repeatable",
+        "test_audit_shadow_ledger_root_is_repeatable"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pytest",
+        "experiments.r15_analysis_shadow",
+        "experiments.r15_audit_shadow",
+        "scripts.check_r15_analysis_shadow",
+        "scripts.check_r15_audit_shadow"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_analysis_audit_shadow.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1dbed7ccd0ee7a7014bac338063a42f0fd5080cdc2b32d0da225eaac4da491da",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_engineering_runkeys_are_exact_and_nonconfirmatory",
+        "test_engineering_shard_writes_exploratory_records",
+        "test_engineering_audit_accepts_exact_64_record_fixture"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "pathlib",
+        "experiments.r15_application_engineering"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_application_engineering.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c6134236c0554d76e309f0a6a756138817292273ea9a174c5503cc641af0eeb5",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r15_e_application_shadow_gate",
+        "test_application_shadow_writes_three_ledger_records"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "tempfile",
+        "pathlib",
+        "experiments.r15_application_shadow",
+        "scripts.check_r15_application_shadow"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_application_shadow.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "57962dfd2c8991b3fd4cfe2bef05a7bca2d7a611932a24af2bf272c5c60140e1",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_internal_runner_executes_hist01b_fixture_without_confirmatory_seed",
+        "test_internal_runner_executes_param03_fixture_without_confirmatory_seed",
+        "test_internal_runner_executes_red02_fixture",
+        "test_internal_runner_executes_red04_fixture",
+        "test_internal_runner_executes_red03_fixture",
+        "test_internal_runner_executes_red05_fixture",
+        "test_internal_runner_executes_tmto_fixture"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "experiments.r13_schema",
+        "experiments.r15_confirmatory_internal"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_confirmatory_internal.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "9ea462c6432e6992d4f901dca0a6d5f6a07cf40d38bd4ba849d4fe480ab5d7cd",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r15_execution_closure_gate",
+        "test_history_games_and_conditional_crossing_are_executable",
+        "test_layout_values_only_separates_frames_without_changing_plan",
+        "test_parameter_mi_permutation_is_deterministic",
+        "test_deep_vector_dependency_reports_interventions",
+        "test_mitigation_cost_profiles_are_frozen",
+        "test_kdf_campaign_early_rejection_accounting",
+        "test_pow_selection_accounts_preparation_and_full_baseline",
+        "test_stream_hashing_and_identity_are_deterministic",
+        "test_every_frozen_attack_has_one_binding",
+        "test_exact_primary_endpoint_wrappers"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "hashlib",
+        "experiments.history_reduced",
+        "experiments.r15_application_campaigns",
+        "experiments.r15_attack_bindings",
+        "experiments.r15_branch_dependency",
+        "experiments.r15_endpoint_wrappers",
+        "experiments.r15_history_games",
+        "experiments.r15_layout_ablation",
+        "experiments.r15_parameter_analysis",
+        "experiments.r15_stat_adapters",
+        "experiments.reduced_oracle",
+        "scripts.check_r15_execution_closure"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_execution_closure.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "6e1076d71119d70c07f3b4d7f32b778c25ba3a77119ac15cf2057a7c1cc638e0",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_final_mandatory_runkeys_are_exact_and_exclude_engineering",
+        "test_auxiliary_json_does_not_change_frozen_coverage",
+        "test_final_requires_exactly_five_datasets",
+        "test_execution_failures_are_not_scientific_censoring",
+        "test_integrity_surface_does_not_inflate_hist01_sample_size_from_internal_trials",
+        "test_integrity_surface_does_not_emit_global_tmto_frontier",
+        "test_final_merge_preserves_and_checks_verified_stat_logs"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pathlib",
+        "typing",
+        "pytest",
+        "experiments.common",
+        "experiments.r15_data",
+        "experiments.r15_final_closure",
+        "scripts.prepare_r141_confirmatory",
+        "experiments"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_final_closure.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "4cf2b0ea7b811581f89e30d7a98e7b5b140b8aad63575528c306e3a9a0690f77",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r15_b_harness_gate_is_synthetic_and_complete",
+        "test_crash_resume_matches_uninterrupted_execution",
+        "test_timeout_is_terminal_and_checkpointed",
+        "test_wrong_harness_seed_is_rejected",
+        "test_budget_overflow_is_rejected",
+        "test_retry_policy_only_retries_transient_errors",
+        "test_checkpoint_integrity_rejects_mutation"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "pathlib",
+        "pytest",
+        "experiments.r13_schema",
+        "experiments.r15_data",
+        "experiments.r15_harness",
+        "scripts.check_r15_harness"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_harness.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "341c15d1f617687e65f27429b6c3e71b55f539fbebe04b8d1b9ea0f8b2f72fb6",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_local_r15_campaign_matrix_is_frozen",
+        "test_local_r15_task_queue_has_exact_cardinality",
+        "test_status_counts_only_valid_planned_shards",
+        "test_validate_rejects_workflows_in_nested_directories"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "pathlib",
+        "pytest",
+        "scripts",
+        "scripts.r15_local_plan",
+        "scripts.run_r15_local"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_local_plan.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a60180d466f1e88534791dd61b47491648a06fd2cd0089a6619964c84316d938",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r15_plan_gate_passes_current_predata_plan",
+        "test_r15_scale_plan_is_predata_only",
+        "test_r15_data_policy_forbids_retained_large_streams",
+        "test_publication_scale_has_dense_collision_grid",
+        "test_publication_scale_uses_large_rare_event_exposure",
+        "test_plan_json_files_contain_no_result_payloads"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "scripts.check_r15_plan"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_plan.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "eaa6fd96645076354c9afd6ee87337203465c144d931f3f2fc0be8ad0f72ef93",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_full_r15_preflight_emits_exact_execution_manifest",
+        "test_staged_unlock_scopes_exclude_exploratory_engineering_attacks"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "pathlib",
+        "experiments.common",
+        "experiments.r141_protocol",
+        "scripts.prepare_r141_confirmatory",
+        "scripts.r15_preflight",
+        "scripts"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_preflight.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "0b7ba89774e43affb06f02d769129081d7c37b1c3506ee8554e58aee1dd3eb60",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_original_record_without_run_key_matches_canonical_receipt",
+        "test_recovered_record_byte_tampering_is_rejected",
+        "test_recovered_receipt_wrong_run_key_is_rejected",
+        "test_valid_receipt_does_not_replace_record_seed_and_internal_hash_validation"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "pathlib",
+        "typing",
+        "pytest",
+        "experiments.common",
+        "experiments.r15_data",
+        "experiments.r15_final_closure",
+        "experiments.r15_wave2_dataset",
+        "experiments.r15_wave3a_dataset"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_recovered_identity.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "457e4dfefd784d9e7f52c89a3b754da2854a0b21052e4eac0f24bbe4cf948729",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r15_d_shadow_gate_covers_reduced_campaign",
+        "test_reduced_shadow_cells_are_deterministic",
+        "test_reduced_shadow_suite_writes_complete_ledger",
+        "test_tmto_shadow_exercises_all_five_strategies"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "tempfile",
+        "pathlib",
+        "experiments.r15_reduced_shadow",
+        "scripts.check_r15_reduced_shadow"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_reduced_shadow.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "81a231dfaa26d2a9865d4ef5bb7e3ff880534d7d3662599ae5a3facf62a8005e",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_stat_exact_cardinality",
+        "test_stat_merger_validates_records_without_run_key_and_missing_anomalies",
+        "test_stat_merger_rejects_modified_evidence",
+        "test_stat_load_rejects_invalid_seed",
+        "test_stat_merger_rejects_modified_shard_ledger"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "dataclasses",
+        "pathlib",
+        "typing",
+        "pytest",
+        "experiments",
+        "experiments.common",
+        "experiments.r13_schema",
+        "experiments.r15_data",
+        "experiments.r15_stat_adapters",
+        "experiments.r141_schema",
+        "scripts.prepare_r141_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_stat_dataset.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "eff9bf7ada64b95bbad160b33000bd31bb0c5f1fcc5e8219d01c1243b740b86a",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_stat_messages_have_fixed_width_and_distinct_corpora",
+        "test_standard_stream_is_chunking_invariant",
+        "test_broken_control_repeats_digest_half",
+        "test_r15_f_shadow_covers_all_24_cells",
+        "test_stat_shadow_writes_ledger"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "hashlib",
+        "tempfile",
+        "pathlib",
+        "experiments.r15_stat_adapters",
+        "experiments.r15_stat_shadow",
+        "experiments.r15_stat_streams",
+        "experiments.r141_protocol",
+        "scripts.check_r15_stat_shadow"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_stat_shadow.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1bb3278266c1563b4c84e7420b4321222208e22489cb9a68b199a4b0a53b3152",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r15_c_shadow_gate_covers_structural_campaign",
+        "test_selected_shadow_cells_are_real_r141_cells",
+        "test_each_shadow_cell_is_deterministic",
+        "test_shadow_suite_writes_complete_ledger",
+        "test_branch06_fault_variants_are_all_exercised"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "tempfile",
+        "pathlib",
+        "experiments.r15_structural_shadow",
+        "scripts.check_r15_structural_shadow"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_structural_shadow.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "5855dc0b78ef8bacf3ce9408c343037a5afaac5e9cdf1ce9bf3042dd655813ce",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_wave1_expected_runkeys_are_exact_and_unique"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pathlib",
+        "experiments.r15_wave1_dataset",
+        "scripts.prepare_r141_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_wave1_dataset.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "dc6e2a1459cc6e6459d0583e62a06c50542501dbe53f42a2e36f3ef1e2ed76c0",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_wave2_expected_runkeys_are_exact_and_unique",
+        "test_wave1_and_wave2_runkeys_are_disjoint"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pathlib",
+        "experiments.r15_wave1_dataset",
+        "experiments.r15_wave2_dataset",
+        "scripts.prepare_r141_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_wave2_dataset.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "6eed1ccf466940286f63806a8ae23a4602c274ff03d58171ae7ff2258fb450f9",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_wave3a_expected_runkeys_are_exact_unique_and_exclude_red04",
+        "test_wave1_wave2_wave3a_runkeys_are_pairwise_disjoint"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pathlib",
+        "experiments.r15_wave1_dataset",
+        "experiments.r15_wave2_dataset",
+        "experiments.r15_wave3a_dataset",
+        "scripts.prepare_r141_confirmatory"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_r15_wave3a_dataset.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "45eedbb8d14bcfd49ad0909d1fd8ee786f99c254a30a0ba87a8bbd7032e3d90d",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_dependency_free_clopper_pearson_matches_closed_boundaries",
+        "test_reduced_oracle_is_deterministic_and_domain_separated",
+        "test_reduced_experiments_emit_individual_observations",
+        "test_reduced_anchor_experiment_covers_all_constructions_and_faults",
+        "test_revised_collision_controls_and_survival_are_reported",
+        "test_revised_persistence_separates_anchor_relation_and_transition_controls",
+        "test_revised_anchor_fault_matrix_keeps_width_claims_separate"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "experiments.exp02_collisions",
+        "experiments.exp03_persistence",
+        "experiments.exp04_anchor_robustness",
+        "experiments.reduced_oracle"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_reduced_oracle.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e0d82513108a52de9f65b95929b44fc2fc44b23d498da36eaa73b8fde474e167",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_context_status_separates_shape_suite_and_policy",
+        "test_policy_rejects_context_before_backend_work",
+        "test_policy_rejects_message_before_backend_work",
+        "test_incremental_policy_rejects_before_mutating_state",
+        "test_policy_is_not_part_of_digest_bytes",
+        "test_verifier_turns_policy_rejection_into_false",
+        "test_pow_and_argon2_policy_limits_are_explicit",
+        "test_invalid_resource_policies_are_rejected"
+      ],
+      "destination": [
+        "tests/unit/test_resource_policy.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_resource_policy.py": "f20cf45df248eb7c34393f30315aa69bdb044ba19f2df999fd2085c89311a14a"
+      },
+      "imports": [
+        "pytest",
+        "sigma.backends.base",
+        "sigma.incremental",
+        "sigma.policy",
+        "sigma.presets",
+        "sigma.spec",
+        "sigma.spec.ids",
+        "sigma.v2"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/unit/test_resource_policy.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "95b4da910c59d54dbbc4daec4364ead0619115bc946067ca5fb954d4a20b9136",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_current_reduced_pilot_is_deterministic_and_summarizable",
+        "test_exp21_has_no_structural_violation",
+        "test_exp01r_pilot_exercises_independent_consumer_for_all_v22_suites",
+        "test_exp05r_covers_wide_deep_and_vector_components",
+        "test_exp04r_includes_related_anchor_controls"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "json",
+        "os",
+        "pathlib",
+        "pytest",
+        "experiments.runner"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_revised_experiments.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2a07d5cd347d4d9f1c4b9a7f4952d4b3817bf8c19ae3a0c47015a9c615420bfa",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_factor_sets_have_distinct_resumable_paths",
+        "test_complete_shard_requires_report_raw_and_receipt",
+        "test_internal_command_uses_frozen_bundle_and_interpreter",
+        "test_stat_command_is_single_construction_and_64_way_shard",
+        "test_resume_rejects_non_object_reports",
+        "test_resume_rejects_inconsistent_report",
+        "test_resume_rejects_invalid_record_or_receipt",
+        "test_resume_verifies_record_hash_and_extra_receipts",
+        "test_resume_requires_the_requested_shard_identity",
+        "test_run_task_keeps_completed_shard_and_archives_incomplete_log",
+        "test_stat_concurrency_defaults_to_one_and_requires_bounded_explicit_override",
+        "test_stat_retry_keeps_partial_stream_evidence_for_runner_validation",
+        "test_phase_inspects_all_completed_futures_before_scheduling_more",
+        "test_check_requires_stat_bundle_and_cli_failure_exit",
+        "test_check_detects_tampered_stat_binary",
+        "test_audit_rebuilds_in_staging_and_keeps_previous_dataset_on_failure",
+        "test_final_requires_integrity_gate_before_replacing_previous_output",
+        "test_resume_requires_exact_frozen_runkeys",
+        "test_recorded_implementation_error_stops_resume_without_deleting_evidence",
+        "test_measured_censoring_and_timeout_remain_resumable",
+        "test_installed_wheel_check_compares_actual_package_bytes",
+        "test_check_requires_passing_freeze_gate_identity"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "json",
+        "subprocess",
+        "sys",
+        "venv",
+        "zipfile",
+        "concurrent.futures",
+        "pathlib",
+        "typing",
+        "pytest",
+        "experiments.common",
+        "experiments.r15_data",
+        "scripts",
+        "scripts.prepare_r141_confirmatory",
+        "scripts.run_r15_local"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_run_r15_local.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "277fa3509bc1f6ebb31601f0995ffb0e38be2ce030cd41b508dab8ee4194c833",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_signed_commitment_round_trip_and_full_verification",
+        "test_attestation_does_not_claim_state_history",
+        "test_signature_authenticates_key_id_and_every_commitment_field",
+        "test_signed_profile_rejects_key_boundaries",
+        "test_every_truncated_signed_commitment_prefix_is_rejected"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "dataclasses",
+        "pytest",
+        "cryptography.hazmat.primitives.asymmetric.ed25519",
+        "sigma.applications.signed",
+        "sigma.presets",
+        "sigma.spec.encoding"
+      ],
+      "reason": "exclusively retired PoW/KDF/signature composition; outside this plan and current runtime",
+      "source": "tests/unit/test_signed_commitment.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "f59d5b1d0a217d88ee4c92c670b01b513e9253f011afd2f3555dc451c1443562",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_context_round_trip_is_unique",
+        "test_default_context_known_answer",
+        "test_integer_overflow_is_rejected",
+        "test_integer_width_is_closed",
+        "test_integer_codec_exact_boundaries",
+        "test_tlv_requires_strict_order_and_unique_tags",
+        "test_tlv_tag_and_value_boundaries_are_exact",
+        "test_tlv_field_length_budget_accepts_limit_and_rejects_next_byte",
+        "test_tlv_rejects_unknown_and_truncated_fields",
+        "test_tlv_rejects_every_truncated_header_and_noncanonical_order",
+        "test_u16_sequence_and_domain_boundaries",
+        "test_context_rejects_trailing_bytes",
+        "test_every_truncated_context_prefix_is_rejected",
+        "test_context_rejects_noncanonical_field_order",
+        "test_context_resource_limits",
+        "test_syntax_only_parser_does_not_authorize_mismatched_suite",
+        "test_registered_context_matrix_accepts_only_exact_suite_tuples"
+      ],
+      "destination": [
+        "tests/unit/test_spec_encoding.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_spec_encoding.py": "7afa533607e3c5fe4d279b9f02c72ac65dca48b3de0bb3529c6ea3158c480790"
+      },
+      "imports": [
+        "struct",
+        "typing",
+        "pytest",
+        "sigma.spec.context",
+        "sigma.spec.encoding",
+        "sigma.spec.ids",
+        "sigma.suites.registry"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/unit/test_spec_encoding.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "67c875fe214f1197a1a475ceff9180e42812ef67dec68a3e1ffd1de6924ff1f4",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_anchor_is_independent_of_api_chunk_boundaries",
+        "test_empty_anchor_is_not_zero_and_has_all_roots",
+        "test_message_and_context_are_bound",
+        "test_suite_rejects_mismatched_profiles",
+        "test_stream_finalization_is_single_use"
+      ],
+      "destination": [
+        "tests/unit/test_sources_binding.py",
+        "tests/unit/test_primitives_transcript.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_primitives_transcript.py": "21151569f0df3ba74e271befbf2186feb9ded0665ea704cd29bb82a622eea315",
+        "tests/unit/test_sources_binding.py": "5001e26861bb555ffcac3d783c33ded6e90176f4ab572bfa5af58988decf9163"
+      },
+      "imports": [
+        "pytest",
+        "sigma.anchors",
+        "sigma.spec",
+        "sigma.spec.ids"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_stream_wide.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1cdcfe97795280eca296a1eb2ac1aaf933a110564b70b56aa6a17de2bf75e974",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_kaplan_meier_keeps_censoring_distinct_from_events",
+        "test_survival_median_is_unknown_when_curve_never_crosses_half"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "pytest",
+        "experiments.survival"
+      ],
+      "reason": "tests retained in base with their retired historical campaign/executor and identities; new protocol code/tests must extract relevant estimator/runner contracts, without importing old runtime or using old observations",
+      "source": "tests/unit/test_survival.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "eb457ff7ecc1b36dc108981423dbcfb7bd925eb473767151f8d556149b0e45ed",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_tree_is_independent_of_read_partition",
+        "test_empty_tree_has_nonzero_distinct_roots",
+        "test_odd_tree_does_not_behave_like_duplicated_last_leaf",
+        "test_tree_frontier_storage_is_logarithmic",
+        "test_tree_suite_rejects_noncanonical_leaf_size"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "io",
+        "dataclasses",
+        "pytest",
+        "sigma.anchors",
+        "sigma.presets",
+        "sigma.spec",
+        "sigma.v2"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/unit/test_tree_wide.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7f422843545f62a0b63236517f995ac03fad3ea02261a0379285abdf148298ea",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_signed_v3_round_trip_attestation_and_full_verification",
+        "test_signed_v3_authenticates_digest_key_id_and_wire_domain",
+        "test_signed_v3_rejects_key_boundaries",
+        "test_kdf_v3_parameters_composition_record_and_secret_boundaries",
+        "test_kdf_v3_derives_and_verifies_argon2id_without_claiming_sigma_memory_hardness",
+        "test_kdf_v3_rejects_policy_downgrade_context_mismatch_and_cross_wire",
+        "test_kdf_v3_rejects_parameter_downgrades",
+        "test_pow_v3_nonce_is_in_complete_canonical_input_and_proof_round_trips",
+        "test_pow_v3_solver_limits_policy_and_downgrade_regressions",
+        "test_pow_v3_rejects_invalid_nonce",
+        "test_pow_v3_rejects_invalid_boundaries_and_proof_domain",
+        "test_application_wires_are_mutually_incompatible"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "pickle",
+        "dataclasses",
+        "pytest",
+        "cryptography.hazmat.primitives.asymmetric.ed25519",
+        "sigma.applications.kdf_argon2id_v3",
+        "sigma.applications.pow_v3",
+        "sigma.applications.signed_v3",
+        "sigma.crypto.primitives",
+        "sigma.outputs.digest_v3",
+        "sigma.policy",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.encoding",
+        "sigma.spec.ids_v3",
+        "sigma.v3"
+      ],
+      "reason": "exclusively retired PoW/KDF/signature composition; outside this plan and current runtime",
+      "source": "tests/unit/test_v3_applications.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "378138e02cbb1a4f3e313e9346ed9696e49a593de4db5b151db7250093b73169",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_deep_backends_are_byte_identical",
+        "test_deep_scalar_folds_and_vector_preserves_all_components",
+        "test_deep_branch_and_fold_frames_are_profile_typed",
+        "test_every_vector_successor_component_depends_on_complete_previous_vector",
+        "test_component_failures_are_controlled",
+        "test_profiles_and_evaluations_cannot_be_confused_or_forged",
+        "test_deep_digest_known_answers_and_round_trip"
+      ],
+      "destination": [
+        "tests/unit/test_backends.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_backends.py": "34801a3cd5daaf62ce7b4f98a94d082e1762c73abbdddbedd1e29378d35dbc1e"
+      },
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "hashlib",
+        "pytest",
+        "sigma.outputs.digest_v3",
+        "sigma.rounds.backends_v3",
+        "sigma.rounds.deep_v3",
+        "sigma.rounds.framing_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3"
+      ],
+      "reason": "preserve backend equality/shape/failure/factory contracts on active suites; old frame/KAT tests replaced by active history negative and full intermediate differential coverage",
+      "removed_contracts": [
+        "test_deep_branch_and_fold_frames_are_profile_typed",
+        "test_every_vector_successor_component_depends_on_complete_previous_vector",
+        "test_deep_digest_known_answers_and_round_trip"
+      ],
+      "source": "tests/unit/test_v3_deep.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e6aa51721ac84cca5863b4e392c467efce2465f79724534170f95ae1ecd972f6",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_digest_round_trip_and_structure_makes_no_binding_claim",
+        "test_digest_rejects_header_bound_to_another_context",
+        "test_full_verification_recomputes_header_and_entire_window",
+        "test_implicit_digest_excludes_j_and_explicit_envelope_is_separate",
+        "test_explicit_envelope_rejects_joint_signature_with_different_parameters",
+        "test_explicit_full_rejects_mutated_j_even_when_parameters_collide",
+        "test_digest_parser_rejects_unknown_duplicate_order_and_downgrade",
+        "test_invalid_digest_profile_is_rejected_before_full_body_slice",
+        "test_explicit_wire_rejects_malformed_discriminators_and_tlv",
+        "test_explicit_wire_has_registered_suite_and_distinct_domain",
+        "test_explicit_evidence_known_answer",
+        "test_digest_known_answer"
+      ],
+      "destination": [
+        "tests/unit/test_digest.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_digest.py": "fdc6aa8cbec1f736f547dd67ce3d3d1fdcf4996f84385bfc5704e2c1821758ef"
+      },
+      "imports": [
+        "__future__",
+        "hashlib",
+        "pytest",
+        "sigma.binding",
+        "sigma.crypto.primitives",
+        "sigma.outputs.digest_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.encoding",
+        "sigma.spec.ids_v3",
+        "sigma.suites.registry_v3",
+        "sigma.v3"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [
+        "test_explicit_evidence_known_answer",
+        "test_digest_known_answer"
+      ],
+      "source": "tests/unit/test_v3_digest.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c7ff1ed83fecb51dc754e8a34de42ffba06effd1f67a18f80cce273f3ba396c3",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_init_frame_is_streaming_and_chunk_invariant",
+        "test_round_vector_and_branch_frames_are_domain_and_field_sensitive",
+        "test_frame_known_answers",
+        "test_all_four_frames_match_complete_byte_vectors",
+        "test_frames_reject_cross_kind_index_size_and_context",
+        "test_init_rejects_same_length_wrong_source_and_branch_requires_typed_vector",
+        "test_vector_frame_rejects_noncanonical_width",
+        "test_frames_reject_layouts_derived_from_another_context",
+        "test_each_normative_frame_field_is_sensitive_or_rejected"
+      ],
+      "destination": [
+        "tests/unit/test_framing.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_framing.py": "e2927cbf88c114db27d798cfbdf9b9019c77f2d5725d66d06ecdac9c8883d873"
+      },
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "collections.abc",
+        "pathlib",
+        "pytest",
+        "sigma.binding",
+        "sigma.layout",
+        "sigma.rounds.framing_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3"
+      ],
+      "reason": "retained InitFrame streaming; old non-history frames are not executable; active-frame negative tests and independent differential compare all corresponding active fields/bytes",
+      "removed_contracts": [
+        "test_round_vector_and_branch_frames_are_domain_and_field_sensitive",
+        "test_frame_known_answers",
+        "test_all_four_frames_match_complete_byte_vectors",
+        "test_frames_reject_cross_kind_index_size_and_context",
+        "test_init_rejects_same_length_wrong_source_and_branch_requires_typed_vector",
+        "test_vector_frame_rejects_noncanonical_width",
+        "test_frames_reject_layouts_derived_from_another_context",
+        "test_each_normative_frame_field_is_sensitive_or_rejected"
+      ],
+      "source": "tests/unit/test_v3_framing.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d4bb8b7277fe4336c255ad8e2d124566646a7a779930a54e7e21a11675b306a7",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_history_suites_use_distinct_registered_profiles",
+        "test_history_commitment_and_round_binding_round_trip",
+        "test_history_is_causal_and_tracks_strict_past",
+        "test_same_visible_state_with_different_history_never_has_same_round_frame",
+        "test_history_layout_contains_all_five_effective_binding_fields",
+        "test_same_full_dynamic_state_reproduces_identical_frame",
+        "test_same_history_with_different_visible_state_changes_round_frame",
+        "test_mutating_any_prior_state_changes_future_history",
+        "test_persistent_binding_substitution_cannot_preserve_round_frame",
+        "test_history_from_another_suite_is_rejected",
+        "test_history_parser_rejects_every_truncated_prefix",
+        "test_deep_vector_history_consumes_the_complete_previous_vector",
+        "test_history_step_rejects_replay_under_wrong_round_index",
+        "test_all_history_families_keep_one_history_per_state",
+        "test_history_digest_full_verification_recomputes_feedback",
+        "test_history_deep_thread_backend_is_mathematically_identical",
+        "test_r12_and_r125_are_explicitly_distinct_constructions",
+        "test_history_evaluations_are_factory_only",
+        "test_history_suite_is_usable_by_kdf_composition_without_new_security_claims",
+        "test_history_suite_is_usable_by_pow_and_verification_recomputes_history",
+        "test_signed_history_digest_distinguishes_attestation_from_full_binding"
+      ],
+      "destination": [
+        "tests/unit/test_history_feedback.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_history_feedback.py": "89bdd17d79357cb120266f8cfda656300adc021f8dc073e02b408335727ccde7"
+      },
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "pytest",
+        "sigma.applications.kdf_argon2id_v3",
+        "sigma.applications.pow_v3",
+        "sigma.applications.signed_v3",
+        "sigma.binding",
+        "sigma.layout",
+        "sigma.outputs.digest_v3",
+        "sigma.rounds.backends_v3",
+        "sigma.rounds.history_framing_v3",
+        "sigma.rounds.history_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.encoding",
+        "sigma.spec.ids_v3",
+        "sigma.v3",
+        "cryptography.hazmat.primitives",
+        "cryptography.hazmat.primitives.asymmetric.ed25519"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [
+        "test_r12_and_r125_are_explicitly_distinct_constructions",
+        "test_history_suite_is_usable_by_kdf_composition_without_new_security_claims",
+        "test_history_suite_is_usable_by_pow_and_verification_recomputes_history",
+        "test_signed_history_digest_distinguishes_attestation_from_full_binding"
+      ],
+      "source": "tests/unit/test_v3_history_feedback.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "9b118294b41c27faffcb7bb0a14d6999663aca13fd9976d5291fb07dc30922ac",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_history_commitment_rejects_invalid_construction",
+        "test_history_and_round_binding_parsers_reject_malformed_wire",
+        "test_round_binding_rejects_invalid_components",
+        "test_history_seed_rejects_nonhistory_context_and_suite_mismatch",
+        "test_history_step_rejects_malformed_transition",
+        "test_history_layout_placement_rejects_invalid_values",
+        "test_history_layout_parser_and_plan_invariants_reject_bad_inputs",
+        "test_history_layout_derivation_rejects_wrong_context_binding_and_indices",
+        "test_history_placement_helpers_reject_type_length_and_replay_errors",
+        "test_history_round_frame_rejects_bad_state_history_and_layout",
+        "test_history_vector_frame_rejects_empty_and_wrong_width_vectors",
+        "test_history_deep_branch_frame_rejects_bad_position_algorithm_and_profile",
+        "test_history_deep_fold_frame_rejects_wrong_profile_and_branch_shape"
+      ],
+      "destination": [
+        "tests/unit/test_history_negative.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_history_negative.py": "e12777031de0dd52c53797e8e8e64cd41d742cf8f8d37a615f6106c8cc8afeb6"
+      },
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "pytest",
+        "sigma.binding",
+        "sigma.layout",
+        "sigma.rounds.history_framing_v3",
+        "sigma.rounds.history_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.encoding",
+        "sigma.spec.ids",
+        "sigma.spec.ids_v3",
+        "sigma.v3"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [],
+      "source": "tests/unit/test_v3_history_negative.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7a2de3147a5c65b3a630a7301fd8fe7c1e087a50b4311dd869f33a81acf9305e",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_bytes_file_mmap_spool_and_incremental_are_identical",
+        "test_incremental_checkpoints_are_real_prefix_digests",
+        "test_multiprocess_reader_matches_canonical_vector_and_cleans_children",
+        "test_stable_file_detects_and_mmap_snapshot_isolates_toctou",
+        "test_empty_mmap_file_is_a_valid_canonical_source",
+        "test_cancellation_is_checked_before_and_during_io",
+        "test_cancelled_incremental_finalization_releases_spool",
+        "test_process_cancellation_is_controlled_and_cleans_workers",
+        "test_incremental_and_reader_resource_limits_are_enforced"
+      ],
+      "destination": [
+        "tests/unit/test_io.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_io.py": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2"
+      },
+      "imports": [
+        "__future__",
+        "io",
+        "multiprocessing",
+        "collections.abc",
+        "pytest",
+        "sigma.incremental_v3",
+        "sigma.io_v3",
+        "sigma.outputs.digest_v3",
+        "sigma.rounds.backends_v3",
+        "sigma.rounds.control_v3",
+        "sigma.rounds.evaluate_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [],
+      "source": "tests/unit/test_v3_io.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "833ade08bd9dd965b292198569ab6dece3f6e88b499934e0dfcbea587c1a1c5d",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_layout_is_deterministic_bounded_sorted_and_kind_separated",
+        "test_placement_is_chunk_invariant_and_measures_original_slots",
+        "test_placement_is_injective_for_supported_mutations",
+        "test_layout_and_placement_known_answer",
+        "test_layout_and_placement_reject_invalid_inputs"
+      ],
+      "destination": [
+        "tests/unit/test_layout.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_layout.py": "93aa3a8d73943b6631dadb13640fad0d678f1ceabc64bb04a3467b03dfc90f64"
+      },
+      "imports": [
+        "__future__",
+        "hashlib",
+        "pytest",
+        "sigma.binding",
+        "sigma.layout",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [
+        "test_layout_and_placement_known_answer"
+      ],
+      "source": "tests/unit/test_v3_layout.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "cd089a38577eace078fb067b8ad8363f755efd15769cb49484f0aebc9d5d1f61",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_uniform_sampler_exhaustively_balances_small_ranges",
+        "test_uniform_sampler_rejects_tail_and_preserves_cursor_order",
+        "test_uniform_sampler_supports_multibyte_and_singleton_ranges",
+        "test_uniform_sampler_rejects_invalid_ranges",
+        "test_parameter_derivation_is_deterministic_bounded_and_input_bound",
+        "test_parameter_derivation_known_answer",
+        "test_parameter_derivation_uses_one_cursor_t_then_k_with_rejections",
+        "test_parameter_derivation_validates_public_types"
+      ],
+      "destination": [
+        "tests/unit/test_parameters.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_parameters.py": "e258a28fed37f1ade9eea68e750b920da7cbd2f77c6cf129ba4a118d76f14345"
+      },
+      "imports": [
+        "__future__",
+        "hashlib",
+        "collections",
+        "pytest",
+        "sigma.binding.parameters",
+        "sigma.binding",
+        "sigma.crypto.primitives",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3",
+        "sigma.spec.transcript"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [
+        "test_parameter_derivation_known_answer"
+      ],
+      "source": "tests/unit/test_v3_parameters.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d0e01c4f75ddb8b2331106460939feeeeb3f9f7c9b7953c47fab98026643a25d",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_transcript_constructor_and_byte_helpers_reject_wrong_types",
+        "test_all_v3_domain_tags_and_outputs_are_distinct",
+        "test_hash_accumulator_is_chunk_invariant",
+        "test_sha512_wrapper_matches_standard_primitive",
+        "test_primitive_known_answers",
+        "test_shake_reader_is_chunk_invariant_and_bounded",
+        "test_streaming_transcript_matches_materialized_encoding",
+        "test_transcript_known_answer_bytes",
+        "test_transcript_rejects_invalid_fields",
+        "test_transcript_is_poisoned_after_partial_field",
+        "test_transcript_is_poisoned_when_iterable_or_sink_fails",
+        "test_transcript_rejects_duplicate_or_out_of_order_tags",
+        "test_transcript_cannot_continue_after_finish"
+      ],
+      "destination": [
+        "tests/unit/test_primitives_transcript.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_primitives_transcript.py": "21151569f0df3ba74e271befbf2186feb9ded0665ea704cd29bb82a622eea315"
+      },
+      "imports": [
+        "hashlib",
+        "pytest",
+        "sigma.crypto.primitives",
+        "sigma.spec.ids",
+        "sigma.spec.ids_v3",
+        "sigma.spec.transcript"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [],
+      "source": "tests/unit/test_v3_primitives_transcript.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "b51c3aba99c52dd063c02985f1a7c27ae4d55a1b582bfa0e85ddab397e16c02d",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_binding_is_identical_for_bytes_file_and_stream",
+        "test_preparation_uses_two_replays_and_can_share_second_pass",
+        "test_failed_second_pass_sink_aborts_and_its_state_is_not_transactional",
+        "test_stable_file_detects_mutation_between_replays",
+        "test_stable_file_detects_mutation_during_preparation",
+        "test_spool_is_bounded_and_cleaned_up",
+        "test_empty_sources_and_declared_cardinality_mismatch",
+        "test_preparation_rejects_changed_custom_source",
+        "test_binding_known_answer_vector"
+      ],
+      "destination": [
+        "tests/unit/test_sources_binding.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_sources_binding.py": "5001e26861bb555ffcac3d783c33ded6e90176f4ab572bfa5af58988decf9163"
+      },
+      "imports": [
+        "__future__",
+        "hashlib",
+        "io",
+        "collections.abc",
+        "pytest",
+        "sigma.binding",
+        "sigma.sources",
+        "sigma.spec.context_v3"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [
+        "test_binding_known_answer_vector"
+      ],
+      "source": "tests/unit/test_v3_sources_binding.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7eb79afc3bfafd3941e6a8bc27d83b60afe33d7ae10a35271870aa4a97286ab5",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_context_v3_round_trip_and_separates_derived_parameters",
+        "test_context_v3_rejects_inverted_ranges_and_branch_mismatch",
+        "test_cardinality_round_trip",
+        "test_binding_types_round_trip_and_enforce_redundancy",
+        "test_components_must_match_registered_algorithm_width",
+        "test_public_header_excludes_joint_signature",
+        "test_window_enforces_state_count",
+        "test_layout_plan_requires_all_fields_in_canonical_order",
+        "test_v3_records_reject_trailing_bytes",
+        "test_v3_records_reject_magic_version_missing_and_unknown_fields",
+        "test_v3_records_reject_duplicate_and_out_of_order_fields",
+        "test_semantically_invalid_wire_is_normalized_to_decode_error",
+        "test_context_rejects_unknown_suite_identifier",
+        "test_envelope_suite_cannot_be_used_for_context_or_binding",
+        "test_byte_sequences_reject_truncation_and_trailing_data",
+        "test_small_record_codec_rejects_invalid_types_and_bounds",
+        "test_byte_sequence_encoder_rejects_invalid_items_and_bounds",
+        "test_record_size_is_rejected_before_tlv_parsing",
+        "test_suite_registry_is_immutable",
+        "test_suite_descriptor_rejects_invalid_construction",
+        "test_record_encoder_and_decoder_share_size_limit",
+        "test_r1_record_known_answer_hashes"
+      ],
+      "destination": [
+        "tests/unit/test_types.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_types.py": "d20ad1616efe6baeb7de84404c12fc953919a5403911974268b04bc1d6a4ed99"
+      },
+      "imports": [
+        "hashlib",
+        "dataclasses",
+        "pytest",
+        "hypothesis",
+        "sigma.binding",
+        "sigma.layout",
+        "sigma.spec.codec_v3",
+        "sigma.spec.context_v3",
+        "sigma.spec.encoding",
+        "sigma.spec.ids",
+        "sigma.spec.ids_v3",
+        "sigma.suites"
+      ],
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_contracts": [
+        "test_r1_record_known_answer_hashes"
+      ],
+      "source": "tests/unit/test_v3_types.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "231f553db06217969fab61a881d551992718e0daf5ba315f01217d519cbaed44",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_wide_once_is_deterministic_and_window_is_exact_tail",
+        "test_wide_once_matches_direct_standard_library_state_hashing",
+        "test_wide_once_is_source_independent_and_input_sensitive",
+        "test_wide_once_known_answer",
+        "test_wide_once_matches_fully_independent_reference",
+        "test_wide_once_matches_independent_reference_over_generated_inputs",
+        "test_evaluation_rejects_cross_message_artifacts",
+        "test_evaluation_rejects_forged_initial_state_and_source_identity",
+        "test_factory_only_evaluation_does_not_retain_or_replay_source",
+        "test_context_component_mutation_matrix_changes_trajectory"
+      ],
+      "destination": [
+        "tests/unit/test_trajectory.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_trajectory.py": "e02ce4055a20849a9efb035dcf5cdc502a999763d9dcfb267f9774072eb3a44b"
+      },
+      "imports": [
+        "__future__",
+        "ast",
+        "hashlib",
+        "io",
+        "collections.abc",
+        "dataclasses",
+        "pathlib",
+        "pytest",
+        "hypothesis",
+        "reference.independent_v3",
+        "sigma.binding",
+        "sigma.crypto.primitives",
+        "sigma.rounds.framing_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3",
+        "sigma.v3"
+      ],
+      "reason": "preserve determinism, source replay/factory and context-sensitive trajectories on active suite; active independent reference test compares all intermediates; old R12 KATs remain historical",
+      "removed_contracts": [
+        "test_wide_once_matches_direct_standard_library_state_hashing",
+        "test_wide_once_known_answer",
+        "test_wide_once_matches_fully_independent_reference",
+        "test_wide_once_matches_independent_reference_over_generated_inputs",
+        "test_evaluation_rejects_forged_initial_state_and_source_identity"
+      ],
+      "source": "tests/unit/test_v3_wide_once.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e9bb96e72bff91d65c22182bc117639b266c20338e5aa2ccaf20fda5cff7070e",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_package_metadata_has_one_source_value",
+        "test_version_axes_are_independent_and_declared",
+        "test_maturity_axes_are_independent",
+        "test_withdrawn_suite_identifiers_are_not_runtime_members"
+      ],
+      "destination": [
+        "tests/unit/test_versioning.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_versioning.py": "7f9f2a838f9f62642628db36f97e7998aa1017d90259e48f935f565d13829307"
+      },
+      "imports": [
+        "re",
+        "pathlib",
+        "pytest",
+        "sigma",
+        "sigma.spec.ids",
+        "sigma.suites.registry",
+        "sigma.version"
+      ],
+      "reason": "retain generic active contract; replace historical API/names/prose obligations with actual three-suite construction where applicable",
+      "source": "tests/unit/test_versioning.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "16549de3c35f80bc4b998ca82152a52e83e6f81bb8311207e433c2eaa073d2f6",
+      "treatment": "retained-and-adapted"
+    },
+    {
+      "contracts": [
+        "test_selected_states_are_consecutive",
+        "test_anchor_is_reinjected_after_state_collision",
+        "test_round_index_and_context_are_bound",
+        "test_engine_rejects_wrong_state_size",
+        "test_rolling_evaluation_matches_full_trace_without_retaining_history",
+        "test_trace_policies_capture_only_requested_state_indices",
+        "test_trace_budget_is_rejected_before_evaluation",
+        "test_rolling_evaluation_memory_does_not_scale_with_target_round"
+      ],
+      "destination": [
+        "tests/unit/test_window_evaluation.py",
+        "tests/unit/test_history_feedback.py",
+        "tests/unit/test_history_negative.py"
+      ],
+      "destination_sha256": {
+        "tests/unit/test_history_feedback.py": "89bdd17d79357cb120266f8cfda656300adc021f8dc073e02b408335727ccde7",
+        "tests/unit/test_history_negative.py": "e12777031de0dd52c53797e8e8e64cd41d742cf8f8d37a615f6106c8cc8afeb6",
+        "tests/unit/test_window_evaluation.py": "0a1e171dc9f64df10a1662916a3944808be61bbb476322771b06347b288db6ea"
+      },
+      "imports": [
+        "gc",
+        "statistics",
+        "tracemalloc",
+        "pytest",
+        "sigma.anchors",
+        "sigma.rounds",
+        "sigma.spec"
+      ],
+      "reason": "retire previous suite/preset API assertions; generic canonicality, I/O, backend, parsing, state dependency and resource contracts are exercised on active suites at listed destinations; no old KAT is relabelled",
+      "source": "tests/unit/test_wide_once.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "04c050a2d2f710918a1c9b9addf6e3a5993428774ead15aee4fac5b8784b0c4b",
+      "treatment": "historical-file-retired-generic-contracts-migrated"
+    },
+    {
+      "contracts": [
+        "test_complete_conformance_vector_matches_generator",
+        "test_normative_negative_corpus_is_rejected"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "json",
+        "pathlib",
+        "pytest",
+        "scripts.generate_conformance_vectors",
+        "sigma.anchors",
+        "sigma.applications.kdf_argon2id",
+        "sigma.applications.pow",
+        "sigma.applications.signed",
+        "sigma.outputs",
+        "sigma.presets",
+        "sigma.spec",
+        "sigma.spec.encoding"
+      ],
+      "reason": "exclusively retired PoW/KDF/signature composition; outside this plan and current runtime",
+      "source": "tests/vectors/test_conformance_vectors.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d337f3db6fdc2132125cc4c6cff32eb609f92e157ab9357737bd2d446c35840d",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_kdf_vectors_cover_every_registered_composition_and_codec",
+        "test_kdf_vectors_recompute_from_registered_base_key"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "json",
+        "pathlib",
+        "sigma.applications.kdf_argon2id"
+      ],
+      "reason": "exclusively retired PoW/KDF/signature composition; outside this plan and current runtime",
+      "source": "tests/vectors/test_kdf_vectors.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "49644f100bcad710aaea2818fce29ef094e8cbeff35838457e057e61968ce7ab",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_v22_vector_matches_independent_literal_reference",
+        "test_v22_vector_matches_public_implementation"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "hashlib",
+        "json",
+        "struct",
+        "pathlib",
+        "typing",
+        "sigma.anchors",
+        "sigma.presets",
+        "sigma.rounds"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/vectors/test_reference_v2_vectors.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "4da44569294fa6b6f20b17d67d36bde5aa798ea58aaf2915ec9527115f6a7fb7",
+      "treatment": "retired-with-historical-component"
+    },
+    {
+      "contracts": [
+        "test_r125_frozen_corpus_is_exactly_regenerable",
+        "test_r125_corpus_covers_all_history_suites_and_kats",
+        "test_r125_corpus_matches_productive_digest_and_history"
+      ],
+      "destination": [
+        "tests/vectors/test_sigma_vectors.py"
+      ],
+      "destination_sha256": {
+        "tests/vectors/test_sigma_vectors.py": "6fc01ffe9716d2ec99155ae6e011560b3b63d5cbd87d983c8a1edb0a1c71691c"
+      },
+      "imports": [
+        "__future__",
+        "base64",
+        "gzip",
+        "hashlib",
+        "json",
+        "pathlib",
+        "scripts.generate_v3_r125_corpus",
+        "sigma.outputs.digest_v3",
+        "sigma.rounds.history_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3",
+        "sigma.v3"
+      ],
+      "reason": "historical corpus bytes stay immutable; active paths compared directly and independent reference confirms intermediates, no historical corpus generator dependency",
+      "removed_contracts": [
+        "test_r125_frozen_corpus_is_exactly_regenerable"
+      ],
+      "source": "tests/vectors/test_v3_r125_vectors.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "ae9bc8f32c222381b12254fe0f45ee43566a84d0dcb851a94dd18cd01a90a810",
+      "treatment": "migrated-by-core-owner"
+    },
+    {
+      "contracts": [
+        "test_v3_r12_corpus_is_reproducible_from_independent_reference",
+        "test_v3_r12_corpus_covers_every_executable_suite",
+        "test_v3_r12_corpus_matches_production_byte_for_byte"
+      ],
+      "destination": [],
+      "destination_sha256": {},
+      "imports": [
+        "__future__",
+        "hashlib",
+        "json",
+        "pathlib",
+        "typing",
+        "scripts.generate_v3_r12_corpus",
+        "sigma.outputs.digest_v3",
+        "sigma.rounds.deep_v3",
+        "sigma.rounds.framing_v3",
+        "sigma.rounds.wide_once_v3",
+        "sigma.sources",
+        "sigma.spec.context_v3",
+        "sigma.spec.ids_v3",
+        "sigma.v3"
+      ],
+      "reason": "exclusively old suite/wire/baseline compatibility; current active suites have independent intermediate/corpus gates; historical expected bytes remain immutable in base",
+      "source": "tests/vectors/test_v3_r12_vectors.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "099a112df9d3113836877189eb5ebda1ccd96fc4ba4512be25b6eefa99fca617",
+      "treatment": "retired-with-historical-component"
+    }
+  ],
+  "schema": "sigma-paper-s1-test-migration-v1",
+  "scope": "every original test module, with source hashes, import contracts, treatment and destinations; tests remain discoverable by ordinary pytest with no whitelist",
+  "validation": {
+    "focused_after_correction": {
+      "command": "/tmp/sigma-framework-final-data/venv/bin/python -m pytest -q tests/unit/test_file_snapshot.py",
+      "result": "6 passed in 0.23s"
+    },
+    "full_gate_with_coverage_build_and_install": "pending coordinator execution",
+    "mypy": "sigma/api.py sigma/cli.py sigma/version.py passed",
+    "no_acquisition": true,
+    "ordinary_full_pytest": {
+      "command": "/tmp/sigma-framework-final-data/venv/bin/python -m pytest -q",
+      "failure": "migrated snapshot test omitted newly explicit cancellation argument; test corrected to _immutable_snapshot(path,None)",
+      "result": "381 passed, 1 failed in 22.80s"
+    },
+    "ruff": "passed for all API/CLI and generic test changes"
+  }
+}

@@ -2,6 +2,7 @@
 
 This is a planning check, not a conformant implementation or acquisition gate.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -47,7 +48,9 @@ def validate(plan: dict[str, Any]) -> dict[str, Any]:
     ds = len(d4["scenarios"])
     a = b["A"]
     la = [
-        a["A3"]["contexts"] * len(row["base_bytes"]) * row["histories_per_context"]
+        a["A3"]["contexts"]
+        * len(row["base_bytes"])
+        * row["histories_per_context"]
         * len(a["A3"]["treatments"])
         for row in a["A3"]["rows"]
     ]
@@ -60,10 +63,13 @@ def validate(plan: dict[str, Any]) -> dict[str, Any]:
             if factor in row:
                 n *= len(row[factor])
         if "additional_ablations" in row:
-            n += len(row["suites"]) * len(row["sizes"]) * row["blocks"] * len(
-                row["additional_ablations"]["treatments"]
+            n += (
+                len(row["suites"])
+                * len(row["sizes"])
+                * row["blocks"]
+                * len(row["additional_ablations"]["treatments"])
             )
-        require(n == row["planned"], f'{row["id"]} count mismatch')
+        require(n == row["planned"], f"{row['id']} count mismatch")
         if row["id"] == "P4":
             require(all(x["r"] == x["t"] + x["k"] - 1 for x in row["conditions"]), "P4 mismatch")
         require(row["id"] not in timed, "duplicate timing cell")
@@ -78,7 +84,8 @@ def validate(plan: dict[str, Any]) -> dict[str, Any]:
                 + len(cp["suites"]) * len(cp["sizes"]) * len(cp["backends"])
             ),
             "negative_cases": len(suites) * c["C3"]["negative_per_suite"],
-            "mutations": len(c["C3"]["parsers"]) * len(c["C3"]["mutation_classes"])
+            "mutations": len(c["C3"]["parsers"])
+            * len(c["C3"]["mutation_classes"])
             * c["C3"]["mutations_per_class"],
         },
         "T": {"T1": nt1, "T2": nt2, "total": nt1 + nt2},
@@ -87,14 +94,17 @@ def validate(plan: dict[str, Any]) -> dict[str, Any]:
             "logical_transitions": nc * 3 * sum(r["transitions"] for r in w["rows"]),
             "max_transition_primitive_calls": nc * 4 * sum(r["transitions"] for r in w["rows"]),
             "xof_evaluations": nc,
-            "permuted_searches": w["contexts"] * w["permutations_per_context"] * len(w["search_series"]),
+            "permuted_searches": w["contexts"]
+            * w["permutations_per_context"]
+            * len(w["search_series"]),
         },
         "D": {
             "D1_pairs": dp * dn,
             "D1_total_evaluations": dp * dn * 2,
             "D1_sigma_evaluations": dp * len(suites) * 2,
             "D1_reference_evaluations": dp * (dn - len(suites)) * 2,
-            "D3_transitions": d["D3"]["base_states"] * len(d["D3"]["treatments"])
+            "D3_transitions": d["D3"]["base_states"]
+            * len(d["D3"]["treatments"])
             * (1 + d["D3"]["components"]),
             "D4_base_vectors": db,
             "D4_frame_scenarios": db * ds,
@@ -115,30 +125,58 @@ def validate(plan: dict[str, Any]) -> dict[str, Any]:
     }
     require(plan["counts"] == expected, "derived count mismatch")
     stats = plan["statistics"]
-    require([h["id"] for h in stats["hypotheses"]] == [f"H{i}" for i in range(1, 10)], "hypothesis IDs drifted")
+    require(
+        [h["id"] for h in stats["hypotheses"]] == [f"H{i}" for i in range(1, 10)],
+        "hypothesis IDs drifted",
+    )
     require(stats["primary_tests"] == 9, "test count mismatch")
     alpha = stats["familywise_alpha"] / stats["primary_tests"]
     require(math.isclose(alpha, stats["conservative_alpha"]), "alpha mismatch")
     bn = stats["binomial"]
+
     def tail(q: float, k: int) -> float:
         n = bn["n"]
-        return sum(math.comb(n, i) * q**i * (1-q)**(n-i) for i in range(k, n+1))
+        return sum(math.comb(n, i) * q**i * (1 - q) ** (n - i) for i in range(k, n + 1))
+
     critical = bn["critical_successes_bonferroni"]
-    require(tail(bn["q0"], critical) <= alpha < tail(bn["q0"], critical-1), "binomial threshold mismatch")
+    require(
+        tail(bn["q0"], critical) <= alpha < tail(bn["q0"], critical - 1),
+        "binomial threshold mismatch",
+    )
     require(math.isclose(tail(bn["q0"], critical), bn["p_at_critical"]), "binomial size mismatch")
-    require(math.isclose(tail(bn["q_design"], critical), bn["power_at_design"]), "binomial power mismatch")
+    require(
+        math.isclose(tail(bn["q_design"], critical), bn["power_at_design"]),
+        "binomial power mismatch",
+    )
     budgets = plan["budgets"]
-    require(sum(budgets["cpu_minutes"].values()) == budgets["cpu_total_minutes"] == 480, "CPU budget mismatch")
-    require(budgets["wall_minutes"] == 240 and budgets["max_workers"] == 4, "execution budget mismatch")
+    require(
+        sum(budgets["cpu_minutes"].values()) == budgets["cpu_total_minutes"] == 480,
+        "CPU budget mismatch",
+    )
+    require(
+        budgets["wall_minutes"] == 240 and budgets["max_workers"] == 4, "execution budget mismatch"
+    )
     require(len(plan["figures"]) == 7 and len(plan["tables"]) == 3, "publication outputs mismatch")
-    require(plan["scope"]["no_actions"] and plan["scope"]["no_stat_stream_campaign"], "scope mismatch")
-    return {"planning_check": "PASS", "counts": expected, "hypotheses": 9,
-            "figures": 7, "tables": 3, "execution_authorized": False}
+    require(
+        plan["scope"]["no_actions"] and plan["scope"]["no_stat_stream_campaign"], "scope mismatch"
+    )
+    return {
+        "planning_check": "PASS",
+        "counts": expected,
+        "hypotheses": 9,
+        "figures": 7,
+        "tables": 3,
+        "execution_authorized": False,
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plan", type=Path, default=Path(__file__).resolve().parents[1] / "experiments" / "plan.json")
+    parser.add_argument(
+        "--plan",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "experiments" / "plan.json",
+    )
     args = parser.parse_args()
     result = validate(json.loads(args.plan.read_text(encoding="utf-8")))
     print(json.dumps(result, indent=2, sort_keys=True))

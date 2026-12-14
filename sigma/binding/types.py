@@ -1,4 +1,4 @@
-"""Immutable Sigma v3 binding and public-header types."""
+"""Immutable Sigma binding and public-header types."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from enum import IntEnum
 from typing import Callable, TypeVar
 
-from sigma.spec.codec_v3 import (
+from sigma.spec.codec import (
     decode_bytes_sequence,
     decode_record,
     encode_bytes_sequence,
@@ -19,9 +19,8 @@ from sigma.spec.encoding import (
     encode_u16_sequence,
     encode_uint,
 )
-from sigma.spec.ids import AlgorithmId
-from sigma.spec.ids_v3 import ALGORITHM_OUTPUT_SIZE_V3, SuiteIdV3
-from sigma.suites.registry_v3 import get_suite_v3
+from sigma.spec.ids import ALGORITHM_OUTPUT_SIZE, AlgorithmId, Suite
+from sigma.suites.registry import get_suite
 
 MAX_U64 = (1 << 64) - 1
 MAX_STATE_SIZE = 4096
@@ -126,15 +125,15 @@ class CardinalityDescriptor:
 
 
 @dataclass(frozen=True)
-class AnchorV3:
-    suite_id: SuiteIdV3
+class Anchor:
+    suite_id: Suite
     message_length: int
     algorithms: tuple[AlgorithmId, ...]
     components: tuple[bytes, ...]
 
     def __post_init__(self) -> None:
-        if not isinstance(self.suite_id, SuiteIdV3):
-            raise TypeError("suite_id must be SuiteIdV3")
+        if not isinstance(self.suite_id, Suite):
+            raise TypeError("suite_id must be Suite")
         CardinalityDescriptor(self.message_length)
         if not isinstance(self.algorithms, tuple) or not self.algorithms:
             raise ValueError("algorithms must be a non-empty tuple")
@@ -142,13 +141,13 @@ class AnchorV3:
             raise TypeError("algorithms must contain AlgorithmId values")
         if len(self.algorithms) != len(set(self.algorithms)):
             raise ValueError("algorithms must not contain duplicates")
-        if self.algorithms != get_suite_v3(self.suite_id).anchor_algorithms:
+        if self.algorithms != get_suite(self.suite_id).anchor_algorithms:
             raise ValueError("anchor algorithms do not match suite")
         if not isinstance(self.components, tuple) or len(self.components) != len(self.algorithms):
             raise ValueError("components must match algorithms")
         for component in self.components:
-            _validate_bytes("anchor component", component, maximum=ALGORITHM_OUTPUT_SIZE_V3)
-            if len(component) != ALGORITHM_OUTPUT_SIZE_V3:
+            _validate_bytes("anchor component", component, maximum=ALGORITHM_OUTPUT_SIZE)
+            if len(component) != ALGORITHM_OUTPUT_SIZE:
                 raise ValueError("anchor component must match algorithm output size")
 
     def to_bytes(self) -> bytes:
@@ -163,12 +162,12 @@ class AnchorV3:
         )
 
     @classmethod
-    def from_bytes(cls, data: bytes) -> "AnchorV3":
+    def from_bytes(cls, data: bytes) -> "Anchor":
         fields = decode_record(data, magic=_ANCHOR_MAGIC, allowed_tags=_field_set(_AnchorField))
         try:
-            suite_id = SuiteIdV3(decode_uint(fields[_AnchorField.SUITE], 2))
+            suite_id = Suite(decode_uint(fields[_AnchorField.SUITE], 2))
         except ValueError as exc:
-            raise DecodeError("unknown v3 suite identifier") from exc
+            raise DecodeError("unknown suite identifier") from exc
         return _decode_value(
             "anchor",
             lambda: cls(
@@ -188,8 +187,8 @@ class LengthSignature:
     def __post_init__(self) -> None:
         if not isinstance(self.descriptor, CardinalityDescriptor):
             raise TypeError("descriptor must be CardinalityDescriptor")
-        _validate_bytes("length signature digest", self.digest, maximum=ALGORITHM_OUTPUT_SIZE_V3)
-        if len(self.digest) != ALGORITHM_OUTPUT_SIZE_V3:
+        _validate_bytes("length signature digest", self.digest, maximum=ALGORITHM_OUTPUT_SIZE)
+        if len(self.digest) != ALGORITHM_OUTPUT_SIZE:
             raise ValueError("length signature must match algorithm output size")
 
     def to_bytes(self) -> bytes:
@@ -228,8 +227,8 @@ class JointSignature:
         if not isinstance(self.components, tuple) or len(self.components) != len(self.algorithms):
             raise ValueError("components must match algorithms")
         for component in self.components:
-            _validate_bytes("joint component", component, maximum=ALGORITHM_OUTPUT_SIZE_V3)
-            if len(component) != ALGORITHM_OUTPUT_SIZE_V3:
+            _validate_bytes("joint component", component, maximum=ALGORITHM_OUTPUT_SIZE)
+            if len(component) != ALGORITHM_OUTPUT_SIZE:
                 raise ValueError("joint component must match algorithm output size")
 
     def to_bytes(self) -> bytes:
@@ -255,14 +254,14 @@ class JointSignature:
 
 @dataclass(frozen=True)
 class PersistentBinding:
-    anchor: AnchorV3
+    anchor: Anchor
     cardinality: CardinalityDescriptor
     length_signature: LengthSignature
     joint_signature: JointSignature
 
     def __post_init__(self) -> None:
-        if not isinstance(self.anchor, AnchorV3):
-            raise TypeError("anchor must be AnchorV3")
+        if not isinstance(self.anchor, Anchor):
+            raise TypeError("anchor must be Anchor")
         if not isinstance(self.cardinality, CardinalityDescriptor):
             raise TypeError("cardinality must be CardinalityDescriptor")
         if not isinstance(self.length_signature, LengthSignature):
@@ -273,7 +272,7 @@ class PersistentBinding:
             raise ValueError("anchor length must match cardinality")
         if self.length_signature.descriptor != self.cardinality:
             raise ValueError("length signature descriptor must match cardinality")
-        if self.joint_signature.algorithms != get_suite_v3(self.anchor.suite_id).joint_algorithms:
+        if self.joint_signature.algorithms != get_suite(self.anchor.suite_id).joint_algorithms:
             raise ValueError("joint algorithms do not match suite")
 
     def to_bytes(self) -> bytes:
@@ -293,7 +292,7 @@ class PersistentBinding:
         return _decode_value(
             "persistent binding",
             lambda: cls(
-                AnchorV3.from_bytes(fields[_BindingField.ANCHOR]),
+                Anchor.from_bytes(fields[_BindingField.ANCHOR]),
                 CardinalityDescriptor.from_bytes(fields[_BindingField.CARDINALITY]),
                 LengthSignature.from_bytes(fields[_BindingField.LENGTH_SIGNATURE]),
                 JointSignature.from_bytes(fields[_BindingField.JOINT_SIGNATURE]),
@@ -343,15 +342,15 @@ class TrajectoryParameters:
 @dataclass(frozen=True)
 class PublicTrajectoryHeader:
     cardinality: CardinalityDescriptor
-    anchor: AnchorV3
+    anchor: Anchor
     length_signature: LengthSignature
     parameters: TrajectoryParameters
 
     def __post_init__(self) -> None:
         if not isinstance(self.cardinality, CardinalityDescriptor):
             raise TypeError("cardinality must be CardinalityDescriptor")
-        if not isinstance(self.anchor, AnchorV3):
-            raise TypeError("anchor must be AnchorV3")
+        if not isinstance(self.anchor, Anchor):
+            raise TypeError("anchor must be Anchor")
         if not isinstance(self.length_signature, LengthSignature):
             raise TypeError("length_signature must be LengthSignature")
         if not isinstance(self.parameters, TrajectoryParameters):
@@ -360,7 +359,7 @@ class PublicTrajectoryHeader:
             raise ValueError("anchor length must match cardinality")
         if self.length_signature.descriptor != self.cardinality:
             raise ValueError("length signature descriptor must match cardinality")
-        descriptor = get_suite_v3(self.anchor.suite_id)
+        descriptor = get_suite(self.anchor.suite_id)
         if not (
             descriptor.t_min <= self.parameters.target_round <= descriptor.t_max
             and descriptor.k_min <= self.parameters.state_count <= descriptor.k_max
@@ -385,7 +384,7 @@ class PublicTrajectoryHeader:
             "public trajectory header",
             lambda: cls(
                 CardinalityDescriptor.from_bytes(fields[_HeaderField.CARDINALITY]),
-                AnchorV3.from_bytes(fields[_HeaderField.ANCHOR]),
+                Anchor.from_bytes(fields[_HeaderField.ANCHOR]),
                 LengthSignature.from_bytes(fields[_HeaderField.LENGTH_SIGNATURE]),
                 TrajectoryParameters.from_bytes(fields[_HeaderField.PARAMETERS]),
             ),

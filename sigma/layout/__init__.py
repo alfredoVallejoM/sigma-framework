@@ -1,18 +1,18 @@
-"""Canonical Sigma v3 layout scheduling and placement."""
+"""Canonical Sigma layout scheduling and placement."""
 
 from .history import (
     HistoryLayoutPlacement,
     HistoryLayoutPlan,
-    derive_history_layout_v3,
-    history_placed_length_v3,
-    iter_placed_round_binding_v3,
-    place_round_binding_v3,
+    derive_history_layout,
+    history_placed_length,
+    iter_placed_round_binding,
+    place_round_binding,
 )
 from .schedule import (
-    derive_layout_v3,
-    iter_placed_binding_v3,
-    place_binding_v3,
-    placed_binding_length_v3,
+    derive_layout,
+    iter_placed_binding,
+    place_binding,
+    placed_binding_length,
 )
 from .types import LayoutPlacement, LayoutPlan
 
@@ -21,12 +21,12 @@ __all__ = [
     "HistoryLayoutPlan",
     "LayoutPlacement",
     "LayoutPlan",
-    "derive_history_layout_v3",
-    "derive_layout_v3",
-    "history_placed_length_v3",
-    "iter_placed_binding_v3",
-    "iter_placed_round_binding_v3",
-    "place_binding_v3",
-    "place_round_binding_v3",
-    "placed_binding_length_v3",
+    "derive_history_layout",
+    "derive_layout",
+    "history_placed_length",
+    "iter_placed_binding",
+    "iter_placed_round_binding",
+    "place_binding",
+    "place_round_binding",
+    "placed_binding_length",
 ]

@@ -7,7 +7,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Iterator
 
-from sigma.spec.ids import AlgorithmId
+from sigma.spec.ids import AlgorithmId, DomainId
 
 
 @dataclass(frozen=True)
@@ -17,6 +17,62 @@ class OracleInput:
 
 
 _CAPTURE: ContextVar[list[OracleInput] | None] = ContextVar("sigma_oracle_capture", default=None)
+
+
+@dataclass(frozen=True)
+class PrimitiveCount:
+    algorithm: AlgorithmId
+    domain: DomainId
+    calls: int
+    input_bytes: int
+    output_bytes: int
+
+
+class PrimitiveCounters:
+    """Measured primitive invocations and bytes, without keeping any message."""
+
+    def __init__(self) -> None:
+        self._counts: dict[tuple[AlgorithmId, DomainId], PrimitiveCount] = {}
+
+    @property
+    def counts(self) -> tuple[PrimitiveCount, ...]:
+        return tuple(self._counts[key] for key in sorted(self._counts))
+
+    def merge(self, counts: tuple[PrimitiveCount, ...]) -> None:
+        for item in counts:
+            key = (item.algorithm, item.domain)
+            previous = self._counts.get(key, PrimitiveCount(*key, 0, 0, 0))
+            self._counts[key] = PrimitiveCount(
+                *key,
+                previous.calls + item.calls,
+                previous.input_bytes + item.input_bytes,
+                previous.output_bytes + item.output_bytes,
+            )
+
+
+_COUNTERS: ContextVar[PrimitiveCounters | None] = ContextVar("sigma_primitive_counts", default=None)
+
+
+def active_counters() -> PrimitiveCounters | None:
+    return _COUNTERS.get()
+
+
+def record_primitive_call(
+    algorithm: AlgorithmId, domain: DomainId, input_bytes: int, output_bytes: int
+) -> None:
+    target = active_counters()
+    if target is not None:
+        target.merge((PrimitiveCount(algorithm, domain, 1, input_bytes, output_bytes),))
+
+
+@contextmanager
+def count_primitives() -> Iterator[PrimitiveCounters]:
+    counters = PrimitiveCounters()
+    token = _COUNTERS.set(counters)
+    try:
+        yield counters
+    finally:
+        _COUNTERS.reset(token)
 
 
 def active_capture() -> list[OracleInput] | None:

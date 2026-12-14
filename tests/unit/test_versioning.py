@@ -4,18 +4,14 @@ from pathlib import Path
 import pytest
 
 import sigma
-from sigma.spec.ids import SuiteId
-from sigma.suites.registry import get_suite
+from sigma import Suite
+from sigma.spec.codec import RECORD_VERSION
 from sigma.version import (
     ACTIVE_SUITE_FAMILIES,
     CONTEXT_WIRE_VERSION,
     DIGEST_WIRE_VERSION,
     EVIDENCE_WIRE_VERSION,
-    KDF_PARAMETER_WIRE_VERSION,
-    KDF_RECORD_WIRE_VERSION,
     PACKAGE_VERSION,
-    POW_WIRE_VERSION,
-    SIGNED_COMMITMENT_WIRE_VERSION,
     SUPPORTED_SUITE_FAMILIES,
     TRANSITIONAL_SUITE_FAMILIES,
 )
@@ -28,29 +24,17 @@ def test_package_metadata_has_one_source_value() -> None:
     assert match.group(1) == PACKAGE_VERSION == sigma.__version__
 
 
-def test_version_axes_are_independent_and_declared() -> None:
+def test_version_axes_match_actual_record_codec_and_canonical_suite_names() -> None:
     assert (
-        CONTEXT_WIRE_VERSION,
-        DIGEST_WIRE_VERSION,
-        EVIDENCE_WIRE_VERSION,
-        KDF_PARAMETER_WIRE_VERSION,
-        KDF_RECORD_WIRE_VERSION,
-        POW_WIRE_VERSION,
-        SIGNED_COMMITMENT_WIRE_VERSION,
-    ) == (2, 2, 2, 2, 2, 3, 2)
-    assert ACTIVE_SUITE_FAMILIES == ("v3-r12.5",)
-    assert TRANSITIONAL_SUITE_FAMILIES == ("v2-2", "v3-r12")
-    assert SUPPORTED_SUITE_FAMILIES == ("v3-r12.5", "v2-2", "v3-r12")
-
-
-def test_maturity_axes_are_independent() -> None:
-    v22 = get_suite(SuiteId.REFERENCE_STREAM_WIDE_V2_2)
-    assert (v22.suite_family, v22.evidence_version) == ("v2-2", 2)
-    assert (v22.wire_frozen, v22.vectors_frozen, v22.suite_stable) == (True, True, True)
-    assert v22.security_reviewed is False
+        CONTEXT_WIRE_VERSION == DIGEST_WIRE_VERSION == EVIDENCE_WIRE_VERSION == RECORD_VERSION == 3
+    )
+    assert ACTIVE_SUITE_FAMILIES == ("Sigma-Wide", "Sigma-Deep", "Sigma-DeepVector")
+    assert SUPPORTED_SUITE_FAMILIES == ACTIVE_SUITE_FAMILIES
+    assert TRANSITIONAL_SUITE_FAMILIES == ()
+    assert {suite.value for suite in Suite} == {0x0321, 0x0323, 0x0324}
 
 
 def test_withdrawn_suite_identifiers_are_not_runtime_members() -> None:
-    assert all(not suite_id.name.endswith("_V2") for suite_id in SuiteId)
-    with pytest.raises(ValueError):
-        SuiteId(0x0001)
+    for identifier in (0x0001, 0x0101, 0x0301, 0x0302, 0x0303, 0x0304):
+        with pytest.raises(ValueError):
+            Suite(identifier)

@@ -2,15 +2,7 @@
 
 **Input-bound multi-state hashing with historical feedback**
 
-Research edition under development on `paper/sigma`. The current scope is a clean library and scientific article, not the former product platform. **No production-security claim.**
-
-## Active research plan
-
-- [SIGMA-PAPER: sole active development plan](docs/SIGMA-PAPER-PLAN.md)
-- [Exact experimental design](experiments/plan.json)
-- [Consolidated specification — S1 draft](specification/SIGMA.md)
-- [Mathematical properties — S1 draft](specification/SECURITY-ANALYSIS.md)
-- [Article draft](paper/manuscript.md)
+Research library and article under development on `paper/sigma`. See [the active plan](docs/SIGMA-PAPER-PLAN.md), [specification](specification/SIGMA.md) and [security analysis](specification/SECURITY-ANALYSIS.md). The canonical wire construction is preserved.
 
 | Suite | Organisation |
 |---|---|
@@ -18,14 +10,58 @@ Research edition under development on `paper/sigma`. The current scope is a clea
 | Sigma-Deep | Four branches and scalar fold |
 | Sigma-DeepVector | Four branches, full vector retained |
 
-The three suites share canonical input binding, causal history, derived trajectory parameters and multi-state evidence. The official names are independent of historical development labels. Existing wire identities are preserved.
+## Library
 
-## Status
+Python 3.13 or later is required for the frozen study environment. The library itself has no analysis dependencies. Install the source with `python -m pip install .`; install `requirements-paper.lock` in a separate environment to reproduce the engineering checks and study.
 
-S1 (core consolidation) has started with the new design/specification drafts. S2 (experimental implementation), S3 (new acquisition) and S4 (publication) are pending. The legacy package/CLI are still present until migration and regression tests pass. Do not interpret the target API in the plan as already implemented. Do not invoke old campaign entrypoints on this branch. No new experiments have been launched.
+```python
+from sigma import Context, Hasher, Suite, hash_bytes, hash_file, hash_reader, verify
 
-Existing validated source and vectors will be reused, not reimplemented unnecessarily. Prior research and product branches are preserved at their own commits. Their data are not new observations for this study. No Actions; do not merge to main or publish a release before separate authorization and local validation.
+context = Context.for_suite(Suite.WIDE, salt=b"example")
+evidence = hash_bytes(b"message", context)
+assert verify(b"message", evidence, expected_context=context)
+encoded = evidence.to_bytes()
 
-## Scope of use
+with Hasher(context) as hasher:
+    hasher.update(b"mes")
+    checkpoint = hasher.checkpoint()  # Provisional replay state, not final evidence.
+    hasher.update(b"sage")
+    assert hasher.finalize() == evidence
+```
 
-Experimental cryptographic research software. No claim of production readiness, numeric security strength, memory hardness, constant-time execution, or proof of sequential work. See SECURITY.md and the mathematical analysis draft.
+`hash_file(path, context)` snapshots its input. `hash_reader(reader, context)` spools its input; neither promises constant memory for the entire computation. `verify_structure` checks encoding and consistency; full `verify` recomputes the message binding and requires the expected context and suite before recomputation. Public inputs and evidence are strictly validated.
+
+Backends for the two Deep suites are available from `sigma.backends`: `SerialDeepBranchBackend`, `ThreadDeepBranchBackend` and `ProcessDeepBranchBackend`. When choosing `ProcessDeepBranchBackend`, protect the entry point with `if __name__ == '__main__':`; it uses `spawn`, including on systems previously using `fork`. Pool creation is included in P8 measurements. Parallel execution of small jobs can cost more than serial execution; the study measures it.
+
+```bash
+sigmahash hash input.bin --suite wide --output evidence.bin
+sigmahash inspect evidence.bin
+sigmahash verify input.bin evidence.bin --suite wide --salt 6578616d706c65 --challenge '' --application-context ''
+```
+
+The CLI refuses to overwrite an existing output. Context fields are hex encoded; an empty expected field must still be passed explicitly. `inspect` does not authenticate a message. The independent standard-library reference is in `reference/sigma_reference.py`; the normal wheel contains only `sigma`.
+
+## Current state
+
+The API migration, independent reference, codec corpus, cancellation and source/backend regression tests, package build and isolated wheel/CLI installation pass the development engineering gate. S2 includes the six battery engines, statistics and report generation; final executor integration review is in progress. No new pilot or confirmatory acquisition has started. [Internal review findings and corrections](docs/sigma-paper-review.md) distinguish completed checks from remaining gates.
+
+Historical research and product branches remain at their original commits. Their observations are excluded from this study. Obsolete executors were retired from this branch after a file-by-file inventory; their sources remain in Git and the existing custody locations. The old STAT dispatcher remains held. No GitHub Actions run this study.
+
+## Reproduction
+
+Use one resource workspace throughout S3. Budgets persist across restarts: pilot 20 CPU minutes, all phases 480 CPU minutes, absolute wall 240 minutes, at most four workers, retained evidence 2 GiB and scratch 2 GiB. P and A1/A2 run without competing batteries. The pilot must project the full design with a 25% reserve before confirmatory acquisition. A failed gate preserves evidence and stops dispatch; it does not reduce samples or extend limits.
+
+```bash
+python -m scripts.validate_project --report /absolute/path/engineering.json
+python -m experiments.runner check --workspace /absolute/path/data --engineering-report /absolute/path/engineering.json --review docs/paper-internal-review.json
+python -m experiments.runner pilot --workspace /absolute/path/data
+python -m experiments.runner check --workspace /absolute/path/data
+python -m experiments.runner acquire --workspace /absolute/path/data
+python -m experiments.runner report --workspace /absolute/path/data
+```
+
+The internal review receipt is written after independent integration review; it is required by `check` and cannot authorize publication. `report` consumes persisted records and never acquires observations. An explicit dispatch limit leaves honest incomplete coverage and can be resumed with the same workspace and sources. Pilot and confirmatory seeds, calibrated lots, timing order and source/environment manifests are frozen separately. Reports retain missing, censored and non-estimable results; seven figures have CSV/JSON/SVG/PDF/300 dpi PNG outputs and three tables have CSV/JSON outputs.
+
+## Scope
+
+Experimental cryptographic research software. No production-readiness, numeric security-strength, constant-time, memory-hardness, VDF or proof-of-sequential-work claim. Review the [security policy](SECURITY.md) before considering use outside research. Publication, PyPI release and merge to `main` require separate authorization.

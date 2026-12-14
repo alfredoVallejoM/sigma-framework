@@ -1,0 +1,1207 @@
+{
+  "additional_core_files": {
+    "sigma/instrumentation.py": "df35d04e736bae74e5ede47b052676e9c1105c9b9b459fa29e95d11696f3eeac",
+    "sigma/rounds/evaluate.py": "3787f1728c07ca182b7c684fb9d76899fd6b35bdc4745c4c8b4de8b1f9b75d11",
+    "sigma/rounds/framing.py": "5f7bae67f4973129a4a7a1626b0a9c50ce3ab21984fe61d93082159f9a7e066e",
+    "tests/unit/test_instrumentation.py": "c3e8e0521ce886bba73c3f72641c0f247175ff07b7c2bd16e317173b488e4234",
+    "tests/unit/test_trace_validation.py": "fc86e53a66dc2774c1c78a76c74757d94cf1f0ff8f7e255f60d7b14d9a3964b1",
+    "tests/unit/test_window_evaluation.py": "0a1e171dc9f64df10a1662916a3944808be61bbb476322771b06347b288db6ea"
+  },
+  "base_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+  "development_cost_check": {
+    "changes": "no implicit full rehash at evaluator exit; normal path retains only window; trusted owned backend hashes once, custom backend still validates values",
+    "clock": "perf_counter_ns; five calls per suite, same context and128B message",
+    "memory": "tracemalloc Python allocations; not RSS or native/worker memory",
+    "rows": [
+      {
+        "after_wall_ns": [
+          11889288,
+          11318122,
+          10824936,
+          12324217,
+          11866443
+        ],
+        "before_wall_ns": [
+          23847683,
+          23692873,
+          22575136,
+          21688300,
+          23421642
+        ],
+        "memory": [
+          {
+            "python_allocated_current_bytes": 28546,
+            "python_allocated_peak_bytes": 33857,
+            "retain_trace": true,
+            "retained_public_states": 3,
+            "retained_trace_states": 20
+          },
+          {
+            "python_allocated_current_bytes": 12173,
+            "python_allocated_peak_bytes": 19214,
+            "retain_trace": false,
+            "retained_public_states": 3,
+            "retained_trace_states": 0
+          }
+        ],
+        "message_bytes": 128,
+        "same_digest_sha256": "dc8efee47afc43076741b823d342e373b6829f6e685694afd761e739649a6c5c",
+        "suite": "WIDE"
+      },
+      {
+        "after_wall_ns": [
+          28263586,
+          29818533,
+          30677863,
+          28367212,
+          29991911
+        ],
+        "before_wall_ns": [
+          59549885,
+          58123984,
+          58132437,
+          59380982,
+          58502845
+        ],
+        "memory": [
+          {
+            "python_allocated_current_bytes": 39994,
+            "python_allocated_peak_bytes": 52903,
+            "retain_trace": true,
+            "retained_public_states": 4,
+            "retained_trace_states": 22
+          },
+          {
+            "python_allocated_current_bytes": 11814,
+            "python_allocated_peak_bytes": 27773,
+            "retain_trace": false,
+            "retained_public_states": 4,
+            "retained_trace_states": 0
+          }
+        ],
+        "message_bytes": 128,
+        "same_digest_sha256": "fdb789d3dd63fd7fda6ea5dc35cbf0bfdd169bd38d73c7514ab989a2baf877a2",
+        "suite": "DEEP"
+      },
+      {
+        "after_wall_ns": [
+          6084550,
+          6075765,
+          6787305,
+          5785143,
+          5664501
+        ],
+        "before_wall_ns": [
+          12075479,
+          12423845,
+          10975788,
+          12030665,
+          12388810
+        ],
+        "memory": [
+          {
+            "python_allocated_current_bytes": 11708,
+            "python_allocated_peak_bytes": 25345,
+            "retain_trace": true,
+            "retained_public_states": 2,
+            "retained_trace_states": 5
+          },
+          {
+            "python_allocated_current_bytes": 5596,
+            "python_allocated_peak_bytes": 22059,
+            "retain_trace": false,
+            "retained_public_states": 2,
+            "retained_trace_states": 0
+          }
+        ],
+        "message_bytes": 128,
+        "same_digest_sha256": "9a1b2b170f4e2552586ce7c540ad4539c9bb9059b0bf3e960d2a2584d1944c0d",
+        "suite": "DEEP_VECTOR"
+      }
+    ],
+    "scope": "development microcheck; no new scientific data, uncontrolled host, no inferential performance/speed claim"
+  },
+  "entries": [
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/spec/encoding.py",
+      "destination_sha256": "221a29c2dfcdc4fd228067375ccd0f80f30b25e5916f51ca777efcc0c8116d7a",
+      "source": "sigma/spec/encoding.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "221a29c2dfcdc4fd228067375ccd0f80f30b25e5916f51ca777efcc0c8116d7a",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/spec/transcript.py",
+      "destination_sha256": "563ddf5a06dafbd03059c137db2de283eaa0b7faf114b73e931acc4653572cb5",
+      "source": "sigma/spec/transcript.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "6c8061bcdbbb58c03d259a6b3521189ff86389288f9de9e631a64200ffdce0fa",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/spec/codec.py",
+      "destination_sha256": "11f9f268364f50ee66d64387bc69ef0439e694e07935b2bcf5fb357a39cecd51",
+      "source": "sigma/spec/codec_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "54cc60e50f87356bd6118beee09b4d378e3351ffba793d91c82aa11f4d758a24",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/spec/context.py",
+      "destination_sha256": "94ada7417a5f55751d5d017c1270b7675baa499843d5a5fb20924ecbe02b0840",
+      "source": "sigma/spec/context_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "285399b765c7ae68930688e44c4df20cb8bc5e72dd581b99a7248e80c145b257",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/spec/ids.py",
+      "destination_sha256": "672a4c2bd151aa9ee3b866c356d7024b28cfb869ffd1caefbfac0e7b2e28217d",
+      "source": "sigma/spec/ids_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "9d666fb0cbb40f84d5c764dc7bdbe079a5639431bc36d4baebba12d83f762534",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "merge-needed-identifiers; separate-evidence-id; preserve-wire-values"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/suites/registry.py",
+      "destination_sha256": "bf10b3c7f2302009232367edb1ab6a4d3a01b82016da152b1c602f299d6b970a",
+      "source": "sigma/suites/registry_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "71e74d31d8d47018d133eba0f1c49c3126b75ee99848c66b3c774badae2294fa",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-exact-active-descriptors; remove-historical-executable-descriptors"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/crypto/primitives.py",
+      "destination_sha256": "7b04cd04ef2ca6b11fed8ebf1fce23a0054757826914f8b3a9a0006ade6035d1",
+      "source": "sigma/crypto/primitives.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "cdc77a6818930fcd640a35ad3e3dc08e222434c82273690a2751f37b8d4c673c",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/crypto/__init__.py",
+      "destination_sha256": "5da4ff0f7de280cdb08ebcde5655c183f5b093fd01b2276f02cd80fc1b15a5f4",
+      "source": "sigma/crypto/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "f3500f7dde9667db160f1f940080b62e2a1a828e2b16b3da6fdec05929aea895",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/binding/__init__.py",
+      "destination_sha256": "a23ec60bea3d157d4b88dd2707c101f2833cc5c7f8e4df258668582f7fef95bb",
+      "source": "sigma/binding/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e17395b58446a8de3ae8a8c8cf4d08ab91450c8cedb9f5115bcddddd2ba4eb4a",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/binding/types.py",
+      "destination_sha256": "f76302c4aed1ce3065e3057a4066112ab4c015361cb7a43aefefe58550626b3e",
+      "source": "sigma/binding/types.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "38eb54042d2829c1e8d199de98df18778c5dd47b3b3a8c8d35628737f6a835e3",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/binding/prepare.py",
+      "destination_sha256": "c8b7f84424108a984a189a29e1d003d8ca1c2b8205a8ad74569e884977072acb",
+      "source": "sigma/binding/prepare.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "bfa732de2a35dc3334b85d179d8d94b09d4c84080716318ef8a44dd5f74fab57",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/binding/history.py",
+      "destination_sha256": "478a84b44e066364068f6d56718a2e3f25b00a1d8b34baceb61b0030b549056d",
+      "source": "sigma/binding/history.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1fb8f97d5b3e1c417607aa23640445e0ed80c03e0fe715ffa8f0ff3159fbc076",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/binding/parameters.py",
+      "destination_sha256": "e8292c501bbfbe205e588321ee1b790a0d880e745bbd11ede988588e6dd5ae98",
+      "source": "sigma/binding/parameters.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "14197c9a2f48f07a459d81c897fc14d21cb2e01946b9881d924c3018139f407b",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/layout/__init__.py",
+      "destination_sha256": "6ceda5d39be83432c97db097d18392154d0d4b0d3d7db04473a34f4ebb84d199",
+      "source": "sigma/layout/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "31019e29e3f6509d0698b93522e1ec14d7cba56a2dd04baa11e638b6ceba95be",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/layout/types.py",
+      "destination_sha256": "5d66ddf0e9c02cb51f86b32ede7aa131f426322d2497a1ccab26f4cd1d00e525",
+      "source": "sigma/layout/types.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c0e3a81e0ea2ed1d821630baf345d83e2de9647f9e7025d6bd87c42df276a1cf",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/layout/schedule.py",
+      "destination_sha256": "3c0cd321adb52b7ab07082db894a3f6ce7ffd906be0515e9cadb6aa7db6e60fa",
+      "source": "sigma/layout/schedule.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e9b310ee769aacd3c9750ad7550417c239ccb9fbc5aae7ed7eabfd5e2da26fbe",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/layout/history.py",
+      "destination_sha256": "925d98fc45ae7bec8927ec04d1a18680be4ac4b8678a4179173edcdf245e9aa2",
+      "source": "sigma/layout/history.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "4aa5224a0c571db55ed094eb5674811054655d996486c8f9f2a9f996fac03d5e",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/rounds/trajectory.py",
+      "destination_sha256": "5067c30ad518f532cd639be7d1e6b9f2f757db36b4cf221354d48824a2838cdd",
+      "source": "sigma/rounds/history_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "e4e96098b10c29a74a6233f70224c758b7f56c2f1e0c1e355380ede3691a6c31",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/rounds/control.py",
+      "destination_sha256": "c72d626b167866447b832def70763b47e054241554f1bec1ed059d5e7bf42097",
+      "source": "sigma/rounds/control_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "77ef297a0de4ef9bfb844e955402f62f4a1949b8d49104fd20f27c75206440e3",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/backends/branches.py",
+      "destination_sha256": "9bbb2c5aea1ef2ec6992ed46c5a425f7f1297e66cf21224399d85bdc9d8a108b",
+      "source": "sigma/rounds/backends_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "607ae78510189206b30068970c25186e497656ee0c585d773ee19c4f8604b335",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/outputs/digest.py",
+      "destination_sha256": "d0f03d7c4f2e4fd9c32eebbef81160fd184ccc6a7571360f44153452b7761263",
+      "source": "sigma/outputs/digest_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7efc338a627b4d816436ee51320b362c5a6fe05efb38ae385ef856316fdec205",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/sources/canonical.py",
+      "destination_sha256": "3851efdff7ba6aee1496aae0bfb270a6da65e1be940d7983c61e6dcd5b51adb4",
+      "source": "sigma/sources/canonical.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "3851efdff7ba6aee1496aae0bfb270a6da65e1be940d7983c61e6dcd5b51adb4",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/sources/__init__.py",
+      "destination_sha256": "1ad06c88b29ab7fbcba91a3a14f784227a4e8efffe008fefbb8f66a3e8c81f2e",
+      "source": "sigma/sources/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a2cb21f8eb0890ec9bbb0d429afc59004a5d8365e07f0bcb69e50795d14d478b",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "retain-and-close-imports"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/sources/io.py",
+      "destination_sha256": "4d423c762c0b19c44286e53c544f2302735d551eace51bef90d7c41dfa143e64",
+      "source": "sigma/io_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c1903e18505eb9a33e8a9749588ac17d210f32d0206af46f0f35250307df2a51",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "sigma/sources/incremental.py",
+      "destination_sha256": "087ca525ae50258e7f1834d87767b01cdc281253cf787befdc495f774ab934d4",
+      "source": "sigma/incremental_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "36e1a7e1094ec562bae9607c779c6c97a50cccc03db407a342b31986ee02b2d4",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve canonical bytes, field order, domains, numeric IDs, validation and source/backend semantics",
+      "destination": "reference/sigma_reference.py",
+      "destination_sha256": "d3dd0d9735069495896693fbfa500864556ef053f3e7f6456a31bb2b9a6eb5c1",
+      "source": "reference/independent_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7b895a5e60eb4406cd804f5420a190daa69002c9b2704b57f73e0caef10aef17",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "directed-core-regressions"
+      ],
+      "treatment": "move-and-rename-identifiers"
+    },
+    {
+      "contract": "preserve two-level framing and strict context/layout/branch checks",
+      "destination": "sigma/rounds/framing.py",
+      "destination_sha256": "5f7bae67f4973129a4a7a1626b0a9c50ce3ab21984fe61d93082159f9a7e066e",
+      "source": "sigma/rounds/framing_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "19fdee8bb955d85d644762c124fbd95073c0fbf165e6d2470b64d840afd90f7f",
+      "tests": [
+        "active-frozen-corpus",
+        "framing-negative-regressions"
+      ],
+      "treatment": "extract InitFrame and persistent validators; retain exact history frame builders; share range checker"
+    },
+    {
+      "contract": "preserve two-level framing and strict context/layout/branch checks",
+      "destination": "sigma/rounds/framing.py",
+      "destination_sha256": "5f7bae67f4973129a4a7a1626b0a9c50ce3ab21984fe61d93082159f9a7e066e",
+      "source": "sigma/rounds/history_framing_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7b101e7910b5c098a3c5973e466c6fb9c6335867ad0bd42ba0ca145b7fac70e6",
+      "tests": [
+        "active-frozen-corpus",
+        "framing-negative-regressions"
+      ],
+      "treatment": "extract InitFrame and persistent validators; retain exact history frame builders; share range checker"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/backends.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "eba86e316bc0de8f41da4ba8c298932a75909b857b74637553d23572ecf5b3f7",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/deep.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "36a932399e7e19fc10dc1624ca48e312d7f9d12251475bd1aea482f6552fbfa5",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/deep_math.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "01a0d2321da9cc2eca9afb504ebf87244f452fa65403d04d8b75a81537b82651",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/deep_vector.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "710bbd4eb7ceae1090fe3dfae04fe42f0abebe1d0965844120ffa5f2f68fb467",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/wide_once.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "1b979b20a2b65d24a26d1bd6da3a66ead3403cc9e7aa97b7b2f939cb8adbfdf2",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/deep_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "aecd64a7656fa3a868386eac68f6cc2743253384d55e8226874d5d64fe66c77b",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/wide_once_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d4e49e9bc412b51ca050e440985447a61e2f9cd430d6ad2922c0a9c63ba4a6a9",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/rounds/evaluate_v3.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "83ce023e51c06fa4b6ad2b4e62d84dba204a0adbad5544517dc8f83fca7ec274",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/backends/base.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "2dd099055562e9d090d732ae1098cff40486b977fc6b15dd86c54f5c2df6f9ce",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/backends/multiprocessing.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "b960138bd36dbfb7de5320e67fb0de551d91d796852b1c526381fd306168271b",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "sigma/backends/serial.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "b18baa12740b2aa31356c7bc25d32cafbbdaf0063cf5fb7932dc1cb44cd9790d",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "reference/independent_v22.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d2f461ba45b4a7759ba132798d67e21cf79b9ddd5335fde5fd50617c358252c9",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "old suite/application implementation remains available at immutable base commit; no new scientific dependency",
+      "destination": null,
+      "justification": "active three-suite core has no import of this module; old consumers are retired or migrated separately",
+      "source": "reference/independent_applications.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "a6baf687c6de9fc1f03fb9ab76b9592b5ab70ed12e348b42c83f3389c87f266f",
+      "tests": [
+        "active-frozen-corpus",
+        "independent-reference",
+        "core-regressions"
+      ],
+      "treatment": "retire-after-active-import-closure"
+    },
+    {
+      "contract": "active source snapshot, spool and validation contracts retained in sources/canonical.py and sources/io.py",
+      "destination": null,
+      "justification": "policy.py only v2 policy+PoW/KDF; no active consumer; file_snapshot.py v2 helper has no active consumer; current stable file and private snapshot implementations retained",
+      "source": "sigma/policy.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "d7f06c6c246b75ec8adf8fd869be95d0bcc9fb2411ed5f2de6450dcaa8764103",
+      "treatment": "retire-after-import-closure"
+    },
+    {
+      "contract": "active source snapshot, spool and validation contracts retained in sources/canonical.py and sources/io.py",
+      "destination": null,
+      "justification": "policy.py only v2 policy+PoW/KDF; no active consumer; file_snapshot.py v2 helper has no active consumer; current stable file and private snapshot implementations retained",
+      "source": "sigma/file_snapshot.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "956ef9f1550dae32cc2220011172612be604782e29624979f58930b6e34f3c6a",
+      "treatment": "retire-after-import-closure"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "reference/__init__.py",
+      "destination_sha256": "36672580319563eb5c73d3dbe6adeb2eeef0dadc6856fef57474224e28d7d9e3",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "reference/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "36672580319563eb5c73d3dbe6adeb2eeef0dadc6856fef57474224e28d7d9e3",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/backends/__init__.py",
+      "destination_sha256": "a00c04e97fd19f7c5863901a55aa9bc764706cc22d95a786c951676779fba5d6",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/backends/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c2f9880d884749da3f0f62865e77b4418e0ee95411b64bedf6650a835323f66c",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/outputs/__init__.py",
+      "destination_sha256": "f3b43f7e989c7378ed0848ba7e7f97f5728a9711d749e9c6f0d8b9e6034c3302",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/outputs/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "859fab3c123699302dc3de4830c544b4363ef6b7ba870d28ab5b1d58f2d163eb",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/outputs/digest.py",
+      "destination_sha256": "d0f03d7c4f2e4fd9c32eebbef81160fd184ccc6a7571360f44153452b7761263",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/outputs/digest.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "b77ed7457061c4d9f40651d574796a3f1dad50174f20eb252e4b9b5744eb8897",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/rounds/__init__.py",
+      "destination_sha256": "704afee84096277498bb80a394df85967f00d05552cd5ea31886bf798e9d627a",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/rounds/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "7b48248ffb4b149cb0c1b24ed1509821ac41c1aa7d042b150838dda669383220",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/spec/__init__.py",
+      "destination_sha256": "4325a08956e503a54f278c827ea56de8d1c5b290f3d8ef5737836d8b8efb446c",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/spec/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "74dcef5329918658611467707b5f38cfd584fa1c814b4a823327c15c057dfe02",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/spec/context.py",
+      "destination_sha256": "94ada7417a5f55751d5d017c1270b7675baa499843d5a5fb20924ecbe02b0840",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/spec/context.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "6622229f472c723f25c75b897f7263ea42410e50b0a03faeca3df98daa64352b",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/spec/ids.py",
+      "destination_sha256": "672a4c2bd151aa9ee3b866c356d7024b28cfb869ffd1caefbfac0e7b2e28217d",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/spec/ids.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "34361a2a3fa989c640a38fcd2fd59e3d40eaf397bd29c57d94e6c31741f9a50d",
+      "treatment": "merge AlgorithmId only; reserve retired identifiers in historical Git"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/suites/__init__.py",
+      "destination_sha256": "aba0b21c088f7249e14d1a718da38b167623311696359e12eb96041601c58846",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/suites/__init__.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "f202c5b5191024117e433a1e38e92a323f700fb4a42f8be2d9736e26bdf289d7",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    },
+    {
+      "contract": "old suite math and APIs remain historical; active imports have one implementation and exact active wire",
+      "destination": "sigma/suites/registry.py",
+      "destination_sha256": "bf10b3c7f2302009232367edb1ab6a4d3a01b82016da152b1c602f299d6b970a",
+      "justification": "canonical table \u00a73 S1; useful equivalent components are mapped in the other inventory entries",
+      "source": "sigma/suites/registry.py",
+      "source_commit": "ca21474ec911922d5297ab68aade67c67fde85cd",
+      "source_sha256": "c1fc2641c6d28c7caf30461faeb66d965c7a242200e5a608b8668f6abc4ec410",
+      "treatment": "replace legacy implementation/reexports with sole canonical active implementation"
+    }
+  ],
+  "execution_changes": [
+    {
+      "change": "window-only evaluation and no implicit trajectory _validate replay",
+      "contract": "same transition/frame functions, full trace observer remains available; normal digest retains k states only; factory-only immutable result; wrong expected_context rejected before source access",
+      "tests": [
+        "tests/unit/test_window_evaluation.py",
+        "tests/unit/test_trajectory.py",
+        "tests/differential/test_sigma_reference.py",
+        "tests/vectors/test_sigma_vectors.py"
+      ]
+    },
+    {
+      "change": "avoid duplicate owned backend hashing; retain custom-backend value validation",
+      "contract": "all shape/order/width checks stay; non-exact built-in backend types are independently rehashed; capture/counters merged from workers in canonical branch order",
+      "tests": [
+        "tests/unit/test_backends.py",
+        "tests/unit/test_instrumentation.py"
+      ]
+    },
+    {
+      "change": "lightweight counters alongside opt-in input capture",
+      "contract": "count completed registered domain-separated primitive calls and actual input/output bytes, including SHAKE cache expansions and ownedworkers; operational SHA256 source-consistency hashes are outside the registered-primitive counters; no message retained when only counting",
+      "tests": [
+        "tests/unit/test_instrumentation.py"
+      ]
+    },
+    {
+      "change": "check cooperative cancellation during snapshot copy and replay",
+      "contract": "source coherence/snapshot isolation unchanged; no partial digest emitted",
+      "tests": [
+        "tests/unit/test_io.py"
+      ]
+    },
+    {
+      "change": "extract shared prepare_anchor for research AnchorOnly/PersistentOnly controls",
+      "contract": "same first-pass body; prepare_input consumes shared helper, retains exactly two replays and consistency checks; only four anchor primitives in AnchorOnly",
+      "tests": [
+        "tests/unit/test_sources_binding.py::test_prepare_anchor_is_the_same_single_shared_first_pass",
+        "tests/differential/test_sigma_reference.py",
+        "tests/vectors/test_sigma_vectors.py"
+      ],
+      "validation": "22directedtests passed1.32s; no acquisition"
+    },
+    {
+      "change": "ProcessDeepBranchBackend explicitly uses multiprocessing spawn to avoid inheriting locks from callers with active threads. Canonical tasks, ordering, values and instrumented counters are unchanged. Public process-backend callers require a guarded __main__ entrypoint.",
+      "contract": "Scheduler-only change; executor startup remains part of measured P8 cost.",
+      "proof": "New threaded-caller parity/capture/counter/cleanup regression and existing process trajectory/cancellation regressions, with DeprecationWarning promoted to error."
+    }
+  ],
+  "frozen_corpus_sha256": "5ebeefd5bd25c21e2d4d70171ca96dc94b391e404cb1997156fc03e0734372f1",
+  "identifier_renames": {
+    "ALGORITHM_OUTPUT_SIZE_V3": "ALGORITHM_OUTPUT_SIZE",
+    "AnchorProfileIdV3": "AnchorProfileId",
+    "AnchorV3": "Anchor",
+    "BindingFieldIdV3": "BindingFieldId",
+    "CancellableSourceV3": "CancellableSource",
+    "CancellationTokenV3": "CancellationToken",
+    "CardinalityProfileIdV3": "CardinalityProfileId",
+    "ContextFieldIdV3": "ContextFieldId",
+    "DEEP_HISTORY_V3": "DEEP",
+    "DEEP_V3": "DEEP",
+    "DEEP_VECTOR_HISTORY_V3": "DEEP_VECTOR",
+    "DEEP_VECTOR_V3": "DEEP_VECTOR",
+    "DeepBranchBackendV3": "DeepBranchBackend",
+    "DeepBranchResultV3": "DeepBranchResult",
+    "DeepBranchTaskV3": "DeepBranchTask",
+    "DeepEvaluationV3": "DeepEvaluation",
+    "DeepVectorEvaluationV3": "DeepVectorEvaluation",
+    "DomainIdV3": "DomainId",
+    "EXPLICIT_AUDIT_ENVELOPE_V3": "EXPLICIT_AUDIT_ENVELOPE",
+    "EXPLICIT_AUDIT_V3": "EXPLICIT_AUDIT",
+    "EvaluationCancelledV3": "EvaluationCancelled",
+    "EvaluationV3": "Evaluation",
+    "EvidenceEnvelopeDescriptorV3": "EvidenceEnvelopeDescriptor",
+    "ExplicitAuditEvidenceV3": "ExplicitAuditEvidence",
+    "HISTORY_ALGORITHM_V3": "HISTORY_ALGORITHM",
+    "HistoryCommitmentV3": "HistoryCommitment",
+    "HistoryDeepBranchFrame": "DeepBranchFrame",
+    "HistoryDeepEvaluationLikeV3": "DeepEvaluationLike",
+    "HistoryDeepEvaluationV3": "DeepEvaluation",
+    "HistoryDeepFoldFrame": "DeepFoldFrame",
+    "HistoryDeepVectorEvaluationV3": "DeepVectorEvaluation",
+    "HistoryEvaluationV3": "Evaluation",
+    "HistoryRoundFrame": "RoundFrame",
+    "HistoryStateFrameV3": "StateFrame",
+    "HistoryVectorRoundFrame": "VectorRoundFrame",
+    "HistoryWideOnceEvaluationV3": "WideEvaluation",
+    "IncrementalSigmaV3": "Hasher",
+    "InputProfileIdV3": "InputProfileId",
+    "JointProfileIdV3": "JointProfileId",
+    "LayoutKindV3": "LayoutKind",
+    "LayoutProfileIdV3": "LayoutProfileId",
+    "MAX_DEEP_WORKERS_V3": "MAX_DEEP_WORKERS",
+    "OutputProfileIdV3": "OutputProfileId",
+    "PreparedBindingV3": "PreparedBinding",
+    "ProcessDeepBranchBackendV3": "ProcessDeepBranchBackend",
+    "REFERENCE_ALGORITHMS_V3": "REFERENCE_ALGORITHMS",
+    "REFERENCE_IAP_HISTORY_V3": "WIDE",
+    "REFERENCE_IAP_V3": "REFERENCE_IAP",
+    "RoundBindingFieldIdV3": "RoundBindingFieldId",
+    "RoundBindingV3": "RoundBinding",
+    "RoundProfileIdV3": "RoundProfileId",
+    "SERIAL_DEEP_BRANCH_BACKEND_V3": "SERIAL_DEEP_BRANCH_BACKEND",
+    "SerialDeepBranchBackendV3": "SerialDeepBranchBackend",
+    "SigmaCheckpointV3": "Checkpoint",
+    "SigmaContextV3": "Context",
+    "SigmaDigestV3": "Digest",
+    "StructureVerificationV3": "StructureVerification",
+    "SuiteDescriptorV3": "SuiteDescriptor",
+    "SuiteIdV3": "Suite",
+    "ThreadDeepBranchBackendV3": "ThreadDeepBranchBackend",
+    "TrajectoryProfileIdV3": "TrajectoryProfileId",
+    "WideOnceEvaluationV3": "WideOnceEvaluation",
+    "_EVIDENCE_ENVELOPES_V3": "_EVIDENCE_ENVELOPES",
+    "_SUITES_V3": "_SUITES",
+    "_evaluate_for_context_v3": "_evaluate_for_context",
+    "_evaluate_path_v3": "_evaluate_path",
+    "_evaluate_task_v3": "_evaluate_task",
+    "_immutable_snapshot_v3": "_immutable_snapshot",
+    "backends_v3": "backends",
+    "check_cancellation_v3": "check_cancellation",
+    "checked_source_v3": "checked_source",
+    "codec_v3": "codec",
+    "context_v3": "context",
+    "control_v3": "control",
+    "deep_v3": "deep",
+    "derive_history_layout_v3": "derive_history_layout",
+    "derive_layout_v3": "derive_layout",
+    "derive_length_signature_v3": "derive_length_signature",
+    "digest_file_v3": "digest_file",
+    "digest_from_evaluation_v3": "digest_from_evaluation",
+    "digest_v3": "digest",
+    "domain_tag_v3": "domain_tag",
+    "evaluate_file_v3": "evaluate_file",
+    "evaluate_history_deep_bytes_v3": "evaluate_deep_bytes",
+    "evaluate_history_deep_v3": "evaluate_deep",
+    "evaluate_history_deep_vector_bytes_v3": "evaluate_deep_vector_bytes",
+    "evaluate_history_deep_vector_v3": "evaluate_deep_vector",
+    "evaluate_history_wide_once_bytes_v3": "evaluate_wide_bytes",
+    "evaluate_history_wide_once_v3": "evaluate_wide",
+    "evaluate_reader_v3": "evaluate_reader",
+    "evaluate_v3": "evaluate",
+    "execute_deep_tasks_v3": "execute_deep_tasks",
+    "framing_v3": "framing",
+    "get_evidence_envelope_v3": "get_evidence_envelope",
+    "get_suite_v3": "get_suite",
+    "history_framing_v3": "history_framing",
+    "history_placed_length_v3": "history_placed_length",
+    "history_seed_v3": "history_seed",
+    "history_step_v3": "history_step",
+    "history_v3": "history",
+    "ids_v3": "ids",
+    "iter_placed_binding_v3": "iter_placed_binding",
+    "iter_placed_round_binding_v3": "iter_placed_round_binding",
+    "place_binding_v3": "place_binding",
+    "place_round_binding_v3": "place_round_binding",
+    "placed_binding_length_v3": "placed_binding_length",
+    "prepare_binding_v3": "prepare_binding",
+    "prepare_input_v3": "prepare_input",
+    "registry_v3": "registry",
+    "verify_explicit_full_v3": "verify_explicit_full",
+    "verify_full_v3": "verify_full",
+    "verify_prepared_v3": "verify_prepared",
+    "verify_structure_v3": "verify_structure",
+    "wide_once_v3": "wide_once"
+  },
+  "limitations": [
+    "development/regression evidence, no new scientific acquisition or security certification",
+    "capture_oracle_inputs intentionally retains bytes only when explicitly enabled; count_primitives retains scalar counters",
+    "timing microcheck is host-local and uncontrolled; no scientific performance or speedup claim"
+  ],
+  "module_renames": {
+    "reference.independent_v3": "reference.sigma_reference",
+    "sigma.binding.history": "sigma.binding.history",
+    "sigma.binding.parameters": "sigma.binding.parameters",
+    "sigma.binding.prepare": "sigma.binding.prepare",
+    "sigma.binding.types": "sigma.binding.types",
+    "sigma.crypto.primitives": "sigma.crypto.primitives",
+    "sigma.incremental_v3": "sigma.sources.incremental",
+    "sigma.io_v3": "sigma.sources.io",
+    "sigma.layout.history": "sigma.layout.history",
+    "sigma.layout.schedule": "sigma.layout.schedule",
+    "sigma.layout.types": "sigma.layout.types",
+    "sigma.outputs.digest_v3": "sigma.outputs.digest",
+    "sigma.rounds.backends_v3": "sigma.backends.branches",
+    "sigma.rounds.control_v3": "sigma.rounds.control",
+    "sigma.rounds.evaluate_v3": "sigma.rounds.evaluate",
+    "sigma.rounds.framing_v3": "sigma.rounds.framing",
+    "sigma.rounds.history_framing_v3": "sigma.rounds.framing",
+    "sigma.rounds.history_v3": "sigma.rounds.trajectory",
+    "sigma.sources.canonical": "sigma.sources.canonical",
+    "sigma.spec.codec_v3": "sigma.spec.codec",
+    "sigma.spec.context_v3": "sigma.spec.context",
+    "sigma.spec.encoding": "sigma.spec.encoding",
+    "sigma.spec.ids_v3": "sigma.spec.ids",
+    "sigma.spec.transcript": "sigma.spec.transcript",
+    "sigma.suites.registry_v3": "sigma.suites.registry"
+  },
+  "schema": "sigma-paper-core-migration-v1",
+  "source_inventory_complete_for_owned_subtrees": true,
+  "status": "implemented-direct-regressions-passed-awaiting-independent-review-and-global-S1-gate",
+  "test_migrations": [
+    {
+      "destination": "tests/unit/test_history_feedback.py",
+      "destination_sha256": "89bdd17d79357cb120266f8cfda656300adc021f8dc073e02b408335727ccde7",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [
+        "test_r12_and_r125_are_explicitly_distinct_constructions",
+        "test_history_suite_is_usable_by_kdf_composition_without_new_security_claims",
+        "test_history_suite_is_usable_by_pow_and_verification_recomputes_history",
+        "test_signed_history_digest_distinguishes_attestation_from_full_binding"
+      ],
+      "source": "tests/unit/test_v3_history_feedback.py",
+      "source_sha256": "9b118294b41c27faffcb7bb0a14d6999663aca13fd9976d5291fb07dc30922ac"
+    },
+    {
+      "destination": "tests/unit/test_history_negative.py",
+      "destination_sha256": "e12777031de0dd52c53797e8e8e64cd41d742cf8f8d37a615f6106c8cc8afeb6",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [],
+      "source": "tests/unit/test_v3_history_negative.py",
+      "source_sha256": "7a2de3147a5c65b3a630a7301fd8fe7c1e087a50b4311dd869f33a81acf9305e"
+    },
+    {
+      "destination": "tests/unit/test_io.py",
+      "destination_sha256": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [],
+      "source": "tests/unit/test_v3_io.py",
+      "source_sha256": "833ade08bd9dd965b292198569ab6dece3f6e88b499934e0dfcbea587c1a1c5d"
+    },
+    {
+      "destination": "tests/unit/test_layout.py",
+      "destination_sha256": "93aa3a8d73943b6631dadb13640fad0d678f1ceabc64bb04a3467b03dfc90f64",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [
+        "test_layout_and_placement_known_answer"
+      ],
+      "source": "tests/unit/test_v3_layout.py",
+      "source_sha256": "cd089a38577eace078fb067b8ad8363f755efd15769cb49484f0aebc9d5d1f61"
+    },
+    {
+      "destination": "tests/unit/test_parameters.py",
+      "destination_sha256": "e258a28fed37f1ade9eea68e750b920da7cbd2f77c6cf129ba4a118d76f14345",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [
+        "test_parameter_derivation_known_answer"
+      ],
+      "source": "tests/unit/test_v3_parameters.py",
+      "source_sha256": "d0e01c4f75ddb8b2331106460939feeeeb3f9f7c9b7953c47fab98026643a25d"
+    },
+    {
+      "destination": "tests/unit/test_sources_binding.py",
+      "destination_sha256": "5b6531f072c73c0685e202235be83ebb8a37471abe5fd8e4c5330e6d0c842807",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [
+        "test_binding_known_answer_vector"
+      ],
+      "source": "tests/unit/test_v3_sources_binding.py",
+      "source_sha256": "7eb79afc3bfafd3941e6a8bc27d83b60afe33d7ae10a35271870aa4a97286ab5"
+    },
+    {
+      "destination": "tests/unit/test_digest.py",
+      "destination_sha256": "fdc6aa8cbec1f736f547dd67ce3d3d1fdcf4996f84385bfc5704e2c1821758ef",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [
+        "test_explicit_evidence_known_answer",
+        "test_digest_known_answer"
+      ],
+      "source": "tests/unit/test_v3_digest.py",
+      "source_sha256": "c7ff1ed83fecb51dc754e8a34de42ffba06effd1f67a18f80cce273f3ba396c3"
+    },
+    {
+      "destination": "tests/unit/test_primitives_transcript.py",
+      "destination_sha256": "21151569f0df3ba74e271befbf2186feb9ded0665ea704cd29bb82a622eea315",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [],
+      "source": "tests/unit/test_v3_primitives_transcript.py",
+      "source_sha256": "b51c3aba99c52dd063c02985f1a7c27ae4d55a1b582bfa0e85ddab397e16c02d"
+    },
+    {
+      "destination": "tests/unit/test_types.py",
+      "destination_sha256": "d20ad1616efe6baeb7de84404c12fc953919a5403911974268b04bc1d6a4ed99",
+      "reason": "API renames preserve applicable behavior; obsolete product/old-suite KAT assertions remain in frozen Git; active frozen corpus keeps exact KAT gate",
+      "removed_test_functions": [
+        "test_r1_record_known_answer_hashes"
+      ],
+      "source": "tests/unit/test_v3_types.py",
+      "source_sha256": "231f553db06217969fab61a881d551992718e0daf5ba315f01217d519cbaed44"
+    },
+    {
+      "destination": "tests/differential/test_sigma_reference.py",
+      "destination_sha256": "dbcc83874feb5cb5a34249b9bf17cb3563284a55147aa4aaaac664b3f850fa4d",
+      "removed_test_functions": [],
+      "source": "tests/differential/test_independent_v3_history.py",
+      "source_sha256": "afa0f22f3da6aceab43e78dc929a125231a1b825869ed38515843aa1acc01b92"
+    },
+    {
+      "destination": "tests/vectors/test_sigma_vectors.py",
+      "destination_sha256": "6fc01ffe9716d2ec99155ae6e011560b3b63d5cbd87d983c8a1edb0a1c71691c",
+      "reason": "historical corpus bytes stay immutable; active paths compared directly and independent reference confirms intermediates, no historical corpus generator dependency",
+      "removed_test_functions": [
+        "test_r125_frozen_corpus_is_exactly_regenerable"
+      ],
+      "source": "tests/vectors/test_v3_r125_vectors.py",
+      "source_sha256": "ae9bc8f32c222381b12254fe0f45ee43566a84d0dcb851a94dd18cd01a90a810"
+    },
+    {
+      "destination": "tests/unit/test_framing.py",
+      "destination_sha256": "611779987a76265af77257a1240d78da714313f64099bd1266cff1ca1dfb9961",
+      "reason": "retained InitFrame streaming; old non-history frames are not executable; active-frame negative tests and independent differential compare all corresponding active fields/bytes",
+      "removed_test_functions": [
+        "test_round_vector_and_branch_frames_are_domain_and_field_sensitive",
+        "test_frame_known_answers",
+        "test_all_four_frames_match_complete_byte_vectors",
+        "test_frames_reject_cross_kind_index_size_and_context",
+        "test_init_rejects_same_length_wrong_source_and_branch_requires_typed_vector",
+        "test_vector_frame_rejects_noncanonical_width",
+        "test_frames_reject_layouts_derived_from_another_context",
+        "test_each_normative_frame_field_is_sensitive_or_rejected"
+      ],
+      "source": "tests/unit/test_v3_framing.py",
+      "source_sha256": "d4bb8b7277fe4336c255ad8e2d124566646a7a779930a54e7e21a11675b306a7"
+    },
+    {
+      "destination": "tests/unit/test_backends.py",
+      "destination_sha256": "c0fb9e5160b05c9660b1097325f2d4a07bb1f4de5e1b6f50bb72e622d3780e00",
+      "reason": "preserve backend equality/shape/failure/factory contracts on active suites; old frame/KAT tests replaced by active history negative and full intermediate differential coverage",
+      "removed_test_functions": [
+        "test_deep_branch_and_fold_frames_are_profile_typed",
+        "test_every_vector_successor_component_depends_on_complete_previous_vector",
+        "test_deep_digest_known_answers_and_round_trip"
+      ],
+      "source": "tests/unit/test_v3_deep.py",
+      "source_sha256": "e6aa51721ac84cca5863b4e392c467efce2465f79724534170f95ae1ecd972f6"
+    },
+    {
+      "destination": "tests/unit/test_trajectory.py",
+      "destination_sha256": "e02ce4055a20849a9efb035dcf5cdc502a999763d9dcfb267f9774072eb3a44b",
+      "reason": "preserve determinism, source replay/factory and context-sensitive trajectories on active suite; active independent reference test compares all intermediates; old R12 KATs remain historical",
+      "removed_test_functions": [
+        "test_wide_once_matches_direct_standard_library_state_hashing",
+        "test_wide_once_known_answer",
+        "test_wide_once_matches_fully_independent_reference",
+        "test_wide_once_matches_independent_reference_over_generated_inputs",
+        "test_evaluation_rejects_forged_initial_state_and_source_identity"
+      ],
+      "source": "tests/unit/test_v3_wide_once.py",
+      "source_sha256": "e9bb96e72bff91d65c22182bc117639b266c20338e5aa2ccaf20fda5cff7070e"
+    }
+  ],
+  "validation": [
+    {
+      "command": "pytest -q <16 core test files> --junitxml=/tmp/sigma-s1-core-tests.xml",
+      "exit_code": 0,
+      "junit_sha256": "65f71a5fa6e70b5f5a3afad13a71c50ca49a68e79429890e409391b14b916467",
+      "log_sha256": "42683f15a96f39f9f146894c3ae1df8acfe08b4a2804aca4d9222764127ab2c9",
+      "result": "199 passed in6.32s"
+    },
+    {
+      "command": "mypy <34 core/reference sources>",
+      "exit_code": 0,
+      "result": "Success: no issues found in34sourcefiles"
+    },
+    {
+      "command": "ruff check <owned core andtests> --fix; ruff format <owned core andtests>",
+      "exit_code": 0,
+      "result": "remaining lint errors0; formatting applied; final globalcheck belongs root"
+    },
+    {
+      "command": "pytest -q tests/unit/test_trace_validation.py tests/unit/test_framing.py --junitxml=/tmp/sigma-trace-audit-final.xml",
+      "exit_code": 0,
+      "junit_sha256": "7fb815d7f9d84b3f79386753f6e7420882584d561dafe6e9f47e5b661b0bf74e",
+      "result": "30 passed in 0.50 s; ruff check and format check passed",
+      "scope": "Explicit trace validator and framing regressions; no production code changes."
+    },
+    {
+      "command": "coverage run -m pytest -q <seven core test files including trace validation>; coverage json",
+      "coverage_json_sha256": "cb9aebeb2c4f04f101eca5e5a4f6e041f685fc16003a865fc0c9475c08a33e71",
+      "exit_code": 0,
+      "result": "95 passed in 9.61 s; history_feedback line coverage 688/755 = 91.12582781456953%; before two final framing regressions",
+      "scope": "Development regression subset, not the global engineering gate or a scientific acquisition."
+    },
+    {
+      "command": "pytest -q tests/unit/test_backends.py tests/unit/test_instrumentation.py tests/unit/test_io.py -W error::DeprecationWarning --junitxml=/tmp/sigma-spawn-backend.xml",
+      "exit_code": 0,
+      "junit_sha256": "82ecb68cda3475866ddf5ad38db4dc3d8411418bc1b9b6850fed6c596efe553b",
+      "result": "26 passed in 11.85 s; ruff check, format check and mypy backend passed",
+      "scope": "Explicit spawn backend parity, instrumentation and cancellation; no acquisition."
+    }
+  ]
+}

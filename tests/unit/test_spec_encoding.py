@@ -1,9 +1,7 @@
 import struct
-from typing import Any
 
 import pytest
 
-from sigma.spec.context import SigmaContextV2, parse_context, validate_registered_context
 from sigma.spec.encoding import (
     MAX_FIELD_LENGTH,
     DecodeError,
@@ -16,32 +14,6 @@ from sigma.spec.encoding import (
     encode_u16_sequence,
     encode_uint,
 )
-from sigma.spec.ids import (
-    CONTEXT_MAGIC,
-    AlgorithmId,
-    AnchorProfileId,
-    OutputProfileId,
-    RoundProfileId,
-    SuiteId,
-)
-from sigma.suites.registry import get_suite
-
-
-def test_context_round_trip_is_unique() -> None:
-    context = SigmaContextV2(salt=b"salt", challenge=b"challenge", application_context=b"tests")
-    encoded = context.to_bytes()
-    assert SigmaContextV2.from_bytes(encoded) == context
-    assert SigmaContextV2.from_bytes(encoded).to_bytes() == encoded
-
-
-def test_default_context_known_answer() -> None:
-    assert SigmaContextV2().suite_id is SuiteId.REFERENCE_STREAM_WIDE_V2_2
-    assert SigmaContextV2().to_bytes().hex() == (
-        "5349474d4143545800020000005e00010000000201010002000000020001"
-        "000300000002000100040000000200010005000000040000000100060000"
-        "0002000200070000000a0004000100020003000400080000000400000000"
-        "000900000000000a00000000000b00000000"
-    )
 
 
 @pytest.mark.parametrize("value,width", [(-1, 2), (256, 1), (65536, 2), (1 << 32, 4)])
@@ -132,93 +104,3 @@ def test_u16_sequence_and_domain_boundaries() -> None:
     assert domain_tag(0xFFFF).endswith(b"\xff\xff")
     with pytest.raises(ValueError):
         domain_tag(0x10000)
-
-
-def test_context_rejects_trailing_bytes() -> None:
-    with pytest.raises(DecodeError, match="length mismatch"):
-        SigmaContextV2.from_bytes(SigmaContextV2().to_bytes() + b"\x00")
-
-
-def test_every_truncated_context_prefix_is_rejected() -> None:
-    encoded = SigmaContextV2().to_bytes()
-    for end in range(len(encoded)):
-        with pytest.raises(DecodeError):
-            SigmaContextV2.from_bytes(encoded[:end])
-
-
-def test_context_rejects_noncanonical_field_order() -> None:
-    encoded = bytearray(SigmaContextV2().to_bytes())
-    body_offset = len(CONTEXT_MAGIC) + 6
-    first_length = 6 + int.from_bytes(encoded[body_offset + 2 : body_offset + 6], "big")
-    first = encoded[body_offset : body_offset + first_length]
-    second_start = body_offset + first_length
-    second_length = 6 + int.from_bytes(encoded[second_start + 2 : second_start + 6], "big")
-    second = encoded[second_start : second_start + second_length]
-    encoded[body_offset : second_start + second_length] = second + first
-    with pytest.raises(DecodeError, match="out of order"):
-        SigmaContextV2.from_bytes(bytes(encoded))
-
-
-@pytest.mark.parametrize(
-    "kwargs",
-    [
-        {"target_round": -1},
-        {"target_round": 1_000_001},
-        {"state_count": 0},
-        {"state_count": 17},
-        {"branches": ()},
-    ],
-)
-def test_context_resource_limits(kwargs: dict[str, Any]) -> None:
-    with pytest.raises((TypeError, ValueError)):
-        SigmaContextV2(**kwargs)
-
-
-def test_syntax_only_parser_does_not_authorize_mismatched_suite() -> None:
-    mismatched = SigmaContextV2(anchor_profile=AnchorProfileId.CROSS_WIDE)
-    assert parse_context(mismatched.to_bytes()) == mismatched
-    with pytest.raises(DecodeError, match="registered suite"):
-        SigmaContextV2.from_bytes(mismatched.to_bytes())
-    with pytest.raises(DecodeError, match="registered suite"):
-        validate_registered_context(mismatched)
-
-
-def test_registered_context_matrix_accepts_only_exact_suite_tuples() -> None:
-    branch_sets = (
-        (AlgorithmId.SHA512, AlgorithmId.SHA3_512),
-        (
-            AlgorithmId.SHA512,
-            AlgorithmId.SHA3_512,
-            AlgorithmId.BLAKE2B_512,
-            AlgorithmId.SHAKE256_512,
-        ),
-    )
-    for suite_id in SuiteId:
-        suite = get_suite(suite_id)
-        for anchor_profile in AnchorProfileId:
-            for round_profile in RoundProfileId:
-                for output_profile in OutputProfileId:
-                    for branches in branch_sets:
-                        for chunk_size in (0, 65536):
-                            context = SigmaContextV2(
-                                suite_id=suite_id,
-                                anchor_profile=anchor_profile,
-                                round_profile=round_profile,
-                                output_profile=output_profile,
-                                branches=branches,
-                                chunk_size=chunk_size,
-                            )
-                            expected = (
-                                anchor_profile is suite.anchor_profile
-                                and round_profile is suite.round_profile
-                                and output_profile is suite.output_profile
-                                and branches == suite.branches
-                                and chunk_size
-                                == (65536 if anchor_profile is AnchorProfileId.TREE_WIDE else 0)
-                            )
-                            if expected:
-                                assert validate_registered_context(context) is context
-                                assert SigmaContextV2.from_bytes(context.to_bytes()) == context
-                            else:
-                                with pytest.raises(DecodeError):
-                                    validate_registered_context(context)

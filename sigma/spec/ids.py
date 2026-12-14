@@ -1,30 +1,16 @@
-"""Frozen numeric identifiers for the Sigma v2 wire format."""
+"""Numeric identifiers reserved for the Sigma family."""
 
 from enum import IntEnum
 
-CONTEXT_MAGIC = b"SIGMACTX"
-CONTEXT_VERSION = 2
-DIGEST_MAGIC = b"SIGMADG2\x00"
-EVIDENCE_MAGIC = b"SIGMAAE"
-EVIDENCE_VERSION = 2
+
+class Suite(IntEnum):
+    WIDE = 0x0321
+    DEEP = 0x0323
+    DEEP_VECTOR = 0x0324
 
 
-class SuiteId(IntEnum):
-    REFERENCE_STREAM_WIDE_V2_2 = 0x0101
-    LIGHTWEIGHT_STREAM_WIDE_V2_2 = 0x0102
-    SIMULTANEOUS_TREE_WIDE_V2_2 = 0x0103
-    PARANOID_CROSS_WIDE_V2_2 = 0x0104
-    PARANOID_DEEP_V2_2 = 0x0105
-    PARANOID_DEEP_VECTOR_V2_2 = 0x0106
-
-
-class EvidenceType(IntEnum):
-    WIDE_ROOTS = 0x0001
-    CROSS_WIDE = 0x0002
-
-
-class SignatureAlgorithmId(IntEnum):
-    ED25519 = 0x0001
+class EvidenceId(IntEnum):
+    EXPLICIT_AUDIT = 0x0302
 
 
 class AlgorithmId(IntEnum):
@@ -34,49 +20,94 @@ class AlgorithmId(IntEnum):
     SHAKE256_512 = 0x0004
 
 
+class InputProfileId(IntEnum):
+    CANONICAL_BYTES = 0x0301
+
+
 class AnchorProfileId(IntEnum):
-    STREAM_WIDE = 0x0001
-    TREE_WIDE = 0x0002
-    CROSS_WIDE = 0x0003
+    STREAM_WIDE = 0x0301
 
 
 class RoundProfileId(IntEnum):
-    WIDE_ONCE = 0x0001
-    DEEP = 0x0002
-    DEEP_VECTOR = 0x0003
+    WIDE_ONCE = 0x0301
+    DEEP = 0x0302
+    DEEP_VECTOR = 0x0303
 
 
 class OutputProfileId(IntEnum):
-    MULTI_STATE = 0x0001
+    IMPLICIT_J = 0x0301
+    EXPLICIT_BINDING = 0x0302
 
 
-class ContextFieldId(IntEnum):
-    SUITE = 0x0001
-    ANCHOR_PROFILE = 0x0002
-    ROUND_PROFILE = 0x0003
-    OUTPUT_PROFILE = 0x0004
-    TARGET_ROUND = 0x0005
-    STATE_COUNT = 0x0006
-    BRANCHES = 0x0007
-    CHUNK_SIZE = 0x0008
-    SALT = 0x0009
-    CHALLENGE = 0x000A
-    APPLICATION_CONTEXT = 0x000B
+class CardinalityProfileId(IntEnum):
+    BYTE_LENGTH = 0x0301
+
+
+class JointProfileId(IntEnum):
+    VECTOR = 0x0301
+
+
+class LayoutProfileId(IntEnum):
+    SHAKE256_REJECTION = 0x0301
+    SHAKE256_HISTORY_REJECTION = 0x0321
+
+
+class TrajectoryProfileId(IntEnum):
+    BINDING_DERIVED = 0x0301
+    HISTORY_FEEDBACK = 0x0321
+
+
+class BindingFieldId(IntEnum):
+    ANCHOR = 0x0301
+    CARDINALITY = 0x0302
+    LENGTH_SIGNATURE = 0x0303
+    JOINT_SIGNATURE = 0x0304
+
+
+class RoundBindingFieldId(IntEnum):
+    ANCHOR = 0x0301
+    CARDINALITY = 0x0302
+    LENGTH_SIGNATURE = 0x0303
+    JOINT_SIGNATURE = 0x0304
+    HISTORY = 0x0305
+
+
+class LayoutKind(IntEnum):
+    INIT = 0x0301
+    ROUND = 0x0302
 
 
 class DomainId(IntEnum):
-    BRANCH = 0x0001
-    BRANCH_END = 0x0002
-    ANCHOR_EVIDENCE = 0x0003
-    INIT = 0x0004
-    ROUND = 0x0005
-    CROSS = 0x0006
-    DEEP = 0x0007
-    FOLD = 0x0008
-    OUTPUT = 0x0009
-    TREE_LEAF = 0x000A
-    TREE_NODE = 0x000B
-    TREE_EMPTY = 0x000C
-    SIGNED_COMMITMENT = 0x000D
-    VECTOR_INIT = 0x000E
-    VECTOR_ROUND = 0x000F
+    ANCHOR_BRANCH = 0x0301
+    ANCHOR_END = 0x0302
+    LENGTH_SIGNATURE = 0x0303
+    JOINT_SIGNATURE = 0x0304
+    PARAMETER_DERIVATION = 0x0305
+    LAYOUT_INIT = 0x0306
+    LAYOUT_ROUND = 0x0307
+    INIT_FRAME = 0x0308
+    ROUND_FRAME = 0x0309
+    BINDING_FIELD = 0x030A
+    PUBLIC_HEADER = 0x030B
+    EVIDENCE = 0x030C
+    DEEP_BRANCH_FRAME = 0x030D
+    VECTOR_ROUND_FRAME = 0x030E
+    EXPLICIT_EVIDENCE = 0x030F
+    DEEP_FOLD = 0x0310
+    SIGNED_COMMITMENT = 0x0311
+    KDF_BINDING = 0x0312
+    KDF_FINAL_KEY = 0x0313
+    POW_CHALLENGE = 0x0314
+    POW_NONCE = 0x0315
+    POW_PREDICATE = 0x0316
+    HISTORY_SEED = 0x0317
+    HISTORY_STEP = 0x0318
+    HISTORY_LAYOUT_ROUND = 0x0319
+    HISTORY_ROUND_FRAME = 0x031A
+    HISTORY_VECTOR_ROUND_FRAME = 0x031B
+    HISTORY_DEEP_BRANCH_FRAME = 0x031C
+    HISTORY_DEEP_FOLD = 0x031D
+    HISTORY_BINDING_FIELD = 0x031F
+
+
+ALGORITHM_OUTPUT_SIZE = 64

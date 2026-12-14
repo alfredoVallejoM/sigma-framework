@@ -1,4 +1,4 @@
-"""History-adaptive round layout and placement for Sigma v3 R12.5."""
+"""History-adaptive round layout and placement for Sigma."""
 
 from __future__ import annotations
 
@@ -6,13 +6,13 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from enum import IntEnum
 
-from sigma.binding.history import RoundBindingV3
+from sigma.binding.history import RoundBinding
 from sigma.binding.parameters import sample_uniform
-from sigma.binding.prepare import derive_length_signature_v3
+from sigma.binding.prepare import derive_length_signature
 from sigma.binding.types import MAX_U64
-from sigma.crypto.primitives import ShakeReader, domain_tag_v3
-from sigma.spec.codec_v3 import decode_record, encode_record
-from sigma.spec.context_v3 import SigmaContextV3
+from sigma.crypto.primitives import ShakeReader, domain_tag
+from sigma.spec.codec import decode_record, encode_record
+from sigma.spec.context import Context
 from sigma.spec.encoding import (
     DecodeError,
     decode_tlv,
@@ -20,11 +20,11 @@ from sigma.spec.encoding import (
     encode_tlv,
     encode_uint,
 )
-from sigma.spec.ids_v3 import (
-    DomainIdV3,
-    LayoutKindV3,
-    RoundBindingFieldIdV3,
-    TrajectoryProfileIdV3,
+from sigma.spec.ids import (
+    DomainId,
+    LayoutKind,
+    RoundBindingFieldId,
+    TrajectoryProfileId,
 )
 from sigma.spec.transcript import encode_transcript
 
@@ -34,7 +34,7 @@ _HISTORY_PLACED_STREAM_MAGIC = b"SIG3HPS0"
 _HISTORY_PLACED_STREAM_VERSION = 3
 _HISTORY_FIELD_MAGIC = b"SIG3HFLD"
 _MAX_MATERIALIZED_PLACEMENT = 1 << 20
-_REQUIRED_FIELDS = frozenset(RoundBindingFieldIdV3)
+_REQUIRED_FIELDS = frozenset(RoundBindingFieldId)
 
 
 class _PlacementField(IntEnum):
@@ -51,12 +51,12 @@ class _PlanField(IntEnum):
 
 @dataclass(frozen=True)
 class HistoryLayoutPlacement:
-    field: RoundBindingFieldIdV3
+    field: RoundBindingFieldId
     slot: int
 
     def __post_init__(self) -> None:
-        if not isinstance(self.field, RoundBindingFieldIdV3):
-            raise TypeError("field must be RoundBindingFieldIdV3")
+        if not isinstance(self.field, RoundBindingFieldId):
+            raise TypeError("field must be RoundBindingFieldId")
         if isinstance(self.slot, bool) or not isinstance(self.slot, int):
             raise TypeError("slot must be int")
         if not 0 <= self.slot <= MAX_U64:
@@ -80,7 +80,7 @@ class HistoryLayoutPlacement:
         )
         try:
             return cls(
-                RoundBindingFieldIdV3(decode_uint(fields[_PlacementField.FIELD], 2)),
+                RoundBindingFieldId(decode_uint(fields[_PlacementField.FIELD], 2)),
                 decode_uint(fields[_PlacementField.SLOT], 8),
             )
         except (KeyError, TypeError, ValueError) as exc:
@@ -94,8 +94,8 @@ class HistoryLayoutPlan:
     placements: tuple[HistoryLayoutPlacement, ...]
 
     @property
-    def kind(self) -> LayoutKindV3:
-        return LayoutKindV3.ROUND
+    def kind(self) -> LayoutKind:
+        return LayoutKind.ROUND
 
     def __post_init__(self) -> None:
         for name, value in (("round_index", self.round_index), ("base_length", self.base_length)):
@@ -126,7 +126,7 @@ class HistoryLayoutPlan:
                 (_PlanField.ROUND_INDEX, encode_uint(self.round_index, 8)),
                 (_PlanField.BASE_LENGTH, encode_uint(self.base_length, 8)),
                 (_PlanField.PLACEMENTS, encoded),
-                (_PlanField.KIND, encode_uint(LayoutKindV3.ROUND, 2)),
+                (_PlanField.KIND, encode_uint(LayoutKind.ROUND, 2)),
             ),
         )
 
@@ -144,7 +144,7 @@ class HistoryLayoutPlan:
         )
         if set(placements) != set(range(1, count + 1)):
             raise DecodeError("missing history layout placement")
-        if decode_uint(fields[_PlanField.KIND], 2) != int(LayoutKindV3.ROUND):
+        if decode_uint(fields[_PlanField.KIND], 2) != int(LayoutKind.ROUND):
             raise DecodeError("history layout must be ROUND")
         try:
             return cls(
@@ -159,24 +159,24 @@ class HistoryLayoutPlan:
             raise DecodeError("invalid history layout plan") from exc
 
 
-def _validate_context(context: SigmaContextV3, binding: RoundBindingV3) -> None:
-    if not isinstance(context, SigmaContextV3):
-        raise TypeError("context must be SigmaContextV3")
-    if context.trajectory_profile is not TrajectoryProfileIdV3.HISTORY_FEEDBACK:
+def _validate_context(context: Context, binding: RoundBinding) -> None:
+    if not isinstance(context, Context):
+        raise TypeError("context must be Context")
+    if context.trajectory_profile is not TrajectoryProfileId.HISTORY_FEEDBACK:
         raise ValueError("context does not use history feedback")
-    if not isinstance(binding, RoundBindingV3):
-        raise TypeError("binding must be RoundBindingV3")
+    if not isinstance(binding, RoundBinding):
+        raise TypeError("binding must be RoundBinding")
     if binding.persistent.anchor.suite_id != context.suite_id:
         raise ValueError("round binding and context suites differ")
-    if binding.persistent.length_signature != derive_length_signature_v3(
+    if binding.persistent.length_signature != derive_length_signature(
         context, binding.persistent.cardinality
     ):
         raise ValueError("round binding length signature does not match context")
 
 
-def derive_history_layout_v3(
-    context: SigmaContextV3,
-    binding: RoundBindingV3,
+def derive_history_layout(
+    context: Context,
+    binding: RoundBinding,
     *,
     round_index: int,
     base_length: int,
@@ -193,22 +193,22 @@ def derive_history_layout_v3(
         raise ValueError("history and layout round indices differ")
 
     seed = encode_transcript(
-        DomainIdV3.HISTORY_LAYOUT_ROUND,
+        DomainId.HISTORY_LAYOUT_ROUND,
         (
             (1, context.to_bytes()),
             (2, binding.persistent.length_signature.to_bytes()),
             (3, binding.history.to_bytes()),
-            (4, encode_uint(LayoutKindV3.ROUND, 2)),
+            (4, encode_uint(LayoutKind.ROUND, 2)),
             (5, encode_uint(round_index, 8)),
             (6, encode_uint(base_length, 8)),
         ),
     )
-    reader = ShakeReader(DomainIdV3.HISTORY_LAYOUT_ROUND, seed)
+    reader = ShakeReader(DomainId.HISTORY_LAYOUT_ROUND, seed)
     placements = tuple(
         sorted(
             (
                 HistoryLayoutPlacement(field, sample_uniform(reader, 0, base_length))
-                for field in RoundBindingFieldIdV3
+                for field in RoundBindingFieldId
             ),
             key=lambda item: (item.slot, int(item.field)),
         )
@@ -216,30 +216,30 @@ def derive_history_layout_v3(
     return HistoryLayoutPlan(round_index, base_length, placements)
 
 
-def _binding_values(binding: RoundBindingV3) -> dict[RoundBindingFieldIdV3, bytes]:
+def _binding_values(binding: RoundBinding) -> dict[RoundBindingFieldId, bytes]:
     persistent = binding.persistent
     return {
-        RoundBindingFieldIdV3.ANCHOR: persistent.anchor.to_bytes(),
-        RoundBindingFieldIdV3.CARDINALITY: persistent.cardinality.to_bytes(),
-        RoundBindingFieldIdV3.LENGTH_SIGNATURE: persistent.length_signature.to_bytes(),
-        RoundBindingFieldIdV3.JOINT_SIGNATURE: persistent.joint_signature.to_bytes(),
-        RoundBindingFieldIdV3.HISTORY: binding.history.to_bytes(),
+        RoundBindingFieldId.ANCHOR: persistent.anchor.to_bytes(),
+        RoundBindingFieldId.CARDINALITY: persistent.cardinality.to_bytes(),
+        RoundBindingFieldId.LENGTH_SIGNATURE: persistent.length_signature.to_bytes(),
+        RoundBindingFieldId.JOINT_SIGNATURE: persistent.joint_signature.to_bytes(),
+        RoundBindingFieldId.HISTORY: binding.history.to_bytes(),
     }
 
 
-def _field_record(field: RoundBindingFieldIdV3, value: bytes) -> bytes:
+def _field_record(field: RoundBindingFieldId, value: bytes) -> bytes:
     return (
         _HISTORY_FIELD_MAGIC
-        + domain_tag_v3(DomainIdV3.HISTORY_BINDING_FIELD)
+        + domain_tag(DomainId.HISTORY_BINDING_FIELD)
         + encode_uint(field, 2)
         + encode_uint(len(value), 8)
         + value
     )
 
 
-def history_placed_length_v3(binding: RoundBindingV3, plan: HistoryLayoutPlan) -> int:
-    if not isinstance(binding, RoundBindingV3):
-        raise TypeError("binding must be RoundBindingV3")
+def history_placed_length(binding: RoundBinding, plan: HistoryLayoutPlan) -> int:
+    if not isinstance(binding, RoundBinding):
+        raise TypeError("binding must be RoundBinding")
     if not isinstance(plan, HistoryLayoutPlan):
         raise TypeError("plan must be HistoryLayoutPlan")
     records = {
@@ -251,15 +251,15 @@ def history_placed_length_v3(binding: RoundBindingV3, plan: HistoryLayoutPlan) -
     return 8 + 2 + 4 + len(plan.to_bytes()) + 8 + body_length
 
 
-def iter_placed_round_binding_v3(
+def iter_placed_round_binding(
     base_chunks: Iterable[bytes],
-    binding: RoundBindingV3,
+    binding: RoundBinding,
     plan: HistoryLayoutPlan,
 ) -> Iterator[bytes]:
     """Yield S_i with P_X and H_i inserted at history-adaptive slots."""
 
-    if not isinstance(binding, RoundBindingV3):
-        raise TypeError("binding must be RoundBindingV3")
+    if not isinstance(binding, RoundBinding):
+        raise TypeError("binding must be RoundBinding")
     if not isinstance(plan, HistoryLayoutPlan):
         raise TypeError("plan must be HistoryLayoutPlan")
     if binding.history.round_index != plan.round_index:
@@ -267,7 +267,7 @@ def iter_placed_round_binding_v3(
     values = _binding_values(binding)
     records = {field: _field_record(field, value) for field, value in values.items()}
     body_length = plan.base_length + sum(len(value) for value in records.values())
-    history_placed_length_v3(binding, plan)
+    history_placed_length(binding, plan)
     plan_bytes = plan.to_bytes()
     yield (
         _HISTORY_PLACED_STREAM_MAGIC
@@ -311,9 +311,9 @@ def iter_placed_round_binding_v3(
         raise RuntimeError("unconsumed history layout placement")
 
 
-def place_round_binding_v3(
+def place_round_binding(
     base: bytes,
-    binding: RoundBindingV3,
+    binding: RoundBinding,
     plan: HistoryLayoutPlan,
 ) -> bytes:
     if not isinstance(base, bytes):
@@ -321,14 +321,14 @@ def place_round_binding_v3(
     if len(base) > _MAX_MATERIALIZED_PLACEMENT:
         raise ValueError("base is too large to materialize")
     chunks = () if not base else (base,)
-    return b"".join(iter_placed_round_binding_v3(chunks, binding, plan))
+    return b"".join(iter_placed_round_binding(chunks, binding, plan))
 
 
 __all__ = [
     "HistoryLayoutPlacement",
     "HistoryLayoutPlan",
-    "derive_history_layout_v3",
-    "history_placed_length_v3",
-    "iter_placed_round_binding_v3",
-    "place_round_binding_v3",
+    "derive_history_layout",
+    "history_placed_length",
+    "iter_placed_round_binding",
+    "place_round_binding",
 ]

@@ -1,1 +1,1 @@
-"""Reproducible Sigma v2 experiment runners; not part of the runtime API."""
+"""Sigma paper research modules; never imported by the public library."""

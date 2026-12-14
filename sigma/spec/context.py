@@ -1,163 +1,310 @@
-"""Immutable Sigma v2 context and its canonical wire representation."""
+"""Immutable pre-input context for the Sigma family."""
+
+from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Tuple
+from enum import IntEnum
 
-from sigma.validation import require_int
-
-from .encoding import (
+from sigma.spec.codec import decode_record, encode_record
+from sigma.spec.encoding import (
     DecodeError,
-    decode_tlv,
     decode_u16_sequence,
     decode_uint,
-    encode_tlv,
     encode_u16_sequence,
     encode_uint,
 )
-from .ids import (
-    CONTEXT_MAGIC,
-    CONTEXT_VERSION,
+from sigma.spec.ids import (
     AlgorithmId,
     AnchorProfileId,
-    ContextFieldId,
+    CardinalityProfileId,
+    InputProfileId,
+    JointProfileId,
+    LayoutProfileId,
     OutputProfileId,
     RoundProfileId,
-    SuiteId,
+    Suite,
+    TrajectoryProfileId,
 )
+from sigma.suites.registry import get_suite
 
+CONTEXT_MAGIC = b"SIGMACT3"
+MAX_CONTEXT_COMPONENT_BYTES = 4096
+MAX_STATE_SIZE = 4096
 MAX_TARGET_ROUND = 1_000_000
-MAX_STATE_COUNT = 16
-MAX_CONTEXT_BYTES = 4096
-DEFAULT_BRANCHES = (
-    AlgorithmId.SHA512,
-    AlgorithmId.SHA3_512,
-    AlgorithmId.BLAKE2B_512,
-    AlgorithmId.SHAKE256_512,
-)
+MAX_STATE_COUNT = 64
+
+
+class ContextFieldId(IntEnum):
+    SUITE = 1
+    INPUT_PROFILE = 2
+    ANCHOR_PROFILE = 3
+    ROUND_PROFILE = 4
+    OUTPUT_PROFILE = 5
+    CARDINALITY_PROFILE = 6
+    JOINT_PROFILE = 7
+    LAYOUT_PROFILE = 8
+    TRAJECTORY_PROFILE = 9
+    ANCHOR_ALGORITHMS = 10
+    JOINT_ALGORITHMS = 11
+    STATE_ALGORITHM = 12
+    BRANCH_COUNT = 13
+    CHUNK_SIZE = 14
+    STATE_SIZE = 15
+    T_MIN = 16
+    T_MAX = 17
+    K_MIN = 18
+    K_MAX = 19
+    SALT = 20
+    CHALLENGE = 21
+    APPLICATION_CONTEXT = 22
+    LENGTH_ALGORITHM = 23
+
+
 _FIELDS = frozenset(int(field) for field in ContextFieldId)
 
 
 @dataclass(frozen=True)
-class SigmaContextV2:
-    suite_id: SuiteId = SuiteId.REFERENCE_STREAM_WIDE_V2_2
-    anchor_profile: AnchorProfileId = AnchorProfileId.STREAM_WIDE
-    round_profile: RoundProfileId = RoundProfileId.WIDE_ONCE
-    output_profile: OutputProfileId = OutputProfileId.MULTI_STATE
-    target_round: int = 1
-    state_count: int = 2
-    branches: Tuple[AlgorithmId, ...] = DEFAULT_BRANCHES
-    chunk_size: int = 0
-    salt: bytes = b""
-    challenge: bytes = b""
-    application_context: bytes = b""
+class Context:
+    suite_id: Suite
+    input_profile: InputProfileId
+    anchor_profile: AnchorProfileId
+    round_profile: RoundProfileId
+    output_profile: OutputProfileId
+    cardinality_profile: CardinalityProfileId
+    joint_profile: JointProfileId
+    layout_profile: LayoutProfileId
+    trajectory_profile: TrajectoryProfileId
+    anchor_algorithms: tuple[AlgorithmId, ...]
+    joint_algorithms: tuple[AlgorithmId, ...]
+    length_algorithm: AlgorithmId
+    state_algorithm: AlgorithmId
+    branch_count: int
+    chunk_size: int
+    state_size: int
+    t_min: int
+    t_max: int
+    k_min: int
+    k_max: int
+    salt: bytes
+    challenge: bytes
+    application_context: bytes
 
     def __post_init__(self) -> None:
-        for name, enum_type in (
-            ("suite_id", SuiteId),
+        enum_fields = (
+            ("suite_id", Suite),
+            ("input_profile", InputProfileId),
             ("anchor_profile", AnchorProfileId),
             ("round_profile", RoundProfileId),
             ("output_profile", OutputProfileId),
-        ):
+            ("cardinality_profile", CardinalityProfileId),
+            ("joint_profile", JointProfileId),
+            ("layout_profile", LayoutProfileId),
+            ("trajectory_profile", TrajectoryProfileId),
+            ("length_algorithm", AlgorithmId),
+            ("state_algorithm", AlgorithmId),
+        )
+        for name, enum_type in enum_fields:
             if not isinstance(getattr(self, name), enum_type):
                 raise TypeError(f"{name} must be {enum_type.__name__}")
-        require_int("target_round", self.target_round, minimum=0, maximum=MAX_TARGET_ROUND)
-        require_int("state_count", self.state_count, minimum=1, maximum=MAX_STATE_COUNT)
-        require_int("chunk_size", self.chunk_size, minimum=0, maximum=0xFFFFFFFF)
-        if not self.branches or len(set(self.branches)) != len(self.branches):
-            raise ValueError("branches must be non-empty and contain no duplicates")
-        if not all(isinstance(branch, AlgorithmId) for branch in self.branches):
-            raise TypeError("branches must contain AlgorithmId values")
+        for name in ("anchor_algorithms", "joint_algorithms"):
+            values = getattr(self, name)
+            if not isinstance(values, tuple) or not values:
+                raise ValueError(f"{name} must be a non-empty tuple")
+            if any(not isinstance(value, AlgorithmId) for value in values):
+                raise TypeError(f"{name} must contain AlgorithmId values")
+            if len(values) != len(set(values)):
+                raise ValueError(f"{name} must not contain duplicates")
+        integer_ranges = (
+            ("branch_count", 1, 64),
+            ("chunk_size", 0, 1 << 30),
+            ("state_size", 1, MAX_STATE_SIZE),
+            ("t_min", 0, MAX_TARGET_ROUND),
+            ("t_max", 0, MAX_TARGET_ROUND),
+            ("k_min", 1, MAX_STATE_COUNT),
+            ("k_max", 1, MAX_STATE_COUNT),
+        )
+        for name, minimum, maximum in integer_ranges:
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"{name} must be int")
+            if not minimum <= value <= maximum:
+                raise ValueError(f"{name} is out of range")
+        if self.t_min > self.t_max or self.k_min > self.k_max:
+            raise ValueError("trajectory parameter range is inverted")
+        if self.branch_count != len(self.anchor_algorithms):
+            raise ValueError("branch_count must match anchor_algorithms")
         for name in ("salt", "challenge", "application_context"):
             value = getattr(self, name)
             if not isinstance(value, bytes):
                 raise TypeError(f"{name} must be bytes")
-            if len(value) > MAX_CONTEXT_BYTES:
-                raise ValueError(f"{name} exceeds {MAX_CONTEXT_BYTES} bytes")
+            if len(value) > MAX_CONTEXT_COMPONENT_BYTES:
+                raise ValueError(f"{name} is too large")
+        descriptor = get_suite(self.suite_id)
+        expected = (
+            descriptor.input_profile,
+            descriptor.anchor_profile,
+            descriptor.round_profile,
+            descriptor.output_profile,
+            descriptor.cardinality_profile,
+            descriptor.joint_profile,
+            descriptor.layout_profile,
+            descriptor.trajectory_profile,
+            descriptor.anchor_algorithms,
+            descriptor.joint_algorithms,
+            descriptor.length_algorithm,
+            descriptor.state_algorithm,
+            len(descriptor.anchor_algorithms),
+            descriptor.chunk_size,
+            descriptor.state_size,
+            descriptor.t_min,
+            descriptor.t_max,
+            descriptor.k_min,
+            descriptor.k_max,
+        )
+        actual = (
+            self.input_profile,
+            self.anchor_profile,
+            self.round_profile,
+            self.output_profile,
+            self.cardinality_profile,
+            self.joint_profile,
+            self.layout_profile,
+            self.trajectory_profile,
+            self.anchor_algorithms,
+            self.joint_algorithms,
+            self.length_algorithm,
+            self.state_algorithm,
+            self.branch_count,
+            self.chunk_size,
+            self.state_size,
+            self.t_min,
+            self.t_max,
+            self.k_min,
+            self.k_max,
+        )
+        if actual != expected:
+            raise ValueError("context does not match its registered suite")
+
+    @classmethod
+    def for_suite(
+        cls,
+        suite: Suite,
+        *,
+        salt: bytes = b"",
+        challenge: bytes = b"",
+        application_context: bytes = b"",
+    ) -> "Context":
+        descriptor = get_suite(suite)
+        return cls(
+            suite_id=descriptor.suite_id,
+            input_profile=descriptor.input_profile,
+            anchor_profile=descriptor.anchor_profile,
+            round_profile=descriptor.round_profile,
+            output_profile=descriptor.output_profile,
+            cardinality_profile=descriptor.cardinality_profile,
+            joint_profile=descriptor.joint_profile,
+            layout_profile=descriptor.layout_profile,
+            trajectory_profile=descriptor.trajectory_profile,
+            anchor_algorithms=descriptor.anchor_algorithms,
+            joint_algorithms=descriptor.joint_algorithms,
+            length_algorithm=descriptor.length_algorithm,
+            state_algorithm=descriptor.state_algorithm,
+            branch_count=len(descriptor.anchor_algorithms),
+            chunk_size=descriptor.chunk_size,
+            state_size=descriptor.state_size,
+            t_min=descriptor.t_min,
+            t_max=descriptor.t_max,
+            k_min=descriptor.k_min,
+            k_max=descriptor.k_max,
+            salt=salt,
+            challenge=challenge,
+            application_context=application_context,
+        )
 
     def to_bytes(self) -> bytes:
-        body = encode_tlv(
-            (
-                (ContextFieldId.SUITE, encode_uint(self.suite_id, 2)),
-                (ContextFieldId.ANCHOR_PROFILE, encode_uint(self.anchor_profile, 2)),
-                (ContextFieldId.ROUND_PROFILE, encode_uint(self.round_profile, 2)),
-                (ContextFieldId.OUTPUT_PROFILE, encode_uint(self.output_profile, 2)),
-                (ContextFieldId.TARGET_ROUND, encode_uint(self.target_round, 4)),
-                (ContextFieldId.STATE_COUNT, encode_uint(self.state_count, 2)),
-                (ContextFieldId.BRANCHES, encode_u16_sequence(self.branches)),
-                (ContextFieldId.CHUNK_SIZE, encode_uint(self.chunk_size, 4)),
-                (ContextFieldId.SALT, self.salt),
-                (ContextFieldId.CHALLENGE, self.challenge),
-                (ContextFieldId.APPLICATION_CONTEXT, self.application_context),
-            )
+        fields = (
+            (ContextFieldId.SUITE, encode_uint(self.suite_id, 2)),
+            (ContextFieldId.INPUT_PROFILE, encode_uint(self.input_profile, 2)),
+            (ContextFieldId.ANCHOR_PROFILE, encode_uint(self.anchor_profile, 2)),
+            (ContextFieldId.ROUND_PROFILE, encode_uint(self.round_profile, 2)),
+            (ContextFieldId.OUTPUT_PROFILE, encode_uint(self.output_profile, 2)),
+            (ContextFieldId.CARDINALITY_PROFILE, encode_uint(self.cardinality_profile, 2)),
+            (ContextFieldId.JOINT_PROFILE, encode_uint(self.joint_profile, 2)),
+            (ContextFieldId.LAYOUT_PROFILE, encode_uint(self.layout_profile, 2)),
+            (ContextFieldId.TRAJECTORY_PROFILE, encode_uint(self.trajectory_profile, 2)),
+            (ContextFieldId.ANCHOR_ALGORITHMS, encode_u16_sequence(self.anchor_algorithms)),
+            (ContextFieldId.JOINT_ALGORITHMS, encode_u16_sequence(self.joint_algorithms)),
+            (ContextFieldId.STATE_ALGORITHM, encode_uint(self.state_algorithm, 2)),
+            (ContextFieldId.BRANCH_COUNT, encode_uint(self.branch_count, 2)),
+            (ContextFieldId.CHUNK_SIZE, encode_uint(self.chunk_size, 4)),
+            (ContextFieldId.STATE_SIZE, encode_uint(self.state_size, 2)),
+            (ContextFieldId.T_MIN, encode_uint(self.t_min, 4)),
+            (ContextFieldId.T_MAX, encode_uint(self.t_max, 4)),
+            (ContextFieldId.K_MIN, encode_uint(self.k_min, 2)),
+            (ContextFieldId.K_MAX, encode_uint(self.k_max, 2)),
+            (ContextFieldId.SALT, self.salt),
+            (ContextFieldId.CHALLENGE, self.challenge),
+            (ContextFieldId.APPLICATION_CONTEXT, self.application_context),
+            (ContextFieldId.LENGTH_ALGORITHM, encode_uint(self.length_algorithm, 2)),
         )
-        return CONTEXT_MAGIC + encode_uint(CONTEXT_VERSION, 2) + encode_uint(len(body), 4) + body
+        return encode_record(CONTEXT_MAGIC, fields)
 
     @classmethod
-    def from_bytes(cls, data: bytes) -> "SigmaContextV2":
-        """Parse and require membership in the closed suite registry."""
-
-        return validate_registered_context(cls._parse_bytes(data))
-
-    @classmethod
-    def _parse_bytes(cls, data: bytes) -> "SigmaContextV2":
-        prefix_size = len(CONTEXT_MAGIC) + 6
-        if not isinstance(data, bytes):
-            raise TypeError("context encoding must be bytes")
-        if len(data) < prefix_size or not data.startswith(CONTEXT_MAGIC):
-            raise DecodeError("invalid or truncated context magic")
-        offset = len(CONTEXT_MAGIC)
-        version = decode_uint(data[offset : offset + 2], 2)
-        if version != CONTEXT_VERSION:
-            raise DecodeError(f"unsupported context version: {version}")
-        body_length = decode_uint(data[offset + 2 : offset + 6], 4)
-        if body_length != len(data) - prefix_size:
-            raise DecodeError("context length mismatch or trailing bytes")
-        fields = decode_tlv(data[prefix_size:], allowed_tags=_FIELDS)
-        required = set(_FIELDS)
-        if set(fields) != required:
-            missing = sorted(required - set(fields))
-            raise DecodeError(f"missing context fields: {missing}")
+    def from_bytes(cls, data: bytes) -> "Context":
         try:
-            return cls(
-                suite_id=SuiteId(decode_uint(fields[ContextFieldId.SUITE], 2)),
-                anchor_profile=AnchorProfileId(
-                    decode_uint(fields[ContextFieldId.ANCHOR_PROFILE], 2)
-                ),
-                round_profile=RoundProfileId(decode_uint(fields[ContextFieldId.ROUND_PROFILE], 2)),
-                output_profile=OutputProfileId(
-                    decode_uint(fields[ContextFieldId.OUTPUT_PROFILE], 2)
-                ),
-                target_round=decode_uint(fields[ContextFieldId.TARGET_ROUND], 4),
-                state_count=decode_uint(fields[ContextFieldId.STATE_COUNT], 2),
-                branches=tuple(
-                    AlgorithmId(item)
-                    for item in decode_u16_sequence(fields[ContextFieldId.BRANCHES])
-                ),
-                chunk_size=decode_uint(fields[ContextFieldId.CHUNK_SIZE], 4),
-                salt=fields[ContextFieldId.SALT],
-                challenge=fields[ContextFieldId.CHALLENGE],
-                application_context=fields[ContextFieldId.APPLICATION_CONTEXT],
-            )
+            return cls._decode_bytes(data)
+        except DecodeError:
+            raise
         except (TypeError, ValueError) as exc:
-            raise DecodeError(f"invalid context field: {exc}") from exc
+            raise DecodeError("invalid Sigma context") from exc
 
+    @classmethod
+    def _decode_bytes(cls, data: bytes) -> "Context":
+        fields = decode_record(data, magic=CONTEXT_MAGIC, allowed_tags=_FIELDS)
 
-def parse_context(data: bytes) -> SigmaContextV2:
-    """Parse canonical syntax without authorizing evaluation of the suite tuple."""
+        def enum(field: ContextFieldId, enum_type: type[IntEnum]) -> IntEnum:
+            try:
+                return enum_type(decode_uint(fields[field], 2))
+            except ValueError as exc:
+                raise DecodeError(f"unknown {field.name.lower()}") from exc
 
-    return SigmaContextV2._parse_bytes(data)
-
-
-def validate_registered_context(context: SigmaContextV2) -> SigmaContextV2:
-    """Return a context only when every semantic field matches its registered suite."""
-
-    if not isinstance(context, SigmaContextV2):
-        raise TypeError("context must be SigmaContextV2")
-    # Local import breaks the intentional context/registry dependency cycle.
-    from sigma.suites.registry import get_suite
-
-    try:
-        get_suite(context.suite_id).validate_context(context)
-    except ValueError as exc:
-        raise DecodeError(f"context does not match its registered suite: {exc}") from exc
-    return context
+        try:
+            anchor_algorithms = tuple(
+                AlgorithmId(value)
+                for value in decode_u16_sequence(fields[ContextFieldId.ANCHOR_ALGORITHMS])
+            )
+            joint_algorithms = tuple(
+                AlgorithmId(value)
+                for value in decode_u16_sequence(fields[ContextFieldId.JOINT_ALGORITHMS])
+            )
+        except ValueError as exc:
+            raise DecodeError("unknown algorithm identifier") from exc
+        return cls(
+            suite_id=Suite(enum(ContextFieldId.SUITE, Suite)),
+            input_profile=InputProfileId(enum(ContextFieldId.INPUT_PROFILE, InputProfileId)),
+            anchor_profile=AnchorProfileId(enum(ContextFieldId.ANCHOR_PROFILE, AnchorProfileId)),
+            round_profile=RoundProfileId(enum(ContextFieldId.ROUND_PROFILE, RoundProfileId)),
+            output_profile=OutputProfileId(enum(ContextFieldId.OUTPUT_PROFILE, OutputProfileId)),
+            cardinality_profile=CardinalityProfileId(
+                enum(ContextFieldId.CARDINALITY_PROFILE, CardinalityProfileId)
+            ),
+            joint_profile=JointProfileId(enum(ContextFieldId.JOINT_PROFILE, JointProfileId)),
+            layout_profile=LayoutProfileId(enum(ContextFieldId.LAYOUT_PROFILE, LayoutProfileId)),
+            trajectory_profile=TrajectoryProfileId(
+                enum(ContextFieldId.TRAJECTORY_PROFILE, TrajectoryProfileId)
+            ),
+            anchor_algorithms=anchor_algorithms,
+            joint_algorithms=joint_algorithms,
+            length_algorithm=AlgorithmId(enum(ContextFieldId.LENGTH_ALGORITHM, AlgorithmId)),
+            state_algorithm=AlgorithmId(enum(ContextFieldId.STATE_ALGORITHM, AlgorithmId)),
+            branch_count=decode_uint(fields[ContextFieldId.BRANCH_COUNT], 2),
+            chunk_size=decode_uint(fields[ContextFieldId.CHUNK_SIZE], 4),
+            state_size=decode_uint(fields[ContextFieldId.STATE_SIZE], 2),
+            t_min=decode_uint(fields[ContextFieldId.T_MIN], 4),
+            t_max=decode_uint(fields[ContextFieldId.T_MAX], 4),
+            k_min=decode_uint(fields[ContextFieldId.K_MIN], 2),
+            k_max=decode_uint(fields[ContextFieldId.K_MAX], 2),
+            salt=fields[ContextFieldId.SALT],
+            challenge=fields[ContextFieldId.CHALLENGE],
+            application_context=fields[ContextFieldId.APPLICATION_CONTEXT],
+        )

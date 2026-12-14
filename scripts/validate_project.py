@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -17,26 +19,49 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 COVERAGE_TARGETS = {
-    "core_formats": (("sigma/spec", "sigma/validation.py", "sigma/presets.py"), 95.0),
-    "experimental_scheduler": (("experiments/runner.py", "experiments/task_worker.py"), 90.0),
+    "core_formats": (("sigma/spec", "sigma/validation.py"), 95.0),
     "history_feedback": (
         (
             "sigma/binding/history.py",
             "sigma/layout/history.py",
-            "sigma/rounds/history_framing_v3.py",
-            "sigma/rounds/history_v3.py",
+            "sigma/rounds/framing.py",
+            "sigma/rounds/trajectory.py",
         ),
         90.0,
     ),
     "release_tooling": (
-        (
-            "scripts/fuzz_codecs.py",
-            "scripts/generate_conformance_vectors.py",
-            "scripts/release_artifacts.py",
-        ),
+        ("scripts/fuzz_codecs.py", "scripts/generate_corpus.py", "scripts/release_artifacts.py"),
         85.0,
     ),
 }
+ACTIVE_SCRIPTS = (
+    "scripts/validate_project.py",
+    "scripts/fuzz_codecs.py",
+    "scripts/fuzz_atheris.py",
+    "scripts/generate_corpus.py",
+    "scripts/release_artifacts.py",
+    "scripts/check_paper_plan.py",
+)
+
+
+def engineering_sources() -> dict[str, str]:
+    paths = [
+        p for name in ("sigma", "reference", "tests") for p in (PROJECT_ROOT / name).rglob("*.py")
+    ]
+    paths += [
+        PROJECT_ROOT / name
+        for name in (
+            *ACTIVE_SCRIPTS,
+            "pyproject.toml",
+            "MANIFEST.in",
+            "specification/SIGMA.md",
+            "specification/SECURITY-ANALYSIS.md",
+        )
+    ]
+    return {
+        p.relative_to(PROJECT_ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(paths)
+    }
 
 
 @dataclass(frozen=True)
@@ -128,15 +153,68 @@ def _check_artifact_cleanliness() -> None:
         raise RuntimeError(f"accidental project artifacts detected: {sorted(forbidden)}")
 
 
+def _check_wheel_contents(wheel: Path) -> None:
+    import zipfile
+
+    with zipfile.ZipFile(wheel) as archive:
+        names = archive.namelist()
+    if not names or any(
+        not (
+            name.startswith("sigma/") or re.fullmatch(r"sigma_framework-[^/]+\.dist-info/.+", name)
+        )
+        or any(part in {"..", ".", ""} for part in name.rstrip("/").split("/"))
+        for name in names
+    ):
+        raise ValueError("wheel contains files outside sigma and its distribution metadata")
+    if "sigma/api.py" not in names or "sigma/cli.py" not in names:
+        raise ValueError("wheel lacks the public API or CLI")
+
+
+def _check_sdist_contents(sdist: Path) -> None:
+    import tarfile
+
+    allowed = {
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "pyproject.toml",
+        "MANIFEST.in",
+        "PKG-INFO",
+        "setup.cfg",
+        "setup.py",
+    }
+    roots: set[str] = set()
+    with tarfile.open(sdist, "r:gz") as archive:
+        for member in archive.getmembers():
+            parts = Path(member.name).parts
+            if (
+                not parts
+                or Path(member.name).is_absolute()
+                or any(part in {"..", ".", ""} for part in parts)
+                or not (member.isfile() or member.isdir())
+            ):
+                raise ValueError("sdist contains unsafe paths or links")
+            roots.add(parts[0])
+            relative = "/".join(parts[1:])
+            if relative and not (
+                relative in allowed
+                or relative in {"sigma", "sigma_framework.egg-info"}
+                or relative.startswith(("sigma/", "sigma_framework.egg-info/"))
+            ):
+                raise ValueError(
+                    "library sdist contains files outside its package/metadata contract"
+                )
+    if len(roots) != 1:
+        raise ValueError("sdist must contain exactly one package root")
+
+
 def _isolated_install_and_cli(wheel: Path, root: Path) -> list[StageResult]:
+    _check_wheel_contents(wheel)
     environment = root / "venv"
     venv.EnvBuilder(with_pip=True, clear=True).create(environment)
     binary = "Scripts" if os.name == "nt" else "bin"
     python = environment / binary / ("python.exe" if os.name == "nt" else "python")
     sigmahash = environment / binary / ("sigmahash.exe" if os.name == "nt" else "sigmahash")
-    sigmahash_v2 = (
-        environment / binary / ("sigmahash-v2.exe" if os.name == "nt" else "sigmahash-v2")
-    )
     scratch = root / "outside-checkout"
     scratch.mkdir()
     results = [
@@ -144,86 +222,71 @@ def _isolated_install_and_cli(wheel: Path, root: Path) -> list[StageResult]:
             "install-wheel",
             [str(python), "-m", "pip", "install", "--no-deps", str(wheel)],
             cwd=scratch,
-        ),
-        _run(
-            "import-installed-wheel",
-            [
-                str(python),
-                "-I",
-                "-c",
-                (
-                    "import pathlib,sigma,experiments,reference; "
-                    "paths=(pathlib.Path(sigma.__file__).resolve(),"
-                    "pathlib.Path(experiments.__file__).resolve(),"
-                    "pathlib.Path(reference.__file__).resolve()); "
-                    f"root=pathlib.Path({str(PROJECT_ROOT)!r}).resolve(); "
-                    "assert all(root not in p.parents for p in paths), paths; print(*paths)"
-                ),
-            ],
-            cwd=scratch,
-        ),
-        _run(
-            "smoke-installed-experiment-runner",
-            [str(python), "-I", "-m", "experiments.runner", "--help"],
-            cwd=scratch,
-        ),
-        _run(
-            "smoke-sigmahash",
-            [
-                str(sigmahash),
-                "hash",
-                "--text",
-                "gate",
-                "--preset",
-                "lightweight-v2-2",
-            ],
-            cwd=scratch,
-        ),
-        _run(
-            "smoke-sigmahash-v2",
-            [
-                str(sigmahash_v2),
-                "hash",
-                "--text",
-                "gate",
-                "--preset",
-                "reference-v2-2",
-            ],
-            cwd=scratch,
-        ),
-        _run(
-            "smoke-installed-history-v3",
-            [
-                str(python),
-                "-I",
-                "-c",
-                (
-                    "from sigma.sources import BytesSource; "
-                    "from sigma.spec.context_v3 import SigmaContextV3; "
-                    "from sigma.spec.ids_v3 import SuiteIdV3; "
-                    "from sigma.v3 import evaluate_v3; "
-                    "c=SigmaContextV3.for_suite("
-                    "SuiteIdV3.REFERENCE_IAP_HISTORY_V3,"
-                    "salt=b'gate',challenge=b'gate',application_context=b'gate'); "
-                    "e=evaluate_v3(c,BytesSource(b'wheel-history-smoke')); "
-                    "assert len(e.histories)==len(e.states)"
-                ),
-            ],
-            cwd=scratch,
-        ),
+        )
     ]
+    smoke = """
+import importlib.util, io, pathlib, sigma
+from sigma import Context, Digest, Hasher, Suite, hash_bytes, hash_reader, verify
+assert all(importlib.util.find_spec(name) is None for name in ('experiments', 'reference'))
+assert pathlib.Path(sigma.__file__).resolve().is_relative_to(pathlib.Path(__import__('sys').prefix))
+for suite in Suite:
+    c = Context.for_suite(suite, salt=b'gate')
+    d = hash_bytes(b'wheel-smoke', c)
+    assert Digest.from_bytes(d.to_bytes()) == d
+    assert hash_reader(io.BytesIO(b'wheel-smoke'), c) == d
+    with Hasher(c) as h:
+        h.update(b'wheel-'); h.update(b'smoke'); assert h.finalize() == d
+    assert verify(b'wheel-smoke', d, expected_context=c)
+    assert not verify(b'wheel-smoke', d, expected_context=Context.for_suite(suite))
+"""
+    results.append(
+        _run("import-and-api-isolated-wheel", [str(python), "-I", "-c", smoke], cwd=scratch)
+    )
+    message = scratch / "input.bin"
+    message.write_bytes(b"CLI wheel smoke")
+    for suite in ("wide", "deep", "deep-vector"):
+        evidence = scratch / f"{suite}.bin"
+        results.append(
+            _run(
+                f"cli-hash-{suite}",
+                [str(sigmahash), "hash", str(message), "--suite", suite, "--output", str(evidence)],
+                cwd=scratch,
+            )
+        )
+        results.append(
+            _run(f"cli-inspect-{suite}", [str(sigmahash), "inspect", str(evidence)], cwd=scratch)
+        )
+        results.append(
+            _run(
+                f"cli-verify-{suite}",
+                [
+                    str(sigmahash),
+                    "verify",
+                    str(message),
+                    str(evidence),
+                    "--suite",
+                    suite,
+                    "--salt",
+                    "",
+                    "--challenge",
+                    "",
+                    "--application-context",
+                    "",
+                ],
+                cwd=scratch,
+            )
+        )
     return results
 
 
 def validate(*, fuzz_iterations: int, report_path: Path | None = None) -> dict[str, object]:
     stages: list[StageResult] = []
+    sources = engineering_sources()
     _check_artifact_cleanliness()
     with tempfile.TemporaryDirectory(prefix="sigma-local-gate-") as temporary:
         root = Path(temporary)
-        coverage_data = root / ".coverage"
-        coverage_json = root / "coverage.json"
-        distribution = root / "dist"
-        source_copy = root / "source"
+        coverage_data, coverage_json = root / ".coverage", root / "coverage.json"
+        distribution, source_copy = root / "dist", root / "source"
         distribution.mkdir()
         shutil.copytree(
             PROJECT_ROOT,
@@ -234,6 +297,7 @@ def validate(*, fuzz_iterations: int, report_path: Path | None = None) -> dict[s
                 ".mypy_cache",
                 ".pytest_cache",
                 ".ruff_cache",
+                ".hypothesis",
                 "__pycache__",
                 "build",
                 "dist",
@@ -245,244 +309,153 @@ def validate(*, fuzz_iterations: int, report_path: Path | None = None) -> dict[s
             "COVERAGE_FILE": str(coverage_data),
             "COVERAGE_PROCESS_START": str(PROJECT_ROOT / "pyproject.toml"),
         }
-        stages.extend(
+        targets = ["sigma", "reference", "tests", "experiments", *ACTIVE_SCRIPTS]
+        for name, command in (
+            ("format", [sys.executable, "-m", "ruff", "format", "--check", *targets]),
+            ("lint", [sys.executable, "-m", "ruff", "check", *targets]),
             (
-                _run("format", ["ruff", "format", "--check", "."]),
-                _run("lint", ["ruff", "check", "."]),
-                _run("types", ["mypy", "sigma", "scripts", "experiments", "reference"]),
-                _run(
-                    "analysis-dependencies",
-                    [
-                        sys.executable,
-                        "-m",
-                        "pip",
-                        "install",
-                        *(
-                            [
-                                "-c",
-                                str(PROJECT_ROOT / "constraints" / "r14-v3-py313.txt"),
-                            ]
-                            if sys.version_info[:2] == (3, 13)
-                            else []
-                        ),
-                        "scipy",
-                    ],
-                ),
-                _run(
+                "types",
+                [
+                    sys.executable,
+                    "-m",
+                    "mypy",
+                    "sigma",
+                    "reference",
+                    "experiments",
+                    *ACTIVE_SCRIPTS,
+                ],
+            ),
+            (
+                "compileall",
+                [
+                    sys.executable,
+                    "-m",
                     "compileall",
-                    [
-                        sys.executable,
-                        "-m",
-                        "compileall",
-                        "-q",
-                        "sigma",
-                        "scripts",
-                        "experiments",
-                        "reference",
-                        "tests",
-                    ],
-                ),
-                _run(
-                    "v22-baseline-check",
-                    [sys.executable, "-m", "scripts.check_v22_baseline"],
-                ),
-                _run(
-                    "r12-corpus-check",
-                    [sys.executable, "-m", "scripts.generate_v3_r12_corpus", "--check"],
-                ),
-                _run(
-                    "r125-corpus-check",
-                    [sys.executable, "-m", "scripts.generate_v3_r125_corpus", "--check"],
-                ),
-                _run(
-                    "tests-with-coverage",
-                    [
-                        sys.executable,
-                        "-m",
-                        "coverage",
-                        "run",
-                        "-m",
-                        "pytest",
-                        "-q",
-                    ],
-                    env=coverage_environment,
-                ),
-                _run(
-                    "coverage-combine",
-                    [
-                        sys.executable,
-                        "-m",
-                        "coverage",
-                        "combine",
-                        f"--data-file={coverage_data}",
-                        str(root),
-                    ],
-                    env=coverage_environment,
-                ),
-                _run(
-                    "coverage-json",
-                    [
-                        sys.executable,
-                        "-m",
-                        "coverage",
-                        "json",
-                        f"--data-file={coverage_data}",
-                        "-o",
-                        str(coverage_json),
-                    ],
-                ),
-                _run(
-                    "r13-design-gate",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r13_design",
-                    ],
-                ),
-                _run(
-                    "r14-freeze-gate",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r14_freeze",
-                    ],
-                ),
-                _run(
-                    "r15-plan-gate",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_plan",
-                    ],
-                ),
-                _run(
-                    "r15-execution-closure",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_execution_closure",
-                    ],
-                ),
-                _run(
-                    "r15-data-closure",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_data_closure",
-                    ],
-                ),
-                _run(
-                    "r141-freeze-gate",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r141_freeze",
-                    ],
-                ),
-                _run(
-                    "r15-preflight-static",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.r15_preflight",
-                        "--static",
-                    ],
-                ),
-                _run(
-                    "r15-harness-gate",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_harness",
-                    ],
-                ),
-                _run(
-                    "r15-structural-shadow",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_structural_shadow",
-                    ],
-                ),
-                _run(
-                    "r15-reduced-shadow",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_reduced_shadow",
-                    ],
-                ),
-                _run(
-                    "r15-application-shadow",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_application_shadow",
-                    ],
-                ),
-                _run(
-                    "r15-stat-shadow",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_stat_shadow",
-                    ],
-                ),
-                _run(
-                    "r15-analysis-shadow",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_analysis_shadow",
-                    ],
-                ),
-                _run(
-                    "r15-audit-shadow",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.check_r15_audit_shadow",
-                    ],
-                ),
-                _run(
-                    "mutation-fuzz",
-                    [
-                        sys.executable,
-                        "-m",
-                        "scripts.fuzz_codecs",
-                        "--iterations",
-                        str(fuzz_iterations),
-                    ],
-                ),
-                _run(
-                    "build",
-                    [
-                        sys.executable,
-                        "-m",
-                        "build",
-                        "--outdir",
-                        str(distribution),
-                    ],
-                    cwd=source_copy,
-                ),
-                _run(
-                    "release-metadata",
-                    [sys.executable, "-m", "scripts.release_artifacts", str(distribution)],
-                ),
+                    "-q",
+                    "sigma",
+                    "reference",
+                    "tests",
+                    "experiments",
+                    *ACTIVE_SCRIPTS,
+                ],
+            ),
+            ("plan-arithmetic-only", [sys.executable, "-m", "scripts.check_paper_plan"]),
+            ("frozen-corpus", [sys.executable, "-m", "scripts.generate_corpus", "--check"]),
+        ):
+            if name == "frozen-corpus":
+                command = [
+                    sys.executable,
+                    "-m",
+                    "coverage",
+                    "run",
+                    "-m",
+                    "scripts.generate_corpus",
+                    "--check",
+                ]
+                stages.append(_run(name, command, env=coverage_environment))
+            else:
+                stages.append(_run(name, command))
+        stages.append(
+            _run(
+                "tests-with-coverage",
+                [sys.executable, "-m", "coverage", "run", "-m", "pytest", "-q"],
+                env=coverage_environment,
             )
         )
-        coverage = _check_coverage(coverage_json)
+        stages.append(
+            _run(
+                "mutation-fuzz",
+                [
+                    sys.executable,
+                    "-m",
+                    "coverage",
+                    "run",
+                    "-m",
+                    "scripts.fuzz_codecs",
+                    "--iterations",
+                    str(fuzz_iterations),
+                ],
+                env=coverage_environment,
+            )
+        )
+        stages.append(
+            _run(
+                "build",
+                [sys.executable, "-m", "build", "--no-isolation", "--outdir", str(distribution)],
+                cwd=source_copy,
+            )
+        )
+        stages.append(
+            _run(
+                "research-and-release-metadata",
+                [
+                    sys.executable,
+                    "-m",
+                    "coverage",
+                    "run",
+                    "-m",
+                    "scripts.release_artifacts",
+                    str(distribution),
+                    "--research",
+                ],
+                env=coverage_environment,
+            )
+        )
+        stages.append(
+            _run(
+                "coverage-combine",
+                [
+                    sys.executable,
+                    "-m",
+                    "coverage",
+                    "combine",
+                    f"--data-file={coverage_data}",
+                    str(root),
+                ],
+                env=coverage_environment,
+            )
+        )
+        stages.append(
+            _run(
+                "coverage-json",
+                [
+                    sys.executable,
+                    "-m",
+                    "coverage",
+                    "json",
+                    f"--data-file={coverage_data}",
+                    "-o",
+                    str(coverage_json),
+                ],
+            )
+        )
         wheels = sorted(distribution.glob("*.whl"))
-        if len(wheels) != 1 or len(list(distribution.glob("*.tar.gz"))) != 1:
-            raise RuntimeError("build must produce exactly one wheel and one source archive")
+        if len(wheels) != 1 or len(list(distribution.glob("*.tar.gz"))) != 2:
+            raise RuntimeError(
+                "expected one library wheel, one library sdist, and one research archive"
+            )
         stages.extend(_isolated_install_and_cli(wheels[0], root))
+        _check_sdist_contents(
+            next(
+                p for p in distribution.glob("*.tar.gz") if not p.name.startswith("sigma-research-")
+            )
+        )
+        if report_path is not None:
+            shutil.copyfile(coverage_json, report_path.with_suffix(".coverage.json"))
+        coverage = _check_coverage(coverage_json)
         _check_artifact_cleanliness()
+    if engineering_sources() != sources:
+        raise RuntimeError(
+            "engineering sources changed during validation; a fresh complete gate is required"
+        )
     report: dict[str, object] = {
         "coverage": coverage,
         "fuzz_iterations_per_codec": fuzz_iterations,
         "passed": True,
-        "schema": "sigma-local-gate-v1",
+        "schema": "sigma-library-engineering-gate-v1",
+        "scientific_acquisition_authorized": False,
         "stages": [asdict(stage) for stage in stages],
+        "source_files": sources,
     }
     if report_path is not None:
         report_path.write_text(

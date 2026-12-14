@@ -2,12 +2,15 @@
 """Generate release checksums and a minimal CycloneDX SBOM without dependencies."""
 
 import argparse
+import gzip
 import hashlib
+import io
 import json
 import platform
 import re
 import runpy
 import subprocess
+import tarfile
 import uuid
 from pathlib import Path
 from typing import cast
@@ -49,6 +52,67 @@ def _git(*args: str) -> str:
         ["git", *args], cwd=PROJECT_ROOT, check=False, capture_output=True, text=True, timeout=10
     )
     return result.stdout.strip() if result.returncode == 0 else "unavailable"
+
+
+def create_research_archive(directory: Path, *, source: Path = PROJECT_ROOT) -> Path:
+    """Keep reproducibility material separate from the installable library."""
+    roots = (
+        "sigma",
+        "reference",
+        "experiments",
+        "scripts",
+        "specification",
+        "paper",
+        "tests",
+        "constraints",
+        "docs",
+        "AGENTS.md",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "pyproject.toml",
+        "MANIFEST.in",
+        "decision_log.md",
+        "requirements-paper.lock",
+    )
+    excluded = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".hypothesis"}
+    files = sorted(
+        {
+            p
+            for name in roots
+            for p in ((source / name).rglob("*") if (source / name).is_dir() else [source / name])
+            if p.is_file()
+            and not excluded.intersection(p.relative_to(source).parts)
+            and p.suffix not in {".pyc", ".pyo"}
+        }
+    )
+    directory.mkdir(parents=True, exist_ok=True)
+    output = directory / f"sigma-research-{_project_version()}.tar.gz"
+    prefix = f"sigma-research-{_project_version()}"
+    manifest = {}
+    with (
+        output.open("wb") as raw,
+        gzip.GzipFile(fileobj=raw, filename="", mode="wb", mtime=0) as zipped,
+        tarfile.open(fileobj=zipped, mode="w", format=tarfile.PAX_FORMAT) as archive,
+    ):
+        for path in files:
+            if path.is_symlink() or source.resolve() not in path.resolve().parents:
+                raise ValueError(f"research source must be a regular in-tree file: {path}")
+            before = path.stat()
+            data = path.read_bytes()
+            after = path.stat()
+            if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+                raise ValueError(f"source changed while archiving: {path}")
+            name = path.relative_to(source).as_posix()
+            manifest[name] = hashlib.sha256(data).hexdigest()
+            member = tarfile.TarInfo(f"{prefix}/{name}")
+            member.size, member.mode = len(data), 0o644
+            archive.addfile(member, io.BytesIO(data))
+        data = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+        member = tarfile.TarInfo(f"{prefix}/SOURCE-SHA256.json")
+        member.size, member.mode = len(data), 0o644
+        archive.addfile(member, io.BytesIO(data))
+    return output
 
 
 def generate(directory: Path, *, require_clean_tag: bool = False) -> tuple[Path, Path]:
@@ -112,22 +176,6 @@ def generate(directory: Path, *, require_clean_tag: bool = False) -> tuple[Path,
                     "value": str(axes["EVIDENCE_WIRE_VERSION"]),
                 },
                 {
-                    "name": "sigma:kdf-parameter-wire-version",
-                    "value": str(axes["KDF_PARAMETER_WIRE_VERSION"]),
-                },
-                {
-                    "name": "sigma:kdf-record-wire-version",
-                    "value": str(axes["KDF_RECORD_WIRE_VERSION"]),
-                },
-                {
-                    "name": "sigma:pow-wire-version",
-                    "value": str(axes["POW_WIRE_VERSION"]),
-                },
-                {
-                    "name": "sigma:signed-commitment-wire-version",
-                    "value": str(axes["SIGNED_COMMITMENT_WIRE_VERSION"]),
-                },
-                {
                     "name": "sigma:active-suite-families",
                     "value": ",".join(active_suite_families),
                 },
@@ -157,8 +205,13 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("dist", nargs="?", type=Path, default=Path("dist"))
     parser.add_argument("--require-clean-tag", action="store_true")
+    parser.add_argument(
+        "--research", action="store_true", help="also build the separate research source archive"
+    )
     args = parser.parse_args()
     try:
+        if args.research:
+            create_research_archive(args.dist)
         checksum_path, sbom_path = generate(args.dist, require_clean_tag=args.require_clean_tag)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

@@ -1,4 +1,4 @@
-"""Canonical streaming transcript framing for Sigma v3."""
+"""Canonical streaming transcript framing for Sigma."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import struct
 from collections.abc import Iterable
 from typing import Protocol
 
-from sigma.spec.ids_v3 import DomainIdV3
+from sigma.spec.ids import DomainId
 
 TRANSCRIPT_MAGIC = b"SIGMA3TR"
 TRANSCRIPT_VERSION = 3
@@ -22,9 +22,9 @@ class TranscriptSink(Protocol):
 class TranscriptWriter:
     """Write ordered typed fields without materializing their payloads."""
 
-    def __init__(self, sink: TranscriptSink, domain: DomainIdV3) -> None:
-        if not isinstance(domain, DomainIdV3):
-            raise TypeError("domain must be DomainIdV3")
+    def __init__(self, sink: TranscriptSink, domain: DomainId) -> None:
+        if not isinstance(domain, DomainId):
+            raise TypeError("domain must be DomainId")
         if not callable(getattr(sink, "update", None)):
             raise TypeError("sink must provide update(bytes)")
         self._sink = sink
@@ -86,7 +86,7 @@ class _BufferSink:
 
 
 def encode_transcript(
-    domain: DomainIdV3,
+    domain: DomainId,
     fields: Iterable[tuple[int, bytes]],
 ) -> bytes:
     sink = _BufferSink()

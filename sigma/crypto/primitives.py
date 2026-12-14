@@ -1,19 +1,19 @@
-"""Small wrappers around the fixed Sigma v3 primitive registry."""
+"""Small wrappers around the fixed Sigma primitive registry."""
 
 from __future__ import annotations
 
 import hashlib
 from typing import Any
 
-from sigma.spec.ids import AlgorithmId
-from sigma.spec.ids_v3 import ALGORITHM_OUTPUT_SIZE_V3, DomainIdV3
+from sigma.instrumentation import active_capture, record_oracle_input, record_primitive_call
+from sigma.spec.ids import ALGORITHM_OUTPUT_SIZE, AlgorithmId, DomainId
 
 MAX_SHAKE_READER_BYTES = 1 << 20
 
 
-def domain_tag_v3(domain: DomainIdV3) -> bytes:
-    if not isinstance(domain, DomainIdV3):
-        raise TypeError("domain must be DomainIdV3")
+def domain_tag(domain: DomainId) -> bytes:
+    if not isinstance(domain, DomainId):
+        raise TypeError("domain must be DomainId")
     return b"SIGMA3DS" + int(domain).to_bytes(2, "big")
 
 
@@ -25,20 +25,23 @@ def _new_hash(algorithm: AlgorithmId) -> Any:
     if algorithm is AlgorithmId.SHA3_512:
         return hashlib.sha3_512()
     if algorithm is AlgorithmId.BLAKE2B_512:
-        return hashlib.blake2b(digest_size=ALGORITHM_OUTPUT_SIZE_V3)
+        return hashlib.blake2b(digest_size=ALGORITHM_OUTPUT_SIZE)
     if algorithm is AlgorithmId.SHAKE256_512:
         return hashlib.shake_256()
     raise ValueError("unsupported algorithm")  # pragma: no cover
 
 
 class HashAccumulator:
-    """Incremental fixed-width hashing with an explicit v3 domain."""
+    """Incremental fixed-width hashing with an explicit domain."""
 
-    def __init__(self, algorithm: AlgorithmId, domain: DomainIdV3) -> None:
+    def __init__(self, algorithm: AlgorithmId, domain: DomainId) -> None:
         self.algorithm = algorithm
         self.domain = domain
         self._hash = _new_hash(algorithm)
-        self._hash.update(domain_tag_v3(domain))
+        prefix = domain_tag(domain)
+        self._hash.update(prefix)
+        self._input_bytes = len(prefix)
+        self._capture = bytearray(prefix) if active_capture() is not None else None
         self._finished = False
 
     def update(self, data: bytes) -> None:
@@ -47,20 +50,27 @@ class HashAccumulator:
         if not isinstance(data, bytes):
             raise TypeError("hash input must be bytes")
         self._hash.update(data)
+        self._input_bytes += len(data)
+        if self._capture is not None:
+            self._capture.extend(data)
 
     def digest(self) -> bytes:
         if self._finished:
             raise RuntimeError("hash accumulator is finalized")
         self._finished = True
         if self.algorithm is AlgorithmId.SHAKE256_512:
-            return self._hash.digest(ALGORITHM_OUTPUT_SIZE_V3)
-        digest = self._hash.digest()
-        if len(digest) != ALGORITHM_OUTPUT_SIZE_V3:  # pragma: no cover
+            digest = self._hash.digest(ALGORITHM_OUTPUT_SIZE)
+        else:
+            digest = self._hash.digest()
+        if len(digest) != ALGORITHM_OUTPUT_SIZE:  # pragma: no cover
             raise RuntimeError("unexpected primitive output size")
+        record_primitive_call(self.algorithm, self.domain, self._input_bytes, len(digest))
+        if self._capture is not None:
+            record_oracle_input(self.algorithm, bytes(self._capture))
         return digest
 
 
-def hash_bytes(algorithm: AlgorithmId, domain: DomainIdV3, data: bytes) -> bytes:
+def hash_bytes(algorithm: AlgorithmId, domain: DomainId, data: bytes) -> bytes:
     accumulator = HashAccumulator(algorithm, domain)
     accumulator.update(data)
     return accumulator.digest()
@@ -69,10 +79,14 @@ def hash_bytes(algorithm: AlgorithmId, domain: DomainIdV3, data: bytes) -> bytes
 class ShakeReader:
     """Deterministic SHAKE256 stream with a monotonic read cursor."""
 
-    def __init__(self, domain: DomainIdV3, seed: bytes) -> None:
+    def __init__(self, domain: DomainId, seed: bytes) -> None:
         if not isinstance(seed, bytes):
             raise TypeError("seed must be bytes")
-        self._shake = hashlib.shake_256(domain_tag_v3(domain) + seed)
+        self._domain = domain
+        payload = domain_tag(domain) + seed
+        self._input_bytes = len(payload)
+        self._capture = payload if active_capture() is not None else None
+        self._shake = hashlib.shake_256(payload)
         self._output = b""
         self._offset = 0
 
@@ -88,7 +102,13 @@ class ShakeReader:
             # hashlib has no consuming SHAKE API. Grow geometrically so tiny
             # consumers stay tiny and repeated reads have amortized linear cost.
             target = max(64, 1 << (end - 1).bit_length())
-            self._output = self._shake.digest(min(target, MAX_SHAKE_READER_BYTES))
+            produced = min(target, MAX_SHAKE_READER_BYTES)
+            self._output = self._shake.digest(produced)
+            record_primitive_call(
+                AlgorithmId.SHAKE256_512, self._domain, self._input_bytes, produced
+            )
+            if self._capture is not None:
+                record_oracle_input(AlgorithmId.SHAKE256_512, self._capture)
         output = self._output[self._offset : end]
         self._offset = end
         return output

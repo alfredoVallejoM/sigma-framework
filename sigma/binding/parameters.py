@@ -1,4 +1,4 @@
-"""Deterministic trajectory-parameter derivation for Sigma v3."""
+"""Deterministic trajectory-parameter derivation for Sigma."""
 
 from __future__ import annotations
 
@@ -6,10 +6,10 @@ from typing import Protocol
 
 from sigma.binding.types import PersistentBinding, TrajectoryParameters
 from sigma.crypto.primitives import ShakeReader
-from sigma.spec.context_v3 import SigmaContextV3
-from sigma.spec.ids_v3 import DomainIdV3
+from sigma.spec.context import Context
+from sigma.spec.ids import DomainId
 from sigma.spec.transcript import encode_transcript
-from sigma.suites.registry_v3 import get_suite_v3
+from sigma.suites.registry import get_suite
 
 
 class ByteReader(Protocol):
@@ -47,26 +47,26 @@ def sample_uniform(reader: ByteReader, minimum: int, maximum: int) -> int:
 
 
 def derive_trajectory_parameters(
-    context: SigmaContextV3,
+    context: Context,
     binding: PersistentBinding,
 ) -> TrajectoryParameters:
     """Derive ``t`` then ``k`` from the canonical context and binding."""
-    if not isinstance(context, SigmaContextV3):
-        raise TypeError("context must be SigmaContextV3")
+    if not isinstance(context, Context):
+        raise TypeError("context must be Context")
     if not isinstance(binding, PersistentBinding):
         raise TypeError("binding must be PersistentBinding")
     if binding.anchor.suite_id != context.suite_id:
         raise ValueError("binding and context suites do not match")
 
-    suite = get_suite_v3(context.suite_id)
+    suite = get_suite(context.suite_id)
     transcript = encode_transcript(
-        DomainIdV3.PARAMETER_DERIVATION,
+        DomainId.PARAMETER_DERIVATION,
         (
             (1, context.to_bytes()),
             (2, binding.to_bytes()),
         ),
     )
-    reader = ShakeReader(DomainIdV3.PARAMETER_DERIVATION, transcript)
+    reader = ShakeReader(DomainId.PARAMETER_DERIVATION, transcript)
     target_round = sample_uniform(reader, suite.t_min, suite.t_max)
     state_count = sample_uniform(reader, suite.k_min, suite.k_max)
     return TrajectoryParameters(target_round, state_count)

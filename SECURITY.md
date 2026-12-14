@@ -1,47 +1,32 @@
 # Security policy
 
-Sigma Framework is a research implementation. No current release or v3
-candidate is supported for production-security use, and no Sigma construction
-has completed an independent cryptographic audit.
+Sigma-Wide, Sigma-Deep and Sigma-DeepVector are research constructions. They
+have not completed an independent cryptographic audit and are not supported
+for production security use. Passing conformance tests, internal reviews or
+statistical experiments does not establish a security guarantee.
 
-The v2.2 family is preserved as a frozen historical/interoperability baseline.
-Sigma v3 / Sigma-IAP is the active research line. R12 has a traceable
-engineering/conformance PASS, but that PASS proves byte-level and implementation
-conformance, not cryptographic security. R12.5 reopens the round semantics to
-restore historical feedback through an evolving history commitment before the
-formal security and confirmatory-paper gates.
+The public API preserves the existing canonical function and wire identifiers
+of these three constructions. Renaming an API does not create a new algorithm.
+An incompatible correction requires a new identifier and explicit specification;
+existing evidence is never silently reinterpreted.
 
-Current security/publication gates:
+`verify_structure` and the CLI `inspect` command check syntax and consistency.
+They do not authenticate a message. Full `verify` recomputes the digest and
+requires the caller's expected context, including its suite. A digest that
+verifies is consistent with those inputs; it is not proof of an earlier
+execution, identity or trustworthiness of a sender.
 
-- R12.5: **PASS** — history-feedback semantics, corpus/reference and adversarial review;
-- R13: **PASS** — formal games, reductions, claim matrix and cryptanalytic attack design;
-- R14.1: **active pre-data refreeze** — close final executors, publication-scale
-  sample sizes/intervals and streaming/storage provenance;
-- R15: **blocked until R14.1 PASS + TAG-01** — confirmatory scientific campaign;
-- R16: external reproduction, archival and cryptographic review.
+Incremental input is replayed from bounded spooling storage. Checkpoints are
+provisional. No claim is made of constant-memory hashing, constant-time
+execution, memory-hardness, sequentiality, or additive security across branches.
+Callers must select appropriate resource limits and cancellation policies.
 
-See:
-
-- [R12.5 history-feedback plan](docs/sigma-v3-r12-5-history-feedback-plan.md)
-- [R12.5 adversarial review](docs/adversarial-reviews/R12-5.md)
-- [R13 security analysis](specification/security-analysis-v3-r13.md)
-- [R13 adversarial review](docs/adversarial-reviews/R13.md)
-- [R14 adversarial review](docs/adversarial-reviews/R14.md)
-- [R14 freeze plan](docs/r14-experimental-freeze-plan.md)
-- [paper cryptographic validation plan](docs/paper-cryptographic-validation-plan-v3.md)
-
-Please report suspected security issues privately to the maintainer rather than
-opening a public issue. Include the affected suite/version or commit, a minimal
-reproducer, the expected impact and whether the issue concerns specification,
-cryptography, parser/resource handling, application composition or release
+Please report suspected issues privately to the maintainer. Include the commit
+or package version, suite, a minimal reproducer, expected impact and whether the
+issue concerns the specification, cryptography, parsing, resources or release
 integrity. Do not include real secrets or third-party data.
 
-Interoperability stability, passing tests, statistical randomness batteries or
-an internal adversarial review do not imply a security guarantee. Wire-incompatible
-corrections require new suite/profile identifiers or an explicit pre-freeze
-supersession; existing audited artifacts are never silently reinterpreted.
-
-No claim is currently made that Sigma itself provides password entropy,
-memory-hardness, VDF/PoSW properties, constant-time execution, ASIC/GPU
-resistance or security additive across hash branches. Argon2id and Ed25519 keep
-their own standard security attribution in the experimental compositions.
+The authoritative construction and scope are documented in
+[SIGMA.md](specification/SIGMA.md) and
+[SECURITY-ANALYSIS.md](specification/SECURITY-ANALYSIS.md). External review and
+production security remain outside the claims of this research.

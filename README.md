@@ -12,7 +12,7 @@ Research library and article under development on `paper/sigma`. See [the active
 
 ## Library
 
-Python 3.13 or later is required for the frozen study environment. The library itself has no analysis dependencies. Install the source with `python -m pip install .`; install `requirements-paper.lock` in a separate environment to reproduce the engineering checks and study.
+The library supports Python 3.10 and later and has no analysis dependencies. The recorded study environment uses Python 3.13.18; its exact environment is bound in the manifest. Install the source with `python -m pip install .`; install `requirements-paper.lock` in a separate environment to reproduce the engineering checks and study.
 
 ```python
 from sigma import Context, Hasher, Suite, hash_bytes, hash_file, hash_reader, verify
@@ -34,7 +34,7 @@ with Hasher(context) as hasher:
 Backends for the two Deep suites are available from `sigma.backends`: `SerialDeepBranchBackend`, `ThreadDeepBranchBackend` and `ProcessDeepBranchBackend`. When choosing `ProcessDeepBranchBackend`, protect the entry point with `if __name__ == '__main__':`; it uses `spawn`, including on systems previously using `fork`. Pool creation is included in P8 measurements. Parallel execution of small jobs can cost more than serial execution; the study measures it.
 
 ```bash
-sigmahash hash input.bin --suite wide --output evidence.bin
+sigmahash hash input.bin --suite wide --salt 6578616d706c65 --output evidence.bin
 sigmahash inspect evidence.bin
 sigmahash verify input.bin evidence.bin --suite wide --salt 6578616d706c65 --challenge '' --application-context ''
 ```
@@ -43,13 +43,15 @@ The CLI refuses to overwrite an existing output. Context fields are hex encoded;
 
 ## Current state
 
-The API migration, independent reference, codec corpus, cancellation and source/backend regression tests, package build and isolated wheel/CLI installation pass the development engineering gate. S2 includes the six battery engines, statistics and report generation; final executor integration review is in progress. No new pilot or confirmatory acquisition has started. [Internal review findings and corrections](docs/sigma-paper-review.md) distinguish completed checks from remaining gates.
+S1 and S2 passed the source-bound engineering gate: 637 tests, static checks, codec fuzzing, package build and isolated wheel/CLI installation. The bounded pilot completed its 301 measurement blocks, then stopped at its 20 CPU minute limit before the report cost fixture completed. S3 remains blocked; no confirmatory acquisition has started and no approved full-campaign projection exists. See the [independent pilot review](docs/paper-pilot-independent-review.md), [recorded evidence](docs/paper-pilot-status.json) and [internal review](docs/sigma-paper-review.md).
 
 Historical research and product branches remain at their original commits. Their observations are excluded from this study. Obsolete executors were retired from this branch after a file-by-file inventory; their sources remain in Git and the existing custody locations. The old STAT dispatcher remains held. No GitHub Actions run this study.
 
 ## Reproduction
 
 Use one resource workspace throughout S3. Budgets persist across restarts: pilot 20 CPU minutes, all phases 480 CPU minutes, absolute wall 240 minutes, at most four workers, retained evidence 2 GiB and scratch 2 GiB. P and A1/A2 run without competing batteries. The pilot must project the full design with a 25% reserve before confirmatory acquisition. A failed gate preserves evidence and stops dispatch; it does not reduce samples or extend limits.
+
+The commands below describe the gated protocol. They do not authorize a retry or a new workspace for the stopped pilot. Follow the [reproduction and custody guide](docs/paper-reproduction.md) for its recorded state.
 
 ```bash
 python -m scripts.validate_project --report /absolute/path/engineering.json

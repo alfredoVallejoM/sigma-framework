@@ -1,0 +1,460 @@
+{
+  "coverage": {
+    "core_formats": 98.46491228070175,
+    "history_feedback": 93.7748344370861,
+    "overall_observed": 88.60998650472335,
+    "release_tooling": 94.11764705882354
+  },
+  "fuzz_iterations_per_codec": 10000,
+  "passed": true,
+  "schema": "sigma-library-engineering-gate-v1",
+  "scientific_acquisition_authorized": false,
+  "source_files": {
+    "MANIFEST.in": "54044b81d44c175c6b23fba91f734161605c6c21d4fd971f569f0fe95d3d54d6",
+    "pyproject.toml": "6ce03971404833a4cb55bf783f1b986d21301a4c632f675fcd08a6a1f6942f75",
+    "reference/__init__.py": "36672580319563eb5c73d3dbe6adeb2eeef0dadc6856fef57474224e28d7d9e3",
+    "reference/sigma_reference.py": "d3dd0d9735069495896693fbfa500864556ef053f3e7f6456a31bb2b9a6eb5c1",
+    "scripts/check_paper_plan.py": "e50ba0c00250e94103ca50f356983db251baa0d827522bb4c58f632eaacacd47",
+    "scripts/fuzz_atheris.py": "8a866ebd3b2ba98c9295728a528fd2c7e1a5e619c7ad720545a2a57aa80700bf",
+    "scripts/fuzz_codecs.py": "e515b9560ebcf138d5e486fee7becee461a3d1ca630a7c30d61279eddee445cd",
+    "scripts/generate_corpus.py": "b5be11824ab28ab2d89aa958673343764696a9caa6c185ad4ad33cab53d024b3",
+    "scripts/release_artifacts.py": "867a8475e3954ca63534198bcac025cfb567927126f33c2473c0bbe4481c8099",
+    "scripts/validate_project.py": "5e7cc6b0474c9a3e407699943a2aed1e4b44180b89e962684f0a49e280566513",
+    "sigma/__init__.py": "b757db19f29751a0f35c2218a92113630c8cf83ca2093d2fb41421e39b67def3",
+    "sigma/api.py": "52f602dfdf9dd03092d7cee0c6677d839bd12d92d78a5fe893b50948ef51cb88",
+    "sigma/backends/__init__.py": "a00c04e97fd19f7c5863901a55aa9bc764706cc22d95a786c951676779fba5d6",
+    "sigma/backends/branches.py": "9bbb2c5aea1ef2ec6992ed46c5a425f7f1297e66cf21224399d85bdc9d8a108b",
+    "sigma/binding/__init__.py": "a23ec60bea3d157d4b88dd2707c101f2833cc5c7f8e4df258668582f7fef95bb",
+    "sigma/binding/history.py": "478a84b44e066364068f6d56718a2e3f25b00a1d8b34baceb61b0030b549056d",
+    "sigma/binding/parameters.py": "e8292c501bbfbe205e588321ee1b790a0d880e745bbd11ede988588e6dd5ae98",
+    "sigma/binding/prepare.py": "c8b7f84424108a984a189a29e1d003d8ca1c2b8205a8ad74569e884977072acb",
+    "sigma/binding/types.py": "f76302c4aed1ce3065e3057a4066112ab4c015361cb7a43aefefe58550626b3e",
+    "sigma/cli.py": "08f4c6f816c891334591fe6b1e04a8ee50e4c381d6aa422b4076bb79a1f06fe7",
+    "sigma/crypto/__init__.py": "5da4ff0f7de280cdb08ebcde5655c183f5b093fd01b2276f02cd80fc1b15a5f4",
+    "sigma/crypto/primitives.py": "7b04cd04ef2ca6b11fed8ebf1fce23a0054757826914f8b3a9a0006ade6035d1",
+    "sigma/instrumentation.py": "df35d04e736bae74e5ede47b052676e9c1105c9b9b459fa29e95d11696f3eeac",
+    "sigma/layout/__init__.py": "6ceda5d39be83432c97db097d18392154d0d4b0d3d7db04473a34f4ebb84d199",
+    "sigma/layout/history.py": "925d98fc45ae7bec8927ec04d1a18680be4ac4b8678a4179173edcdf245e9aa2",
+    "sigma/layout/schedule.py": "3c0cd321adb52b7ab07082db894a3f6ce7ffd906be0515e9cadb6aa7db6e60fa",
+    "sigma/layout/types.py": "5d66ddf0e9c02cb51f86b32ede7aa131f426322d2497a1ccab26f4cd1d00e525",
+    "sigma/outputs/__init__.py": "f3b43f7e989c7378ed0848ba7e7f97f5728a9711d749e9c6f0d8b9e6034c3302",
+    "sigma/outputs/digest.py": "d0f03d7c4f2e4fd9c32eebbef81160fd184ccc6a7571360f44153452b7761263",
+    "sigma/rounds/__init__.py": "704afee84096277498bb80a394df85967f00d05552cd5ea31886bf798e9d627a",
+    "sigma/rounds/control.py": "c72d626b167866447b832def70763b47e054241554f1bec1ed059d5e7bf42097",
+    "sigma/rounds/evaluate.py": "3787f1728c07ca182b7c684fb9d76899fd6b35bdc4745c4c8b4de8b1f9b75d11",
+    "sigma/rounds/framing.py": "5f7bae67f4973129a4a7a1626b0a9c50ce3ab21984fe61d93082159f9a7e066e",
+    "sigma/rounds/trajectory.py": "5067c30ad518f532cd639be7d1e6b9f2f757db36b4cf221354d48824a2838cdd",
+    "sigma/sources/__init__.py": "1ad06c88b29ab7fbcba91a3a14f784227a4e8efffe008fefbb8f66a3e8c81f2e",
+    "sigma/sources/canonical.py": "3851efdff7ba6aee1496aae0bfb270a6da65e1be940d7983c61e6dcd5b51adb4",
+    "sigma/sources/incremental.py": "087ca525ae50258e7f1834d87767b01cdc281253cf787befdc495f774ab934d4",
+    "sigma/sources/io.py": "4d423c762c0b19c44286e53c544f2302735d551eace51bef90d7c41dfa143e64",
+    "sigma/spec/__init__.py": "4325a08956e503a54f278c827ea56de8d1c5b290f3d8ef5737836d8b8efb446c",
+    "sigma/spec/codec.py": "11f9f268364f50ee66d64387bc69ef0439e694e07935b2bcf5fb357a39cecd51",
+    "sigma/spec/context.py": "94ada7417a5f55751d5d017c1270b7675baa499843d5a5fb20924ecbe02b0840",
+    "sigma/spec/encoding.py": "221a29c2dfcdc4fd228067375ccd0f80f30b25e5916f51ca777efcc0c8116d7a",
+    "sigma/spec/ids.py": "672a4c2bd151aa9ee3b866c356d7024b28cfb869ffd1caefbfac0e7b2e28217d",
+    "sigma/spec/transcript.py": "563ddf5a06dafbd03059c137db2de283eaa0b7faf114b73e931acc4653572cb5",
+    "sigma/suites/__init__.py": "aba0b21c088f7249e14d1a718da38b167623311696359e12eb96041601c58846",
+    "sigma/suites/registry.py": "bf10b3c7f2302009232367edb1ab6a4d3a01b82016da152b1c602f299d6b970a",
+    "sigma/validation.py": "52fa0dcc4c8ea5f6e6ecf6a74f45debc1504ae7f26e66c13b485aa95dd05266f",
+    "sigma/version.py": "707ba54e8d16939224b5b45cba93ae1f00258307de708b60ae3607896214eab9",
+    "specification/SECURITY-ANALYSIS.md": "7c8a63df0d29e76a439a1fcf388135a9d381d2e45b7342b9ddb5b2e10719a729",
+    "specification/SIGMA.md": "4971e98eb2d9f0f63506b4710c973aa52da755fabaf8eefc0bb94a9af1519012",
+    "tests/differential/test_sigma_reference.py": "dbcc83874feb5cb5a34249b9bf17cb3563284a55147aa4aaaac664b3f850fa4d",
+    "tests/integration/test_fuzz_atheris.py": "85aaedfd56402033122c482ca0ddbe5c8033c66c221815eaf2528f2928ab9ac8",
+    "tests/integration/test_fuzz_codecs.py": "5edc227ee7e8784057b22982e66c4d92257f7d056af3a21c718abc39b9910b4f",
+    "tests/integration/test_release_artifacts.py": "48e772f5bdec6d6b3caa6a628023c0f7d087af2171c8e907e911a056e7d56b5e",
+    "tests/integration/test_sigma_cli.py": "7b35dd0f0bd829573131e630c2f4e903ec91ebf203f81dfca845a127a329401f",
+    "tests/integration/test_sigma_verify_bindings.py": "1feb2cdc22ca46478241b5d1abcc711739b98e016b0d5a3ae917f32f40e0a2f4",
+    "tests/property/test_sigma_codecs.py": "506e8a2c55b8d65b8d6a8824406f3b9679eeaa0bfff948f3a26ff36d494bfac0",
+    "tests/specification/test_codec_closure.py": "c5bb3fbdf42aed8be738cb42877ad21b14d70eec7dc0b1b88abf791a1ba1ea82",
+    "tests/specification/test_documentation_status.py": "478cf89e6bc1f25a9b5709ad40b3bb7be0570a3a7a6540a806506cae90d9a4a4",
+    "tests/specification/test_paper_claims.py": "b5347a06b9afbce62d24a3ef1adbac3b4c15a58ce16333e8ea66b2e1ad0380f7",
+    "tests/specification/test_security_analysis.py": "75db6a7a1ea3ca0cee13f9a703296f1756841425ee08f38098c5e9aab72e2c92",
+    "tests/unit/test_backends.py": "c0fb9e5160b05c9660b1097325f2d4a07bb1f4de5e1b6f50bb72e622d3780e00",
+    "tests/unit/test_digest.py": "fdc6aa8cbec1f736f547dd67ce3d3d1fdcf4996f84385bfc5704e2c1821758ef",
+    "tests/unit/test_file_snapshot.py": "6eacb77ef66ff7670396ff4826f8e0898ef36ef84c2e40000cd67fc360742afe",
+    "tests/unit/test_framing.py": "611779987a76265af77257a1240d78da714313f64099bd1266cff1ca1dfb9961",
+    "tests/unit/test_history_feedback.py": "89bdd17d79357cb120266f8cfda656300adc021f8dc073e02b408335727ccde7",
+    "tests/unit/test_history_negative.py": "e12777031de0dd52c53797e8e8e64cd41d742cf8f8d37a615f6106c8cc8afeb6",
+    "tests/unit/test_instrumentation.py": "c3e8e0521ce886bba73c3f72641c0f247175ff07b7c2bd16e317173b488e4234",
+    "tests/unit/test_io.py": "ca855a7fa8ba67500cdd0c9d8bb6eaaadc7ada35b8262093f2afad1d5c0074d2",
+    "tests/unit/test_layout.py": "93aa3a8d73943b6631dadb13640fad0d678f1ceabc64bb04a3467b03dfc90f64",
+    "tests/unit/test_library_gate.py": "07906e44935efeb615ec7bad6f7c57a183dc8591bd2c3e2578cc301c2855948b",
+    "tests/unit/test_numeric_validation.py": "7c9249e25024daf652dc4d9baa16b864ed463771a743fb1a870a791bbbac01d8",
+    "tests/unit/test_paper_adaptivity.py": "68b77562f9e248e749574e5255d39d10c2d010c27b382729d3c01da502d49952",
+    "tests/unit/test_paper_campaign.py": "5612f9a8d3e878df6f71e144694e137b835a394e24a58e22fc33a76b43c6f615",
+    "tests/unit/test_paper_conformity.py": "d7745d2a0fe402f52a147ca809b2e28b724227bab54d2cb902e466eb03374905",
+    "tests/unit/test_paper_construction.py": "247d59b8316f5ecfd48d78a68e2edeaf3f30c01035cb0632209b1a20b779fac8",
+    "tests/unit/test_paper_dependency.py": "326cffb2696e4a1104e7439f2909bff3607abec83365742b4b4d6c7eb0b112f2",
+    "tests/unit/test_paper_figures.py": "3400837901aecae616dccfbb1f17bf00b62259d7dec8ad16560e0a2b9dfe83f9",
+    "tests/unit/test_paper_manifest.py": "46408d8db0dfe8cbb20a00d82b636ba886a5974671fac64dba2c84a5f3593698",
+    "tests/unit/test_paper_performance.py": "9fce214d00a324f54ea9f72dc78ae03abb21396123606555ef504720be4c6781",
+    "tests/unit/test_paper_reduced.py": "95bb25846fad71821318a8317e4b0ad10402eb5a846808e86e75f66508870a78",
+    "tests/unit/test_paper_resources.py": "22887814e1a0b6eb39b071cce20598b22032f587fa3dc001fd92e511c951d64b",
+    "tests/unit/test_paper_runner.py": "a2dc770efbd64be0855456d9e78e3b661c366f492de439ff68125156ed787f5b",
+    "tests/unit/test_paper_seeds.py": "33f0dc94c2ab6d8fa1c6f1b5cf171f6e090eb56beb4cb89cd0015a4397bf9577",
+    "tests/unit/test_paper_statistics.py": "9c656b823f39909ecfe93c26886d1775f9799740745639e97d952b8e0e68a638",
+    "tests/unit/test_paper_windows.py": "adb7232ed852e793fa19d5fbfff391d39a16767ad40488625df6e1b0fe1eed88",
+    "tests/unit/test_parameters.py": "e258a28fed37f1ade9eea68e750b920da7cbd2f77c6cf129ba4a118d76f14345",
+    "tests/unit/test_performance_ledger.py": "6d114716ed168f22931908707a87798e5ec777b98b88a2afcbbabe5f93e6a147",
+    "tests/unit/test_primitives_transcript.py": "21151569f0df3ba74e271befbf2186feb9ded0665ea704cd29bb82a622eea315",
+    "tests/unit/test_resource_policy.py": "f20cf45df248eb7c34393f30315aa69bdb044ba19f2df999fd2085c89311a14a",
+    "tests/unit/test_sigma_api.py": "13b31ad285fad4d16f173fcfc3f678b1457f94ad1bbebd7cc5834ccf781e42b1",
+    "tests/unit/test_sources_binding.py": "5b6531f072c73c0685e202235be83ebb8a37471abe5fd8e4c5330e6d0c842807",
+    "tests/unit/test_spec_encoding.py": "7afa533607e3c5fe4d279b9f02c72ac65dca48b3de0bb3529c6ea3158c480790",
+    "tests/unit/test_trace_validation.py": "fc86e53a66dc2774c1c78a76c74757d94cf1f0ff8f7e255f60d7b14d9a3964b1",
+    "tests/unit/test_trajectory.py": "e02ce4055a20849a9efb035dcf5cdc502a999763d9dcfb267f9774072eb3a44b",
+    "tests/unit/test_transcript_boundaries.py": "7235bf9d25c735f2e81d300ae8dc24b8d57aae0a23e04796af653626f6275056",
+    "tests/unit/test_types.py": "d20ad1616efe6baeb7de84404c12fc953919a5403911974268b04bc1d6a4ed99",
+    "tests/unit/test_versioning.py": "7f9f2a838f9f62642628db36f97e7998aa1017d90259e48f935f565d13829307",
+    "tests/unit/test_window_evaluation.py": "0a1e171dc9f64df10a1662916a3944808be61bbb476322771b06347b288db6ea",
+    "tests/vectors/test_sigma_vectors.py": "6fc01ffe9716d2ec99155ae6e011560b3b63d5cbd87d983c8a1edb0a1c71691c"
+  },
+  "stages": [
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "sigma",
+        "reference",
+        "tests",
+        "experiments",
+        "scripts/validate_project.py",
+        "scripts/fuzz_codecs.py",
+        "scripts/fuzz_atheris.py",
+        "scripts/generate_corpus.py",
+        "scripts/release_artifacts.py",
+        "scripts/check_paper_plan.py"
+      ],
+      "name": "format",
+      "returncode": 0,
+      "seconds": 0.046338301996001974
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "sigma",
+        "reference",
+        "tests",
+        "experiments",
+        "scripts/validate_project.py",
+        "scripts/fuzz_codecs.py",
+        "scripts/fuzz_atheris.py",
+        "scripts/generate_corpus.py",
+        "scripts/release_artifacts.py",
+        "scripts/check_paper_plan.py"
+      ],
+      "name": "lint",
+      "returncode": 0,
+      "seconds": 0.03331121899827849
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "mypy",
+        "sigma",
+        "reference",
+        "experiments",
+        "scripts/validate_project.py",
+        "scripts/fuzz_codecs.py",
+        "scripts/fuzz_atheris.py",
+        "scripts/generate_corpus.py",
+        "scripts/release_artifacts.py",
+        "scripts/check_paper_plan.py"
+      ],
+      "name": "types",
+      "returncode": 0,
+      "seconds": 0.29650456200761255
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "sigma",
+        "reference",
+        "tests",
+        "experiments",
+        "scripts/validate_project.py",
+        "scripts/fuzz_codecs.py",
+        "scripts/fuzz_atheris.py",
+        "scripts/generate_corpus.py",
+        "scripts/release_artifacts.py",
+        "scripts/check_paper_plan.py"
+      ],
+      "name": "compileall",
+      "returncode": 0,
+      "seconds": 0.07787433800694998
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "scripts.check_paper_plan"
+      ],
+      "name": "plan-arithmetic-only",
+      "returncode": 0,
+      "seconds": 0.04164679298992269
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "-m",
+        "scripts.generate_corpus",
+        "--check"
+      ],
+      "name": "frozen-corpus",
+      "returncode": 0,
+      "seconds": 0.2825778529950185
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "name": "tests-with-coverage",
+      "returncode": 0,
+      "seconds": 195.64359066799807
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "-m",
+        "scripts.fuzz_codecs",
+        "--iterations",
+        "10000"
+      ],
+      "name": "mutation-fuzz",
+      "returncode": 0,
+      "seconds": 3.71426462099771
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "build",
+        "--no-isolation",
+        "--outdir",
+        "/tmp/sigma-local-gate-x_1oww93/dist"
+      ],
+      "name": "build",
+      "returncode": 0,
+      "seconds": 1.2112810889957473
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "-m",
+        "scripts.release_artifacts",
+        "/tmp/sigma-local-gate-x_1oww93/dist",
+        "--research"
+      ],
+      "name": "research-and-release-metadata",
+      "returncode": 0,
+      "seconds": 0.9965036909998162
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "coverage",
+        "combine",
+        "--data-file=/tmp/sigma-local-gate-x_1oww93/.coverage",
+        "/tmp/sigma-local-gate-x_1oww93"
+      ],
+      "name": "coverage-combine",
+      "returncode": 0,
+      "seconds": 0.24615033500595018
+    },
+    {
+      "command": [
+        "/tmp/sigma-paper-env/bin/python",
+        "-m",
+        "coverage",
+        "json",
+        "--data-file=/tmp/sigma-local-gate-x_1oww93/.coverage",
+        "-o",
+        "/tmp/sigma-local-gate-x_1oww93/coverage.json"
+      ],
+      "name": "coverage-json",
+      "returncode": 0,
+      "seconds": 0.7251745699904859
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "/tmp/sigma-local-gate-x_1oww93/dist/sigma_framework-3.0.0a1-py3-none-any.whl"
+      ],
+      "name": "install-wheel",
+      "returncode": 0,
+      "seconds": 1.064573283001664
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/python",
+        "-I",
+        "-c",
+        "\nimport importlib.util, io, pathlib, sigma\nfrom sigma import Context, Digest, Hasher, Suite, hash_bytes, hash_reader, verify\nassert all(importlib.util.find_spec(name) is None for name in ('experiments', 'reference'))\nassert pathlib.Path(sigma.__file__).resolve().is_relative_to(pathlib.Path(__import__('sys').prefix))\nfor suite in Suite:\n    c = Context.for_suite(suite, salt=b'gate')\n    d = hash_bytes(b'wheel-smoke', c)\n    assert Digest.from_bytes(d.to_bytes()) == d\n    assert hash_reader(io.BytesIO(b'wheel-smoke'), c) == d\n    with Hasher(c) as h:\n        h.update(b'wheel-'); h.update(b'smoke'); assert h.finalize() == d\n    assert verify(b'wheel-smoke', d, expected_context=c)\n    assert not verify(b'wheel-smoke', d, expected_context=Context.for_suite(suite))\n"
+      ],
+      "name": "import-and-api-isolated-wheel",
+      "returncode": 0,
+      "seconds": 0.35326434099988546
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "hash",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/input.bin",
+        "--suite",
+        "wide",
+        "--output",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/wide.bin"
+      ],
+      "name": "cli-hash-wide",
+      "returncode": 0,
+      "seconds": 0.13304738099395763
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "inspect",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/wide.bin"
+      ],
+      "name": "cli-inspect-wide",
+      "returncode": 0,
+      "seconds": 0.107353115992737
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "verify",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/input.bin",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/wide.bin",
+        "--suite",
+        "wide",
+        "--salt",
+        "",
+        "--challenge",
+        "",
+        "--application-context",
+        ""
+      ],
+      "name": "cli-verify-wide",
+      "returncode": 0,
+      "seconds": 0.12248748599085957
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "hash",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/input.bin",
+        "--suite",
+        "deep",
+        "--output",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/deep.bin"
+      ],
+      "name": "cli-hash-deep",
+      "returncode": 0,
+      "seconds": 0.14297477100626566
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "inspect",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/deep.bin"
+      ],
+      "name": "cli-inspect-deep",
+      "returncode": 0,
+      "seconds": 0.11203509899496567
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "verify",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/input.bin",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/deep.bin",
+        "--suite",
+        "deep",
+        "--salt",
+        "",
+        "--challenge",
+        "",
+        "--application-context",
+        ""
+      ],
+      "name": "cli-verify-deep",
+      "returncode": 0,
+      "seconds": 0.1440372990036849
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "hash",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/input.bin",
+        "--suite",
+        "deep-vector",
+        "--output",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/deep-vector.bin"
+      ],
+      "name": "cli-hash-deep-vector",
+      "returncode": 0,
+      "seconds": 0.1431226870045066
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "inspect",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/deep-vector.bin"
+      ],
+      "name": "cli-inspect-deep-vector",
+      "returncode": 0,
+      "seconds": 0.11975489600445144
+    },
+    {
+      "command": [
+        "/tmp/sigma-local-gate-x_1oww93/venv/bin/sigmahash",
+        "verify",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/input.bin",
+        "/tmp/sigma-local-gate-x_1oww93/outside-checkout/deep-vector.bin",
+        "--suite",
+        "deep-vector",
+        "--salt",
+        "",
+        "--challenge",
+        "",
+        "--application-context",
+        ""
+      ],
+      "name": "cli-verify-deep-vector",
+      "returncode": 0,
+      "seconds": 0.14182208200509194
+    }
+  ]
+}

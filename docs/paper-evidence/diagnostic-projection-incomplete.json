@@ -1,0 +1,2247 @@
+{
+  "acquisition_authorized": false,
+  "calibration_sha256": "4f72b8e7b7689f833b77607e2e4b751ff688f38b93de4d91879953ed044a7388",
+  "cells": [
+    {
+      "blocks": 40,
+      "cpu_ns": 26010400000.0,
+      "group": [
+        "A",
+        "A1",
+        null,
+        "Sigma-Deep",
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 6743760.0,
+      "wall_ns": 34203471320.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 26382120000.0,
+      "group": [
+        "A",
+        "A1",
+        null,
+        "Sigma-DeepVector",
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 6745520.0,
+      "wall_ns": 36078732480.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 26460800000.0,
+      "group": [
+        "A",
+        "A1",
+        null,
+        "Sigma-Wide",
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 6743600.0,
+      "wall_ns": 36518055520.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 967754200000.0,
+      "group": [
+        "A",
+        "A2",
+        null,
+        "Sigma-Deep",
+        null
+      ],
+      "operation_factor": 35.0,
+      "retained_bytes": 8667000.0,
+      "wall_ns": 1434405999600.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 954822400000.0,
+      "group": [
+        "A",
+        "A2",
+        null,
+        "Sigma-DeepVector",
+        null
+      ],
+      "operation_factor": 35.0,
+      "retained_bytes": 12098400.0,
+      "wall_ns": 1306169743200.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 960078000000.0,
+      "group": [
+        "A",
+        "A2",
+        null,
+        "Sigma-Wide",
+        null
+      ],
+      "operation_factor": 35.0,
+      "retained_bytes": 8864400.0,
+      "wall_ns": 1295609280000.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 28864720000.0,
+      "group": [
+        "A",
+        "A3",
+        1,
+        null,
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 4485760.0,
+      "wall_ns": 35887096040.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 24772560000.0,
+      "group": [
+        "A",
+        "A3",
+        256,
+        null,
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 791840.0,
+      "wall_ns": 31008394160.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 29586080000.0,
+      "group": [
+        "A",
+        "A3",
+        3,
+        null,
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 4486080.0,
+      "wall_ns": 38920697160.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 25134000000.0,
+      "group": [
+        "A",
+        "A3",
+        64,
+        null,
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 760960.0,
+      "wall_ns": 32558055800.0
+    },
+    {
+      "blocks": 34,
+      "cpu_ns": 1350127151578.9473,
+      "group": [
+        "C",
+        "C1-C2",
+        "Sigma-Deep"
+      ],
+      "operation_factor": 1.8421052631578947,
+      "retained_bytes": 47579736.0,
+      "wall_ns": 581277636755.7894
+    },
+    {
+      "blocks": 34,
+      "cpu_ns": 1885496549999.9998,
+      "group": [
+        "C",
+        "C1-C2",
+        "Sigma-DeepVector"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 65127099.99999999,
+      "wall_ns": 773561445859.9999
+    },
+    {
+      "blocks": 34,
+      "cpu_ns": 87241371538.46155,
+      "group": [
+        "C",
+        "C1-C2",
+        "Sigma-Wide"
+      ],
+      "operation_factor": 2.6923076923076925,
+      "retained_bytes": 19603170.76923077,
+      "wall_ns": 101268586063.07692
+    },
+    {
+      "blocks": 48,
+      "cpu_ns": 1173150720000.0,
+      "group": [
+        "C",
+        "C3-mutation",
+        null,
+        null,
+        null
+      ],
+      "operation_factor": 35.0,
+      "retained_bytes": 55185840.0,
+      "wall_ns": 1553216034720.0
+    },
+    {
+      "blocks": 1,
+      "cpu_ns": 24949820000.0,
+      "group": [
+        "C",
+        "C3-negative",
+        null,
+        "Sigma-Deep",
+        null
+      ],
+      "operation_factor": 35.0,
+      "retained_bytes": 109680.0,
+      "wall_ns": 30066571465.0
+    },
+    {
+      "blocks": 1,
+      "cpu_ns": 28260505000.0,
+      "group": [
+        "C",
+        "C3-negative",
+        null,
+        "Sigma-DeepVector",
+        null
+      ],
+      "operation_factor": 35.0,
+      "retained_bytes": 110100.0,
+      "wall_ns": 35406274015.0
+    },
+    {
+      "blocks": 1,
+      "cpu_ns": 22416765000.0,
+      "group": [
+        "C",
+        "C3-negative",
+        null,
+        "Sigma-Wide",
+        null
+      ],
+      "operation_factor": 35.0,
+      "retained_bytes": 109680.0,
+      "wall_ns": 25071874520.0
+    },
+    {
+      "blocks": 100,
+      "cpu_ns": 606868500000.0,
+      "group": [
+        "D",
+        "D1-D2",
+        128,
+        null,
+        "structured"
+      ],
+      "operation_factor": 8.75,
+      "retained_bytes": 80069375.0,
+      "wall_ns": 769312208000.0
+    },
+    {
+      "blocks": 400,
+      "cpu_ns": 3760064000000.0,
+      "group": [
+        "D",
+        "D1-D2",
+        128,
+        null,
+        "uniform"
+      ],
+      "operation_factor": 11.666666666666666,
+      "retained_bytes": 845624000.0,
+      "wall_ns": 4747676700666.666
+    },
+    {
+      "blocks": 100,
+      "cpu_ns": 485583000000.0,
+      "group": [
+        "D",
+        "D1-D2",
+        8192,
+        null,
+        "structured"
+      ],
+      "operation_factor": 7.0,
+      "retained_bytes": 63223700.0,
+      "wall_ns": 551750201100.0
+    },
+    {
+      "blocks": 100,
+      "cpu_ns": 637912625000.0,
+      "group": [
+        "D",
+        "D1-D2",
+        8192,
+        null,
+        "uniform"
+      ],
+      "operation_factor": 8.75,
+      "retained_bytes": 100084125.0,
+      "wall_ns": 852195717625.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 26233040000.0,
+      "group": [
+        "D",
+        "D3",
+        null,
+        null,
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 1146560.0,
+      "wall_ns": 36591577120.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 394186240000.0,
+      "group": [
+        "D",
+        "D4",
+        null,
+        null,
+        null
+      ],
+      "operation_factor": 16.0,
+      "retained_bytes": 5597440,
+      "wall_ns": 477193836800.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 25626177567.058823,
+      "group": [
+        "P",
+        "P1",
+        "070ed5ddd1c128af5e52660f2224032395e3c82daa65caec61c77005bb11cf43"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 403905.8823529411,
+      "wall_ns": 31548068207.058823
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 103881284120.0,
+      "group": [
+        "P",
+        "P1",
+        "111d041b8674f3217991ca02cf5ed8016c6eafa18e3a1072866ae51d18fcb4e2"
+      ],
+      "operation_factor": 7.0,
+      "retained_bytes": 911200.0,
+      "wall_ns": 123921150200.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17878633640.0,
+      "group": [
+        "P",
+        "P1",
+        "1dbe9a7b296d3f39417c77d84a312a6ce060d226a553866014a60992a41ed207"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 282600.0,
+      "wall_ns": 25715811640.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 48272500000.0,
+      "group": [
+        "P",
+        "P1",
+        "2216826f0354c4dc3561ca463cb1b969eb59911c74409d54bf50d556ee35cd17"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 283360.0,
+      "wall_ns": 62459455620.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18017103520.0,
+      "group": [
+        "P",
+        "P1",
+        "246958627fcfcd06c650eaba611a98ce654c26b02615915c7ba9aeca8818346c"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 282920.0,
+      "wall_ns": 25099472440.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 91964401380.0,
+      "group": [
+        "P",
+        "P1",
+        "2b9218053464b662af66d467f633532983055b5fde2c1292973d64e2eb6c432c"
+      ],
+      "operation_factor": 7.0,
+      "retained_bytes": 892020.0,
+      "wall_ns": 99995291400.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 15953039080.0,
+      "group": [
+        "P",
+        "P1",
+        "2cf2ac669402807f2b6de32036da130860dd6e355edb5d8247593486ba64c810"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 281600.0,
+      "wall_ns": 20892624760.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18047873900.0,
+      "group": [
+        "P",
+        "P1",
+        "2d793a1e268f09fdae266b2d4297976e37ac6ddf18c4d04a2c020534caec4597"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 282240.0,
+      "wall_ns": 23905449420.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 16891975100.0,
+      "group": [
+        "P",
+        "P1",
+        "3bdd20daa47d0b9062fb9d84ade9aa1c112b0e0c020bea55349c6eefd2cbd68d"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 281520.0,
+      "wall_ns": 20513117960.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 78510246200.0,
+      "group": [
+        "P",
+        "P1",
+        "4426478f768f2a5488a03157e623ce511b409101cd8b9c94d3efe027117ada6d"
+      ],
+      "operation_factor": 7.0,
+      "retained_bytes": 910780.0,
+      "wall_ns": 83952196080.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 24988666572.307693,
+      "group": [
+        "P",
+        "P1",
+        "44e8649768adb2b2ad79be74670e0285ff8ea0bb8fbaa5923b91ea95163a2df6"
+      ],
+      "operation_factor": 2.6923076923076925,
+      "retained_bytes": 466107.69230769237,
+      "wall_ns": 39659800538.46154
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 354778972064.6154,
+      "group": [
+        "P",
+        "P1",
+        "47929bb58b13ab92f7fd4ca20b67270a886dfa2a49e735c92f7fe04fa9a102d5"
+      ],
+      "operation_factor": 2.6923076923076925,
+      "retained_bytes": 474938.46153846156,
+      "wall_ns": 368877901646.1539
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 16288154120.0,
+      "group": [
+        "P",
+        "P1",
+        "4d4cb907cdbc61d5ea18791d2502ae67276d9c61e4daf982ee99cb8a2c0a8868"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 281960.0,
+      "wall_ns": 21277194740.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19365922660.0,
+      "group": [
+        "P",
+        "P1",
+        "567dd55f17a4b6aebf52063c29bae6e51061363c61abfb923525a54380c10d77"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 281800.0,
+      "wall_ns": 25064364080.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 15975914900.0,
+      "group": [
+        "P",
+        "P1",
+        "63d8d35b3c60889c00fe7032639075a0d51417382747d300cf194800b4de68f7"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 281840.0,
+      "wall_ns": 20779553760.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17612010800.0,
+      "group": [
+        "P",
+        "P1",
+        "6f2ed387819cfcb013f8e6532357147d49f4857552b6de58252ef5c146787bf9"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 282080.0,
+      "wall_ns": 24624642260.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 69932654293.33333,
+      "group": [
+        "P",
+        "P1",
+        "8979753208d94ec9e45835fdac6eb2f7a682dd6888f7e31baeed7677bac24dcc"
+      ],
+      "operation_factor": 11.666666666666666,
+      "retained_bytes": 1355233.333333333,
+      "wall_ns": 74178151753.33333
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 417520423185.4546,
+      "group": [
+        "P",
+        "P1",
+        "9f7741785b729bc36cee7e43498b7526801beb03570002385dd0b82a53a65426"
+      ],
+      "operation_factor": 3.1818181818181817,
+      "retained_bytes": 524990.9090909092,
+      "wall_ns": 421712999445.4546
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 23927522400.0,
+      "group": [
+        "P",
+        "P1",
+        "b98cafb94bf1c144d6baab77f312b4dcd8e6d07bb45cd3e33bbba48895816f7a"
+      ],
+      "operation_factor": 1.25,
+      "retained_bytes": 465520.0,
+      "wall_ns": 33036066140.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18077250400.0,
+      "group": [
+        "P",
+        "P1",
+        "bc91896acdf9cb3723ecb92e12f11318213e48fc056139a32452115f57119069"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 282480.0,
+      "wall_ns": 22234203580.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 68001624400.0,
+      "group": [
+        "P",
+        "P1",
+        "c30601b8475ece338cc9c2c46dd25a9c38c51d61159173c3d78d83a18ea61ca7"
+      ],
+      "operation_factor": 5.0,
+      "retained_bytes": 810600.0,
+      "wall_ns": 78138980340.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18602040000.0,
+      "group": [
+        "P",
+        "P1",
+        "d4a0482d419e4ed1a5fb4ea3e5af3414437ba8858b77c869592e4826768f8501"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 282800.0,
+      "wall_ns": 29557204480.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 33012545440.0,
+      "group": [
+        "P",
+        "P1",
+        "e97aa5ecd6871240d715f6c0b726714b9f2c6aa7bea4cd654464385722914f51"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 283200.0,
+      "wall_ns": 39553353480.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 37205080000.0,
+      "group": [
+        "P",
+        "P1",
+        "eada8c04e762d6804edcb5a314185f8b84afca14d3594f1db72d27b93873cba4"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 283720.0,
+      "wall_ns": 41738836060.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 951667034150.0,
+      "group": [
+        "P",
+        "P1",
+        "eb794021b00511bd543d85612f53467bf45835ce9da90d8351710c535372a845"
+      ],
+      "operation_factor": 5.833333333333333,
+      "retained_bytes": 976650.0,
+      "wall_ns": 1047547449450.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 21086791450.0,
+      "group": [
+        "P",
+        "P1",
+        "f31599153149c3b76e6096509deb58689a8a74d17e1ccd63c52f0a2f91c438a3"
+      ],
+      "operation_factor": 1.25,
+      "retained_bytes": 465160.0,
+      "wall_ns": 27081897135.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17578700080.0,
+      "group": [
+        "P",
+        "P1",
+        "f490a9572038737ce0cb0ba013e7bf9f1f1b2a9a0508689a3156ab68d2683590"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 281920.0,
+      "wall_ns": 24100384960.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 33602698800.0,
+      "group": [
+        "P",
+        "P1",
+        "ff4275b770f56a2e68af86e97650e6c97d23d6a6302ce197c4dbfc10a06f9d7f"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 283040.0,
+      "wall_ns": 42437182580.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20442650420.0,
+      "group": [
+        "P",
+        "P2",
+        "0b9823ab9acfa0b6767061da44149087662427caa0b8f59e0633903fa0b6e085"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 321600.0,
+      "wall_ns": 33476064560.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18687826200.0,
+      "group": [
+        "P",
+        "P2",
+        "126ea1619bda42739b2f065befaff5e790c0279868f6de00a3b9fc6129fdca05"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 320520.0,
+      "wall_ns": 27301686920.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20419402500.0,
+      "group": [
+        "P",
+        "P2",
+        "30e588f8973fd3959d8b72ab5b6be1d27338b68d394337c5dc890b13c12b9ca3"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 321320.0,
+      "wall_ns": 29273912020.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20109813920.0,
+      "group": [
+        "P",
+        "P2",
+        "37200fa6094a029cc2c41db8a60ab24ca20b567307ef3c9e68496adb210759e1"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 321640.0,
+      "wall_ns": 30960160020.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19279298900.0,
+      "group": [
+        "P",
+        "P2",
+        "b824bcaf880a59e950868375f3543500a5234a8eec996fab8fa9a55a173e0f19"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 321080.0,
+      "wall_ns": 27368909320.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19864593280.0,
+      "group": [
+        "P",
+        "P2",
+        "bdec813a91ef5d86df5acf8913975da56978cbd4d2c41fb722c125ef940e3add"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 322200.0,
+      "wall_ns": 27252260680.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19530712900.0,
+      "group": [
+        "P",
+        "P2",
+        "c52e3494ddb52d3f72a2d63002775b02598b6d1e765d550042ddfab504e97d05"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 320680.0,
+      "wall_ns": 25658790000.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20649744300.0,
+      "group": [
+        "P",
+        "P2",
+        "d6352715e1512096afa7d13fc68ae39eed69e1eaa0f46e2c54b73938bbe147e6"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 320840.0,
+      "wall_ns": 29383409900.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18327566300.0,
+      "group": [
+        "P",
+        "P2",
+        "e4e55ef4e984986b3fcc51d98d3a06608bdb89057ebb042f61861f39d8dfd6d2"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 320480.0,
+      "wall_ns": 23896106580.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 62835357465.88235,
+      "group": [
+        "P",
+        "P3",
+        "0a3cd8161b7ab31d8611fe8ff25f892ca16d412021f194beac0275b69183bb82"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 323735.29411764705,
+      "wall_ns": 67086718578.82353
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17659622720.0,
+      "group": [
+        "P",
+        "P3",
+        "1073547aa3a01bdc39beef4abc4d23bce18eaffa888b9308c98da4383164c572"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313000.0,
+      "wall_ns": 24428041780.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19245800266.666668,
+      "group": [
+        "P",
+        "P3",
+        "21255ac153c9fb41f14b755a26b66b75765482825c845375f2a580243664fd64"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 319680.0,
+      "wall_ns": 29136913080.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18503320380.0,
+      "group": [
+        "P",
+        "P3",
+        "38f1131ef1d3ee77008bae3f94624448908bf5356746f365ecae14dbbb791274"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313680.0,
+      "wall_ns": 26497681120.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 58270689117.24138,
+      "group": [
+        "P",
+        "P3",
+        "3a362bd9bfc2fae1f025e3fee1ffa0bc4dcae791a3746953a4783cc314f267b5"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 320760.0,
+      "wall_ns": 63105705933.10345
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19802203580.0,
+      "group": [
+        "P",
+        "P3",
+        "453a087d7ecc8542623a47222596bdd9ef1c1267eedf296ba1111a02f1e45b08"
+      ],
+      "operation_factor": 1136.0,
+      "retained_bytes": 318800.0,
+      "wall_ns": 26590665560.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18911957838.333332,
+      "group": [
+        "P",
+        "P3",
+        "458919b5806fa586bfeb8fae11fa192bd5e39971c88fe2f459b43a7b653f6d9c"
+      ],
+      "operation_factor": 1.4583333333333333,
+      "retained_bytes": 319040.0,
+      "wall_ns": 27309740434.166664
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19251748380.0,
+      "group": [
+        "P",
+        "P3",
+        "4bbc423e835630f8b04616559321506dc8b569a4c8ddced90a4515370b8642d3"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 314080.0,
+      "wall_ns": 28750840460.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17540805560.0,
+      "group": [
+        "P",
+        "P3",
+        "4eda4e29c7bd1979331fcb95f9c4fa9fea63263fa940c9848fe75d2508025a66"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313400.0,
+      "wall_ns": 26005487620.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17852152700.0,
+      "group": [
+        "P",
+        "P3",
+        "5bd102a3dcb4eb56f469ca59983a97d180f8ed37a222aed42c5ac49648a394e5"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313680.0,
+      "wall_ns": 28772338720.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20479216660.0,
+      "group": [
+        "P",
+        "P3",
+        "6339cd8a62c2afc4fb029aadc047663262ac73554fb847dbe86957c7c2485f29"
+      ],
+      "operation_factor": 14.0,
+      "retained_bytes": 319200.0,
+      "wall_ns": 25693104100.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18847677960.0,
+      "group": [
+        "P",
+        "P3",
+        "68056e3df66db6809a12e1a9afecd304ccf83acfbd39871e46dd1e2d69dc75bd"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 314600.0,
+      "wall_ns": 27823000720.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20833446015.0,
+      "group": [
+        "P",
+        "P3",
+        "8bea05b7e8cd3f244976ebdcac1f7ae233a755b6b20322ae3cee6c7151a6787a"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 330375.0,
+      "wall_ns": 29880125220.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18001023240.0,
+      "group": [
+        "P",
+        "P3",
+        "91ef193ad8b3622660da3b53f96577efa5ccb5c52da2b9afe2ee42573a879ead"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313040.0,
+      "wall_ns": 24572354380.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 86811933886.66666,
+      "group": [
+        "P",
+        "P3",
+        "92f48dec4bfab00201a87234715e041c8db5673f39392d9a4f9fc36524e348a3"
+      ],
+      "operation_factor": 11.666666666666666,
+      "retained_bytes": 898133.3333333333,
+      "wall_ns": 93029933766.66666
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20134298880.0,
+      "group": [
+        "P",
+        "P3",
+        "a6e02ef85dc0b53d82b09aa17ec9e4667c2ad1aa7f2d093ebae6ff88ac418072"
+      ],
+      "operation_factor": 1095.0,
+      "retained_bytes": 318320.0,
+      "wall_ns": 27754689200.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18810311840.0,
+      "group": [
+        "P",
+        "P3",
+        "a88c6636e57b31816b0a195a64d7a34a680fd0a89462faf0b87df4bcd31a9122"
+      ],
+      "operation_factor": 460.0,
+      "retained_bytes": 318280.0,
+      "wall_ns": 27341899000.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17461972640.0,
+      "group": [
+        "P",
+        "P3",
+        "aa4800802d2b9ee96126426cd5f0f6389075cfeeb2ba60c7f7b0d6bdb7999b67"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313880.0,
+      "wall_ns": 23907156300.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19041462620.0,
+      "group": [
+        "P",
+        "P3",
+        "b076faed0414e852ad9639967c529803b1dd3bfae7bab2a7651b104f4cc60ee9"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 314080.0,
+      "wall_ns": 27622224880.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18643790880.0,
+      "group": [
+        "P",
+        "P3",
+        "bea425e4b88cdecbe2f4b54cb1fd5c74ef2c74caebde0962be33e33e34359c9a"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 314280.0,
+      "wall_ns": 28065469700.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17630246480.0,
+      "group": [
+        "P",
+        "P3",
+        "cff2665b7f8fd5288e96c87a4053acba007cb2b69e3296fa71cdb4d56f6572fb"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313400.0,
+      "wall_ns": 24842437620.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20371139040.0,
+      "group": [
+        "P",
+        "P3",
+        "e4b7bb41f685263a5d0b4230ebbc3afc3c33df16fb664acb8d4e8aeaf45fa818"
+      ],
+      "operation_factor": 18.0,
+      "retained_bytes": 319280.0,
+      "wall_ns": 28240779960.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 21704040040.0,
+      "group": [
+        "P",
+        "P3",
+        "e75cdfd9d470be1a322040d276b83dac41f2338e9919e805f82a9f004297c401"
+      ],
+      "operation_factor": 30.0,
+      "retained_bytes": 319760.0,
+      "wall_ns": 27636032100.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17735480000.0,
+      "group": [
+        "P",
+        "P3",
+        "ee1aab79f98cb4445a22de5329659b7e544313d67d314cf8eff6aac066303426"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 313600.0,
+      "wall_ns": 24664885820.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17541304720.0,
+      "group": [
+        "P",
+        "P4",
+        "0138f256265840dde485135abcb0f6b62fdc63256e57b51bd874018fccf18cc9"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 311320.0,
+      "wall_ns": 25255506100.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17330598120.0,
+      "group": [
+        "P",
+        "P4",
+        "01df6b80a7f633247450a04734d67b3f68b8f910d23be143f3c461c61fbfe574"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 311800.0,
+      "wall_ns": 24605019200.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18023786440.0,
+      "group": [
+        "P",
+        "P4",
+        "10b8a5f92b084a286266b764bd325a0a7606a9456e6a286caf8713a59b88e939"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 308600.0,
+      "wall_ns": 29272231200.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19838981400.0,
+      "group": [
+        "P",
+        "P4",
+        "2e133c9234f5c63f891623155d9f55292fb6155e71065cbbf800d47c1ae88917"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309560.0,
+      "wall_ns": 28447549660.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18361389600.0,
+      "group": [
+        "P",
+        "P4",
+        "30c73b143c6ac16390cb344cae94642252b3318e1e32337e126fa88bbda1649e"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309000.0,
+      "wall_ns": 24535361120.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17711798220.0,
+      "group": [
+        "P",
+        "P4",
+        "4171f1d4db2dc8040bcb33f65ebacd879733549595280186a6f38fe838547c25"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 308600.0,
+      "wall_ns": 24814329320.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17373205540.0,
+      "group": [
+        "P",
+        "P4",
+        "607de1a07f27008cafa551540f8f723292a02751f5e58fa22d53a207f0c81c5d"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309160.0,
+      "wall_ns": 24719970920.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19405324520.0,
+      "group": [
+        "P",
+        "P4",
+        "7bfe4d9d7a3c6121f86f8a96abbc6eb119c9a176e75b378c2b07a47051b4d7cc"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309080.0,
+      "wall_ns": 26378201300.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18333937360.0,
+      "group": [
+        "P",
+        "P4",
+        "862bec0c52b72adfd9bb257fdbc88d6f125e7d556da50c5276014c8d8f2b9266"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309520.0,
+      "wall_ns": 29920098300.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18291451100.0,
+      "group": [
+        "P",
+        "P4",
+        "942b31904056e5b05fa0aab3025e43219027845f85399ebdd623fea192ee26c6"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309040.0,
+      "wall_ns": 24761614900.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17645071420.0,
+      "group": [
+        "P",
+        "P4",
+        "98b61729fdbdfa7ae2f9da85dc50eb3c5a72491c78dc23c8042c7f6c637a3381"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 308840.0,
+      "wall_ns": 26389435000.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18475587400.0,
+      "group": [
+        "P",
+        "P4",
+        "9cf51e3e164c8959f41c2531a76cc779350e599cd2ef7dae3fa6d9ff8702a379"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309000.0,
+      "wall_ns": 29388933740.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17069155200.0,
+      "group": [
+        "P",
+        "P4",
+        "9d9b27bbafbb2799b341732c5f02b2f86e845b941818d334d4ced56a3cf8916d"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 311320.0,
+      "wall_ns": 23645744580.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17405497100.0,
+      "group": [
+        "P",
+        "P4",
+        "bc8c2d73eb0491bd4af47dca71f27a9c41507ddbc10cdf47228f20a33e20de7f"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 311520.0,
+      "wall_ns": 24944813340.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20201178360.0,
+      "group": [
+        "P",
+        "P4",
+        "c4d78da0cdd39d55392a21ca9092cb3e1d1712dc32b9665bcb7584691335606f"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309080.0,
+      "wall_ns": 27953264700.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18802516700.0,
+      "group": [
+        "P",
+        "P4",
+        "cb35affa8574c03a087c7bb12c8394a111791bf3581010a025c5547baaafa240"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 308960.0,
+      "wall_ns": 27939493580.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17441273400.0,
+      "group": [
+        "P",
+        "P4",
+        "d25300a818c18d73bad6b3f7ead65706f7b5fa8b7b6433dbafc5a7e3a1c8e287"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 311320.0,
+      "wall_ns": 23751608960.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17920942480.0,
+      "group": [
+        "P",
+        "P4",
+        "d64911744b1dedecb71f6b00513bf2611de0068faa1ad3f2fb70a86cd7b62114"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 308640.0,
+      "wall_ns": 27117276800.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17064697500.0,
+      "group": [
+        "P",
+        "P4",
+        "d9eef93e57b9a10cac50f63b1507c6f4d6f3ed3c4f1787f5202c8a78562b9ebf"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 308640.0,
+      "wall_ns": 22616972060.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18381431500.0,
+      "group": [
+        "P",
+        "P4",
+        "de9c478d353fef2032187e1a796c25e18d4189488332d9c232b398378d83fcef"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 311960.0,
+      "wall_ns": 23772367520.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17623496400.0,
+      "group": [
+        "P",
+        "P4",
+        "ea732233e08966109d6f8d765449b08a0709992c65c062c9c9cbbc24ef54fa96"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309120.0,
+      "wall_ns": 24243184400.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 18829698700.0,
+      "group": [
+        "P",
+        "P4",
+        "ec383edbb8ea24c9c2720edb9cb2720b44337b484e2e406e990f6952c690b17e"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309520.0,
+      "wall_ns": 26377646920.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19363844200.0,
+      "group": [
+        "P",
+        "P4",
+        "f6496bbe50ed3850da18d8f53efd0ee5e5148dcc2fd9cadd5f38ff4a1698599a"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 309560.0,
+      "wall_ns": 27526081620.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 17553563580.0,
+      "group": [
+        "P",
+        "P4",
+        "f838fb8b7299956a04efd9abd8a0696ce26b1545cb29ad3d803a9d098b279fa8"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 308840.0,
+      "wall_ns": 23316624540.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 267245375389.56525,
+      "group": [
+        "P",
+        "P5",
+        "3130523629cee66abc63a8f3e4baf88dcd4a7c76e7dd3ebe91b3b5d0af41b9ed"
+      ],
+      "operation_factor": 1.5217391304347827,
+      "retained_bytes": 118870.0,
+      "wall_ns": 295984923660.2174
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 251600815661.0526,
+      "group": [
+        "P",
+        "P5",
+        "600b71c20cab14755edf6fbb4ab84a07ee54326b8f01aeb8bd5b1e35d7bde168"
+      ],
+      "operation_factor": 1.8421052631578947,
+      "retained_bytes": 101990.0,
+      "wall_ns": 288261355817.6316
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 20957530000.0,
+      "group": [
+        "P",
+        "P5",
+        "79f7ac5018ea7c3aa6706ffe6d426bd068dd8e97581b34bb67a3b1a2166a158a"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 72370.0,
+      "wall_ns": 24219520405.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 251600815661.0526,
+      "group": [
+        "P",
+        "P5",
+        "8056575d757c9d390fb6d762a2b1eea95dd7722b231554cd31d1ebd48af17814"
+      ],
+      "operation_factor": 1.8421052631578947,
+      "retained_bytes": 101990.0,
+      "wall_ns": 288261355817.6316
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 20957530000.0,
+      "group": [
+        "P",
+        "P5",
+        "94d46591f9849668de4149f960e5a94bcab1f41d8fc3035b738f2c96d3e7d29f"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 72370.0,
+      "wall_ns": 24219520405.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 267245375389.56525,
+      "group": [
+        "P",
+        "P5",
+        "9602d8695c713df41182499d3faf5037e4ed420bb4f3e72b232ebfdaac5c2e94"
+      ],
+      "operation_factor": 1.5217391304347827,
+      "retained_bytes": 118870.0,
+      "wall_ns": 295984923660.2174
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 562317289857.5,
+      "group": [
+        "P",
+        "P5",
+        "b68bd337be15547994ea53fefa0c155cff84ebce1bdfbf9451471e4b0e310c8a"
+      ],
+      "operation_factor": 4.375,
+      "retained_bytes": 163706.25,
+      "wall_ns": 663468411000.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 251600815661.0526,
+      "group": [
+        "P",
+        "P5",
+        "c258439518b84ed424c5d00ae5048b35490e600a707216c589ce37e2e951bdce"
+      ],
+      "operation_factor": 1.8421052631578947,
+      "retained_bytes": 101990.0,
+      "wall_ns": 288261355817.6316
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 562317289857.5,
+      "group": [
+        "P",
+        "P5",
+        "d540b049e153f4e7755c7b436cd0510ddb242da98970a2af0030d9b13f7dc798"
+      ],
+      "operation_factor": 4.375,
+      "retained_bytes": 163706.25,
+      "wall_ns": 663468411000.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 267245375389.56525,
+      "group": [
+        "P",
+        "P5",
+        "e52b68fc42beace25e8ce6cd2333b4049ccabfd9f71b1749e0bed018991ed531"
+      ],
+      "operation_factor": 1.5217391304347827,
+      "retained_bytes": 118870.0,
+      "wall_ns": 295984923660.2174
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 562317289857.5,
+      "group": [
+        "P",
+        "P5",
+        "f818f240d451b48ea9cc6886e00a265c0044510bd1122b890578a5ee4d14c724"
+      ],
+      "operation_factor": 4.375,
+      "retained_bytes": 163706.25,
+      "wall_ns": 663468411000.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 20957530000.0,
+      "group": [
+        "P",
+        "P5",
+        "fd39ec00f7d3b88ec8284d2a83bc87d58c1307f3ee37a987600948d9e0627baa"
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 72370.0,
+      "wall_ns": 24219520405.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 25753077936.92308,
+      "group": [
+        "P",
+        "P6",
+        "0b71d88ce5d735e633ab527c2e0804bf2efc96de3a596391ee9fff21d57fbf65"
+      ],
+      "operation_factor": 2.6923076923076925,
+      "retained_bytes": 116688.46153846155,
+      "wall_ns": 29009338997.307697
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 4340468320.0,
+      "group": [
+        "P",
+        "P6",
+        "22ed3fb9158cc9a8283c9d41d147eaaf0874efdaf314dfe6ff278a82a80e72e2"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 103626.5625,
+      "wall_ns": 6358782729.6875
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 75446055133.75,
+      "group": [
+        "P",
+        "P6",
+        "2a1b59b27a898dcca86092e8d915f05038f792aa67bd6b85d8ce113da11f033e"
+      ],
+      "operation_factor": 8.75,
+      "retained_bytes": 266650.0,
+      "wall_ns": 76800128691.25
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 72955830482.5,
+      "group": [
+        "P",
+        "P6",
+        "2b8f8201d567b95478723e555359bffdcb56372cc64b028004c6a2fe376ee115"
+      ],
+      "operation_factor": 8.75,
+      "retained_bytes": 266737.5,
+      "wall_ns": 74688426717.5
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 18152892411.03448,
+      "group": [
+        "P",
+        "P6",
+        "4fbcccf43643b251b241790cff1a392be5d3d931a5096bd9603d4d5506486cf6"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 107360.0,
+      "wall_ns": 21157619608.103447
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 4879258768.4375,
+      "group": [
+        "P",
+        "P6",
+        "6f7c3bc39fc36a3d3f2a2e130a14062c8a353f128474f7c7b5d52cd0c05ccc29"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 105103.125,
+      "wall_ns": 6966490986.5625
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 4889553947.5,
+      "group": [
+        "P",
+        "P6",
+        "87b8ec0adc4f18f0877ab5d42a481c8ce7c2e815b567fe1c8488bed1275c17fb"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 105157.8125,
+      "wall_ns": 7025459825.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 4418126045.3125,
+      "group": [
+        "P",
+        "P6",
+        "8a10bd61f5bb1840f3e894ad3ed7f429a0e9bbc701b4561cd8c5b85f5231b158"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 103681.25,
+      "wall_ns": 6879153985.9375
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 26869726797.692307,
+      "group": [
+        "P",
+        "P6",
+        "969dadc470f0d70bdcf00e39ae5b84c270b64194cf4ef208e6d3e4100a8a5980"
+      ],
+      "operation_factor": 2.6923076923076925,
+      "retained_bytes": 116661.53846153847,
+      "wall_ns": 29020669707.307697
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 4835199370.0,
+      "group": [
+        "P",
+        "P6",
+        "b37c11458a929db2b4bb12a4a9e95d475ca1747e9dfec927829da42fe0810ca7"
+      ],
+      "operation_factor": 1.6666666666666667,
+      "retained_bytes": 112090.0,
+      "wall_ns": 7078465340.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 4905947730.0,
+      "group": [
+        "P",
+        "P6",
+        "bab252ae4343f471246fe486515ec343b8deec3ecf3f6e59abf3c55661b009bf"
+      ],
+      "operation_factor": 1.6666666666666667,
+      "retained_bytes": 112030.0,
+      "wall_ns": 7253021525.0
+    },
+    {
+      "blocks": 5,
+      "cpu_ns": 18176450410.689655,
+      "group": [
+        "P",
+        "P6",
+        "fc44bf20eb284eeb5717c1f1dc6a9635e8ff3f67d36f00c2561e0134ec05f574"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 107340.0,
+      "wall_ns": 19362930847.24138
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19729672300.0,
+      "group": [
+        "P",
+        "P7",
+        "0a8718e0bfef1e162bcd444c5899793f4aeb9d6daafaa772e6b7a5720ebe7058"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 313320.0,
+      "wall_ns": 27755369700.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19762814300.0,
+      "group": [
+        "P",
+        "P7",
+        "23590e20a193d0c7cb863f164cdfa6011ee489de1e1fb105c3e7a8a0aa0fceb6"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 313200.0,
+      "wall_ns": 26157550060.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20351663023.030304,
+      "group": [
+        "P",
+        "P7",
+        "2bcfb59fb76e4529ecee5084d8387ba351227aa85fb25dd803c1e5317c1ef86d"
+      ],
+      "operation_factor": 1.0606060606060606,
+      "retained_bytes": 313200.0,
+      "wall_ns": 27097205867.272724
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20730659040.0,
+      "group": [
+        "P",
+        "P7",
+        "59af9918031f5e418daba8ab774a3b3aca7e41d4046d8c04c15360a59630b8e4"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 312800.0,
+      "wall_ns": 28455516900.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 23785154955.86207,
+      "group": [
+        "P",
+        "P7",
+        "5a7eea6f5f0f6d7a4bcaeecd1065b009a6a30e32d6c529565561a757eeff7450"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 313680.0,
+      "wall_ns": 29159502647.58621
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19427865400.0,
+      "group": [
+        "P",
+        "P7",
+        "7cb3b6ec9136b7d8140f31a6263ac224ada1f57e98f86e7db7f60e5ba0537011"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 313640.0,
+      "wall_ns": 28151045420.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19739167180.0,
+      "group": [
+        "P",
+        "P7",
+        "7edd97e2f69ee8c3784300db4e1bbeb6bbdda0ffe1999028c173e3c8d62be499"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 313200.0,
+      "wall_ns": 25059846060.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 24966178972.941174,
+      "group": [
+        "P",
+        "P7",
+        "ab6ca326ad93bf1dc71a036680a1389d0dd6c3249dddd10677a046a480c0ff2b"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 316447.0588235294,
+      "wall_ns": 36804417027.05882
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19624464720.0,
+      "group": [
+        "P",
+        "P7",
+        "c1c356cb09f2ed62f5f588c09816d929c5e0b88c23aca272fb5db3cecfe2daa4"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 312760.0,
+      "wall_ns": 26355509020.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 31099932620.0,
+      "group": [
+        "P",
+        "P7",
+        "d19eefc9ef50304b25b4ef29b46d1323e15d5de330cb6ed94d7899a0eab44b23"
+      ],
+      "operation_factor": 7.0,
+      "retained_bytes": 593260.0,
+      "wall_ns": 38378727240.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 19875159480.0,
+      "group": [
+        "P",
+        "P7",
+        "f24b63c619c517ffc10ac40b77dcbdc97b310df7120e7c543bc8c7991cc15983"
+      ],
+      "operation_factor": 2.0,
+      "retained_bytes": 312880.0,
+      "wall_ns": 27198430680.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 55092495706.66666,
+      "group": [
+        "P",
+        "P7",
+        "f662e4fba10610f5e60cc89f031b37c0b7f265444d0ed7c57b7576c3176c83f4"
+      ],
+      "operation_factor": 11.666666666666666,
+      "retained_bytes": 860100.0,
+      "wall_ns": 60487520200.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 21774680915.0,
+      "group": [
+        "P",
+        "P8",
+        "093d43047d4d7e0e5e02ab0cd8d79f32cdc612279fff0902ff00421bd28e1157"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 430168.75,
+      "wall_ns": 36307247030.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 1183471644895.1724,
+      "group": [
+        "P",
+        "P8",
+        "0fc6616dcb3b73164af28ab969f3914dd7b5d4f3668313122e1437de5dc65702"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 438880.0,
+      "wall_ns": 471923740373.7931
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 1158929604845.0,
+      "group": [
+        "P",
+        "P8",
+        "15c6e4736661b4e4eeabe5a24ccc3cb26f03a81c59f7fade80b68a88321c1fb1"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 432225.0,
+      "wall_ns": 427551749761.25
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 23407865233.103447,
+      "group": [
+        "P",
+        "P8",
+        "25647828b29a3de1744c8e3091fa5288e432bf3d996f5e453c1ec82af87b874a"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 436400.0,
+      "wall_ns": 30488376448.965515
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 26728356038.82353,
+      "group": [
+        "P",
+        "P8",
+        "29043cdf0384acd8d9f58eb79610cea38a3f74bdf5a2f08961a21cc2f9849f47"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 417000.0,
+      "wall_ns": 36257074225.88235
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 25299913272.941174,
+      "group": [
+        "P",
+        "P8",
+        "53261d2c088949f3bd4706768e50dcf73f8a0eab2334b5f7c0b7684488f01a81"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 416794.1176470588,
+      "wall_ns": 40051077907.05882
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 24065884628.965515,
+      "group": [
+        "P",
+        "P8",
+        "57d0f8666e5238cb164555610a8ec75e3154289001b93b6da1262a29b7f667d7"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 436720.0,
+      "wall_ns": 35666596098.62069
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 21170569666.666668,
+      "group": [
+        "P",
+        "P8",
+        "631b6c1d950f138ebee2eaaaa0c1f4d4cf6ee3620a162daa54186ec994400705"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 456960.0,
+      "wall_ns": 29871545966.66667
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 26972110062.352943,
+      "group": [
+        "P",
+        "P8",
+        "696345e458dff51fc6e6d36caa934b16dcb932fa0de0b12cbc76b5250c0d5376"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 416958.82352941175,
+      "wall_ns": 34384124340.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 1195440250494.1177,
+      "group": [
+        "P",
+        "P8",
+        "9a1407fe1a581ca66e7abc138370176f971cc9860fa3c2e00550c6fd2791a63d"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 419223.5294117647,
+      "wall_ns": 532818604517.64703
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 21129657266.666668,
+      "group": [
+        "P",
+        "P8",
+        "a06e63c6a42f17e8923d2b550eb089725c10a8932e1d03d098c6732f861c5794"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 457040.0,
+      "wall_ns": 26753864640.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 1205041383510.0,
+      "group": [
+        "P",
+        "P8",
+        "a1f615154f618a6136cb0eda717f13743db3faa4aaa9d9bd2704f2aa2352ae75"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 459200.0,
+      "wall_ns": 579122865180.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 22773852100.0,
+      "group": [
+        "P",
+        "P8",
+        "a5be42958be5e166e847012736f70c8d463af905355bf574dda9a1b7f24d613e"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 430168.75,
+      "wall_ns": 37557167045.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 23920099233.103447,
+      "group": [
+        "P",
+        "P8",
+        "ac51171642b92adce5c9998c536098752a1f7f59039eaf808aff186a04d58659"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 436640.0,
+      "wall_ns": 32092891858.62069
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 20497198156.666668,
+      "group": [
+        "P",
+        "P8",
+        "bae015f8857c33f698d8710a5eef212d98354b4691522110994950ccd5d58eb2"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 456840.0,
+      "wall_ns": 31216697563.333336
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 601100987833.1034,
+      "group": [
+        "P",
+        "P8",
+        "bbccb26f9aff945bb1d5b5eb384bc2fc2a590ffecdb27c62b8b4b2313eec1eb5"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 438560.0,
+      "wall_ns": 353200051077.931
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 23205812726.25,
+      "group": [
+        "P",
+        "P8",
+        "cdaedae29f083ff17b43ce6c02067288e0f3854dd771669a223d2c539ce073ea"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 429906.25,
+      "wall_ns": 34166082532.5
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 604566908583.5293,
+      "group": [
+        "P",
+        "P8",
+        "cf04954162e6ac10bb879a9c9ff321cebaa862cedbe4085d921c3b22d9219675"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 419141.17647058825,
+      "wall_ns": 417190298082.3529
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 583985581337.5,
+      "group": [
+        "P",
+        "P8",
+        "d9bf5dc6a363900303ac7d259e4515971c65508619f8c72a88200551373b3703"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 432093.75,
+      "wall_ns": 318242200338.75
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 601930747490.0,
+      "group": [
+        "P",
+        "P8",
+        "e05525be692a36f88b4f8359cd8db15612a98c3fd7a20a62b74b6d68d9110c49"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 459040.0,
+      "wall_ns": 356491409830.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 43519535294.117645,
+      "group": [
+        "P",
+        "instrumentation",
+        "070ed5ddd1c128af5e52660f2224032395e3c82daa65caec61c77005bb11cf43"
+      ],
+      "operation_factor": 2.0588235294117645,
+      "retained_bytes": 505611.7647058823,
+      "wall_ns": 52638628658.82353
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 28620783333.333336,
+      "group": [
+        "P",
+        "instrumentation",
+        "111d041b8674f3217991ca02cf5ed8016c6eafa18e3a1072866ae51d18fcb4e2"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 500880.0,
+      "wall_ns": 35286193810.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 118546120000.0,
+      "group": [
+        "P",
+        "instrumentation",
+        "2b9218053464b662af66d467f633532983055b5fde2c1292973d64e2eb6c432c"
+      ],
+      "operation_factor": 7.0,
+      "retained_bytes": 1152840.0,
+      "wall_ns": 167059108300.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 27234900000.0,
+      "group": [
+        "P",
+        "instrumentation",
+        "4426478f768f2a5488a03157e623ce511b409101cd8b9c94d3efe027117ada6d"
+      ],
+      "operation_factor": 1.4583333333333333,
+      "retained_bytes": 477760.0,
+      "wall_ns": 43189216904.16666
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 44187500000.0,
+      "group": [
+        "P",
+        "instrumentation",
+        "44e8649768adb2b2ad79be74670e0285ff8ea0bb8fbaa5923b91ea95163a2df6"
+      ],
+      "operation_factor": 2.1875,
+      "retained_bytes": 522481.25,
+      "wall_ns": 54543873956.25
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 122038035000.0,
+      "group": [
+        "P",
+        "instrumentation",
+        "47929bb58b13ab92f7fd4ca20b67270a886dfa2a49e735c92f7fe04fa9a102d5"
+      ],
+      "operation_factor": 1.75,
+      "retained_bytes": 480880.0,
+      "wall_ns": 132956043290.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 192836233333.3333,
+      "group": [
+        "P",
+        "instrumentation",
+        "8979753208d94ec9e45835fdac6eb2f7a682dd6888f7e31baeed7677bac24dcc"
+      ],
+      "operation_factor": 11.666666666666666,
+      "retained_bytes": 1764733.333333333,
+      "wall_ns": 254820473833.3333
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 104305544000.0,
+      "group": [
+        "P",
+        "instrumentation",
+        "9f7741785b729bc36cee7e43498b7526801beb03570002385dd0b82a53a65426"
+      ],
+      "operation_factor": 1.4,
+      "retained_bytes": 503400.0,
+      "wall_ns": 118652943471.99998
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 30701420689.65517,
+      "group": [
+        "P",
+        "instrumentation",
+        "b98cafb94bf1c144d6baab77f312b4dcd8e6d07bb45cd3e33bbba48895816f7a"
+      ],
+      "operation_factor": 1.206896551724138,
+      "retained_bytes": 531160.0,
+      "wall_ns": 40828910403.44827
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 28807613333.333336,
+      "group": [
+        "P",
+        "instrumentation",
+        "c30601b8475ece338cc9c2c46dd25a9c38c51d61159173c3d78d83a18ea61ca7"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 549560.0,
+      "wall_ns": 34014940330.0
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 105067713333.33334,
+      "group": [
+        "P",
+        "instrumentation",
+        "eb794021b00511bd543d85612f53467bf45835ce9da90d8351710c535372a845"
+      ],
+      "operation_factor": 1.1666666666666667,
+      "retained_bytes": 573880.0,
+      "wall_ns": 111911027993.33334
+    },
+    {
+      "blocks": 20,
+      "cpu_ns": 27190460606.060604,
+      "group": [
+        "P",
+        "instrumentation",
+        "f31599153149c3b76e6096509deb58689a8a74d17e1ccd63c52f0a2f91c438a3"
+      ],
+      "operation_factor": 1.0606060606060606,
+      "retained_bytes": 570880.0,
+      "wall_ns": 30710088054.545456
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 26161360000.0,
+      "group": [
+        "T",
+        "T1",
+        null,
+        null,
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 2686000.0,
+      "wall_ns": 31885013120.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 24648120000.0,
+      "group": [
+        "T",
+        "T2",
+        null,
+        null,
+        null
+      ],
+      "operation_factor": 1.0,
+      "retained_bytes": 1046320.0,
+      "wall_ns": 32732336160.0
+    },
+    {
+      "blocks": 40,
+      "cpu_ns": 721750384269.0815,
+      "group": [
+        "W",
+        "shared-tables",
+        null,
+        null,
+        null
+      ],
+      "operation_factor": 23.93766233766234,
+      "retained_bytes": 129357440,
+      "wall_ns": 913736259610.5974
+    }
+  ],
+  "limitations": [
+    "Original preregistered conservative projector; no source or design changes.",
+    "Report cost is unknown: cancelled after its remaining pilot budget.",
+    "Diagnostic only; does not replace pilot-projection.json or readiness gates."
+  ],
+  "passed": false,
+  "pilot_manifest_hash": "912795ac2195bdfcdd89f0b637149798e97a1fd7d7f45072f008b2ad560bfdc0",
+  "plan_hash": "097dd358126f2b4c2db5f97b0e4d1773d7eb6783598af3e1abd73c7e718a2e1a",
+  "projected_cpu_ns": {
+    "A": 3596585466046.5117,
+    "C": 4773113354280.199,
+    "D": 6937951767790.697,
+    "P": 19523949348895.336,
+    "T": 156153517209.30234,
+    "W": 774422402873.7327,
+    "pilot": 1199579621000,
+    "report": 19539637000
+  },
+  "projected_retained_bytes": 1533172665.2292268,
+  "projected_scratch_bytes": 536870912.0,
+  "projected_serial_wall_ns": {
+    "A": 4808079711326.512,
+    "C": 3301338894561.6567,
+    "D": 8461824604102.363,
+    "P": 17546415792057.814,
+    "T": 169961386489.30234,
+    "W": 966408278215.2485,
+    "pilot": 1078865037217,
+    "report": 20232628349
+  },
+  "report_cost_is_lower_bound_only": true,
+  "report_fixture_completed": false,
+  "reserve_fraction": 0.25,
+  "rule": "max observed full-block overhead+worst observed operation; explicit dimensions/depth; full-size report fixture; serialized execution",
+  "schema": "sigma-paper-incomplete-pilot-diagnostic-v1",
+  "scientific_acquisition_authorized": false,
+  "source_hash": "b1f2ca983ba72fdcdf5a125a7df13bfd6449a79a76527c066e99063ca8996263",
+  "unmeasured": [],
+  "violations": [
+    "pilot CPU",
+    "C CPU",
+    "D CPU",
+    "A CPU",
+    "P CPU",
+    "total CPU",
+    "total serial wall"
+  ]
+}

@@ -1,5 +1,10 @@
 # Decisión pendiente: presupuesto del piloto
 
+Nota histórica: esta propuesta no se aplicó. La instrucción posterior del usuario
+autoriza la [ejecución automática](paper-automatic-execution.md) con los límites
+globales originales y sin la transferencia de W propuesta aquí. El bloqueo que
+se describe a continuación corresponde al estado anterior a esa instrucción.
+
 Esta propuesta **no está aprobada ni aplicada**. La fuente, las semillas, los límites y los contadores originales siguen conservados. S3 permanece bloqueado.
 
 El piloto completó 301 bloques, consumió 1199,146809 segundos de CPU en su snapshot terminal y canceló la prueba de coste de informe. Quedaba menos del margen de parada de un segundo. Una optimización no recupera CPU ya consumida. La revisión de integridad está en `paper-pilot-independent-review.md`; los archivos y sus copias verificadas están inventariados en `paper-pilot-status.json`.

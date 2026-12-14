@@ -45,28 +45,28 @@ The CLI refuses to overwrite an existing output. Context fields are hex encoded;
 
 ## Current state
 
-S1 and S2 pass the source-bound engineering gate: 689 tests and 23 stages, including static checks, codec fuzzing, package build and isolated wheel/CLI installation. The gate binds all 123 selected executable, test and normative inputs. See the [optimization review](docs/paper-performance-review.md) and [source review receipt](docs/paper-performance-internal-review.json).
+S1 and S2 pass the source-bound engineering gate with 730 tests and 23 stages, including static checks, codec fuzzing, package build and isolated wheel/CLI installation. All 125 executable, test and normative inputs are bound in the [automatic engineering evidence](docs/paper-evidence/automatic-engineering-gate.json) and [independent review receipt](docs/paper-automatic-internal-review.json). The earlier [optimization review](docs/paper-performance-review.md) and its [source review receipt](docs/paper-performance-internal-review.json) remain as historical evidence.
 
-The retained pilot completed its 301 measurement blocks, then stopped at its 20 CPU minute limit before the report cost fixture completed. Those observations and the earlier 637-test gate belong to source checkpoint `7f4e99e`. This `paper/sigma-performance` branch improves pool lifetime and disk accounting, completes gate source binding, and fixes the A2 cost bound for one or two continuations. It has acquired no pilot or confirmatory observations and preserves the original counters and limits. S3 remains blocked; no approved full-campaign projection exists. See the [independent pilot review](docs/paper-pilot-independent-review.md), [recorded evidence](docs/paper-pilot-status.json) and [pending budget decision](docs/paper-budget-decision.md).
+The retained pilot completed its 301 measurement blocks, then stopped at its 20 CPU minute limit before the report cost fixture completed. Those observations and the earlier 637-test gate belong to source checkpoint `7f4e99e`. This `paper/sigma-automatic` branch preserves that evidence and adds the [user-authorized automatic execution](docs/paper-automatic-execution.md). A new source-bound pilot and all confirmatory batteries run under the original aggregate CPU, wall, worker and disk limits. The earlier W-to-pilot transfer proposal was never applied. Scientific completion depends on the persisted execution results, not the engineering gate.
 
 Historical research and product branches remain at their original commits. Their observations are excluded from this study. Obsolete executors were retired from this branch after a file-by-file inventory; their sources remain in Git and the existing custody locations. The old STAT dispatcher remains held. No GitHub Actions run this study.
 
 ## Reproduction
 
-Use one resource workspace throughout S3. Budgets persist across restarts: pilot 20 CPU minutes, all phases 480 CPU minutes, absolute wall 240 minutes, at most four workers, retained evidence 2 GiB and scratch 2 GiB. P and A1/A2 run without competing batteries. The pilot must project the full design with a 25% reserve before confirmatory acquisition. A failed gate preserves evidence and stops dispatch; it does not reduce samples or extend limits.
+Use one resource workspace throughout S3. Budgets persist across restarts: all phases together have 480 CPU minutes, absolute wall 240 minutes, at most four workers, retained evidence 2 GiB and scratch 2 GiB. P and A1/A2 run without competing batteries. The original per-phase amounts and 25% planning reserve remain recorded; the explicit user authorization permits continuing despite a failed cost projection. It does not bypass complete pilot evidence, source integrity, calibration or the aggregate limits.
 
-The commands below describe the gated protocol. They do not authorize a retry or a new workspace for the stopped pilot. Follow the [reproduction and custody guide](docs/paper-reproduction.md) for its recorded state.
+The commands below describe individual protocol stages. The [automatic execution guide](docs/paper-automatic-execution.md) describes the unattended service, progress and stop controls. Do not retry failed scientific attempts or create a new workspace to reset accounting. The [reproduction and custody guide](docs/paper-reproduction.md) retains the historical checkpoint.
 
 ```bash
 python -m scripts.validate_project --report /absolute/path/engineering.json
-python -m experiments.runner check --workspace /absolute/path/data --engineering-report /absolute/path/engineering.json --review docs/paper-performance-internal-review.json
+python -m experiments.runner check --workspace /absolute/path/data --engineering-report /absolute/path/engineering.json --review docs/paper-automatic-internal-review.json
 python -m experiments.runner pilot --workspace /absolute/path/data
 python -m experiments.runner check --workspace /absolute/path/data
 python -m experiments.runner acquire --workspace /absolute/path/data
 python -m experiments.runner report --workspace /absolute/path/data
 ```
 
-The internal review receipt is written after independent integration review; it is required by `check` and cannot authorize publication. The retained pilot has different sources and cannot be resumed with this branch. Any continuation requires the separate budget and identity amendment described in the pending decision. `report` consumes persisted records and never acquires observations. An explicit dispatch limit leaves honest incomplete coverage and can be resumed with the same workspace and sources. Pilot and confirmatory seeds, calibrated lots, timing order and source/environment manifests are frozen separately. Reports retain missing, censored and non-estimable results; seven figures have CSV/JSON/SVG/PDF/300 dpi PNG outputs and three tables have CSV/JSON outputs.
+The internal review receipt is written after independent integration review; it is required by `check` and cannot authorize publication. The retained pilot has different sources and remains immutable. The automatic campaign binds the user's authorization, preselected new seeds and reviewed sources in the same original ledger. `report` consumes persisted records and never acquires observations. An explicit dispatch limit leaves honest incomplete coverage and can be resumed with the same workspace and sources. Pilot and confirmatory seeds, calibrated lots, timing order and source/environment manifests are frozen separately. Reports retain missing, censored and non-estimable results; seven figures have CSV/JSON/SVG/PDF/300 dpi PNG outputs and three tables have CSV/JSON outputs.
 
 ## Scope
 

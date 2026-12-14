@@ -411,3 +411,156 @@ done.write_text('after-lock')
             process.wait(timeout=5)
     assert process.returncode == 0
     assert done.exists()
+
+
+def _automatic_receipt(ledger: BudgetLedger) -> dict:
+    state = json.loads(ledger.path.read_bytes())
+    return {
+        "schema": "sigma-paper-automatic-campaign-authorization-v1",
+        "authority": "user",
+        "instruction": "Run scientific campaigns automatically; keep the original global limits.",
+        "request_reference": "explicit user request for automatic scientific campaigns",
+        "authorized_at_utc": "2026-12-14T20:00:00Z",
+        "global_limits_preserved": True,
+        "plan_hash": ledger.plan_hash,
+        "source_hash": "a" * 64,
+        "previous_pilot_manifest_hash": "b" * 64,
+        "original_started_wall_ns": state["started_wall_ns"],
+    }
+
+
+def test_automatic_authorization_preserves_all_original_accounting_and_resumes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(resources, "_self_cpu_ns", lambda: 0)
+    monkeypatch.setattr(resources.time, "time_ns", lambda: 10_000_000_000)
+    monkeypatch.setattr(resources.time, "monotonic_ns", lambda: 10_000)
+    ledger = BudgetLedger(tmp_path, _plan())
+    ledger.start()
+    earlier_instance = BudgetLedger(tmp_path, _plan())
+    with ledger._locked() as state:
+        state["phase_cpu_ns"]["pilot"] = ledger.limits["phase_cpu_ns"]["pilot"] + 17
+        state["phase_cpu_ns"]["W"] = 23
+        state["owners"]["earlier-supervisor"] = 123
+        state["attempts"].append({"id": "retained", "status": "completed", "cost": 456})
+        state["blocked_reason"] = "CPU limit reached for pilot; all dispatch blocked"
+    before = json.loads(ledger.path.read_bytes())
+    receipt = _automatic_receipt(ledger)
+    authorization = ledger.authorize_automatic_campaign(receipt)
+    after = json.loads(ledger.path.read_bytes())
+    assert authorization["previous_limits"] == before["limits"]
+    assert authorization["previous_blocked_reason"] == before["blocked_reason"]
+    assert after["blocked_reason"] is None
+    assert after["limits"]["phase_cpu_ns"] == dict.fromkeys(
+        resources.PHASE_MINUTES, before["limits"]["total_cpu_ns"]
+    )
+    for key in before["limits"].keys() - {"phase_cpu_ns"}:
+        assert after["limits"][key] == before["limits"][key]
+    for key in before.keys() - {"limits", "blocked_reason"}:
+        assert after[key] == before[key]
+    assert earlier_instance.snapshot() == after
+    assert earlier_instance.limits == after["limits"]
+    resumed = BudgetLedger(tmp_path, _plan())
+    assert resumed.authorize_automatic_campaign(receipt) == authorization
+    assert resumed.snapshot() == after
+    with pytest.raises(BudgetBlocked, match="different authorization"):
+        resumed.authorize_automatic_campaign({**receipt, "instruction": "different request"})
+    assert json.loads(ledger.path.read_bytes()) == after
+
+
+def test_automatic_authorization_keeps_global_cpu_and_absolute_wall_caps(tmp_path: Path) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    ledger.start()
+    ledger.authorize_automatic_campaign(_automatic_receipt(ledger))
+    with ledger._locked() as state:
+        state["phase_cpu_ns"]["pilot"] = 21 * 60 * resources.SECOND_NS
+        assert ledger._reason(state, "C", margin=True) is None
+        state["phase_cpu_ns"]["pilot"] = ledger.limits["total_cpu_ns"] - resources.STOP_MARGIN_NS
+        assert ledger._reason(state, "C", margin=True) == "total CPU limit/stop margin"
+        state["phase_cpu_ns"]["pilot"] = 0
+        state["elapsed_wall_ns"] = ledger.limits["wall_ns"] - resources.STOP_MARGIN_NS
+        assert ledger._reason(state, "C", margin=True) == "absolute wall limit/stop margin"
+
+
+@pytest.mark.parametrize(
+    "reason",
+    ("total CPU limit/stop margin", "absolute wall limit/stop margin", "unauditable active lease"),
+)
+def test_automatic_authorization_does_not_clear_global_or_audit_blocks(
+    tmp_path: Path, reason: str
+) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    ledger.start()
+    with ledger._locked() as state:
+        state["blocked_reason"] = reason
+    ledger.authorize_automatic_campaign(_automatic_receipt(ledger))
+    assert ledger.snapshot()["blocked_reason"] == reason
+
+
+@pytest.mark.parametrize("defect", ("active", "start", "plan", "source", "utc", "global"))
+def test_automatic_authorization_rejects_unbound_or_active_requests(
+    tmp_path: Path, defect: str
+) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    ledger.start()
+    receipt = _automatic_receipt(ledger)
+    if defect == "active":
+        with ledger._locked() as state:
+            state["attempts"].append({"id": "active", "status": "active"})
+    else:
+        key, value = {
+            "start": ("original_started_wall_ns", receipt["original_started_wall_ns"] + 1),
+            "plan": ("plan_hash", "c" * 64),
+            "source": ("source_hash", "missing"),
+            "utc": ("authorized_at_utc", "2026-12-14Z"),
+            "global": ("global_limits_preserved", False),
+        }[defect]
+        receipt[key] = value
+    before = ledger.path.read_bytes()
+    with pytest.raises(BudgetBlocked):
+        ledger.authorize_automatic_campaign(receipt)
+    assert ledger.path.read_bytes() == before
+
+
+@pytest.mark.parametrize("defect", ("missing", "hash", "previous-limits", "global-limit"))
+def test_automatic_authorization_reload_rejects_incomplete_or_changed_identity(
+    tmp_path: Path, defect: str
+) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    ledger.start()
+    ledger.authorize_automatic_campaign(_automatic_receipt(ledger))
+    state = json.loads(ledger.path.read_bytes())
+    if defect == "missing":
+        del state["automatic_campaign_authorization"]
+    elif defect == "hash":
+        state["automatic_campaign_authorization"]["receipt"]["instruction"] = "changed"
+    elif defect == "previous-limits":
+        state["automatic_campaign_authorization"]["previous_limits"]["phase_cpu_ns"]["W"] += 1
+    else:
+        state["limits"]["wall_ns"] += 1
+    ledger.path.write_bytes(resources.canonical_json(state) + b"\n")
+    with pytest.raises(BudgetBlocked):
+        BudgetLedger(tmp_path, _plan())
+
+
+def test_automatic_authorization_failed_atomic_replace_keeps_original_ledger(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    ledger.start()
+    receipt = _automatic_receipt(ledger)
+    before = ledger.path.read_bytes()
+    with monkeypatch.context() as patch:
+
+        def interrupted_replace(*_args) -> None:
+            raise OSError("synthetic interruption before commit")
+
+        patch.setattr(resources.os, "replace", interrupted_replace)
+        with pytest.raises(OSError, match="synthetic interruption"):
+            ledger.authorize_automatic_campaign(receipt)
+    assert ledger.path.read_bytes() == before
+    assert not list(tmp_path.glob(".resource-ledger-*"))
+    resumed = BudgetLedger(tmp_path, _plan())
+    assert "automatic_campaign_authorization" not in resumed.snapshot()
+    resumed.authorize_automatic_campaign(receipt)
+    assert BudgetLedger(tmp_path, _plan()).snapshot()["automatic_campaign_authorization"]

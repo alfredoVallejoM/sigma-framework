@@ -23,6 +23,7 @@ import time
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager, suppress
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -185,6 +186,7 @@ class BudgetLedger:
             "retained_bytes": 2 << 30,
             "scratch_bytes": 2 << 30,
         }
+        self._original_limits = json.loads(canonical_json(self.limits))
         self.plan_hash = hashlib.sha256(canonical_json(plan)).hexdigest()
         self.identity = _identity()
         self.owner_key = (
@@ -196,6 +198,104 @@ class BudgetLedger:
         self.phase = "pilot"
         with self._locked():
             pass
+
+    def _automatic_limits(self) -> dict[str, Any]:
+        return {
+            **self._original_limits,
+            "phase_cpu_ns": dict.fromkeys(PHASE_MINUTES, self._original_limits["total_cpu_ns"]),
+        }
+
+    def _authorization_receipt(self, receipt: Any, state: Mapping[str, Any]) -> dict[str, Any]:
+        if not isinstance(receipt, Mapping):
+            raise BudgetBlocked("explicit user authorization receipt is required")
+        try:
+            checked = json.loads(canonical_json(dict(receipt)))
+        except (TypeError, ValueError) as exc:
+            raise BudgetBlocked("invalid automatic campaign authorization receipt") from exc
+        if (
+            checked.get("schema") != "sigma-paper-automatic-campaign-authorization-v1"
+            or checked.get("authority") != "user"
+            or checked.get("global_limits_preserved") is not True
+            or checked.get("plan_hash") != self.plan_hash
+            or type(checked.get("original_started_wall_ns")) is not int
+            or checked["original_started_wall_ns"] != state["started_wall_ns"]
+            or state["started_wall_ns"] is None
+            or any(
+                not isinstance(checked.get(key), str) or not checked[key].strip()
+                for key in ("instruction", "request_reference")
+            )
+            or any(
+                not isinstance(checked.get(key), str)
+                or len(checked[key]) != 64
+                or any(c not in "0123456789abcdef" for c in checked[key])
+                for key in ("source_hash", "previous_pilot_manifest_hash")
+            )
+        ):
+            raise BudgetBlocked("authorization does not preserve the original ledger identity")
+        timestamp = checked.get("authorized_at_utc")
+        try:
+            if not isinstance(timestamp, str) or not timestamp.endswith("Z"):
+                raise ValueError("UTC timestamp required")
+            if datetime.fromisoformat(timestamp[:-1] + "+00:00").tzinfo != timezone.utc:
+                raise ValueError("UTC timestamp required")
+        except ValueError as exc:
+            raise BudgetBlocked("authorization requires a valid UTC timestamp") from exc
+        return checked
+
+    def _validate_limits(self, state: dict[str, Any]) -> None:
+        authorization = state.get("automatic_campaign_authorization")
+        expected = self._original_limits
+        if authorization is not None:
+            if not isinstance(authorization, dict):
+                raise BudgetBlocked("invalid persisted automatic campaign authorization")
+            receipt = self._authorization_receipt(authorization.get("receipt"), state)
+            if (
+                authorization.get("receipt_sha256")
+                != hashlib.sha256(canonical_json(receipt)).hexdigest()
+                or authorization.get("previous_limits") != self._original_limits
+                or not (
+                    authorization.get("previous_blocked_reason") is None
+                    or isinstance(authorization["previous_blocked_reason"], str)
+                )
+            ):
+                raise BudgetBlocked("persisted authorization hash or original limits changed")
+            expected = self._automatic_limits()
+        if state.get("limits") != expected:
+            raise BudgetBlocked("ledger identity/limits changed; never reset it")
+        self.limits = expected
+
+    def authorize_automatic_campaign(self, receipt: Mapping[str, Any]) -> dict[str, Any]:
+        """Record the user's phase-cap override without restarting or refunding S3."""
+        with self._locked() as state:
+            checked = self._authorization_receipt(receipt, state)
+            if any(attempt["status"] == "active" for attempt in state["attempts"]):
+                raise BudgetBlocked("cannot authorize while a resource attempt is active")
+            previous = state.get("automatic_campaign_authorization")
+            if previous is not None:
+                if previous["receipt"] != checked:
+                    raise BudgetBlocked("a different authorization cannot replace the original")
+                return json.loads(canonical_json(previous))
+            authorization = {
+                "receipt": checked,
+                "receipt_sha256": hashlib.sha256(canonical_json(checked)).hexdigest(),
+                "previous_limits": self._original_limits,
+                "previous_blocked_reason": state["blocked_reason"],
+            }
+            state["automatic_campaign_authorization"] = authorization
+            state["limits"] = self._automatic_limits()
+            obsolete_phase_blocks = {
+                reason
+                for phase in PHASE_MINUTES
+                for reason in (
+                    f"CPU limit reached for {phase}; all dispatch blocked",
+                    f"CPU limit/stop margin for {phase}",
+                )
+            }
+            if state["blocked_reason"] in obsolete_phase_blocks:
+                state["blocked_reason"] = None
+            result = json.loads(canonical_json(authorization))
+        self.limits = self._automatic_limits()
+        return result
 
     def _checked_path(self, path: Path) -> Path:
         path = Path(path)
@@ -226,9 +326,9 @@ class BudgetLedger:
                 if (
                     state.get("schema") != "sigma-paper-resource-ledger-v1"
                     or state.get("plan_hash") != self.plan_hash
-                    or state.get("limits") != self.limits
                 ):
                     raise BudgetBlocked("ledger identity/limits changed; never reset it")
+                self._validate_limits(state)
             else:
                 state = {
                     "schema": "sigma-paper-resource-ledger-v1",

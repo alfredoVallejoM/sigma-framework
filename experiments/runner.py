@@ -25,6 +25,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PLAN_PATH = ROOT / "experiments" / "plan.json"
 FROZEN_PLAN_HASH = "097dd358126f2b4c2db5f97b0e4d1773d7eb6783598af3e1abd73c7e718a2e1a"
 STATUSES = frozenset({"completed", "no-match", "censored", "timeout", "error", "not-applicable"})
+TECHNICAL_REPORT_SECTIONS = frozenset(
+    {
+        "terminal-evidence-custody",
+        "incomplete-pilot-resource-diagnostic",
+        "development-package-and-custody",
+        "post-pilot-operational-custody",
+        "engineering-validation",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -381,6 +390,7 @@ def source_manifest() -> dict[str, str]:
             "figures.py",
             "resources.py",
             "runner.py",
+            "automatic.py",
             "plan.json",
             "REDUCED-MODEL.md",
             "CONFORMITY-DEPENDENCY.md",
@@ -409,6 +419,36 @@ def source_manifest() -> dict[str, str]:
     if any(not p.is_file() or p.is_symlink() for p in files):
         raise ValueError("the complete reviewed source contract is required before execution")
     return {p.relative_to(ROOT).as_posix(): sha256_file(p) for p in sorted(set(files))}
+
+
+def _automatic_authorization(root: Path) -> dict[str, Any] | None:
+    path = root / "resource-ledger.json"
+    if not path.exists():
+        return None
+    envelope = json.loads(path.read_bytes()).get("automatic_campaign_authorization")
+    if envelope is None:
+        return None
+    receipt = envelope["receipt"]
+    if (
+        envelope["receipt_sha256"] != hashlib.sha256(canonical_json(receipt)).hexdigest()
+        or receipt["plan_hash"] != FROZEN_PLAN_HASH
+        or receipt["source_hash"] != hashlib.sha256(canonical_json(source_manifest())).hexdigest()
+    ):
+        raise ValueError("automatic authorization differs from current sources/plan")
+    return envelope
+
+
+def _scientific_attempts(attempts: list[dict[str, Any]]) -> bool:
+    return any(
+        attempt["phase"] != "pilot"
+        and not (
+            attempt["phase"] == "report"
+            and attempt.get("section") in TECHNICAL_REPORT_SECTIONS
+            and "_report" not in attempt.get("command", [])
+            and "_worker" not in attempt.get("command", [])
+        )
+        for attempt in attempts
+    )
 
 
 def freeze_manifest(root: Path, phase: str, *, master: bytes) -> dict[str, Any]:
@@ -442,6 +482,9 @@ def freeze_manifest(root: Path, phase: str, *, master: bytes) -> dict[str, Any]:
             for block in blocks
         ],
     }
+    authorization = _automatic_authorization(root)
+    if authorization is not None:
+        manifest["execution_authorization_sha256"] = authorization["receipt_sha256"]
     if phase == "confirmatory":
         manifest["dependencies"] = _confirmatory_dependencies(root)
     digest = hashlib.sha256(canonical_json(manifest)).hexdigest()
@@ -472,6 +515,17 @@ def load_manifest(path: Path, *, expected_phase: str | None = None) -> dict[str,
     sources = source_manifest()
     if manifest.get("source_files") != sources:
         raise ValueError("source changed after freeze; reviewed sources required")
+    authorization = _automatic_authorization(path.parent.parent.parent)
+    if manifest.get("execution_authorization_sha256") != (
+        authorization["receipt_sha256"] if authorization else None
+    ):
+        raise ValueError("manifest execution authorization differs from its ledger")
+    if authorization is not None and (
+        manifest.get("phase") not in {"pilot", "confirmatory"}
+        or manifest.get("master_seed_hex")
+        != authorization["receipt"][manifest["phase"] + "_master_seed_hex"]
+    ):
+        raise ValueError("manifest differs from its preselected authorized seed")
     if manifest.get("environment") != observed_environment():
         raise ValueError("execution environment differs from the frozen manifest")
     master = bytes.fromhex(manifest["master_seed_hex"])
@@ -1063,6 +1117,124 @@ def _gate_sources(report_path: Path, review_path: Path) -> dict[str, Any]:
     }
 
 
+def prepare_automatic_campaign(
+    root: Path, engineering: Path, review: Path, receipt: dict[str, Any]
+) -> dict[str, Any]:
+    """Prepare one explicitly authorized source/seed identity in the original ledger."""
+    from .resources import BudgetLedger
+
+    gate = _gate_sources(engineering, review)
+    if receipt.get("source_hash") != gate["source_hash"]:
+        raise ValueError("automatic authorization must name these reviewed sources")
+    try:
+        seeds = [
+            bytes.fromhex(receipt[phase + "_master_seed_hex"])
+            for phase in ("pilot", "confirmatory")
+        ]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError("both automatic campaign seeds must be preselected") from exc
+    if (
+        any(len(seed) != 32 for seed in seeds)
+        or seeds[0] == seeds[1]
+        or any(
+            seed.hex() != receipt[phase + "_master_seed_hex"]
+            for phase, seed in zip(("pilot", "confirmatory"), seeds, strict=True)
+        )
+    ):
+        raise ValueError("distinct 256-bit pilot and confirmatory seeds required")
+    ledger = BudgetLedger(root, load_plan())
+    ledger.phase = "report"
+    state = ledger.snapshot()
+    digest = hashlib.sha256(canonical_json(receipt)).hexdigest()
+    history = root / "authorization-history" / digest
+    prepared_path = history / "prepared.json"
+    if state.get("automatic_campaign_authorization") is not None:
+        envelope = state["automatic_campaign_authorization"]
+        if envelope["receipt_sha256"] != digest or not prepared_path.is_file():
+            raise ValueError(
+                "incomplete/different authorized preparation requires review; never reseed"
+            )
+        prepared = json.loads(prepared_path.read_bytes())
+        pilot = _active_manifest(root, "pilot")
+        if (
+            prepared["pilot_manifest_hash"] != pilot["manifest_hash"]
+            or prepared["authorization_sha256"] != digest
+            or prepared["readiness_sha256"] != sha256_file(root / "readiness.json")
+        ):
+            raise ValueError("prepared automatic pilot identity changed")
+        return {
+            "authorization": envelope,
+            "pilot_manifest": pilot,
+            "readiness": _load_readiness(root),
+            "history_directory": str(history),
+        }
+    if (
+        _scientific_attempts(state.get("attempts", []))
+        or (root / "active-confirmatory.json").exists()
+        or ((root / "confirmatory").exists() and any((root / "confirmatory").iterdir()))
+    ):
+        raise ValueError(
+            "existing scientific/ambiguous report evidence forbids another seed identity"
+        )
+    pointer = root / "active-pilot.json"
+    old_path = Path(json.loads(pointer.read_bytes())["manifest"])
+    if not old_path.resolve().is_relative_to((root / "pilot").resolve()) or any(
+        path.is_symlink() for path in (old_path, *old_path.parents)
+    ):
+        raise ValueError("previous pilot pointer escapes its original workspace")
+    old_bytes = old_path.read_bytes()
+    old = json.loads(old_bytes)
+    if (
+        old_bytes != canonical_json(old)
+        or hashlib.sha256(old_bytes).hexdigest() != receipt.get("previous_pilot_manifest_hash")
+        or old.get("phase") != "pilot"
+        or any(seed.hex() == old.get("master_seed_hex") for seed in seeds)
+    ):
+        raise ValueError("previous pilot identity/seed differs from authorization")
+    names = (
+        "readiness.json",
+        "active-pilot.json",
+        "calibration.json",
+        "provisional-pilot-calibration.json",
+        "pilot-outcome.json",
+        "pilot-projection.json",
+    )
+    for name in (*names, "previous-pilot-manifest.json"):
+        path = root / name
+        data = (
+            old_bytes
+            if name == "previous-pilot-manifest.json"
+            else (path.read_bytes() if path.exists() else None)
+        )
+        if data is not None:
+            target = history / name
+            if target.exists() and target.read_bytes() != data:
+                raise ValueError("authorization history already contains different evidence")
+            if not target.exists():
+                atomic_write(target, data)
+    envelope = ledger.authorize_automatic_campaign(receipt)
+    for name in names:
+        (root / name).unlink(missing_ok=True)
+    readiness = prepare_check(root, engineering, review)
+    pilot = _active_manifest(root, "pilot")
+    atomic_write(
+        prepared_path,
+        canonical_json(
+            {
+                "authorization_sha256": digest,
+                "pilot_manifest_hash": pilot["manifest_hash"],
+                "readiness_sha256": sha256_file(root / "readiness.json"),
+            }
+        ),
+    )
+    return {
+        "authorization": envelope,
+        "pilot_manifest": pilot,
+        "readiness": readiness,
+        "history_directory": str(history),
+    }
+
+
 def prepare_check(root: Path, engineering: Path, review: Path) -> dict[str, Any]:
     gate = _gate_sources(engineering, review)
     plan, sources = load_plan(), source_manifest()
@@ -1079,6 +1251,9 @@ def prepare_check(root: Path, engineering: Path, review: Path) -> dict[str, Any]
         "engineering_report": str(engineering.absolute()),
         "scientific_acquisition_authorized": False,
     }
+    authorization = _automatic_authorization(root)
+    if authorization is not None:
+        checked["execution_authorization_sha256"] = authorization["receipt_sha256"]
     target = root / "readiness.json"
     root.mkdir(parents=True, exist_ok=True)
     disk = os.statvfs(root)
@@ -1099,10 +1274,13 @@ def _load_readiness(root: Path) -> dict[str, Any]:
     expected = _gate_sources(
         Path(checked["engineering_report"]), Path(checked["independent_review"])
     )
+    authorization = _automatic_authorization(root)
     if (
         any(checked.get(key) != value for key, value in expected.items())
         or checked.get("environment") != observed_environment()
         or checked.get("plan_hash") != FROZEN_PLAN_HASH
+        or checked.get("execution_authorization_sha256")
+        != (authorization["receipt_sha256"] if authorization else None)
     ):
         raise ValueError("readiness differs from current sources/review/environment")
     return checked
@@ -1119,10 +1297,12 @@ def _active_manifest(root: Path, phase: str) -> dict[str, Any]:
             raise ValueError("active manifest escapes resource workspace or uses symlinks")
         return load_manifest(path, expected_phase=phase)
     ledger_path = root / "resource-ledger.json"
+    authorization = _automatic_authorization(root)
     if (
         ledger_path.exists()
         and json.loads(ledger_path.read_text())["started_wall_ns"] is not None
         and phase != "confirmatory"
+        and authorization is None
     ):
         raise ValueError("a started S3 ledger requires its original pilot manifest; never reset it")
     if phase == "confirmatory":
@@ -1131,12 +1311,26 @@ def _active_manifest(root: Path, phase: str) -> dict[str, Any]:
             json.loads(ledger_path.read_text()).get("attempts", []) if ledger_path.exists() else []
         )
         if (previous.exists() and any(previous.iterdir())) or any(
-            a["phase"] != "pilot" for a in prior_attempts
+            _scientific_attempts([a]) for a in prior_attempts
         ):
             raise ValueError(
                 "original confirmatory identity must be recovered; never choose new seeds after losing its pointer"
             )
-    manifest = freeze_manifest(root, phase, master=secrets.token_bytes(32))
+    if authorization is not None:
+        history = root / "authorization-history" / authorization["receipt_sha256"]
+        previous = history / "previous-pilot-manifest.json"
+        if (
+            not previous.is_file()
+            or sha256_file(previous) != authorization["receipt"]["previous_pilot_manifest_hash"]
+        ):
+            raise ValueError("authorized replacement requires the original pilot history")
+    manifest = freeze_manifest(
+        root,
+        phase,
+        master=bytes.fromhex(authorization["receipt"][phase + "_master_seed_hex"])
+        if authorization
+        else secrets.token_bytes(32),
+    )
     atomic_write(
         pointer, canonical_json({"manifest": str(Path(manifest["directory"]) / "manifest.json")})
     )
@@ -1159,7 +1353,12 @@ def _pilot(root: Path) -> dict[str, Any]:
     ledger = BudgetLedger(root, load_plan())
     summaries = [_dispatch(ledger, manifest, block, provisional_path) for block in order]
     calibration = _freeze_calibration(root, summaries)
-    fixture_path, fixture_log = root / "pilot-report-fixture-artifacts", root / "pilot-report.log"
+    authorization = _automatic_authorization(root)
+    fixture_root = Path(manifest["directory"]) if authorization else root
+    fixture_path, fixture_log = (
+        fixture_root / "pilot-report-fixture-artifacts",
+        fixture_root / "pilot-report.log",
+    )
     from .resources import Job
 
     attempt = ledger.run(
@@ -1194,6 +1393,13 @@ def _pilot(root: Path) -> dict[str, Any]:
     projection.update(
         pilot_manifest_hash=manifest["manifest_hash"], source_hash=manifest["source_hash"]
     )
+    if authorization is not None:
+        projection.update(
+            execution_authorization_sha256=authorization["receipt_sha256"],
+            completed_pilot_block_ids=[row["block_id"] for row in summaries],
+            report_fixture_attempt_id=attempt["id"],
+            user_authorized_cost_override=True,
+        )
     atomic_write(root / "pilot-projection.json", canonical_json(projection))
     ledger.checkpoint("pilot")
     return projection
@@ -1451,8 +1657,113 @@ def _report(manifest: dict[str, Any], output: Path, *, fixture: bool = False) ->
         records, coverage = audit_records(manifest)
         result = report(records, manifest, output, plan=load_plan())
         result["runner_audit"] = coverage
+    root = Path(manifest["directory"]).parent.parent
+    authorization = _automatic_authorization(root)
+    if authorization is not None:
+        state = json.loads((root / "resource-ledger.json").read_bytes())
+        projection_path = root / "pilot-projection.json"
+        result["resource_provenance"] = {
+            "execution_authorization_sha256": authorization["receipt_sha256"],
+            "authorization_receipt": authorization["receipt"],
+            "effective_limits": state["limits"],
+            "original_plan_projection": json.loads(projection_path.read_bytes())
+            if projection_path.exists()
+            else None,
+            "original_plan_resource_pass_claimed": False,
+        }
     atomic_write(output / "runner-report.json", canonical_json(result))
     return result
+
+
+def _validate_authorized_pilot(
+    root: Path, manifest: dict[str, Any], projection: dict[str, Any], authorization: dict[str, Any]
+) -> None:
+    from .performance import calibration_key
+    from .resources import _hash_artifact
+
+    expected = {
+        block.identity(FROZEN_PLAN_HASH): block for block in pilot_blocks(expand_plan(load_plan()))
+    }
+    completed = projection.get("completed_pilot_block_ids", [])
+    if (
+        len(completed) != len(expected)
+        or set(completed) != set(expected)
+        or projection.get("execution_authorization_sha256") != authorization["receipt_sha256"]
+        or manifest.get("execution_authorization_sha256") != authorization["receipt_sha256"]
+    ):
+        raise ValueError("authorized acquisition requires the complete new-source pilot")
+    directory = Path(manifest["directory"])
+    manifest_path = str(directory / "manifest.json")
+    state = json.loads((root / "resource-ledger.json").read_bytes())
+    attempts = []
+    for attempt in state["attempts"]:
+        command = attempt.get("command", [])
+        if (
+            "_worker" in command
+            and "--manifest" in command
+            and command[command.index("--manifest") + 1] == manifest_path
+        ):
+            attempts.append(attempt)
+    if len(attempts) != len(expected):
+        raise ValueError("authorized pilot attempts are incomplete or duplicated")
+    observed = set()
+    for attempt in attempts:
+        command = attempt["command"]
+        block_id = command[command.index("--block-id") + 1]
+        if (
+            block_id not in expected
+            or block_id in observed
+            or attempt["status"] != "completed"
+            or attempt["phase"] != "pilot"
+        ):
+            raise ValueError("authorized pilot has invalid worker identities/status")
+        observed.add(block_id)
+        output = directory / "jobs" / (block_id + ".json")
+        log = directory / "logs" / (block_id + ".log")
+        if (
+            str(output) != attempt["output"]
+            or str(log) != attempt["log"]
+            or sha256_file(output) != attempt["output_sha256"]
+            or sha256_file(log) != attempt["log_sha256"]
+        ):
+            raise ValueError("authorized pilot summary/log evidence changed")
+        summary = json.loads(output.read_bytes())
+        record_path = directory / expected[block_id].battery / block_id
+        record = load_block(
+            record_path, expected[block_id], FROZEN_PLAN_HASH, manifest["manifest_hash"]
+        )
+        if (
+            summary["block_id"] != block_id
+            or summary["status"] != record["status"]
+            or record["status"] in {"error", "timeout"}
+            or summary["receipt_sha256"] != sha256_file(record_path / "receipt.json")
+        ):
+            raise ValueError("authorized pilot scientific receipt is incomplete")
+    fixture = next(
+        (a for a in state["attempts"] if a["id"] == projection.get("report_fixture_attempt_id")),
+        None,
+    )
+    if fixture is None or fixture["status"] != "completed" or fixture["phase"] != "pilot":
+        raise ValueError("authorized acquisition requires its completed report fixture")
+    command = fixture.get("command", [])
+    if (
+        "_report-fixture" not in command
+        or "--manifest" not in command
+        or command[command.index("--manifest") + 1] != manifest_path
+        or fixture["output"] != str(directory / "pilot-report-fixture-artifacts")
+        or fixture["log"] != str(directory / "pilot-report.log")
+        or _hash_artifact(Path(fixture["output"])) != fixture["output_sha256"]
+        or sha256_file(Path(fixture["log"])) != fixture["log_sha256"]
+    ):
+        raise ValueError("authorized report fixture identity/evidence changed")
+    calibration = json.loads((root / "calibration.json").read_bytes())
+    keys = {
+        calibration_key(performance_job(block))
+        for block in expand_plan(load_plan())
+        if block.battery == "P" and block.parameters["section"] != "instrumentation"
+    }
+    if calibration.get("frozen") is not True or set(calibration.get("cells", {})) != keys:
+        raise ValueError("authorized acquisition requires complete frozen calibration")
 
 
 def _validated_projection(
@@ -1465,8 +1776,23 @@ def _validated_projection(
         or projection.get("calibration_sha256") != sha256_file(root / "calibration.json")
     ):
         raise ValueError("pilot projection differs from its manifest, sources or calibration")
-    if require_pass and projection.get("passed") is not True:
-        raise ValueError("the full pilot did not pass its resource projection")
+    authorization = _automatic_authorization(root)
+    if authorization is not None:
+        _validate_authorized_pilot(root, manifest, projection, authorization)
+    if projection.get("passed") is not True and (require_pass or authorization is not None):
+        cost_violations = {
+            "total CPU",
+            "total serial wall",
+            "retained bytes",
+            "scratch bytes",
+            *(phase + " CPU" for phase in ("pilot", "C", "T", "W", "D", "A", "P", "report")),
+        }
+        if (
+            authorization is None
+            or projection.get("unmeasured")
+            or not set(projection.get("violations", [])) <= cost_violations
+        ):
+            raise ValueError("the full pilot did not pass its resource projection")
     return projection
 
 
@@ -1589,7 +1915,10 @@ def main(argv: list[str] | None = None) -> int:
                 if ledger.snapshot()["started_wall_ns"] is None:
                     raise ValueError("pilot resource accounting has not started")
                 ledger.checkpoint("pilot")
-                result["scientific_acquisition_authorized"] = result["pilot"]["passed"]
+                result["scientific_acquisition_authorized"] = (
+                    result["pilot"]["passed"]
+                    or _automatic_authorization(args.workspace) is not None
+                )
         elif args.command == "pilot":
             result = _pilot(args.workspace)
         elif args.command == "acquire":

@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from dataclasses import asdict
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -45,6 +48,217 @@ def _find(blocks, section, **factors):
         if block.parameters["section"] == section
         and all(block.parameters.get(key) == value for key, value in factors.items())
     )
+
+
+def _automatic_setup(tmp_path, monkeypatch):
+    ledger = resources.BudgetLedger(tmp_path, runner.load_plan())
+    ledger.start()
+    sources = {"synthetic-source.py": "a" * 64}
+    source_hash = hashlib.sha256(canonical_json(sources)).hexdigest()
+    monkeypatch.setattr(runner, "source_manifest", lambda: sources)
+    monkeypatch.setattr(runner, "observed_environment", lambda: {})
+    monkeypatch.setattr(
+        runner.os, "statvfs", lambda root: SimpleNamespace(f_bavail=4 << 30, f_frsize=1)
+    )
+    gate = {
+        "source_hash": source_hash,
+        "engineering_report_sha256": "e" * 64,
+        "independent_review_sha256": "f" * 64,
+    }
+    monkeypatch.setattr(runner, "_gate_sources", lambda *args: gate)
+    old = {"phase": "pilot", "master_seed_hex": (b"o" * 32).hex(), "retained_old_sources": True}
+    raw = canonical_json(old)
+    old_hash = hashlib.sha256(raw).hexdigest()
+    path = tmp_path / "pilot" / old_hash / "manifest.json"
+    runner.atomic_write(path, raw)
+    runner.atomic_write(tmp_path / "active-pilot.json", canonical_json({"manifest": str(path)}))
+    for name in (
+        "readiness.json",
+        "calibration.json",
+        "provisional-pilot-calibration.json",
+        "pilot-outcome.json",
+    ):
+        runner.atomic_write(tmp_path / name, canonical_json({"original": name}))
+    receipt = {
+        "schema": "sigma-paper-automatic-campaign-authorization-v1",
+        "authority": "user",
+        "instruction": "Run automatically, preserve the original global limits.",
+        "request_reference": "synthetic development fixture, not user campaign evidence",
+        "authorized_at_utc": "2026-12-14T20:00:00Z",
+        "global_limits_preserved": True,
+        "plan_hash": runner.FROZEN_PLAN_HASH,
+        "source_hash": source_hash,
+        "previous_pilot_manifest_hash": old_hash,
+        "original_started_wall_ns": ledger.snapshot()["started_wall_ns"],
+        "pilot_master_seed_hex": (b"p" * 32).hex(),
+        "confirmatory_master_seed_hex": (b"c" * 32).hex(),
+    }
+    return ledger, receipt, path
+
+
+def test_automatic_prepare_preserves_old_evidence_and_original_ledger(tmp_path, monkeypatch):
+    ledger, receipt, old_manifest = _automatic_setup(tmp_path, monkeypatch)
+    old_pointer = (tmp_path / "active-pilot.json").read_bytes()
+    old_calibration = (tmp_path / "calibration.json").read_bytes()
+    old_raw = old_manifest.parent / "retained-record.json"
+    old_raw.write_bytes(b"old scientific bytes")
+    old_log = tmp_path / "pilot-report.log"
+    old_log.write_bytes(b"old cancelled report log")
+    started = ledger.snapshot()["started_wall_ns"]
+    result = runner.prepare_automatic_campaign(
+        tmp_path, tmp_path / "gate", tmp_path / "review", receipt
+    )
+    history = tmp_path / "authorization-history" / result["authorization"]["receipt_sha256"]
+    assert (history / "active-pilot.json").read_bytes() == old_pointer
+    assert (history / "calibration.json").read_bytes() == old_calibration
+    assert old_raw.read_bytes() == b"old scientific bytes"
+    assert old_log.read_bytes() == b"old cancelled report log"
+    assert result["pilot_manifest"]["master_seed_hex"] == receipt["pilot_master_seed_hex"]
+    assert (
+        result["pilot_manifest"]["execution_authorization_sha256"]
+        == result["authorization"]["receipt_sha256"]
+    )
+    state = resources.BudgetLedger(tmp_path, runner.load_plan()).snapshot()
+    assert state["started_wall_ns"] == started
+    assert state["limits"]["total_cpu_ns"] == 480 * 60 * resources.SECOND_NS
+    assert state["limits"]["wall_ns"] == 240 * 60 * resources.SECOND_NS
+    again = runner.prepare_automatic_campaign(
+        tmp_path, tmp_path / "gate", tmp_path / "review", receipt
+    )
+    assert again["pilot_manifest"]["manifest_hash"] == result["pilot_manifest"]["manifest_hash"]
+    path = Path(result["pilot_manifest"]["directory"]) / "manifest.json"
+    assert (
+        runner.load_manifest(path)["execution_authorization_sha256"]
+        == result["authorization"]["receipt_sha256"]
+    )
+    envelope = json.loads((tmp_path / "resource-ledger.json").read_bytes())[
+        "automatic_campaign_authorization"
+    ]
+    envelope["receipt"]["source_hash"] = "0" * 64
+    state["automatic_campaign_authorization"] = envelope
+    (tmp_path / "resource-ledger.json").write_bytes(canonical_json(state))
+    with pytest.raises(ValueError, match="authorization differs"):
+        runner.load_manifest(path)
+
+
+@pytest.mark.parametrize(
+    "phase,section,command,blocked",
+    [
+        *(
+            ("report", section, ["python", "technical.py"], False)
+            for section in sorted(runner.TECHNICAL_REPORT_SECTIONS)
+        ),
+        ("report", "engineering-validation", ["python", "_report"], True),
+        ("report", "unknown", ["python", "technical.py"], True),
+        *((phase, "", [], True) for phase in "CTWDAP"),
+    ],
+)
+def test_automatic_reseed_guard_distinguishes_explicit_technical_reports(
+    phase, section, command, blocked
+):
+    assert (
+        runner._scientific_attempts([{"phase": phase, "section": section, "command": command}])
+        is blocked
+    )
+
+
+def test_automatic_prepare_rejects_scientific_evidence_before_metadata_change(
+    tmp_path, monkeypatch
+):
+    ledger, receipt, _old = _automatic_setup(tmp_path, monkeypatch)
+    before = (tmp_path / "active-pilot.json").read_bytes()
+    with ledger._locked() as state:
+        state["attempts"].append({"id": "scientific", "phase": "C", "status": "completed"})
+    with pytest.raises(ValueError, match="forbids another seed"):
+        runner.prepare_automatic_campaign(tmp_path, tmp_path / "gate", tmp_path / "review", receipt)
+    assert (tmp_path / "active-pilot.json").read_bytes() == before
+    assert not ledger.snapshot().get("automatic_campaign_authorization")
+
+
+@pytest.mark.parametrize(
+    "violations,allowed", [(["W CPU", "total serial wall"], True), (["unmeasured cells"], False)]
+)
+def test_automatic_cost_waiver_retains_fail_and_still_requires_pilot_validation(
+    tmp_path, manifest, monkeypatch, violations, allowed
+):
+    (tmp_path / "calibration.json").write_bytes(canonical_json({"fixture": True}))
+    projection = {
+        "passed": False,
+        "violations": violations,
+        "unmeasured": [],
+        "pilot_manifest_hash": manifest["manifest_hash"],
+        "source_hash": "current",
+        "calibration_sha256": runner.sha256_file(tmp_path / "calibration.json"),
+    }
+    manifest["source_hash"] = "current"
+    (tmp_path / "pilot-projection.json").write_bytes(canonical_json(projection))
+    monkeypatch.setattr(
+        runner, "_automatic_authorization", lambda root: {"receipt_sha256": "a" * 64}
+    )
+    validated = []
+    monkeypatch.setattr(runner, "_validate_authorized_pilot", lambda *args: validated.append(True))
+    if allowed:
+        assert runner._validated_projection(tmp_path, manifest)["passed"] is False
+    else:
+        with pytest.raises(ValueError, match="did not pass"):
+            runner._validated_projection(tmp_path, manifest)
+    assert validated == [True]
+
+
+def test_automatic_cost_waiver_never_substitutes_for_complete_new_pilot(tmp_path, manifest):
+    expected = [
+        block.identity(runner.FROZEN_PLAN_HASH)
+        for block in runner.pilot_blocks(runner.expand_plan(runner.load_plan()))
+    ]
+    manifest["execution_authorization_sha256"] = "a" * 64
+    projection = {"completed_pilot_block_ids": expected, "execution_authorization_sha256": "a" * 64}
+    (tmp_path / "resource-ledger.json").write_bytes(canonical_json({"attempts": []}))
+    with pytest.raises(ValueError, match="attempts are incomplete"):
+        runner._validate_authorized_pilot(
+            tmp_path, manifest, projection, {"receipt_sha256": "a" * 64}
+        )
+
+
+@pytest.mark.parametrize("fixture_status", ["cancelled", "completed"])
+def test_automatic_acquisition_still_requires_report_fixture_and_complete_calibration(
+    tmp_path, manifest, blocks, monkeypatch, fixture_status
+):
+    monkeypatch.setattr(runner, "pilot_blocks", lambda blocks: ())
+    monkeypatch.setattr(
+        runner, "expand_plan", lambda plan: (_find(blocks, "P1", suite="Sigma-Wide", size=128),)
+    )
+    target = tmp_path / "pilot-report-fixture-artifacts"
+    target.mkdir()
+    (target / "fixture.json").write_bytes(b"synthetic development fixture")
+    log = tmp_path / "pilot-report.log"
+    log.write_bytes(b"synthetic fixture log")
+    attempt = {
+        "id": "fixture",
+        "phase": "pilot",
+        "status": fixture_status,
+        "command": ["python", "_report-fixture", "--manifest", str(tmp_path / "manifest.json")],
+        "output": str(target),
+        "log": str(log),
+        "output_sha256": resources._hash_artifact(target),
+        "log_sha256": runner.sha256_file(log),
+    }
+    (tmp_path / "resource-ledger.json").write_bytes(canonical_json({"attempts": [attempt]}))
+    (tmp_path / "calibration.json").write_bytes(canonical_json({"frozen": True, "cells": {}}))
+    manifest["execution_authorization_sha256"] = "a" * 64
+    projection = {
+        "completed_pilot_block_ids": [],
+        "execution_authorization_sha256": "a" * 64,
+        "report_fixture_attempt_id": "fixture",
+    }
+    reason = (
+        "completed report fixture"
+        if fixture_status == "cancelled"
+        else "complete frozen calibration"
+    )
+    with pytest.raises(ValueError, match=reason):
+        runner._validate_authorized_pilot(
+            tmp_path, manifest, projection, {"receipt_sha256": "a" * 64}
+        )
 
 
 def test_c_dispatch_reconciles_every_reference_and_route_without_evaluation(

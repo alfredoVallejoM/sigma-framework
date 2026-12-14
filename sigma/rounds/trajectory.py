@@ -8,6 +8,7 @@ from sigma.backends.branches import (
     SERIAL_DEEP_BRANCH_BACKEND,
     DeepBranchBackend,
     DeepBranchTask,
+    _backend_evaluation,
     execute_deep_tasks,
 )
 from sigma.binding import (
@@ -394,18 +395,19 @@ def _evaluate_history_deep(
     layouts: list[HistoryLayoutPlan] = []
     branch_outputs: list[tuple[bytes, ...]] = []
     transition_count = parameters.target_round + parameters.state_count - 1
-    for round_index in range(transition_count):
-        check_cancellation(cancellation)
-        layout, branches, state, history = _history_deep_transition(
-            context, prepared, round_index, state, history, backend
-        )
-        if retain_trace:
-            layouts.append(layout)
-            branch_outputs.append(branches)
-            states.append(state)
-            histories.append(history)
-        elif round_index + 1 >= parameters.target_round:
-            states.append(state)
+    with _backend_evaluation(backend):
+        for round_index in range(transition_count):
+            check_cancellation(cancellation)
+            layout, branches, state, history = _history_deep_transition(
+                context, prepared, round_index, state, history, backend
+            )
+            if retain_trace:
+                layouts.append(layout)
+                branch_outputs.append(branches)
+                states.append(state)
+                histories.append(history)
+            elif round_index + 1 >= parameters.target_round:
+                states.append(state)
     state_tuple = tuple(states)
     if not retain_trace:
         return _window_evaluation(context, prepared, parameters, state_tuple)

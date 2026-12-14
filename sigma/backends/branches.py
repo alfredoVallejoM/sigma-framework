@@ -6,9 +6,12 @@ import hmac
 import multiprocessing
 import os
 from abc import ABC, abstractmethod
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from contextlib import ExitStack
-from dataclasses import dataclass
+from collections.abc import Iterator
+from concurrent.futures import Executor, ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field
+from threading import get_ident
 
 from sigma.crypto.primitives import hash_bytes
 from sigma.instrumentation import (
@@ -137,8 +140,7 @@ class ThreadDeepBranchBackend(DeepBranchBackend):
         return "thread"
 
     def execute(self, tasks: tuple[DeepBranchTask, ...]) -> tuple[DeepBranchResult, ...]:
-        with ThreadPoolExecutor(max_workers=self.workers) as executor:
-            return tuple(executor.map(_evaluate_observed_task, _observed_tasks(tasks)))
+        return _execute_parallel(self, tasks)
 
 
 @dataclass(frozen=True)
@@ -153,12 +155,78 @@ class ProcessDeepBranchBackend(DeepBranchBackend):
         return "process"
 
     def execute(self, tasks: tuple[DeepBranchTask, ...]) -> tuple[DeepBranchResult, ...]:
-        # A caller may already have active threads. Spawn avoids inheriting
-        # their locks and gives the same process contract on supported systems.
-        with ProcessPoolExecutor(
-            max_workers=self.workers, mp_context=multiprocessing.get_context("spawn")
-        ) as executor:
-            return tuple(executor.map(_evaluate_observed_task, _observed_tasks(tasks)))
+        return _execute_parallel(self, tasks)
+
+
+@dataclass
+class _PoolSession:
+    backend: ThreadDeepBranchBackend | ProcessDeepBranchBackend
+    pid: int = field(default_factory=os.getpid)
+    thread: int = field(default_factory=get_ident)
+    executor: Executor | None = None
+    closed: bool = False
+
+    def accepts(self, backend: DeepBranchBackend) -> bool:
+        # A copied context must not borrow a pool from another thread/process,
+        # or resurrect a session whose owning evaluation has already finished.
+        return (
+            not self.closed
+            and self.backend is backend
+            and self.pid == os.getpid()
+            and self.thread == get_ident()
+        )
+
+    def execute(self, tasks: tuple[DeepBranchTask, ...]) -> tuple[DeepBranchResult, ...]:
+        if self.executor is None:
+            if isinstance(self.backend, ThreadDeepBranchBackend):
+                self.executor = ThreadPoolExecutor(max_workers=self.backend.workers)
+            else:
+                # Spawn remains safe when the caller already has active threads.
+                self.executor = ProcessPoolExecutor(
+                    max_workers=self.backend.workers,
+                    mp_context=multiprocessing.get_context("spawn"),
+                )
+        return tuple(self.executor.map(_evaluate_observed_task, _observed_tasks(tasks)))
+
+    def close(self) -> None:
+        self.closed = True
+        executor, self.executor = self.executor, None
+        if executor is not None:
+            executor.shutdown(wait=True, cancel_futures=True)
+
+
+_POOL_SESSION: ContextVar[_PoolSession | None] = ContextVar("sigma_deep_pool_session", default=None)
+
+
+@contextmanager
+def _backend_evaluation(backend: DeepBranchBackend) -> Iterator[None]:
+    """Own one lazy pool for a canonical evaluation, including nested calls."""
+    if type(backend) not in (ThreadDeepBranchBackend, ProcessDeepBranchBackend):
+        yield
+        return
+    assert isinstance(backend, (ThreadDeepBranchBackend, ProcessDeepBranchBackend))
+    session = _PoolSession(backend)
+    token = _POOL_SESSION.set(session)
+    try:
+        yield
+    finally:
+        _POOL_SESSION.reset(token)
+        session.close()
+
+
+def _execute_parallel(
+    backend: ThreadDeepBranchBackend | ProcessDeepBranchBackend,
+    tasks: tuple[DeepBranchTask, ...],
+) -> tuple[DeepBranchResult, ...]:
+    session = _POOL_SESSION.get()
+    if session is not None and session.accepts(backend):
+        return session.execute(tasks)
+    # Direct execute() and untrusted subclasses keep their one-call lifetime.
+    temporary = _PoolSession(backend)
+    try:
+        return temporary.execute(tasks)
+    finally:
+        temporary.close()
 
 
 def execute_deep_tasks(

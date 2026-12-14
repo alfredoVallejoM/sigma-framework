@@ -128,6 +128,8 @@ def a2_block(a1_record: dict[str, Any]) -> dict[str, Any]:
         if not result["canonical"] or result["wire"] is None:
             raise AssertionError("A2 continuation must be the canonical construction")
         timings[index] = {
+            "t": preparation.parameters.target_round,
+            "k": preparation.parameters.state_count,
             "wall_ns": wall_ns,
             "cpu_ns": cpu_ns,
             "digest_sha256": hashlib.sha256(result["wire"]).hexdigest(),

@@ -123,7 +123,7 @@ no consumer reacquires the P1 trajectory.
 | P5 | File input is read once into SpoolingStreamSource with RAM ceiling 1MiB and a bounded spool, then uses the canonical window evaluator. It shares the source/evaluator path used by hash_reader. The SHA512 control reads the file directly. Files are hot after the two warmups; no cold-cache claim. |
 | P6 | Hasher receives 4KiB or 1MiB chunks with RAM ceiling 1MiB and a bounded spool. Actual input reader bytes, spool highwater and rollover are retained. |
 | P7 | Requires the P1 wire for the same input/context. Structure means canonical syntax only; full verification passes the explicit expected context. |
-| P8 | Requires matching P1 wire and checks identical output. Every canonical transition creates/closes its real executor. Compute speedup/efficiency against the P8 serial observation in the same block, not the optional descriptive ratio to P1. Only declared unsupported CPU capacity yields N/A. |
+| P8 | Requires matching P1 wire and checks identical output. Each canonical hash owns one lazy thread/process executor reused across its transitions and closed before return; serial uses no executor. Compute speedup/efficiency against the P8 serial observation in the same block, not the optional descriptive ratio to P1. Only declared unsupported CPU capacity yields N/A. |
 
 Every ordinary result retains lot wall ns, ns/op, self/child CPU ns, MiB/s and
 output bytes. P1/5/6/8 Sigma results also retain their wire, t/k and raw window
@@ -165,8 +165,11 @@ if __name__ == "__main__":
 ```
 
 Worker functions must be importable; interactive environments must provide a
-suitable importable entry point. The benchmark includes executor startup and
-shutdown cost rather than silently amortizing a persistent pool.
+suitable importable entry point. Each hash operation owns its executor lifetime.
+Timed lot iterations include startup and shutdown; warmup CPU is budgeted
+separately from lot timing. Pools are not shared between hashes. The retained blocked pilot used the earlier
+source with an executor per transition; its records remain unchanged and do not
+measure this optimization.
 
 ## Source provenance and checks
 

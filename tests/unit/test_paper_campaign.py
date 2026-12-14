@@ -415,6 +415,43 @@ def test_projection_standard_hashes_have_no_sigma_round_multiplier(blocks, monke
     assert projection["projected_serial_wall_ns"]["P"] == 200
 
 
+@pytest.mark.parametrize(
+    "metadata,factor",
+    [
+        ({"observed_depths": [6]}, 35 / 3),
+        ({"observed_depths": [6, 27]}, 35 / 6),
+        ({}, 70),
+        ({"observed_depths": None}, 70),
+        ({"observed_depths": [6, 99]}, 70),
+        ({"observed_depths": [6, True]}, 70),
+        ({"observed_depths": [6, 7, 8]}, 70),
+    ],
+)
+def test_projection_a2_covers_two_continuations_and_preserves_unknown_guard(
+    blocks, monkeypatch, metadata, factor
+):
+    block = _find(blocks, "A2", suite="Sigma-Wide")
+    row = _projection_row(block)
+    row.pop("observed_depths")
+    row.update(metadata)
+    projection = _project(monkeypatch, (block,), [row])
+    assert projection["cells"][0]["operation_factor"] == pytest.approx(factor)
+    assert projection["projected_cpu_ns"]["A"] == pytest.approx(100 * factor)
+    assert projection["projected_serial_wall_ns"]["A"] == pytest.approx(200 * factor)
+
+
+def test_projection_a2_group_factor_is_independent_of_summary_order(blocks, monkeypatch):
+    block = _find(blocks, "A2", suite="Sigma-Wide")
+    single = _projection_row(block, cpu=100, depth=6)
+    paired = _projection_row(block, cpu=1000, depth=6)
+    paired["observed_depths"] = [6, 27]
+    first = _project(monkeypatch, (block,), [single, paired])
+    reversed_rows = _project(monkeypatch, (block,), [paired, single])
+    assert first["cells"] == reversed_rows["cells"]
+    assert first["cells"][0]["operation_factor"] == pytest.approx(35 / 3)
+    assert first["projected_cpu_ns"]["A"] == pytest.approx(1000 * 35 / 6)
+
+
 def test_projection_d3_fixed_rounds_d4_frames_and_worst_case_window_transitions(
     blocks, monkeypatch
 ):
@@ -601,6 +638,8 @@ def test_check_never_announces_authorization_without_live_original_accounting(
     "defect", ("failed-gate", "short-fuzz", "S1-pending", "S2-pending", "changed-source")
 )
 def test_real_readiness_checker_rejects_missing_evidence(tmp_path, monkeypatch, defect):
+    from scripts import validate_project
+
     source = tmp_path / "source.py"
     source.write_text("# inert source binding fixture\n")
     sources = {source.name: runner.sha256_file(source)}
@@ -618,8 +657,19 @@ def test_real_readiness_checker_rejects_missing_evidence(tmp_path, monkeypatch, 
     engineering_path.write_bytes(canonical_json(engineering))
     review_path.write_bytes(canonical_json(review))
     monkeypatch.setattr(runner, "ROOT", tmp_path)
-    monkeypatch.setattr(runner, "source_manifest", lambda: sources)
-    with pytest.raises(ValueError):
+    monkeypatch.setattr(validate_project, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(validate_project, "ACTIVE_SCRIPTS", ())
+    monkeypatch.setattr(
+        runner, "source_manifest", lambda: {source.name: runner.sha256_file(source)}
+    )
+    expected = (
+        "the complete engineering gate must pass first"
+        if defect in {"failed-gate", "short-fuzz"}
+        else "engineering gate source binding is incomplete or changed"
+        if defect == "changed-source"
+        else "independent S1/S2 review of these exact sources is required"
+    )
+    with pytest.raises(ValueError, match=expected):
         runner._gate_sources(engineering_path, review_path)
 
 

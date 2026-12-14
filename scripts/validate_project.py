@@ -45,23 +45,26 @@ ACTIVE_SCRIPTS = (
 
 
 def engineering_sources() -> dict[str, str]:
+    # One authority owns the scientific/normative contract. The gate also
+    # binds every Python input covered by its lint, types, compile and tests.
+    from experiments.runner import source_manifest
+
+    sources = source_manifest()
     paths = [
-        p for name in ("sigma", "reference", "tests") for p in (PROJECT_ROOT / name).rglob("*.py")
+        p
+        for name in ("sigma", "reference", "tests", "experiments")
+        for p in (PROJECT_ROOT / name).rglob("*.py")
     ]
-    paths += [
-        PROJECT_ROOT / name
-        for name in (
-            *ACTIVE_SCRIPTS,
-            "pyproject.toml",
-            "MANIFEST.in",
-            "specification/SIGMA.md",
-            "specification/SECURITY-ANALYSIS.md",
-        )
-    ]
-    return {
-        p.relative_to(PROJECT_ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in sorted(paths)
-    }
+    paths += [PROJECT_ROOT / name for name in ACTIVE_SCRIPTS]
+    if any(not p.is_file() or p.is_symlink() for p in paths):
+        raise ValueError("engineering sources must be regular files without symlinks")
+    sources.update(
+        {
+            p.relative_to(PROJECT_ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(set(paths))
+        }
+    )
+    return dict(sorted(sources.items()))
 
 
 @dataclass(frozen=True)

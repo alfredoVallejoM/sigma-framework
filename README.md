@@ -33,6 +33,8 @@ with Hasher(context) as hasher:
 
 Backends for the two Deep suites are available from `sigma.backends`: `SerialDeepBranchBackend`, `ThreadDeepBranchBackend` and `ProcessDeepBranchBackend`. When choosing `ProcessDeepBranchBackend`, protect the entry point with `if __name__ == '__main__':`; it uses `spawn`, including on systems previously using `fork`. Pool creation is included in P8 measurements. Parallel execution of small jobs can cost more than serial execution; the study measures it.
 
+Each Deep/DeepVector evaluation using a thread/process backend owns one lazy pool reused across its rounds and closed before returning. Serial execution uses no pool. Pools are not shared between hashes, including incremental checkpoints and finalization. Direct backend execution keeps its single-call lifetime.
+
 ```bash
 sigmahash hash input.bin --suite wide --salt 6578616d706c65 --output evidence.bin
 sigmahash inspect evidence.bin
@@ -43,7 +45,9 @@ The CLI refuses to overwrite an existing output. Context fields are hex encoded;
 
 ## Current state
 
-S1 and S2 passed the source-bound engineering gate: 637 tests, static checks, codec fuzzing, package build and isolated wheel/CLI installation. The bounded pilot completed its 301 measurement blocks, then stopped at its 20 CPU minute limit before the report cost fixture completed. S3 remains blocked; no confirmatory acquisition has started and no approved full-campaign projection exists. See the [independent pilot review](docs/paper-pilot-independent-review.md), [recorded evidence](docs/paper-pilot-status.json) and [internal review](docs/sigma-paper-review.md).
+S1 and S2 pass the source-bound engineering gate: 689 tests and 23 stages, including static checks, codec fuzzing, package build and isolated wheel/CLI installation. The gate binds all 123 selected executable, test and normative inputs. See the [optimization review](docs/paper-performance-review.md) and [source review receipt](docs/paper-performance-internal-review.json).
+
+The retained pilot completed its 301 measurement blocks, then stopped at its 20 CPU minute limit before the report cost fixture completed. Those observations and the earlier 637-test gate belong to source checkpoint `7f4e99e`. This `paper/sigma-performance` branch improves pool lifetime and disk accounting, completes gate source binding, and fixes the A2 cost bound for one or two continuations. It has acquired no pilot or confirmatory observations and preserves the original counters and limits. S3 remains blocked; no approved full-campaign projection exists. See the [independent pilot review](docs/paper-pilot-independent-review.md), [recorded evidence](docs/paper-pilot-status.json) and [pending budget decision](docs/paper-budget-decision.md).
 
 Historical research and product branches remain at their original commits. Their observations are excluded from this study. Obsolete executors were retired from this branch after a file-by-file inventory; their sources remain in Git and the existing custody locations. The old STAT dispatcher remains held. No GitHub Actions run this study.
 
@@ -55,14 +59,14 @@ The commands below describe the gated protocol. They do not authorize a retry or
 
 ```bash
 python -m scripts.validate_project --report /absolute/path/engineering.json
-python -m experiments.runner check --workspace /absolute/path/data --engineering-report /absolute/path/engineering.json --review docs/paper-internal-review.json
+python -m experiments.runner check --workspace /absolute/path/data --engineering-report /absolute/path/engineering.json --review docs/paper-performance-internal-review.json
 python -m experiments.runner pilot --workspace /absolute/path/data
 python -m experiments.runner check --workspace /absolute/path/data
 python -m experiments.runner acquire --workspace /absolute/path/data
 python -m experiments.runner report --workspace /absolute/path/data
 ```
 
-The internal review receipt is written after independent integration review; it is required by `check` and cannot authorize publication. `report` consumes persisted records and never acquires observations. An explicit dispatch limit leaves honest incomplete coverage and can be resumed with the same workspace and sources. Pilot and confirmatory seeds, calibrated lots, timing order and source/environment manifests are frozen separately. Reports retain missing, censored and non-estimable results; seven figures have CSV/JSON/SVG/PDF/300 dpi PNG outputs and three tables have CSV/JSON outputs.
+The internal review receipt is written after independent integration review; it is required by `check` and cannot authorize publication. The retained pilot has different sources and cannot be resumed with this branch. Any continuation requires the separate budget and identity amendment described in the pending decision. `report` consumes persisted records and never acquires observations. An explicit dispatch limit leaves honest incomplete coverage and can be resumed with the same workspace and sources. Pilot and confirmatory seeds, calibrated lots, timing order and source/environment manifests are frozen separately. Reports retain missing, censored and non-estimable results; seven figures have CSV/JSON/SVG/PDF/300 dpi PNG outputs and three tables have CSV/JSON outputs.
 
 ## Scope
 

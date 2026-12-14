@@ -294,20 +294,33 @@ class BudgetLedger:
                 )
 
     def _disk_usage(self) -> tuple[int, int]:
+        def unreadable(error: OSError) -> None:
+            # fwalk raises root errors directly; child cleanup can race descent.
+            if not isinstance(error, FileNotFoundError):
+                raise error
+
+        _no_symlinks(self.root)
         retained = scratch = 0
-        for path in self.root.rglob("*"):
-            _no_symlinks(path)
-            try:
-                info = path.lstat()
-            except FileNotFoundError:
-                continue  # An atomic rename/removal can occur between samples.
-            if stat.S_ISREG(info.st_mode):
-                if path.relative_to(self.root).parts[0] == "scratch":
-                    scratch += info.st_size
-                else:
-                    retained += info.st_size
-            elif not stat.S_ISDIR(info.st_mode):
-                raise BudgetBlocked("nonregular member in resource workspace")
+        # Check every entry through its open parent, without restatting all ancestors.
+        for directory, directories, files, descriptor in os.fwalk(
+            self.root, follow_symlinks=False, onerror=unreadable
+        ):
+            relative = Path(directory).relative_to(self.root)
+            for name in (*directories, *files):
+                try:
+                    info = os.stat(name, dir_fd=descriptor, follow_symlinks=False)
+                except FileNotFoundError:
+                    continue  # An atomic rename/removal can occur between samples.
+                if stat.S_ISREG(info.st_mode):
+                    if (*relative.parts, name)[0] == "scratch":
+                        scratch += info.st_size
+                    else:
+                        retained += info.st_size
+                elif not stat.S_ISDIR(info.st_mode):
+                    raise BudgetBlocked("nonregular member in resource workspace")
+        _no_symlinks(self.root)
+        if not self.root.is_dir():
+            raise BudgetBlocked("resource workspace disappeared during scan")
         return retained, scratch
 
     def _reason(self, state: dict[str, Any], phase: str, *, margin: bool) -> str | None:

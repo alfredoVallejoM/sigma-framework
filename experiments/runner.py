@@ -1038,14 +1038,13 @@ def _freeze_calibration(root: Path, summaries: list[dict[str, Any]]) -> Path:
 
 
 def _gate_sources(report_path: Path, review_path: Path) -> dict[str, Any]:
+    from scripts.validate_project import engineering_sources
+
     report, review = json.loads(report_path.read_text()), json.loads(review_path.read_text())
     if report.get("passed") is not True or report.get("fuzz_iterations_per_codec", 0) < 10000:
         raise ValueError("the complete engineering gate must pass first")
-    for name, digest in report.get("source_files", {}).items():
-        if sha256_file(ROOT / name) != digest:
-            raise ValueError("engineering gate sources changed")
-    if not report.get("source_files"):
-        raise ValueError("engineering gate lacks source binding; rerun validation")
+    if report.get("source_files") != engineering_sources():
+        raise ValueError("engineering gate source binding is incomplete or changed")
     sources = source_manifest()
     if (
         review.get("S1") != "passed"
@@ -1263,14 +1262,26 @@ def project_resources(
         )
         if first.battery == "P" and not first.parameters["suite"].startswith("Sigma-"):
             variable_rounds = False
+        depth_rows = rows
         if variable_rounds:
-            depths = [d for row in rows for d in row.get("observed_depths", []) if 3 <= d <= 35]
+            if section == "A2":
+                depth_rows = [
+                    row
+                    for row in rows
+                    if isinstance(row.get("observed_depths"), (list, tuple))
+                    and len(row["observed_depths"]) in {1, 2}
+                    and all(type(d) is int and 3 <= d <= 35 for d in row["observed_depths"])
+                ]
+            depths = [
+                d for row in depth_rows for d in row.get("observed_depths", []) if 3 <= d <= 35
+            ]
             depth_factor = 35 / min(depths) if depths else 35.0
         elif section == "P2" or (
             section == "P7" and first.parameters.get("operations") == "structure"
         ):
             depth_factor = 2.0  # Public window bytes can double from k=2 to k=4.
         operation_factor = depth_factor
+        maximum_operation_factor = operation_factor
         estimates_cpu, estimates_wall = [], []
         for row in rows:
             metrics = row.get("metrics") or {}
@@ -1312,8 +1323,16 @@ def project_resources(
                     )
                 elif section == "D4":
                     operation_factor = 16.0
+                elif section == "A2":
+                    # A cheap baseline can reuse one continuation; future blocks can need two.
+                    operation_factor = (
+                        depth_factor * 2 / len(row["observed_depths"])
+                        if row in depth_rows
+                        else 70.0
+                    )
                 estimates_cpu.append(total_cpu * operation_factor)
                 estimates_wall.append(total_wall * operation_factor)
+            maximum_operation_factor = max(maximum_operation_factor, operation_factor)
             scratch = max(scratch, float(metrics.get("scratch_sample_peak_bytes", 0)))
         phase = first.battery
         cost_cpu, cost_wall = max(estimates_cpu) * len(full), max(estimates_wall) * len(full)
@@ -1329,7 +1348,7 @@ def project_resources(
                 "cpu_ns": cost_cpu,
                 "wall_ns": cost_wall,
                 "retained_bytes": cost_bytes,
-                "operation_factor": operation_factor,
+                "operation_factor": maximum_operation_factor,
             }
         )
     cpu["report"] = report_attempt["charged_child_cpu_ns"]

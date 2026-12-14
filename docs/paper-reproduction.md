@@ -1,5 +1,11 @@
 # Reproducción de Sigma y estado de la campaña
 
+Esta guía conserva el corte original `7f4e99e`, sus comandos y su gate de 637
+pruebas. La rama posterior `paper/sigma-performance` tiene fuentes distintas y
+un [gate de 689 pruebas](paper-performance-review.md); sus comandos y su recibo
+actual están en el [README](../README.md). Ningún gate de ingeniería autoriza
+reanudar el piloto terminal ni mezclar identidades de fuente.
+
 Estado registrado el 14 de diciembre de 2026: S1/S2 superaron el gate integrado
 de ingeniería de 637 pruebas. S3 está **bloqueado**: se conservaron 301 bloques
 completos del piloto y se canceló su fixture de reporting al alcanzar el margen
@@ -157,8 +163,9 @@ warmups; no son estimaciones confirmatorias del rendimiento criptográfico:
 | Fixture de reporting cancelado | 19,540 |
 | Otros bloques | 162,164 |
 
-La supervisión representa el 33,0% de la CPU registrada. El código observa cada
-50 ms, recorre `/proc` y el workspace, y reescribe con `fsync` el ledger completo
+En el corte `7f4e99e`, la supervisión representó el 33,0% de la CPU registrada.
+El código observaba cada 50 ms, recorría `/proc` y el workspace, y reescribía
+con `fsync` el ledger completo
 en cada transacción; el snapshot terminal ocupa 492.532 bytes. Son mecanismos de
 sobrecoste identificables en [resources.py](../experiments/resources.py), pero
 no existe un perfil por función que permita atribuir los 395,924 s o prometer
@@ -166,15 +173,17 @@ eliminarlos por completo.
 
 En P8, los ocho bloques `process-2`/`process-4` consumieron 239,358 s CPU, el 95,3%
 de P8. Los cuatro bloques seriales consumieron 3,781 s y los ocho de threads
-7,993 s. [branches.py](../sigma/backends/branches.py) crea y cierra un pool
-`spawn` en cada transición: para esas entradas de P8 son 552 creaciones de pool
+7,993 s. En `7f4e99e`, `sigma/backends/branches.py` creaba y cerraba un pool
+`spawn` en cada transición: para esas entradas de P8 fueron 552 creaciones de pool
 derivadas de sus profundidades registradas, dos warmups y una operación medida.
-Reutilizar un pool durante una evaluación podría reducir ese coste, pero cambia
-el ciclo de vida medido y requiere revisar cancelación, contadores y paridad.
-No se ha implementado ni medido esa alternativa; estos totales tampoco permiten
-deducir un speedup en un host sin contención.
+En ese corte no se había implementado ni medido la reutilización de pools por
+evaluación. La rama posterior la implementa y comprueba cancelación, contadores y
+paridad; su [revisión](paper-performance-review.md) distingue estas pruebas de
+una medición de viabilidad. Estos totales históricos no permiten deducir un
+speedup de la versión nueva en un host sin contención.
 
-Las decisiones disponibles son:
+Las opciones registradas en ese corte eran las siguientes; la ingeniería de la
+segunda ya está realizada, con el presupuesto científico todavía pendiente:
 
 1. Conservar el cierre de ingeniería y entregar documentación/artefactos de
    biblioteca con S3 explícitamente bloqueado: no necesita nueva CPU de adquisición.

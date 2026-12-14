@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import fcntl
 import json
+import os
 import subprocess
 import sys
 import time
@@ -241,6 +242,122 @@ def test_retention_and_scratch_limits_include_sparse_bytes(tmp_path: Path, scrat
         handle.truncate((2 << 30) + 1)
     with pytest.raises(BudgetExceeded, match="byte limit"):
         ledger.checkpoint("pilot")
+
+
+def test_disk_scan_recounts_nested_files_growth_and_sparse_scratch(tmp_path: Path) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    baseline = ledger.path.stat().st_size + ledger.lock_path.stat().st_size
+    retained = tmp_path / "nested" / "deeper" / "record"
+    retained.parent.mkdir(parents=True)
+    retained.write_bytes(b"abc")
+    similarly_named = tmp_path / "scratch-other" / "record"
+    similarly_named.parent.mkdir()
+    similarly_named.write_bytes(b"12345")
+    scratch = tmp_path / "scratch" / "attempt" / "input"
+    scratch.parent.mkdir(parents=True)
+    with scratch.open("wb") as handle:
+        handle.truncate(1 << 20)
+    assert ledger._disk_usage() == (baseline + 8, 1 << 20)
+
+    retained.write_bytes(b"x" * 37)
+    with scratch.open("r+b") as handle:
+        handle.truncate((2 << 30) + 1)
+    assert ledger._disk_usage() == (baseline + 42, (2 << 30) + 1)
+    retained.unlink()
+    scratch.write_bytes(b"s")
+    assert ledger._disk_usage() == (baseline + 5, 1)
+
+
+def test_disk_scan_does_not_repeat_ancestor_checks_per_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    baseline = ledger.path.stat().st_size + ledger.lock_path.stat().st_size
+    directory = tmp_path
+    for level in range(8):
+        directory /= str(level)
+        directory.mkdir()
+        for index in range(4):
+            (directory / f"{index}.bin").write_bytes(b"x")
+    checked = []
+    original = resources._no_symlinks
+
+    def check_root(path: Path) -> None:
+        checked.append(path)
+        original(path)
+
+    monkeypatch.setattr(resources, "_no_symlinks", check_root)
+    assert ledger._disk_usage() == (baseline + 32, 0)
+    assert checked == [tmp_path, tmp_path]
+
+
+@pytest.mark.parametrize("kind", ["file", "directory", "dangling", "fifo"])
+def test_disk_scan_rejects_nonregular_entries_without_following_them(
+    tmp_path: Path, kind: str
+) -> None:
+    workspace = tmp_path / "work"
+    ledger = BudgetLedger(workspace, _plan())
+    ledger.start()
+    nested = workspace / "nested"
+    nested.mkdir()
+    entry = nested / "entry"
+    if kind == "fifo":
+        os.mkfifo(entry)
+    else:
+        target = tmp_path / "outside"
+        if kind == "directory":
+            target.mkdir()
+        elif kind == "file":
+            target.write_bytes(b"outside")
+        entry.symlink_to(target, target_is_directory=kind == "directory")
+    with pytest.raises(BudgetExceeded, match="workspace is not auditable"):
+        ledger.checkpoint("pilot")
+    assert ledger.snapshot()["blocked_reason"]
+
+
+def test_disk_scan_propagates_unreadable_directory_and_persists_block(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    ledger.start()
+
+    def unreadable_walk(*_args, **kwargs):
+        kwargs["onerror"](PermissionError("unreadable directory"))
+        return iter(())
+
+    monkeypatch.setattr(resources.os, "fwalk", unreadable_walk)
+    with pytest.raises(BudgetExceeded, match="unreadable directory"):
+        ledger.checkpoint("pilot")
+    assert "unreadable directory" in ledger.snapshot()["blocked_reason"]
+
+
+def test_disk_scan_tolerates_child_removed_before_fwalk_descends(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ledger = BudgetLedger(tmp_path, _plan())
+    baseline = ledger.path.stat().st_size + ledger.lock_path.stat().st_size
+    scratch = tmp_path / "scratch"
+    child = scratch / "temporary"
+    child.mkdir(parents=True)
+    original = resources.os.fwalk
+
+    def removing_walk(*args, **kwargs):
+        for entry in original(*args, **kwargs):
+            yield entry
+            if Path(entry[0]) == scratch:
+                child.rmdir()
+
+    monkeypatch.setattr(resources.os, "fwalk", removing_walk)
+    assert ledger._disk_usage() == (baseline, 0)
+    assert not child.exists()
+
+
+def test_disk_scan_does_not_ignore_missing_workspace_root(tmp_path: Path) -> None:
+    workspace = tmp_path / "work"
+    ledger = BudgetLedger(workspace, _plan())
+    workspace.rename(tmp_path / "moved")
+    with pytest.raises(FileNotFoundError):
+        ledger._disk_usage()
 
 
 def test_output_and_log_cannot_escape_or_traverse_symlinks(tmp_path: Path) -> None:

@@ -326,7 +326,8 @@ def _operation(
             expected = _baseline(baseline, context, fingerprint.hexdigest()).to_bytes()
             metrics["baseline_output_sha256"] = hashlib.sha256(expected).hexdigest()
             metrics["executor_lifecycle"] = (
-                "executor created and closed in every canonical branch transition"
+                "per hash: serial uses no executor; thread/process create one lazy executor "
+                "and close it before return"
             )
         function = (
             (lambda: _raw(suite, data))

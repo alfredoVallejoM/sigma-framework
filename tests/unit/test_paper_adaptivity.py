@@ -3,6 +3,7 @@
 import copy
 import hashlib
 from array import array
+from types import SimpleNamespace
 
 import pytest
 
@@ -28,6 +29,9 @@ def test_a1_counts_all_cells_and_retains_reusable_preparations(monkeypatch):
     assert result["preparation_repeated"] is False
     assert result["baseline_total_wall_ns"] > 0
     assert len(result["continuations"]) <= 2
+    for index, continuation in result["continuations"].items():
+        retained = record["preparations"][int(index)]
+        assert (continuation["t"], continuation["k"]) == (retained["t"], retained["k"])
     broken = copy.deepcopy(record)
     broken["preparations"][0]["binding_hex"] = "00"
     with pytest.raises(ValueError):
@@ -46,15 +50,30 @@ def test_a2_first_candidate_censoring_and_shared_baseline(
     monkeypatch, r_values, selected, examined, count
 ):
     rows = [
-        {"index": i, "r": r, "preparation_wall_ns": 10 + i, "preparation_cpu_ns": 5 + i}
+        {
+            "index": i,
+            "t": r - 1,
+            "k": 2,
+            "r": r,
+            "preparation_wall_ns": 10 + i,
+            "preparation_cpu_ns": 5 + i,
+        }
         for i, r in enumerate(r_values)
     ]
     record = {"seed_hex": (b"s" * 32).hex(), "preparations": rows}
-    monkeypatch.setattr(adaptivity, "_load_preparation", lambda rec, i: (i, bytes([i])))
+    preparations = [
+        SimpleNamespace(
+            index=i, parameters=SimpleNamespace(target_round=row["t"], state_count=row["k"])
+        )
+        for i, row in enumerate(rows)
+    ]
+    monkeypatch.setattr(
+        adaptivity, "_load_preparation", lambda rec, i: (preparations[i], bytes([i]))
+    )
     monkeypatch.setattr(
         adaptivity,
         "continue_prepared",
-        lambda prep, source: {"canonical": True, "wire": bytes([prep])},
+        lambda prep, source: {"canonical": True, "wire": bytes([prep.index])},
     )
     result = adaptivity.a2_block(record)
     assert result["selected_index"] == selected
@@ -64,6 +83,14 @@ def test_a2_first_candidate_censoring_and_shared_baseline(
     assert result["baseline_continuation_reused"] == (selected == 0)
     assert (result["status"] == "censored") == (selected is None)
     assert (result["selected_over_unscreened_wall_ratio"] is None) == (selected is None)
+    continued = {0} if selected in {0, None} else {0, selected}
+    assert set(result["continuations"]) == {str(index) for index in continued}
+    for index in continued:
+        continuation = result["continuations"][str(index)]
+        assert (continuation["t"], continuation["k"]) == (rows[index]["t"], rows[index]["k"])
+    from experiments.runner import _depths
+
+    assert sorted(_depths(result)) == sorted(rows[index]["r"] for index in continued)
 
 
 def test_a3_arrays_reconstruct_shared_values_and_all_three_frames():

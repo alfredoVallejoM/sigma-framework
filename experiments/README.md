@@ -1,5 +1,7 @@
 # Reproducible experiment harness
 
+Current handoff: [14 December 2026 checkpoint](../docs/final-experiments/CURRENT-STATE.md). New STAT dispatch is held pending user direction; consult that checkpoint before resuming any campaign.
+
 ## R15 local execution
 
 The current execution authority is the

@@ -1,4 +1,15 @@
 {
+  "latest_checkpoint": {
+    "as_of_utc": "2026-12-14T13:50:48.381709+00:00",
+    "status": "CHECKPOINT_PUBLISHED_PENDING_USER_DIRECTION",
+    "human_readable": "CURRENT-STATE.md",
+    "machine_readable": "checkpoint-20261214/checkpoint.json",
+    "machine_readable_sha256": "5f7dbd83bb37cf0ad839f43c9fa55f94c0e869ddd8ae4e7fb064e8029677414a",
+    "prior_phase_details_are_historical_as_of_utc": "2026-12-12T21:44:41.709034+00:00",
+    "new_STAT_dispatch": "HELD",
+    "global_R15_PASS": false,
+    "internal_research_closed": false
+  },
   "F0": {
     "artifacts": 1231,
     "copies": [

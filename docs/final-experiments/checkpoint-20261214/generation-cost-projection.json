@@ -1,0 +1,94 @@
+{
+  "confirmatory": false,
+  "confirmatory_records_written": 0,
+  "confirmatory_streams_generated": 0,
+  "created_utc": "2026-12-12T13:52:13.618094+00:00",
+  "logical_identity_total_bytes": 67108864,
+  "measurements": [
+    {
+      "construction": "R12.5-deep",
+      "frozen_streams_for_this_construction": 192,
+      "host": "alfred-MS-7971",
+      "load_average_end": [
+        4.322265625,
+        6.1318359375,
+        6.099609375
+      ],
+      "load_average_start": [
+        7.42919921875,
+        7.74853515625,
+        6.28271484375
+      ],
+      "peak_rss_self_kib": 26996,
+      "prefix_sha256": "9ef25968fc49a646d7232ae146e817bec2271ed53ec7df002a779e4708e1d515",
+      "process_cpu_seconds_1MiB": 291.694343727,
+      "projection_64MiB_CPU_hours": 5.185677221813333,
+      "projection_64MiB_wall_hours": 5.564793648213252,
+      "stream_id": 1000003,
+      "wall_seconds_1MiB": 313.0196427119954
+    },
+    {
+      "construction": "R12.5-vector",
+      "frozen_streams_for_this_construction": 192,
+      "host": "alfred-MS-7971",
+      "load_average_end": [
+        9.08740234375,
+        8.29541015625,
+        6.6259765625
+      ],
+      "load_average_start": [
+        7.42919921875,
+        7.74853515625,
+        6.28271484375
+      ],
+      "peak_rss_self_kib": 27036,
+      "prefix_sha256": "aef636b14c0f6f7489199d0b994780bec7633e0afa25ff29563a51fe169d91b9",
+      "process_cpu_seconds_1MiB": 73.59023180300001,
+      "projection_64MiB_CPU_hours": 1.308270787608889,
+      "projection_64MiB_wall_hours": 1.660531743128991,
+      "stream_id": 1000004,
+      "wall_seconds_1MiB": 93.40491055100574
+    },
+    {
+      "construction": "R12.5-wide",
+      "frozen_streams_for_this_construction": 192,
+      "host": "alfred-MS-7971",
+      "load_average_end": [
+        6.58837890625,
+        7.7265625,
+        6.5185546875
+      ],
+      "load_average_start": [
+        7.42919921875,
+        7.74853515625,
+        6.28271484375
+      ],
+      "peak_rss_self_kib": 26972,
+      "prefix_sha256": "edf5f9887f19f744dfdae69c3331cd0e01a4ef55edef1a045cb18ba4a50c497e",
+      "process_cpu_seconds_1MiB": 121.92632409299999,
+      "projection_64MiB_CPU_hours": 2.1675790949866665,
+      "projection_64MiB_wall_hours": 2.5822897155381117,
+      "stream_id": 1000002,
+      "wall_seconds_1MiB": 145.2537964990188
+    }
+  ],
+  "prefix_bytes_each": 1048576,
+  "projection": {
+    "assumption": "Linear extrapolation from one counter-corpus 1MiB prefix per Sigma construction to all192 frozen streams per construction. NIST proxy uses SHA512 full smoke wall time as one-core cost. This is planning evidence, not a measured full campaign duration or a security inference.",
+    "excludes": [
+      "standard-construction generation",
+      "PractRand",
+      "setup/I-O",
+      "supervision interruptions",
+      "corpus and seed throughput variation",
+      "contention and thermal changes"
+    ],
+    "ideal_four_worker_days_using_CPU_generation_and_NIST_wall_proxy": 22.160780948897788,
+    "is_measurement": false,
+    "nist_CPU_seconds_not_measured": true,
+    "nist_serial_wall_proxy_hours": 464.42176704768093,
+    "sigma_generation_CPU_hours": 1663.0132040465066
+  },
+  "schema": "sigma-final-stat-nonconfirmatory-generation-calibration-summary-v1",
+  "stat_process_load_cleared_utc": "2026-12-12T13:51:22Z"
+}

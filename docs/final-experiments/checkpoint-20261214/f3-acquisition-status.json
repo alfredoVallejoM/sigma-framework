@@ -1,0 +1,180 @@
+{
+  "active_started_utc": "2026-12-14T11:04:21.671216+00:00",
+  "active_step": "global-audit",
+  "boot_id": "1a054a48-ac95-4757-a409-eb0682a45ed8",
+  "child_pid": 304957,
+  "completed_steps": [
+    {
+      "completed_utc": "2026-12-12T14:26:00.410106+00:00",
+      "counts_by_phase": {
+        "C1": {
+          "success": 1056
+        },
+        "C2": {
+          "success": 384
+        }
+      },
+      "ledger_root": "0852eb0b8307354bfc748baf7898b242bc8f538031a2a07caf069ffdc13491ad",
+      "missing_records": 87424,
+      "name": "conformance",
+      "observed_records": 1440
+    },
+    {
+      "completed_utc": "2026-12-12T17:53:07.373908+00:00",
+      "counts_by_phase": {
+        "B1": {
+          "success": 1700
+        },
+        "B2": {
+          "success": 340
+        },
+        "B3": {
+          "success": 360
+        },
+        "B4": {
+          "success": 240
+        },
+        "B5": {
+          "success": 120
+        },
+        "B6": {
+          "success": 460
+        },
+        "B7": {
+          "success": 108
+        },
+        "B8": {
+          "success": 5184
+        },
+        "C1": {
+          "success": 1056
+        },
+        "C2": {
+          "success": 384
+        },
+        "CONTROL": {
+          "success": 576
+        }
+      },
+      "ledger_root": "d1ebea8034bdbda68d1011877954074094ce91ef4b72028d962311a1514940d9",
+      "missing_records": 78336,
+      "name": "benchmarks",
+      "observed_records": 10528
+    },
+    {
+      "completed_utc": "2026-12-14T11:04:21.670161+00:00",
+      "counts_by_phase": {
+        "B1": {
+          "success": 1700
+        },
+        "B2": {
+          "success": 340
+        },
+        "B3": {
+          "success": 360
+        },
+        "B4": {
+          "success": 240
+        },
+        "B5": {
+          "success": 120
+        },
+        "B6": {
+          "success": 460
+        },
+        "B7": {
+          "success": 108
+        },
+        "B8": {
+          "success": 5184
+        },
+        "C1": {
+          "success": 1056
+        },
+        "C2": {
+          "success": 384
+        },
+        "CONTROL": {
+          "success": 576
+        },
+        "D1": {
+          "success": 78336
+        }
+      },
+      "ledger_root": "a23734539fb064023ea736645d40466c8bfafc5cc695059e8d238a9fc50b160a",
+      "missing_records": 0,
+      "name": "differential",
+      "observed_records": 88864
+    },
+    {
+      "completed_utc": "2026-12-14T11:08:41.042165+00:00",
+      "counts_by_phase": {
+        "B1": {
+          "success": 1700
+        },
+        "B2": {
+          "success": 340
+        },
+        "B3": {
+          "success": 360
+        },
+        "B4": {
+          "success": 240
+        },
+        "B5": {
+          "success": 120
+        },
+        "B6": {
+          "success": 460
+        },
+        "B7": {
+          "success": 108
+        },
+        "B8": {
+          "success": 5184
+        },
+        "C1": {
+          "success": 1056
+        },
+        "C2": {
+          "success": 384
+        },
+        "CONTROL": {
+          "success": 576
+        },
+        "D1": {
+          "success": 78336
+        }
+      },
+      "ledger_root": "a23734539fb064023ea736645d40466c8bfafc5cc695059e8d238a9fc50b160a",
+      "missing_records": 0,
+      "name": "global-audit",
+      "observed_records": 88864
+    }
+  ],
+  "completed_utc": "2026-12-14T11:08:41.044273+00:00",
+  "exit_code": 0,
+  "historical_completed_steps_provenance": {
+    "classification": "Historical completed acquisition steps preserved from the pre-reboot campaign; no historical process is running.",
+    "original_completed_utc_and_ledger_roots_preserved": true,
+    "original_launcher_path": "/var/tmp/sigma-framework-final-local-supervision/launcher.json",
+    "original_launcher_sha256": "30e666cb0111185edaef8825fbade6990fa0c13a0fb558a8678e0115e03c36e9",
+    "raw_evidence_restored_from_snapshot": "f3-partial-differential-data-20261212T195017Z",
+    "source_status_path": "/var/tmp/sigma-framework-final-local-supervision-20261212T1816Z/acquisition-status.json",
+    "source_status_sha256": "d1b49212b0018c863403ab75779d5fe2eec9967dd6f32f3542316241ba9f3a2a"
+  },
+  "recovery": {
+    "execution_authorization": "Prepared for root review; this preparation does not execute the supervisor.",
+    "installed_base_required": "/tmp/sigma-framework-final-data",
+    "prepared_utc": "2026-12-14T04:02:59.453912+00:00",
+    "recovered_D1_records": 19984,
+    "recovered_records": 30512,
+    "remaining_D1_records": 58352,
+    "snapshot": "f3-partial-differential-data-20261212T195017Z",
+    "snapshot_archive_sha256": "1f9dbe9c266507096cd5fd8af9958ccc96f7534678b12ef49d1478ba045b241a"
+  },
+  "schema": "sigma-final-local-acquisition-status-v1",
+  "started_utc": "2026-12-14T04:05:10.106044+00:00",
+  "status": "completed",
+  "supervisor_pid": 20729
+}

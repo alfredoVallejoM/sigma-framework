@@ -1,0 +1,64 @@
+{
+  "active_driver_logs_copied": false,
+  "bytes_per_copy": 892065,
+  "cell_level_conclusion_claimed": false,
+  "code_or_config_modified": false,
+  "confirmatory_records_selected": 12,
+  "copies": [
+    {
+      "inventory_sha256": "f87cf164d614054abccc3a4d6195fa964f13368ff0276409bf46d3cd75832477",
+      "path": "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/supplement-fifth-complete-shards-v2-20261214",
+      "pilots": [
+        {
+          "bytes": 892065,
+          "files": 79,
+          "path": "/home/alfred/Documentos/python/sigma-framework-r15-local-data/final-stat-data/supplement-fifth-complete-shards-v2-20261214/fifth-complete-shards-snapshot-v2-20261214",
+          "readback_verified": true,
+          "st_dev": 2065
+        }
+      ],
+      "readback_verified": true,
+      "st_dev": 2065
+    },
+    {
+      "inventory_sha256": "f87cf164d614054abccc3a4d6195fa964f13368ff0276409bf46d3cd75832477",
+      "path": "/var/tmp/sigma-framework-final-stat-data/supplement-fifth-complete-shards-v2-20261214",
+      "pilots": [
+        {
+          "bytes": 892065,
+          "files": 79,
+          "path": "/var/tmp/sigma-framework-final-stat-data/supplement-fifth-complete-shards-v2-20261214/fifth-complete-shards-snapshot-v2-20261214",
+          "readback_verified": true,
+          "st_dev": 2050
+        }
+      ],
+      "readback_verified": true,
+      "st_dev": 2050
+    }
+  ],
+  "created_utc": "2026-12-14T08:13:10.889842+00:00",
+  "files_per_copy": 79,
+  "global_STAT_PASS_claimed": false,
+  "global_STAT_audit_performed": false,
+  "inventory_file": "fifth-complete-shards-file-inventory.json",
+  "inventory_sha256": "f87cf164d614054abccc3a4d6195fa964f13368ff0276409bf46d3cd75832477",
+  "old607_index_unchanged": true,
+  "original_selected_files_unchanged": true,
+  "previously_verified_records_revalidated": 48,
+  "prior_preserved_files_unchanged": 272,
+  "prior_report_sha256": "b8138b6dad0c5b6a6537d83d32ab6b8ae1735af899c6ba0963aa0e5fd798df9a",
+  "schema": "sigma-final-stat-fifth-complete-shards-custody-v1",
+  "snapshot_complete_shards": 4,
+  "snapshot_contains_only_shards016_to019": true,
+  "stream_bytes_recomputed_or_stored": false,
+  "total_complete_shards_verified": 20,
+  "total_records_verified": 60,
+  "verification_report_sha256": "fa01334523b096022bfe89350c1c796bb8185f79f6bd0ec27e9e268300f74f1b",
+  "verified": true,
+  "wrapper_sha256": {
+    "fifth-complete-shards-custody.py": "521c0fb611382ecbf3fa4aa0e6e34eb561a422680f4f933e1ffd85d77849e810",
+    "fifth-complete-shards-file-inventory.json": "f87cf164d614054abccc3a4d6195fa964f13368ff0276409bf46d3cd75832477",
+    "fifth-complete-shards-helper-manifest.json": "c261517f8b32e848b147a8f1ee164086e4092ec48028103f40e79a49775c0c8f",
+    "fifth-complete-shards-helper-review.json": "288a78eb87b8ee732e81ef381951960c4534bed3482b3ae6796a6ed283c7659e"
+  }
+}

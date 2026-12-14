@@ -1,0 +1,117 @@
+{
+  "F3": {
+    "completed_utc": "2026-12-14T11:08:41.044273+00:00",
+    "final_full_two_disk_custody_pending": true,
+    "last_independently_reviewed_two_disk_custody_records": 50230,
+    "ledger_file_sha256": "f00e6dbb884a08296cdb9eee9941d088baefb03738f83aed9b4c8ac0b380a02c",
+    "ledger_root": "a23734539fb064023ea736645d40466c8bfafc5cc695059e8d238a9fc50b160a",
+    "missing_records": 0,
+    "observed_records": 88864,
+    "runner_global_audit": "COMPLETE"
+  },
+  "STAT": {
+    "cell_level_conclusions_claimed": false,
+    "driver_closed_records_at_observation_not_independently_audited": 108,
+    "driver_closed_shards_at_observation_not_independently_audited": 36,
+    "emitted_records_at_observation_not_independently_audited": 116,
+    "full_matrix_audited": false,
+    "planned_records": 1536,
+    "remaining_until_full_strict_coverage": 1476,
+    "strict_closed_shards": 20,
+    "strict_independently_reviewed_two_disk_custody_records": 60
+  },
+  "branch": "r15-local-closure",
+  "cost_projection": {
+    "NIST_wall_proxy_hours": 464.42176704768093,
+    "basis": "Linear extrapolation from one counter-corpus 1MiB prefix per Sigma construction to all192 frozen streams per construction. NIST proxy uses SHA512 full smoke wall time as one-core cost. This is planning evidence, not a measured full campaign duration or a security inference.",
+    "four_worker_calendar_days": 22.160780948897788,
+    "measured_full_campaign_duration": false,
+    "sigma_generation_CPU_hours": 1663.0132040465066
+  },
+  "development_head_before_checkpoint": "29a5a902cf6c420b7cd261b0179b3551e563a2c9",
+  "execution": {
+    "automatic_resume_allowed": false,
+    "controller_pid": 20778,
+    "controller_start_ticks": "2713333",
+    "controller_state": "T",
+    "existing_workers": [
+      {
+        "construction": "SHA512",
+        "pid": 325012,
+        "shard": 36,
+        "state": "S"
+      },
+      {
+        "construction": "SHA512",
+        "pid": 325157,
+        "shard": 37,
+        "state": "S"
+      },
+      {
+        "construction": "SHA512",
+        "pid": 325272,
+        "shard": 38,
+        "state": "S"
+      },
+      {
+        "construction": "SHA512",
+        "pid": 325523,
+        "shard": 39,
+        "state": "S"
+      }
+    ],
+    "new_STAT_dispatch": "HELD_FOR_USER_DECISION",
+    "scope": "Only the dispatch controller was suspended. Existing scientific workers finish their current three-record shard without suspension."
+  },
+  "global_R15_PASS": false,
+  "historical": {
+    "F0": "Historical artifact custody complete",
+    "F1_original_audited_records": 143552,
+    "F4": "Preliminary analysis available; final combined inference pending",
+    "F5": "Partial independent reviews available; combined final review pending",
+    "R16": "OPEN_EXTERNAL_REVIEW"
+  },
+  "internal_research_closed": false,
+  "next_actions": [
+    "Wait for user direction before resuming scientific dispatch or choosing a different scientific scope.",
+    "Preserve and independently review the completed full F3 dataset on two devices.",
+    "Strictly verify and preserve already emitted STAT records without outcome-based selection or automatic scientific retries.",
+    "Finish the chosen combined analysis and final manuscript/claim-ledger/evidence-index/reproducibility review; report missing coverage explicitly."
+  ],
+  "observed_europe_madrid": "2026-12-14T14:50:48.381709+01:00",
+  "observed_utc": "2026-12-14T13:50:48.381709+00:00",
+  "published_evidence": {
+    "f3-acquisition-status.json": {
+      "bytes": 4802,
+      "sha256": "9f5e6c4c897d87b61ee7a93a4e070330f227e21033616d4f3e991fd456b7bde4"
+    },
+    "f3-final-suite-summary.json": {
+      "bytes": 3991,
+      "sha256": "a53f2fa39c6ed23fc5c44127b2e188a20901c376ce1ce743ef9c35207aa49b16"
+    },
+    "generation-cost-projection.json": {
+      "bytes": 3322,
+      "sha256": "701444ec3cb669010af300c660992d554cb1e9f200ac44bc4346c1238c0c9333"
+    },
+    "stat-60-custody.json": {
+      "bytes": 2867,
+      "sha256": "87baab1b1422bf60d23ac33344be9ed866bdbe561ad1034fefa8bb7090a7cc6d"
+    },
+    "stat-60-verification.json": {
+      "bytes": 265215,
+      "sha256": "fa01334523b096022bfe89350c1c796bb8185f79f6bd0ec27e9e268300f74f1b"
+    },
+    "stat-dispatch-hold.json": {
+      "bytes": 11545,
+      "sha256": "02c5966eacee6bbb75e81090b8ccfee6578238060030eebd2e2d01d30ec2c0b7"
+    }
+  },
+  "raw_data_location": "Local HDD/SSD custody outside Git; uploading this checkpoint is not a raw-data backup.",
+  "schema": "sigma-current-checkpoint-v1",
+  "scientific_scope_note": "The complete1536-record design is retained. A reduced or partial closure has not been declared complete; campaign plan section8 allows an explicitly documented partial internal research verdict.",
+  "sources": {
+    "STAT_tooling": "41e7585cab2b1a9a96052f21985ab2ed16ba004c",
+    "acquisition": "52c3a745184c00affccc24243ef740c261eb7d09",
+    "analysis": "ad235425af6fae59c7ba287948482a38d60631eb"
+  }
+}

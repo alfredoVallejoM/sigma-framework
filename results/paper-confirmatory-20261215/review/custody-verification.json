@@ -1,0 +1,19 @@
+{
+  "destinations": [
+    {
+      "custody_index_sha256": "ff9c72434c3dfe31e79827e873a5a519fc961b148f4a302311ef8f433ef9bea2",
+      "path": "/var/tmp/sigma-framework-resume-20261214/paper-automatic-campaign/conclusions-review-20261216",
+      "st_dev": 2050,
+      "verified_files": 17
+    },
+    {
+      "custody_index_sha256": "ff9c72434c3dfe31e79827e873a5a519fc961b148f4a302311ef8f433ef9bea2",
+      "path": "/home/alfred/Documentos/python/sigma-framework-r15-local-data/paper-automatic-campaign/conclusions-review-20261216",
+      "st_dev": 2065,
+      "verified_files": 17
+    }
+  ],
+  "new_acquisition": false,
+  "schema": "sigma-conclusions-review-custody-verification-v1",
+  "verified_utc": "2026-12-16T12:20:04.367339Z"
+}

@@ -1,0 +1,74 @@
+{
+  "files": {
+    "audit_evidence.py": {
+      "bytes": 23531,
+      "sha256": "7a1d2478cbacfabce524232ada180946fb3095dd35b132cbff2c079618110c5a"
+    },
+    "docs/paper-conclusions-review.md": {
+      "bytes": 12943,
+      "sha256": "66a2f4f1afbadbe6d048e56c4e42812e8361fc3372786ed2ab80fe0cb5cdcff8"
+    },
+    "docs/paper-evidence/conclusions-review.json": {
+      "bytes": 33691,
+      "sha256": "3f3acb2e28fccf4f124d9a538aaf05a9cbdad378228e40621e01e198936ca285"
+    },
+    "docs/paper-unlimited-execution.md": {
+      "bytes": 2171,
+      "sha256": "743b728c46bc6157b182274866b4d681224775744a3debae7eb9a045f309f29d"
+    },
+    "evidence-independent-attempt1.json": {
+      "bytes": 22333,
+      "sha256": "8a8224ec3c762236262829d94618bea1d91358a147e366f06bc7647f053f3c27"
+    },
+    "evidence-independent-attempt2.json": {
+      "bytes": 69700,
+      "sha256": "62bc385df699c0e60a36486504ed48dae9d3ae93ca3e6d7d8c3a11087d731694"
+    },
+    "evidence-independent.json": {
+      "bytes": 74591,
+      "sha256": "502bd6a701b9aec0e9d9282f56b5377e1b75d7946c796b88f7edb8d27a87c726"
+    },
+    "recompute-output.json": {
+      "bytes": 5576,
+      "sha256": "6a4efcad63053f749ded9fb6b2557a4bdd9a3269be10e27fb79ee8e408949121"
+    },
+    "recompute_primary.py": {
+      "bytes": 14448,
+      "sha256": "ce6131a8f0a7648b0dd0bac7ab904310dadb43d75aa067c322307673f586b8e5"
+    },
+    "render-F3/F3-window_discrimination.pdf": {
+      "bytes": 79903,
+      "sha256": "28ee40a4bd3f6603ed29cd258d6ab9474713fcfbba07d40321bb62b4df8e3916"
+    },
+    "render-F3/F3-window_discrimination.png": {
+      "bytes": 786064,
+      "sha256": "ae7c792e7b038cf92c5e39848c5ec0c1a750ff88c7c8e6ab3061681a79e2d289"
+    },
+    "render-F3/F3-window_discrimination.svg": {
+      "bytes": 912766,
+      "sha256": "0984adc43eb506d668a8e77fa56edb6e0afb4478a6fb8fee788dbc35feda8524"
+    },
+    "representative-render.json": {
+      "bytes": 598,
+      "sha256": "c6aef042a4e31b65a5c40d240b475147ab5a4e602bdbade6f1e5ad83be2ca5c1"
+    },
+    "review-commit.patch": {
+      "bytes": 49721,
+      "sha256": "e508aff047f8b21b818aebe55187b31c46e81fc6e0537b539564a9c832e135df"
+    },
+    "review-commit.txt": {
+      "bytes": 89,
+      "sha256": "5363f3658af2d82787e4a328184a0179780f3a18293d8036d2111427cd67ca58"
+    },
+    "statistics-independent.json": {
+      "bytes": 637465,
+      "sha256": "9ea8699ef13981939ebce05930ed6eaa43276335fbeb59fe3eb2ceb435f0afca"
+    }
+  },
+  "helper_note": "audit_evidence.py is an unexecuted consolidation of three executed inline stages. Original stage receipts and two reviewer-predicate corrections are retained. The final evidence receipt was not regenerated.",
+  "publication_performed": false,
+  "review_commit": "4b6dc1b15c6c50ab41b9805db600affec4fd2d93",
+  "review_date": "2026-12-16",
+  "review_status": "conclusions_review_complete; manuscript_and_S4_pending",
+  "schema": "sigma-conclusions-review-custody-index-v1"
+}

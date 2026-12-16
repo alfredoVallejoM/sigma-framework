@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "F3-window_discrimination.pdf": {
+      "same_bytes": true,
+      "sha256": "28ee40a4bd3f6603ed29cd258d6ab9474713fcfbba07d40321bb62b4df8e3916"
+    },
+    "F3-window_discrimination.png": {
+      "same_bytes": true,
+      "sha256": "ae7c792e7b038cf92c5e39848c5ec0c1a750ff88c7c8e6ab3061681a79e2d289"
+    },
+    "F3-window_discrimination.svg": {
+      "same_bytes": true,
+      "sha256": "0984adc43eb506d668a8e77fa56edb6e0afb4478a6fb8fee788dbc35feda8524"
+    }
+  },
+  "figure": "F3",
+  "scope": "render-only regeneration from persisted summaries; no new acquisition or bootstrap"
+}

@@ -1,0 +1,1304 @@
+commit 4b6dc1b15c6c50ab41b9805db600affec4fd2d93
+Author:     Codex <codex@openai.com>
+AuthorDate: Wed Dec 16 13:17:59 2026 +0100
+Commit:     Codex <codex@openai.com>
+CommitDate: Wed Dec 16 13:17:59 2026 +0100
+
+    docs: review completed campaign conclusions and limits
+
+diff --git a/docs/paper-conclusions-review.md b/docs/paper-conclusions-review.md
+new file mode 100644
+index 0000000..8d8bd78
+--- /dev/null
++++ b/docs/paper-conclusions-review.md
+@@ -0,0 +1,206 @@
++# Revisión de conclusiones de la campaña
++
++Revisión del 16 de diciembre de 2026. Alcance: contrastar las conclusiones con
++las observaciones conservadas, revisar su interpretación y distinguir la
++adquisición terminada del cierre editorial y de la librería. No se adquirieron
++observaciones nuevas durante esta revisión.
++
++## Dictamen
++
++La campaña terminó con **4153 de 4153 bloques válidos**, sin identidades ausentes,
++inesperadas o duplicadas ni incidencias de análisis. La recomputación independiente
++coincide con los nueve contrastes primarios y sus ajustes de Holm. No se encontró
++un defecto numérico en esos contrastes.
++
++Los datos apoyan los criterios declarados sobre separación en modelos reducidos,
++acoplamiento por intervención y equivalencia de medias de difusión. También
++contienen resultados desfavorables que deben figurar en las conclusiones:
++las ventanas no ofrecen una ventaja general frente a XOF, las construcciones
++Sigma medidas cuestan más que las primitivas de referencia y ningún modo paralelo
++medido acelera el serial en este equipo.
++
++Esto permite cerrar la revisión de los resultados primarios. **No acredita
++seguridad criptográfica de producción ni completa S4**: el manuscrito conserva
++secciones anteriores a la adquisición y falta integrar y revisar el artículo
++final, sus figuras y la documentación de distribución.
++
++## Cobertura y procedencia
++
++| Batería | Bloques válidos |
++| --- | ---: |
++| C | 153 |
++| T | 80 |
++| W | 40 |
++| D | 780 |
++| A | 400 |
++| P | 2700 |
++| Total | 4153 |
++
++Hay 4149 bloques con estado `completed` y cuatro `censored`. Los cuatro pertenecen
++a A2 y representan búsquedas sin éxito hasta el horizonte fijado de 40 candidatos;
++son observaciones censuradas válidas. A2 obtuvo 39/40 éxitos en Sigma-Wide,
++39/40 en Sigma-Deep y 38/40 en Sigma-DeepVector. No se eliminaron esos casos ni se
++convirtieron en éxitos. El piloto de 301 bloques queda separado del confirmatorio;
++los datos históricos de otra fuente tampoco se incorporan como observaciones nuevas.
++
++Las observaciones corresponden al commit científico
++`8736a6face6b9d7b00d76b27c964364332cbd4af`, hash de las 72 fuentes
++`0e8e3e7af7a6799502d07beaf79b7bc8269b1af35ddfd3b1dec3f9566bf54b53`.
++El manifiesto confirmatorio es
++`9f8137375b1ddeab07ff8df05a8fcda3c7d59fe0e4a8358b830c7cf0d93dfea5`.
++El recibo [conclusions-review.json](paper-evidence/conclusions-review.json)
++vincula los resultados, los controles independientes y sus archivos de evidencia
++mediante SHA-256. Las fuentes científicas y el informe sellado permanecen intactos.
++
++## Los nueve contrastes primarios
++
++Se mantiene la familia completa de nueve contrastes, sin selección posterior de
++casos favorables. H1–H6 usan 40 unidades independientes por contraste. Cada uno
++observa 40 unidades favorables; su p exacta unilateral es `2^-40` y el intervalo
++binomial bilateral de Clopper–Pearson del 95 % para la probabilidad del criterio
++es aproximadamente `[0,911903; 1]`, bajo el modelo de muestreo declarado.
++
++| Contraste | Criterio y resultado | p ajustada de Holm |
++| --- | --- | ---: |
++| H1 | T1, n=h=8: colisiones visibles con historia como máximo la mitad del control BindingOnly; 40/40 | 8,18545 × 10⁻¹² |
++| H2 | T1: recuentos con historia y memoria oculta dentro de un factor dos en cada contexto; 40/40 | 8,18545 × 10⁻¹² |
++| H3 | W con binding fijo, n=h=8, k=2: colisiones de la ventana con historia como máximo la mitad de BindingOnly; 40/40 | 8,18545 × 10⁻¹² |
++| H4 | W con ancla derivada, n=4, k=2: colisiones de ancla más ventana como máximo la mitad de las del ancla sola; 40/40 | 8,18545 × 10⁻¹² |
++| H5 | W con ancla derivada, n=4, k=3: colisiones estrictamente menores que dos veces las de ancla más XOF12; 40/40 | 8,18545 × 10⁻¹² |
++| H6 | D3: proporción media de cambios fuera de la diagonal superior a 0,25 en cada estado base; 40/40 | 8,18545 × 10⁻¹² |
++| H7 | D1, Sigma-Wide frente a SHAKE256-512: diferencia media −0,330 bits; 400 pares | 4,99100 × 10⁻⁶ |
++| H8 | D1, Sigma-Deep frente a SHAKE256-512: diferencia media −0,940 bits; 400 pares | 7,42052 × 10⁻⁵ |
++| H9 | D1, Sigma-DeepVector frente a SHAKE256-512: diferencia media +0,415 bits; 400 pares | 1,14813 × 10⁻⁵ |
++
++H7–H9 rechazan la no equivalencia de la **media** dentro del margen abierto
++de ±4 bits mediante TOST pareado Student-t, en mensajes uniformes de 128 bytes y
++proyecciones de 512 bits. El resultado depende de los supuestos de ese modelo.
++No demuestra igualdad de distribuciones, independencia de bits ni equivalencia
++de seguridad. H2 comprueba consistencia dentro de un factor dos; tampoco es una
++prueba general de equivalencia entre construcciones.
++
++## Efectos y controles que condicionan la conclusión
++
++**Separación de trayectorias.** En T1 con n=h=8, la probabilidad media de colisión
++visible es 1 en BindingOnly, 0,00383655 en HiddenState y 0,00397901 en
++HistoryFeedback. La historia separa trayectorias frente al control que las hace
++coincidir, pero estos datos no establecen una ventaja sobre memoria oculta
++genérica. Son intervenciones en estados de modelos reducidos; no se presupone que
++todos sean alcanzables desde mensajes ordinarios de las suites completas.
++
++**Ventanas frente a XOF.** En el control de binding fijo y salidas de 16 bits,
++la probabilidad media exacta de colisión es 0,00395347 para HistoryFeedback
++(n=8, k=2), 0,0709265 para HistoryFeedback (n=4, k=4) y 0,0000153072 para
++DirectXOF16. En esos controles, las ventanas presentan muchas más colisiones.
++Una ventana más larga no puede separar estados completos que ya han coalescido.
++
++En el control con ancla compartida, ancla más ventana (n=4, k=3) tiene media
++0,0000166546 frente a 0,0000154593 de ancla más XOF12, con 16 bits totales en ambos
++casos. La ventana presenta **más colisiones en 31/40 contextos**, iguales en uno
++y menos en ocho. La media de los cocientes por contexto es 1,08321
++(rango 0,81343–1,37288). H5 resulta favorable porque su criterio es `<2×`,
++no porque exija superar a XOF. La media de cocientes y el cociente de medias son
++estimandos distintos. No se extrapolan estas colisiones de dominio reducido a la
++resistencia a colisiones de las suites completas.
++
++**Dependencia estructural.** D3 observa una media fuera de la diagonal de
++255,535 bits cambiados de 512, proporción 0,499093, en VectorCoupled; en
++ComponentOnly es cero por construcción. Esto acredita acoplamiento bajo las
++intervenciones medidas. No acredita independencia entre primitivas ni permite
++sumar bits de seguridad. D4 compara retención de información y plegado; no cambia
++esa limitación.
++
++**Coste y paralelismo.** En P1, con entradas de 1 MiB y 20 bloques por celda:
++
++| Construcción | Tiempo medio (ms) | Intervalo descriptivo del 95 % (ms) |
++| --- | ---: | ---: |
++| Sigma-Wide | 39,578 | 37,989–41,130 |
++| Sigma-Deep | 49,348 | 45,113–53,622 |
++| Sigma-DeepVector | 64,377 | 60,095–68,627 |
++| SHA-512 | 1,464 | 1,450–1,484 |
++| SHAKE256-512 | 2,713 | 2,677–2,758 |
++
++Son tiempos de las implementaciones y el equipo observados; sus estructuras y
++salidas difieren y la tabla no presupone igual seguridad. En P8, todas las celdas
++paralelas tienen aceleración menor que uno frente a su serial emparejado:
++aproximadamente 0,749–0,876× con hilos y 0,103–0,292× con procesos, con los
++intervalos descriptivos del 95 % íntegramente por debajo de uno. No se obtuvo
++aceleración en los tamaños y modos ensayados. No se generaliza a otro hardware.
++
++El coste adicional no se explica sólo por emitir más bytes: en P2, a 1 MiB,
++SHAKE256 con longitud de ventana equiparada cuesta aproximadamente
++0,0416–0,0676 veces el Sigma correspondiente. En P3, el control
++IteratedHash-Time usa la calibración congelada del piloto, pero sus cocientes
++observados de tiempo frente a Sigma son 0,607–0,707; no es una comparación de
++tiempos exactamente iguales. Estos cocientes son descriptivos de los bloques
++emparejados.
++
++La comprobación sólo estructural de P7 cuesta aproximadamente 0,00262–0,00425
++veces generar Sigma a 1 MiB, mientras que la verificación completa cuesta
++aproximadamente una generación. La primera omite recomputar la fuente: ese ahorro
++no debe presentarse como verificación completa del mensaje y del digest.
++
++**Conformidad, censura y ausencia de exposición.** T1 contabiliza 102 vectores de
++referencia, 814 rutas, 48 casos negativos y 12288 mutaciones. Son comprobaciones
++de conformidad, no pruebas de resistencia criptográfica. Entre las mutaciones,
++777 seguían siendo parseables y satisfacían su contrato; no se afirma que todas
++debieran rechazarse. Los costes de búsqueda
++de A2 deben acompañarse de su censura. Además, cobertura de bloques completa no
++implica que todos los cocientes condicionales estén disponibles: en F2,
++HistoryFeedback derivado con n=8 sólo dispone de 12 y 10 contextos con denominador
++en los cruces de los pasos 1 y 2; 28 y 30 quedan sin ese estimando. Un cero observado
++o un intervalo bootstrap `[0,0]` no prueba imposibilidad. Los intervalos bootstrap
++ordinarios son descriptivos y puntuales; el ajuste familiar declarado corresponde
++a H1–H9.
++
++## Verificaciones realizadas
++
++La revisión se dividió entre tres revisores: recomputación estadística, auditoría
++de evidencia y revisión de las afirmaciones del artículo. La primera vuelve a
++contar desde arrays y endpoints conservados, usando predicados enteros y cálculos
++de binomial exacta, Student-t y Holm independientes del selector del informe.
++Incluye 520 identidades de registros, 120 recuentos T1, 160 W, 80 matrices D3,
++2000 distancias Hamming D1, 2400 vínculos de endpoints al estado público y 40
++dependencias D3 con D1. Comparte únicamente la decodificación del formato del runner.
++
++La auditoría de evidencia verifica los 52 artefactos declarados, las 72 fuentes,
++los vínculos de los 4153 registros con sus recibos, resúmenes y leases, muestras de
++las baterías y la custodia en dos dispositivos. El directorio tiene 55 archivos:
++los 52 del mapa más `runner-report.json`, `evidence-index.json` y
++`execution-policy.json`. Esa diferencia no es una pérdida de cobertura.
++
++Se conservaron dos intentos preliminares del helper de auditoría y sus correcciones:
++D3 hereda la semilla de su D1 de origen, y el ledger conserva un campo histórico
++adicional de bloqueo. Los predicados iniciales del revisor no contemplaban esos
++contratos. Se corrigió el helper, sin cambiar observaciones ni fuentes científicas.
++
++Se regeneró F3 desde los resúmenes persistidos, sin repetir adquisición ni
++bootstrap: SVG, PDF y PNG coinciden byte a byte con los originales. Se inspeccionaron
++visualmente F3 y F5; esto no equivale a una revisión visual completa de las siete
++figuras. Quedan problemas de densidad de etiquetas que resolver para el artículo.
++
++## Recursos y cierre pendiente
++
++El cierre quedó registrado el 15 de diciembre de 2026 a las **21:48:16 de Madrid**.
++El ledger registra aproximadamente 658,47 minutos CPU acumulados, incluidos pilotos
++de distintas fuentes, validaciones de ingeniería, supervisión/custodia e informe;
++no son CPU exclusiva de adquisición confirmatoria. Registra 25,62 horas de reloj
++desde el inicio original, con pausas y recuperación, no latencia de un benchmark.
++El último control de uso del ledger contabiliza 822010106 bytes retenidos y cero
++bytes de scratch. El usuario había sustituido expresamente los topes de CPU
++y reloj por ejecución sin límites temporales; se conservaron los cuatro
++trabajadores y los controles de disco e integridad. **No se declara cumplido el
++presupuesto temporal original**. STAT histórico no se reanudó.
++
++| Hallazgo de revisión | Disposición |
++| --- | --- |
++| El manuscrito sigue diciendo que no hay datos y mantiene resultados y conclusión pendientes | Abierto para S4: integrar esta revisión en resumen, métodos, resultados, discusión y conclusión, sin anticipar el pase editorial |
++| H2 podría leerse como equivalencia, H5 como superioridad frente a XOF y TOST como equivalencia criptográfica | Interpretaciones corregidas y delimitadas en esta revisión; trasladarlas al artículo |
++| La cobertura completa podría ocultar censura o cocientes sin exposición | Casos y denominadores explicitados arriba; conservarlos en tablas y pies |
++| El presupuesto histórico podría confundirse con la política efectiva | Ambos se mantienen separados; no se reclama el pase del contrato original |
++| Legibilidad de figuras, desarrollo y revisión de M1–M10, concordancia de README/SECURITY/distribución y revisión manual final | Pendientes de S4; no se marca el checklist como completado |
++
++No se ejecutaron nuevas campañas ni se repitió la batería de ingeniería para una
++revisión documental. No se realizó una auditoría criptográfica externa, una
++comprobación nueva de originalidad bibliográfica ni una publicación. La revisión
++respalda las afirmaciones acotadas anteriores y deja trazadas las tareas restantes.
+diff --git a/docs/paper-evidence/conclusions-review.json b/docs/paper-evidence/conclusions-review.json
+new file mode 100644
+index 0000000..4751884
+--- /dev/null
++++ b/docs/paper-evidence/conclusions-review.json
+@@ -0,0 +1,1060 @@
++{
++  "S4_complete_claimed": false,
++  "claim_limits": [
++    "Latency estimates are means of20 independent benchmark-block means on this implementation/host; calibrated iterations are not independent replicates.",
++    "P8speedup below1 concerns these tested backends/sizes/per-hash executor lifecycle, not impossibility of parallel Sigma.",
++    "Standard controls emit64 rawbytes; Sigma emits framed evidence. P2 separately matches raw-window length and remains much faster.",
++    "IteratedHash-Time uses frozen pilot calibration; observed control/Sigma ratios are not exactly1 and are not an exact equal-time comparison.",
++    "Structure-only verification omits source recomputation and is not complete source/digest verification.",
++    "Conformance/reduced-model empirical comparisons do not certify cryptographic security, standardized deployment safety or additive security bits.",
++    "Original480CPUmin/240wallmin contract was explicitly waived; counters/start remain, and no original-resource-pass claim is supported.",
++    "All4A2censored blocks remain incoverage; successful-only timing ratios are conditional summaries.",
++    "No independent bootstrap/CI/scientific acquisition/figures/model execution performed by this review."
++  ],
++  "conformance": {
++    "accepted_mutations_satisfying_contract": 777,
++    "all_contracts_satisfied": true,
++    "meaning": "Implementation conformance, not a cryptographic security certification.",
++    "mutation_trials": 12288,
++    "negative_cases": 48,
++    "reference_vectors": 102,
++    "routes": 814
++  },
++  "coverage": {
++    "analysis_issues": {},
++    "censored": [
++      {
++        "block_id": "1a19523813124fcd2fbb8d789fce877f12db8dd642ba837972f139d72195c0c9",
++        "examined_candidates": 40,
++        "parameters": {
++          "section": "A2",
++          "suite": "Sigma-Wide"
++        },
++        "selected_index": null
++      },
++      {
++        "block_id": "dbb57222d92db83442ca5ade69e268ef6a4a3a213b832139584886af8e8276ef",
++        "examined_candidates": 40,
++        "parameters": {
++          "section": "A2",
++          "suite": "Sigma-Deep"
++        },
++        "selected_index": null
++      },
++      {
++        "block_id": "00ecc96703e7f1e9969296e504db9a030bb02ea493fa2673a1e0b3c3bed16867",
++        "examined_candidates": 40,
++        "parameters": {
++          "section": "A2",
++          "suite": "Sigma-DeepVector"
++        },
++        "selected_index": null
++      },
++      {
++        "block_id": "2162cc6cc686be99d4baa149fcfa5f8a9685ff95bbd3b550c3210f39802cb722",
++        "examined_candidates": 40,
++        "parameters": {
++          "section": "A2",
++          "suite": "Sigma-DeepVector"
++        },
++        "selected_index": null
++      }
++    ],
++    "duplicate": 0,
++    "expected": 4153,
++    "groups": {
++      "A/A1": 120,
++      "A/A2": 120,
++      "A/A3": 160,
++      "C/C1-C2": 102,
++      "C/C3-mutation": 48,
++      "C/C3-negative": 3,
++      "D/D1-D2": 700,
++      "D/D3": 40,
++      "D/D4": 40,
++      "P/P1": 560,
++      "P/P2": 180,
++      "P/P3": 480,
++      "P/P4": 480,
++      "P/P5": 60,
++      "P/P6": 60,
++      "P/P7": 240,
++      "P/P8": 400,
++      "P/instrumentation": 240,
++      "T/T1": 40,
++      "T/T2": 40,
++      "W/shared-tables": 40
++    },
++    "invalid": 0,
++    "missing": 0,
++    "not_applicable_top_level": 0,
++    "status_counts": {
++      "censored": 4,
++      "completed": 4149
++    },
++    "unexpected": 0,
++    "valid": 4153
++  },
++  "editorial_review": {
++    "external_cryptographic_audit": false,
++    "full_seven_figure_visual_review": false,
++    "manuscript_modified": false,
++    "manuscript_sha256": "6bcba3be80006921af5c6c76cd01db0d976409fc1eff9e97ae7bd9589b90155e",
++    "new_bibliographic_originality_review": false,
++    "reviewer": "revision_cierre",
++    "status": "no_material_defect_in_conclusions_review; full_article_and_S4_pending"
++  },
++  "formal_gate_status_changed": false,
++  "full_evidence_archive_directories": [
++    "/var/tmp/sigma-framework-resume-20261214/paper-automatic-campaign/conclusions-review-20261216",
++    "/home/alfred/Documentos/python/sigma-framework-r15-local-data/paper-automatic-campaign/conclusions-review-20261216"
++  ],
++  "full_evidence_files": {
++    "evidence-independent-attempt1.json": {
++      "bytes": 22333,
++      "sha256": "8a8224ec3c762236262829d94618bea1d91358a147e366f06bc7647f053f3c27"
++    },
++    "evidence-independent-attempt2.json": {
++      "bytes": 69700,
++      "sha256": "62bc385df699c0e60a36486504ed48dae9d3ae93ca3e6d7d8c3a11087d731694"
++    },
++    "evidence-independent.json": {
++      "bytes": 74591,
++      "sha256": "502bd6a701b9aec0e9d9282f56b5377e1b75d7946c796b88f7edb8d27a87c726"
++    },
++    "recompute_primary.py": {
++      "bytes": 14448,
++      "sha256": "ce6131a8f0a7648b0dd0bac7ab904310dadb43d75aa067c322307673f586b8e5"
++    },
++    "representative-render.json": {
++      "bytes": 598,
++      "sha256": "c6aef042a4e31b65a5c40d240b475147ab5a4e602bdbade6f1e5ad83be2ca5c1"
++    },
++    "statistics-independent.json": {
++      "bytes": 637465,
++      "sha256": "9ea8699ef13981939ebce05930ed6eaa43276335fbeb59fe3eb2ceb435f0afca"
++    }
++  },
++  "identity": {
++    "commit": "8736a6face6b9d7b00d76b27c964364332cbd4af",
++    "manifest_hash": "9f8137375b1ddeab07ff8df05a8fcda3c7d59fe0e4a8358b830c7cf0d93dfea5",
++    "plan_hash": "097dd358126f2b4c2db5f97b0e4d1773d7eb6783598af3e1abd73c7e718a2e1a",
++    "source_hash": "0e8e3e7af7a6799502d07beaf79b7bc8269b1af35ddfd3b1dec3f9566bf54b53"
++  },
++  "independent_evidence": {
++    "all_record_receipt_summary_ledger_bindings_checked": 4153,
++    "audit_predicate_corrections": [
++      {
++        "explanation": "The first helper incorrectly required D3.data.seed == D3 reserved manifest seed. Frozen runner intentionally loads corresponding D1 uniform128 block and D3 reuses that source seed for causal interventions. Corrected below; no evidence or scientific data changed.",
++        "previous_attempt": "/tmp/sigma-conclusion-review-20261216/evidence-independent-attempt1.json",
++        "previous_attempt_sha256": "8a8224ec3c762236262829d94618bea1d91358a147e366f06bc7647f053f3c27"
++      },
++      {
++        "explanation": "Report policy envelope intentionally contains receipt+sha256, while ledger also keeps previous_blocked_reason. Corrected comparison to require exact receipt and recomputed digest in both; extra historical ledger field is not an evidence inconsistency.",
++        "previous_attempt": "/tmp/sigma-conclusion-review-20261216/evidence-independent-attempt2.json",
++        "previous_attempt_sha256": "62bc385df699c0e60a36486504ed48dae9d3ae93ca3e6d7d8c3a11087d731694"
++      }
++    ],
++    "checks_passed": 155,
++    "checks_total": 155,
++    "custody": [
++      {
++        "mirror": "/var/tmp/sigma-framework-resume-20261214/paper-automatic-campaign",
++        "report_directory_sha256": "e594fbb52bb55ba70821d5f798e7d3abd9c100fb8233c6538f7adfe32e126c2f",
++        "report_files_verified": 55,
++        "report_log_sha256": "49fb97a79e5b47ec0789f4ddfa15b21d9802bbf7140692d0c48b460bed60385d",
++        "runner_report_sha256": "20e8f410c62c70e852ae69fecf1d8170981475dbcea11e920fd7ff2a5688b024",
++        "sample_raw_blocks_verified": 42,
++        "st_dev": 2050
++      },
++      {
++        "mirror": "/home/alfred/Documentos/python/sigma-framework-r15-local-data/paper-automatic-campaign",
++        "report_directory_sha256": "e594fbb52bb55ba70821d5f798e7d3abd9c100fb8233c6538f7adfe32e126c2f",
++        "report_files_verified": 55,
++        "report_log_sha256": "49fb97a79e5b47ec0789f4ddfa15b21d9802bbf7140692d0c48b460bed60385d",
++        "runner_report_sha256": "20e8f410c62c70e852ae69fecf1d8170981475dbcea11e920fd7ff2a5688b024",
++        "sample_raw_blocks_verified": 42,
++        "st_dev": 2065
++      }
++    ],
++    "performance_estimates_recomputed_without_bootstrap": 494,
++    "raw_sample_blocks": 42,
++    "raw_sample_files": 92,
++    "report_files_checked": 55,
++    "reviewer": "library_surface"
++  },
++  "independent_statistics": {
++    "all_primary_results_match": true,
++    "checks": {
++      "D1_endpoint_first_public_512bit_support": 2400,
++      "D1_endpoint_hamming_recounts": 2000,
++      "D3_endpoint_matrix_recounts": 80,
++      "D3_first40_left_D1_dependency_support": 40,
++      "T1_collision_recounts": 120,
++      "W_collision_recounts": 160,
++      "paired_bootstrap_support_and_mean": 3,
++      "raw_record_identities": 520
++    },
++    "effects": {
++      "D1_algorithm_changed_bits": {
++        "SHA-512": {
++          "max": 292,
++          "mean": 256.1625,
++          "min": 212
++        },
++        "SHAKE256-512": {
++          "max": 289,
++          "mean": 256.29,
++          "min": 227
++        },
++        "Sigma-Deep": {
++          "max": 292,
++          "mean": 255.35,
++          "min": 216
++        },
++        "Sigma-DeepVector": {
++          "max": 287,
++          "mean": 256.705,
++          "min": 229
++        },
++        "Sigma-Wide": {
++          "max": 292,
++          "mean": 255.96,
++          "min": 223
++        }
++      },
++      "D3_ComponentOnly_off_diagonal": {
++        "max": 0,
++        "mean": 0.0,
++        "min": 0
++      },
++      "H1_history_over_binding": {
++        "max": 0.005667892156862745,
++        "mean": 0.003979013480392157,
++        "min": 0.003155637254901961
++      },
++      "H2_history_over_hidden": {
++        "max": 1.4122137404580153,
++        "mean": 1.0439022551538517,
++        "min": 0.7686567164179104
++      },
++      "H3_history_over_binding": {
++        "max": 0.36589349164662005,
++        "mean": 0.3326315890600181,
++        "min": 0.2899791286888061
++      },
++      "H4_anchor_window_over_anchor": {
++        "max": 0.004118605135176936,
++        "mean": 0.00393307349068914,
++        "min": 0.0037556606852172385
++      },
++      "H5_anchor_window_over_anchor_xof12": {
++        "max": 1.3728813559322033,
++        "mean": 1.083207990085451,
++        "min": 0.8134328358208955
++      },
++      "H5_context_counts_versus_XOF12": {
++        "equal_collisions": 1,
++        "window_fewer_collisions": 8,
++        "window_more_collisions": 31
++      },
++      "H6_normalized_off_diagonal": {
++        "max": 0.515625,
++        "mean": 0.4990926106770833,
++        "min": 0.482421875
++      }
++    },
++    "input_files_bound": 526,
++    "limitations": [
++      "H1-H5 concern finite reduced models and context-level criteria; no extrapolation to full-width attacks.",
++      "H2 is factor-two context consistency, not equivalence of functions.",
++      "H6 is intervention coupling at a fixed state/index, not proof of cryptographic independence.",
++      "H7-H9 establish the specified mean four-bit TOST endpoint under paired Student-t assumptions; not equality of distributions or security.",
++      "Ordinary bootstrap intervals and effect ranges are descriptive and pointwise; familywise adjustment applies to the nine declared tests.",
++      "This review does not certify external audit, timing isolation, resource compliance or production readiness."
++    ],
++    "method": "Persisted raw endpoint and state-array recounts; independent integer predicates, exact rational binomial tails, Student-t tails via incomplete beta, Holm over all nine. Shared runner codec only decodes stored arrays; no evaluation or acquisition function is called.",
++    "results": {
++      "H1": {
++        "favorable_blocks": 40,
++        "observed_blocks": 40,
++        "p_holm": 8.185452315956354e-12,
++        "p_value": 9.094947017729282e-13,
++        "p_value_exact": "1/1099511627776",
++        "q_ci95": {
++          "lower": 0.9119026971211976,
++          "upper": 1.0
++        },
++        "reject": true
++      },
++      "H2": {
++        "favorable_blocks": 40,
++        "observed_blocks": 40,
++        "p_holm": 8.185452315956354e-12,
++        "p_value": 9.094947017729282e-13,
++        "p_value_exact": "1/1099511627776",
++        "q_ci95": {
++          "lower": 0.9119026971211976,
++          "upper": 1.0
++        },
++        "reject": true
++      },
++      "H3": {
++        "favorable_blocks": 40,
++        "observed_blocks": 40,
++        "p_holm": 8.185452315956354e-12,
++        "p_value": 9.094947017729282e-13,
++        "p_value_exact": "1/1099511627776",
++        "q_ci95": {
++          "lower": 0.9119026971211976,
++          "upper": 1.0
++        },
++        "reject": true
++      },
++      "H4": {
++        "favorable_blocks": 40,
++        "observed_blocks": 40,
++        "p_holm": 8.185452315956354e-12,
++        "p_value": 9.094947017729282e-13,
++        "p_value_exact": "1/1099511627776",
++        "q_ci95": {
++          "lower": 0.9119026971211976,
++          "upper": 1.0
++        },
++        "reject": true
++      },
++      "H5": {
++        "favorable_blocks": 40,
++        "observed_blocks": 40,
++        "p_holm": 8.185452315956354e-12,
++        "p_value": 9.094947017729282e-13,
++        "p_value_exact": "1/1099511627776",
++        "q_ci95": {
++          "lower": 0.9119026971211976,
++          "upper": 1.0
++        },
++        "reject": true
++      },
++      "H6": {
++        "favorable_blocks": 40,
++        "observed_blocks": 40,
++        "p_holm": 8.185452315956354e-12,
++        "p_value": 9.094947017729282e-13,
++        "p_value_exact": "1/1099511627776",
++        "q_ci95": {
++          "lower": 0.9119026971211976,
++          "upper": 1.0
++        },
++        "reject": true
++      },
++      "H7": {
++        "conservative_bonferroni_sufficient_t_ci": [
++          -2.3151670755613134,
++          1.6551670755613135
++        ],
++        "descriptive_90pct_t_ci": [
++          -1.6129471519981147,
++          0.9529471519981145
++        ],
++        "mean_difference_bits": -0.33,
++        "observed_blocks": 400,
++        "p_holm": 4.990998997400957e-06,
++        "p_left": 1.6636663324669857e-06,
++        "p_right": 2.4166709006745152e-08,
++        "p_value": 1.6636663324669857e-06,
++        "reject": true,
++        "sd_difference_bits": 15.563310753307281
++      },
++      "H8": {
++        "conservative_bonferroni_sufficient_t_ci": [
++          -2.977875015551385,
++          1.0978750155513852
++        ],
++        "descriptive_90pct_t_ci": [
++          -2.2570105325218064,
++          0.3770105325218065
++        ],
++        "mean_difference_bits": -0.94,
++        "observed_blocks": 400,
++        "p_holm": 7.420522373830182e-05,
++        "p_left": 7.420522373830182e-05,
++        "p_right": 7.736132475241165e-10,
++        "p_value": 7.420522373830182e-05,
++        "reject": true,
++        "sd_difference_bits": 15.976530405864843
++      },
++      "H9": {
++        "conservative_bonferroni_sufficient_t_ci": [
++          -1.6432089351009966,
++          2.4732089351009967
++        ],
++        "descriptive_90pct_t_ci": [
++          -0.9151516653243221,
++          1.7451516653243222
++        ],
++        "mean_difference_bits": 0.415,
++        "observed_blocks": 400,
++        "p_holm": 1.1481324050493405e-05,
++        "p_left": 3.932284885028476e-08,
++        "p_right": 5.740662025246702e-06,
++        "p_value": 5.740662025246702e-06,
++        "reject": true,
++        "sd_difference_bits": 16.135944246986437
++      }
++    },
++    "reviewer": "library_validation"
++  },
++  "new_scientific_acquisition": false,
++  "original_report_modified": false,
++  "performance": {
++    "P1_1MiB_latency": {
++      "BLAKE2b-512": {
++        "clusters": 20,
++        "interval": {
++          "level": 0.95,
++          "lower": 1277774.271898148,
++          "upper": 1307129.60404321
++        },
++        "mean_ns": 1290421.3783950617
++      },
++      "SHA-512": {
++        "clusters": 20,
++        "interval": {
++          "level": 0.95,
++          "lower": 1450225.165580986,
++          "upper": 1484405.899771127
++        },
++        "mean_ns": 1463988.426056338
++      },
++      "SHA3-512": {
++        "clusters": 20,
++        "interval": {
++          "level": 0.95,
++          "lower": 4943942.78970238,
++          "upper": 4984708.5486904755
++        },
++        "mean_ns": 4962843.702380952
++      },
++      "SHAKE256-512": {
++        "clusters": 20,
++        "interval": {
++          "level": 0.95,
++          "lower": 2676609.2946710526,
++          "upper": 2758320.910986842
++        },
++        "mean_ns": 2713351.7144736843
++      },
++      "Sigma-Deep": {
++        "clusters": 20,
++        "interval": {
++          "level": 0.95,
++          "lower": 45112620.86416666,
++          "upper": 53621922.78666667
++        },
++        "mean_ns": 49348132.0,
++        "ratio_to_SHA512": 33.70800692252259,
++        "ratio_to_SHAKE256_512": 18.187149029285422
++      },
++      "Sigma-DeepVector": {
++        "clusters": 20,
++        "interval": {
++          "level": 0.95,
++          "lower": 60094648.6575,
++          "upper": 68627017.635625
++        },
++        "mean_ns": 64376546.075,
++        "ratio_to_SHA512": 43.97339823813787,
++        "ratio_to_SHAKE256_512": 23.725839054185162
++      },
++      "Sigma-Wide": {
++        "clusters": 20,
++        "interval": {
++          "level": 0.95,
++          "lower": 37989109.46041666,
++          "upper": 41130188.27625
++        },
++        "mean_ns": 39578145.53333333,
++        "ratio_to_SHA512": 27.034466139836997,
++        "ratio_to_SHAKE256_512": 14.586441308811454
++      }
++    },
++    "all_nonserial_speedup_CI_upper_below_one": true,
++    "controls_1MiB": [
++      {
++        "condition": {
++          "controls": "AnchorOnly",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Deep"
++        },
++        "estimate": 0.2583019895261689,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.23757379049177013,
++          "upper": 0.28333742318155986
++        },
++        "suite": "Sigma-Deep"
++      },
++      {
++        "condition": {
++          "controls": "AnchorOnly",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-DeepVector"
++        },
++        "estimate": 0.19671640231748797,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.18448081238780628,
++          "upper": 0.2109575890751846
++        },
++        "suite": "Sigma-DeepVector"
++      },
++      {
++        "condition": {
++          "controls": "AnchorOnly",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Wide"
++        },
++        "estimate": 0.32227025949226595,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.31010802049699826,
++          "upper": 0.33611064144172886
++        },
++        "suite": "Sigma-Wide"
++      },
++      {
++        "condition": {
++          "controls": "IteratedHash-Calls",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Deep"
++        },
++        "estimate": 6.390262231202591,
++        "interval": {
++          "level": 0.95,
++          "lower": 5.603537320791867,
++          "upper": 7.0525693671497764
++        },
++        "suite": "Sigma-Deep"
++      },
++      {
++        "condition": {
++          "controls": "IteratedHash-Calls",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-DeepVector"
++        },
++        "estimate": 6.032775547596819,
++        "interval": {
++          "level": 0.95,
++          "lower": 5.480348431992185,
++          "upper": 6.506329176947256
++        },
++        "suite": "Sigma-DeepVector"
++      },
++      {
++        "condition": {
++          "controls": "IteratedHash-Calls",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Wide"
++        },
++        "estimate": 6.22885015146482,
++        "interval": {
++          "level": 0.95,
++          "lower": 5.458188092529823,
++          "upper": 6.909212043983291
++        },
++        "suite": "Sigma-Wide"
++      },
++      {
++        "condition": {
++          "controls": "IteratedHash-Time",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Deep"
++        },
++        "estimate": 0.6583667776928213,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.6080645324326586,
++          "upper": 0.7159965908017807
++        },
++        "suite": "Sigma-Deep"
++      },
++      {
++        "condition": {
++          "controls": "IteratedHash-Time",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-DeepVector"
++        },
++        "estimate": 0.707029364731261,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.6657630645151055,
++          "upper": 0.7559651135786456
++        },
++        "suite": "Sigma-DeepVector"
++      },
++      {
++        "condition": {
++          "controls": "IteratedHash-Time",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Wide"
++        },
++        "estimate": 0.6069462260791154,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.5831310475598727,
++          "upper": 0.6331304721207475
++        },
++        "suite": "Sigma-Wide"
++      },
++      {
++        "condition": {
++          "controls": "PersistentOnly",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Deep"
++        },
++        "estimate": 0.5199344480759677,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.4781350924161677,
++          "upper": 0.5715227874449262
++        },
++        "suite": "Sigma-Deep"
++      },
++      {
++        "condition": {
++          "controls": "PersistentOnly",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-DeepVector"
++        },
++        "estimate": 0.3980905329658912,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.37260267449026774,
++          "upper": 0.428031959408398
++        },
++        "suite": "Sigma-DeepVector"
++      },
++      {
++        "condition": {
++          "controls": "PersistentOnly",
++          "section": "P3",
++          "size": 1048576,
++          "suite": "Sigma-Wide"
++        },
++        "estimate": 0.644517809166073,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.6204159559321559,
++          "upper": 0.6720710742216616
++        },
++        "suite": "Sigma-Wide"
++      },
++      {
++        "condition": {
++          "controls": "SHAKE256-matched-raw-window",
++          "section": "P2",
++          "size": 1048576,
++          "suite": "Sigma-Deep"
++        },
++        "estimate": 0.05453500969285817,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.05019536223079561,
++          "upper": 0.05953419836695502
++        },
++        "suite": "Sigma-Deep"
++      },
++      {
++        "condition": {
++          "controls": "SHAKE256-matched-raw-window",
++          "section": "P2",
++          "size": 1048576,
++          "suite": "Sigma-DeepVector"
++        },
++        "estimate": 0.04159886823960424,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.038900530439476375,
++          "upper": 0.044606431096432225
++        },
++        "suite": "Sigma-DeepVector"
++      },
++      {
++        "condition": {
++          "controls": "SHAKE256-matched-raw-window",
++          "section": "P2",
++          "size": 1048576,
++          "suite": "Sigma-Wide"
++        },
++        "estimate": 0.06758278160195036,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.06505271557175506,
++          "upper": 0.07047046060618174
++        },
++        "suite": "Sigma-Wide"
++      },
++      {
++        "condition": {
++          "operations": "full",
++          "section": "P7",
++          "size": 1048576,
++          "suite": "Sigma-Deep"
++        },
++        "estimate": 1.0000312514362246,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.9944369942832166,
++          "upper": 1.005954211074894
++        },
++        "suite": "Sigma-Deep"
++      },
++      {
++        "condition": {
++          "operations": "full",
++          "section": "P7",
++          "size": 1048576,
++          "suite": "Sigma-DeepVector"
++        },
++        "estimate": 0.9993325717575786,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.993685432348574,
++          "upper": 1.004969689933538
++        },
++        "suite": "Sigma-DeepVector"
++      },
++      {
++        "condition": {
++          "operations": "full",
++          "section": "P7",
++          "size": 1048576,
++          "suite": "Sigma-Wide"
++        },
++        "estimate": 0.9984111547129706,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.9911544320537644,
++          "upper": 1.0050296675796908
++        },
++        "suite": "Sigma-Wide"
++      },
++      {
++        "condition": {
++          "operations": "structure",
++          "section": "P7",
++          "size": 1048576,
++          "suite": "Sigma-Deep"
++        },
++        "estimate": 0.003390810271610086,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.003121691544914027,
++          "upper": 0.003704924374580123
++        },
++        "suite": "Sigma-Deep"
++      },
++      {
++        "condition": {
++          "operations": "structure",
++          "section": "P7",
++          "size": 1048576,
++          "suite": "Sigma-DeepVector"
++        },
++        "estimate": 0.002621909096016036,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.002458583096350533,
++          "upper": 0.0028061117709525744
++        },
++        "suite": "Sigma-DeepVector"
++      },
++      {
++        "condition": {
++          "operations": "structure",
++          "section": "P7",
++          "size": 1048576,
++          "suite": "Sigma-Wide"
++        },
++        "estimate": 0.004245154339954871,
++        "interval": {
++          "level": 0.95,
++          "lower": 0.004098657509909647,
++          "upper": 0.004411415431723645
++        },
++        "suite": "Sigma-Wide"
++      }
++    ]
++  },
++  "primary_tests_as_reported": [
++    {
++      "family_size": 9,
++      "favorable_blocks": 40,
++      "hypothesis": "H1",
++      "null": "q <= 0.5",
++      "observed_blocks": 40,
++      "p_holm": 8.185452315956354e-12,
++      "p_value": 9.094947017729282e-13,
++      "planned_blocks": 40,
++      "q_ci95": {
++        "level": 0.95,
++        "lower": 0.9119026971211976,
++        "upper": 1.0
++      },
++      "reject": true,
++      "status": "available",
++      "unit": "independent context/base-state"
++    },
++    {
++      "family_size": 9,
++      "favorable_blocks": 40,
++      "hypothesis": "H2",
++      "null": "q <= 0.5",
++      "observed_blocks": 40,
++      "p_holm": 8.185452315956354e-12,
++      "p_value": 9.094947017729282e-13,
++      "planned_blocks": 40,
++      "q_ci95": {
++        "level": 0.95,
++        "lower": 0.9119026971211976,
++        "upper": 1.0
++      },
++      "reject": true,
++      "status": "available",
++      "unit": "independent context/base-state"
++    },
++    {
++      "family_size": 9,
++      "favorable_blocks": 40,
++      "hypothesis": "H3",
++      "null": "q <= 0.5",
++      "observed_blocks": 40,
++      "p_holm": 8.185452315956354e-12,
++      "p_value": 9.094947017729282e-13,
++      "planned_blocks": 40,
++      "q_ci95": {
++        "level": 0.95,
++        "lower": 0.9119026971211976,
++        "upper": 1.0
++      },
++      "reject": true,
++      "status": "available",
++      "unit": "independent context/base-state"
++    },
++    {
++      "family_size": 9,
++      "favorable_blocks": 40,
++      "hypothesis": "H4",
++      "null": "q <= 0.5",
++      "observed_blocks": 40,
++      "p_holm": 8.185452315956354e-12,
++      "p_value": 9.094947017729282e-13,
++      "planned_blocks": 40,
++      "q_ci95": {
++        "level": 0.95,
++        "lower": 0.9119026971211976,
++        "upper": 1.0
++      },
++      "reject": true,
++      "status": "available",
++      "unit": "independent context/base-state"
++    },
++    {
++      "family_size": 9,
++      "favorable_blocks": 40,
++      "hypothesis": "H5",
++      "null": "q <= 0.5",
++      "observed_blocks": 40,
++      "p_holm": 8.185452315956354e-12,
++      "p_value": 9.094947017729282e-13,
++      "planned_blocks": 40,
++      "q_ci95": {
++        "level": 0.95,
++        "lower": 0.9119026971211976,
++        "upper": 1.0
++      },
++      "reject": true,
++      "status": "available",
++      "unit": "independent context/base-state"
++    },
++    {
++      "family_size": 9,
++      "favorable_blocks": 40,
++      "hypothesis": "H6",
++      "null": "q <= 0.5",
++      "observed_blocks": 40,
++      "p_holm": 8.185452315956354e-12,
++      "p_value": 9.094947017729282e-13,
++      "planned_blocks": 40,
++      "q_ci95": {
++        "level": 0.95,
++        "lower": 0.9119026971211976,
++        "upper": 1.0
++      },
++      "reject": true,
++      "status": "available",
++      "unit": "independent context/base-state"
++    },
++    {
++      "family_size": 9,
++      "hypothesis": "H7",
++      "margin_bits": 4,
++      "mean_difference_bits": -0.33,
++      "model": "paired Student-t TOST; normal-model limitations apply",
++      "observed_blocks": 400,
++      "p_holm": 4.990998997400851e-06,
++      "p_left": 1.6636663324669503e-06,
++      "p_right": 2.4166709006745152e-08,
++      "p_value": 1.6636663324669503e-06,
++      "planned_blocks": 400,
++      "reject": true,
++      "sd_difference_bits": 15.563310753307281,
++      "status": "available",
++      "unit": "independent paired message",
++      "zero_variance": false,
++      "zero_variance_convention": "zero p strictly inside both margins; one at/outside a boundary"
++    },
++    {
++      "family_size": 9,
++      "hypothesis": "H8",
++      "margin_bits": 4,
++      "mean_difference_bits": -0.94,
++      "model": "paired Student-t TOST; normal-model limitations apply",
++      "observed_blocks": 400,
++      "p_holm": 7.420522373830068e-05,
++      "p_left": 7.420522373830068e-05,
++      "p_right": 7.736132475241165e-10,
++      "p_value": 7.420522373830068e-05,
++      "planned_blocks": 400,
++      "reject": true,
++      "sd_difference_bits": 15.976530405864843,
++      "status": "available",
++      "unit": "independent paired message",
++      "zero_variance": false,
++      "zero_variance_convention": "zero p strictly inside both margins; one at/outside a boundary"
++    },
++    {
++      "family_size": 9,
++      "hypothesis": "H9",
++      "margin_bits": 4,
++      "mean_difference_bits": 0.415,
++      "model": "paired Student-t TOST; normal-model limitations apply",
++      "observed_blocks": 400,
++      "p_holm": 1.148132405049357e-05,
++      "p_left": 3.932284885028476e-08,
++      "p_right": 5.740662025246785e-06,
++      "p_value": 5.740662025246785e-06,
++      "planned_blocks": 400,
++      "reject": true,
++      "sd_difference_bits": 16.135944246986437,
++      "status": "available",
++      "unit": "independent paired message",
++      "zero_variance": false,
++      "zero_variance_convention": "zero p strictly inside both margins; one at/outside a boundary"
++    }
++  ],
++  "production_security_certified": false,
++  "publication_performed": false,
++  "remaining": [
++    "Integrate reviewed results in manuscript abstract, methods, results, discussion and conclusion.",
++    "Complete and review M1-M10 treatment and claim-to-evidence links.",
++    "Review readability and captions of all seven figures and reproducibility beyond the representative F3 render.",
++    "Review README, SECURITY and distribution consistency; complete S4 independent manual checklist."
++  ],
++  "report_files": {
++    "coverage.json": {
++      "bytes": 634051,
++      "sha256": "f690a1cda447ee23f708d08f5e3816352c83462ae31c816f3cea1cf93827453c"
++    },
++    "descriptives.json": {
++      "bytes": 11675997,
++      "sha256": "d9ffaef354816709654ef0122c236df60df4e25e086255ebbf34a110315f19d6"
++    },
++    "evidence-index.json": {
++      "bytes": 15677,
++      "sha256": "18df08d88fdb0803edc715c44a105fe7e2c83def5037e43c5b367a343e3e3a37"
++    },
++    "execution-policy.json": {
++      "bytes": 1521,
++      "sha256": "8160f47e1e654f7426568e7981a6088788fae9f0781d1f8885a3a83db245899c"
++    },
++    "primary-tests.json": {
++      "bytes": 4497,
++      "sha256": "03310cc13e4890c806c778a37f90789f2f085e8e1a567628aa2748fef20f72ac"
++    },
++    "provenance.json": {
++      "bytes": 7808,
++      "sha256": "41e3ac690a58e64160157f9609b09e2059236f30bcd4cab1c6ecc55a374d8545"
++    },
++    "runner-report.json": {
++      "bytes": 629550,
++      "sha256": "20e8f410c62c70e852ae69fecf1d8170981475dbcea11e920fd7ff2a5688b024"
++    }
++  },
++  "report_root": "/tmp/sigma-paper-data/report",
++  "representative_render": {
++    "checks": {
++      "F3-window_discrimination.pdf": {
++        "same_bytes": true,
++        "sha256": "28ee40a4bd3f6603ed29cd258d6ab9474713fcfbba07d40321bb62b4df8e3916"
++      },
++      "F3-window_discrimination.png": {
++        "same_bytes": true,
++        "sha256": "ae7c792e7b038cf92c5e39848c5ec0c1a750ff88c7c8e6ab3061681a79e2d289"
++      },
++      "F3-window_discrimination.svg": {
++        "same_bytes": true,
++        "sha256": "0984adc43eb506d668a8e77fa56edb6e0afb4478a6fb8fee788dbc35feda8524"
++      }
++    },
++    "figure": "F3",
++    "scope": "render-only regeneration from persisted summaries; no new acquisition or bootstrap"
++  },
++  "resource_accounting": {
++    "all_charged_cpu_hours": 10.974521119444445,
++    "controller_sha256": "67d9964b478997c8ad60a4330e11e1aea87a8df6ca3785b4913606bd64e9ad4c",
++    "cpu_hours_by_phase": {
++      "A": 0.9234110938888889,
++      "C": 0.34934512194444445,
++      "D": 1.7578034922222223,
++      "P": 5.969346958888889,
++      "T": 0.17555766,
++      "W": 0.12162094805555555,
++      "pilot": 0.6158006247222222,
++      "report": 1.0616352197222223
++    },
++    "current_confirmatory_children_cpu_hours": 1.9753598258333334,
++    "elapsed_wall_hours": 25.621556239530555,
++    "execution_policy_sha256": "8160f47e1e654f7426568e7981a6088788fae9f0781d1f8885a3a83db245899c",
++    "last_wall_ns": 1797367696430534219,
++    "ledger_sha256": "438b28fa045acf1e4d0ed5079ef2ab5fd938a531d4ffd3a4c747ae5484afe207",
++    "new_jobs_under_unlimited_policy": 3385,
++    "original_plan_resource_pass_claimed": false,
++    "original_started_wall_ns": 1797275458828193913,
++    "report_directory_sha256": "e594fbb52bb55ba70821d5f798e7d3abd9c100fb8233c6538f7adfe32e126c2f",
++    "report_worker_charged_cpu_seconds": 141.964003,
++    "retained_bytes_at_last_guard": 822010106,
++    "retained_original_768_confirmatory_before_waiver": 768,
++    "scratch_bytes_at_last_guard": 0
++  },
++  "review_date": "2026-12-16",
++  "review_document": {
++    "path": "docs/paper-conclusions-review.md",
++    "sha256": "66a2f4f1afbadbe6d048e56c4e42812e8361fc3372786ed2ab80fe0cb5cdcff8"
++  },
++  "review_language": "es",
++  "schema": "sigma-conclusions-review-v1",
++  "scientific_sources_modified": false,
++  "status": "primary_results_recomputed_and_conclusions_reviewed_with_limits"
++}
+diff --git a/docs/paper-unlimited-execution.md b/docs/paper-unlimited-execution.md
+index 8a830df..47689ef 100644
+--- a/docs/paper-unlimited-execution.md
++++ b/docs/paper-unlimited-execution.md
+@@ -26,3 +26,13 @@ tail -n 30 /tmp/sigma-paper-unlimited-execution.log
+ La campaña no depende de Codex. El equipo y la sesión deben permanecer activos.
+ No se instala reinicio automático después de un fallo ni del sistema operativo.
+ Las pruebas del controlador son independientes de las observaciones científicas.
++
++## Resultado de la ejecución
++
++El servicio terminó correctamente el 15 de diciembre de 2026 a las 21:48:16 de
++Madrid: 4153/4153 bloques confirmatorios válidos, incluidos cuatro casos censurados
++de A2, con informe y custodia final en dos dispositivos. Ya no hay una campaña
++activa en ese servicio. La [revisión de conclusiones](paper-conclusions-review.md)
++del 16 de diciembre documenta los resultados favorables, los controles negativos,
++el coste observado y el cierre editorial pendiente. La finalización de la
++adquisición no declara completado S4 ni cumplidos los topes temporales históricos.

@@ -26,3 +26,13 @@ tail -n 30 /tmp/sigma-paper-unlimited-execution.log
 La campaña no depende de Codex. El equipo y la sesión deben permanecer activos.
 No se instala reinicio automático después de un fallo ni del sistema operativo.
 Las pruebas del controlador son independientes de las observaciones científicas.
+
+## Resultado de la ejecución
+
+El servicio terminó correctamente el 15 de diciembre de 2026 a las 21:48:16 de
+Madrid: 4153/4153 bloques confirmatorios válidos, incluidos cuatro casos censurados
+de A2, con informe y custodia final en dos dispositivos. Ya no hay una campaña
+activa en ese servicio. La [revisión de conclusiones](paper-conclusions-review.md)
+del 16 de diciembre documenta los resultados favorables, los controles negativos,
+el coste observado y el cierre editorial pendiente. La finalización de la
+adquisición no declara completado S4 ni cumplidos los topes temporales históricos.

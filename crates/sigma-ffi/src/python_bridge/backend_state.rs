@@ -139,7 +139,7 @@ mod tests {
     }
 
     #[test]
-    fn private_builtin_scheduler_does_not_change_public_custom_trust_or_rehash() {
+    fn scheduler_recomputation_keeps_compatibility_and_physical_counts_separate() {
         use sigma_core::{
             Context, Suite,
             backends::{DeepBranchTask, execute_deep_tasks},
@@ -191,7 +191,7 @@ mod tests {
                     .iter()
                     .map(|value| value.calls)
                     .sum::<u64>(),
-                1
+                2
             );
             drop(counts);
             options

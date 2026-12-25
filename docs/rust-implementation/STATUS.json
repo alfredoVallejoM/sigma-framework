@@ -3,7 +3,7 @@
   "branch": "engineering/rust-core-implementation",
   "compilation_max_bytes": 2000000000,
   "complete": false,
-  "development_candidate": "native8/wheel10 historical and blocked by external scheduler validation defect; corrected native9/wheel11 and complete C negatives/large validation pending",
+  "development_candidate": "native8/wheel10 historical; native9 first build preserved with obsolete physical-count assertion; corrected native10/wheel11 pending",
   "implementation_commit": "e6f40a4fbb68024440e685a0e4f02a8d05e73d85",
   "main_modified": false,
   "plan_commit": "a9ea0bf16e8a772f2d5bd6277cb69ba8f082e5a9",

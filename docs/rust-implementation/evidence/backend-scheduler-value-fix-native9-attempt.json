@@ -1,0 +1,24 @@
+{
+  "cpu_or_wall_time_limits": null,
+  "diagnostic": "An existing honest-scheduler test still expected one physical provider call. The fixed path correctly reports two: callback hashing plus mandatory recomputation. Compatibility remains one. Only the test expectation and name need updating.",
+  "failed_log": {
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-9/tests-debug.log",
+    "sha256": "5319215441fe860304450b22f795148d691e694df1535ba7c94b1c7d29f0e2ae"
+  },
+  "guard_memory_max_kernel": 1999998976,
+  "next_candidate": "native10 with the unchanged production fix and the corrected physical-count expectation",
+  "no_manifest_or_binary_delivery_claimed": true,
+  "passed_before_test": [
+    "fmt check",
+    "all-target cargo check",
+    "all-target strict Clippy",
+    "new forged-scheduler core regression",
+    "new private-mode4 regression"
+  ],
+  "schema": "sigma-native9-first-build-diagnostic-v1",
+  "source_clean_before_build": true,
+  "source_commit": "437a0f22e992365450866bd84bee730f4713e745",
+  "stage": "debug workspace tests",
+  "status": "FAILED_PRESERVED",
+  "swap": 0
+}

@@ -2,11 +2,12 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 
-from conformance.driver import canonical, expected_outputs, read_manifest, records
+from conformance.driver import canonical, expected_outputs, read_manifest, records, verified_file
 from conformance.generate import source_manifest
 from conformance.native import materialize_input, sha256
 
@@ -15,6 +16,7 @@ SUITES = {0x0321: "wide", 0x0323: "deep", 0x0324: "deep-vector"}
 
 
 def run(binary, worker, destination):
+    checker_before = sha256(Path(__file__))
     destination.mkdir(parents=True, exist_ok=False)
     install = destination / "installed with spaces"
     install.mkdir()
@@ -29,10 +31,13 @@ def run(binary, worker, destination):
     original = source_manifest()
     fixtures = ROOT / "conformance/fixtures"
     manifest = read_manifest(fixtures / "manifest.json")
+    manifest_before = sha256(fixtures / "manifest.json")
+    verified_file(fixtures, "cases.jsonl", manifest)
     selected = [case for case in records(fixtures / "cases.jsonl")
                 if case["route"] == "bytes" and case["case_class"] in
                 ("original-kat", "engineering-independent-reference")]
-    if len(selected) != 105:
+    if (len(selected) != 105 or len({case['case_id'] for case in selected}) != 105
+            or sum(case['case_class'] == 'original-kat' for case in selected) != 3):
         raise ValueError("CLI must cover three original KAT and 102 baseline inputs")
     completed = []
     current = "setup"
@@ -41,9 +46,9 @@ def run(binary, worker, destination):
         def command(arguments, status=0):
             value = subprocess.run([str(cli), *map(str, arguments)], cwd=clean,
                                    env=environment, capture_output=True)
-            log.write(canonical({"case_id":current, "argv":list(map(str, arguments)),
+            log.write(json.dumps({"case_id":current, "argv":list(map(str, arguments)),
                                  "status":value.returncode, "stdout_hex":value.stdout.hex(),
-                                 "stderr_hex":value.stderr.hex()}) + "\n")
+                                 "stderr_hex":value.stderr.hex()}, ensure_ascii=True, sort_keys=True) + "\n")
             log.flush()
             if value.returncode != status:
                 raise ValueError(f"CLI status mismatch: {current}: {value.returncode} != {status}")
@@ -106,11 +111,42 @@ def run(binary, worker, destination):
                 command(["hash", message, *context, "-o", link], 2)
                 if output.read_bytes() != wire:
                     raise ValueError("symlink output target was overwritten")
-            if source_manifest() != original or sha256(cli) != sha256(binary) or sha256(native_worker) != sha256(worker):
+            for arguments in [
+                ["hash", message, "--suite", "invalid", "--suite", "wide"],
+                ["hash", message, "--suite", "wide", "--salt", "invalid", "--salt", ""],
+                ["hash", message, *context, "--output", "--not-an-option"],
+                ["no-command", "--help"],
+            ]:
+                command(arguments, 2)
+            if (clean / "--not-an-option").exists():
+                raise ValueError("an option token was consumed as an output path")
+            for value in ["-", "-1", "-.1"]:
+                command(["hash", message, *context, "--output", value])
+                if (clean / value).read_bytes() != wire:
+                    raise ValueError("valid numeric-looking output path changed")
+            if os.name == "posix":
+                native_input = destination / os.fsdecode(b"input-\xff")
+                shutil.copyfile(message, native_input)
+                native_evidence = destination / os.fsdecode(b"evidence-\xfe")
+                native_evidence.write_bytes(wire)
+                command(["inspect", native_evidence])
+                for index, form in enumerate(["separate", "short", "short-equals", "long"]):
+                    native_output = destination / os.fsdecode(b"output-\xff-" + str(index).encode())
+                    option = ["--output", native_output] if form == "separate" else [
+                        {"short":"-o", "short-equals":"-o=", "long":"--output="}[form] + str(native_output)]
+                    command(["hash", native_input, *context, *option])
+                    if native_output.read_bytes() != wire:
+                        raise ValueError("native output path or wire changed")
+            if (source_manifest() != original or sha256(cli) != sha256(binary)
+                    or sha256(native_worker) != sha256(worker)
+                    or sha256(Path(__file__)) != checker_before
+                    or sha256(fixtures / "manifest.json") != manifest_before):
                 raise ValueError("source or installed artifact identity changed")
+            verified_file(fixtures, "cases.jsonl", manifest)
             receipt = {"schema":"sigma-native-cli-check-v1", "status":"ok", "cases":len(completed),
                        "completed":completed, "installed_cli":sha256(cli), "installed_worker":sha256(native_worker),
                        "frozen_manifest":sha256(fixtures / "manifest.json"), "environment":environment,
+                       "trusted_checker":checker_before, "anchored_python_sha256":original,
                        "commands":sha256(destination / "commands.jsonl"), "scope":"Linux native CLI functional compatibility; distribution matrix remains separate"}
             (destination / "receipt.json").write_text(canonical(receipt) + "\n")
             return receipt

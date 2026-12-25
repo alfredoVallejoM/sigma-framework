@@ -6,7 +6,7 @@ use sigma_core::{
 };
 use std::{
     collections::BTreeMap,
-    ffi::OsString,
+    ffi::{OsStr, OsString},
     fs::{File, OpenOptions},
     io::{Read, Write},
     path::PathBuf,
@@ -54,6 +54,47 @@ struct Arguments {
     options: BTreeMap<String, OsString>,
 }
 
+fn option_suffix(value: &OsStr, ascii_prefix: usize) -> Result<OsString, String> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::ffi::{OsStrExt, OsStringExt};
+        Ok(OsString::from_vec(
+            value.as_bytes()[ascii_prefix..].to_vec(),
+        ))
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::{OsStrExt, OsStringExt};
+        let units: Vec<_> = value.encode_wide().skip(ascii_prefix).collect();
+        Ok(OsString::from_wide(&units))
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        value
+            .to_str()
+            .map(|text| OsString::from(&text[ascii_prefix..]))
+            .ok_or("unsupported native argument encoding".into())
+    }
+}
+
+fn negative_number(value: &[u8]) -> bool {
+    let Some(value) = value.strip_prefix(b"-") else {
+        return false;
+    };
+    if let Some(dot) = value.iter().position(|byte| *byte == b'.') {
+        value[..dot].iter().all(u8::is_ascii_digit)
+            && !value[dot + 1..].is_empty()
+            && value[dot + 1..].iter().all(u8::is_ascii_digit)
+    } else {
+        !value.is_empty() && value.iter().all(u8::is_ascii_digit)
+    }
+}
+
+fn looks_like_option(value: &OsStr) -> bool {
+    let bytes = value.as_encoded_bytes();
+    bytes.starts_with(b"-") && bytes != b"-" && !negative_number(bytes)
+}
+
 fn parse(arguments: impl Iterator<Item = OsString>) -> Result<Arguments, String> {
     let mut arguments = arguments.peekable();
     let command = arguments
@@ -71,27 +112,70 @@ fn parse(arguments: impl Iterator<Item = OsString>) -> Result<Arguments, String>
             positional = true;
             continue;
         }
-        let text = value.to_str();
-        if !positional && text.is_some_and(|text| text.starts_with('-')) {
-            let text = text.unwrap();
-            let (name, inline) = text
-                .split_once('=')
-                .map_or((text, None), |(key, value)| (key, Some(value)));
-            let name = if name == "-o" { "--output" } else { name };
-            let allowed = ["--suite", "--salt", "--challenge", "--application-context"]
-                .contains(&name)
-                && command != "inspect"
-                || name == "--output" && command == "hash";
-            if !allowed {
-                return Err(format!("unrecognized argument: {text}"));
-            }
-            let value = match inline {
-                Some(value) => OsString::from(value),
-                None => arguments
-                    .next()
-                    .ok_or_else(|| format!("{name} requires a value"))?,
+        if !positional && looks_like_option(&value) {
+            let bytes = value.as_encoded_bytes();
+            let attached_output = bytes.starts_with(b"-o") && !bytes.starts_with(b"--");
+            let end = if attached_output {
+                2
+            } else {
+                bytes
+                    .iter()
+                    .position(|byte| *byte == b'=')
+                    .unwrap_or(bytes.len())
             };
-            options.insert(name.to_owned(), value);
+            let provided = std::str::from_utf8(&bytes[..end]).map_err(|_| "invalid option name")?;
+            let inline = if end < bytes.len() {
+                let offset = end + usize::from(bytes[end] == b'=');
+                Some(option_suffix(&value, offset)?)
+            } else {
+                None
+            };
+            let provided = if provided == "-o" {
+                "--output"
+            } else {
+                provided
+            };
+            let matches: Vec<_> = [
+                "--suite",
+                "--salt",
+                "--challenge",
+                "--application-context",
+                "--output",
+            ]
+            .into_iter()
+            .filter(|name| command != "inspect" && (*name != "--output" || command == "hash"))
+            .filter(|name| {
+                *name == provided || provided.starts_with("--") && name.starts_with(provided)
+            })
+            .collect();
+            let [name] = matches.as_slice() else {
+                return Err(format!("unknown or ambiguous option: {provided}"));
+            };
+            let value = match inline {
+                Some(value) => value,
+                None => {
+                    let value = arguments
+                        .next()
+                        .ok_or_else(|| format!("{name} requires a value"))?;
+                    if looks_like_option(&value) {
+                        return Err(format!("{name} requires a value"));
+                    }
+                    value
+                }
+            };
+            if *name == "--suite" {
+                if !matches!(value.to_str(), Some("wide" | "deep" | "deep-vector")) {
+                    return Err("unknown suite".into());
+                }
+            } else if *name != "--output" {
+                unhex(
+                    value
+                        .to_str()
+                        .ok_or("expected hexadecimal bytes")?
+                        .as_bytes(),
+                )?;
+            }
+            options.insert((*name).to_owned(), value);
         } else {
             paths.push(PathBuf::from(value));
         }
@@ -212,11 +296,17 @@ fn execute(args: Arguments) -> Result<u8, String> {
 
 fn main() -> ExitCode {
     let arguments: Vec<_> = std::env::args_os().skip(1).collect();
-    if arguments
-        .iter()
-        .take_while(|value| *value != "--")
-        .any(|value| value == "--help" || value == "-h")
-    {
+    let help = arguments
+        .first()
+        .is_some_and(|value| value == "--help" || value == "-h");
+    let subcommand_help = arguments
+        .first()
+        .is_some_and(|value| value == "hash" || value == "inspect" || value == "verify")
+        && arguments
+            .iter()
+            .take_while(|value| *value != "--")
+            .any(|value| value == "--help" || value == "-h");
+    if help || subcommand_help {
         println!("{USAGE}");
         return ExitCode::SUCCESS;
     }
@@ -232,6 +322,62 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_option_occurrence_is_validated_and_flags_are_never_consumed_as_paths() {
+        for values in [
+            vec!["hash", "file", "--suite", "invalid", "--suite", "wide"],
+            vec![
+                "hash", "file", "--suite", "wide", "--salt", "invalid", "--salt", "",
+            ],
+            vec![
+                "hash",
+                "file",
+                "--suite",
+                "wide",
+                "--output",
+                "--not-an-option",
+            ],
+        ] {
+            assert!(parse(values.into_iter().map(OsString::from)).is_err());
+        }
+        for value in ["-", "-1", "-.1", "-12.5"] {
+            let args = parse(
+                ["hash", "file", "--suite", "wide", "--output", value]
+                    .into_iter()
+                    .map(OsString::from),
+            )
+            .unwrap();
+            assert_eq!(args.options["--output"], value);
+        }
+        let args = parse(
+            ["hash", "file", "--sui=wide", "-ooutput"]
+                .into_iter()
+                .map(OsString::from),
+        )
+        .unwrap();
+        assert_eq!(args.options["--output"], "output");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn attached_output_paths_keep_native_non_utf8_bytes() {
+        use std::os::unix::ffi::{OsStrExt, OsStringExt};
+        for prefix in [b"--output=".as_slice(), b"-o", b"-o="] {
+            let option = [prefix, b"path-\xff"].concat();
+            let args = parse(
+                [
+                    OsString::from("hash"),
+                    OsString::from("file"),
+                    OsString::from("--suite=wide"),
+                    OsString::from_vec(option),
+                ]
+                .into_iter(),
+            )
+            .unwrap();
+            assert_eq!(args.options["--output"].as_bytes(), b"path-\xff");
+        }
+    }
 
     #[test]
     fn python_hex_whitespace_is_only_accepted_between_complete_bytes() {

@@ -1,0 +1,36 @@
+{
+  "schema": "sigma-independent-static-review-v1",
+  "review_id": "rust4-result-static-v1",
+  "reviewer": "rust_readiness",
+  "scope": ["FFI result ownership", "ABI selectors and indices", "evaluation provenance", "observation flags and capture boundary", "copy query purity"],
+  "kind": "independent read-only source review; no compilation or execution",
+  "verdict": "No confirmed blocking defect found in the reviewed source snapshot",
+  "open_production_findings": [],
+  "checks": [
+    "The fourteen field selectors match the sealed header: scalar indices require zero, history/state/plan/capture use their documented index, and BRANCH alone accepts a branch index.",
+    "Unavailable fields return STATE; unknown selectors return ARGUMENT; available fields with invalid indices return RANGE. Wide traces expose no BRANCH field.",
+    "An evaluated result owns Evaluation, Digest and optional explicit evidence. Inspected digest or explicit evidence has no Evaluation and cannot pass verify_prepared or validate_trace.",
+    "BINDING is available only with TRACE or explicit evidence; SOURCE_ID only with evaluated TRACE; explicit inspection advertises AUDIT without manufacturing evaluated provenance.",
+    "TRACE, COUNTS, CAPTURE and AUDIT flags reflect independently retained data, including enabled but empty counters or capture.",
+    "Result construction freezes all wire and selected trace encodings before publication. field, info, counts_len/count and capture_len/capture_algorithm only borrow frozen data or read metadata; they do not invoke hashing, evaluation or serialization.",
+    "Observations attach after digest and requested envelope construction, preserving those construction events in the invocation scope. Counts are sorted by algorithm/domain; capture order is retained.",
+    "Prepared tests cover all suites, selector availability, range errors, trace lengths, explicit inspection provenance, late observation attachment and absence of primitive work during repeated queries. These tests were inspected, not executed in this review."
+  ],
+  "integration_evidence_required": [
+    "Execute prepared result tests in the coordinated guarded FFI build.",
+    "Verify that export copy helpers preserve the query/exact/short-buffer contract, initialize needed before failure and never invoke result construction a second time.",
+    "Enforce CAPTURE quota in the producing invocation scope before dispatch and allocation. with_observations intentionally accepts already checked records and is not an independent budget boundary.",
+    "Confirm checkpoint/finalize observation scopes include requested result/envelope construction and attach observations only once.",
+    "Exercise ownership after destroying source, context, options and Hasher in linked C clients."
+  ],
+  "limitations": ["No foreign-pointer, linker, sanitizer, resource-peak or runtime acceptance claim", "The reviewed result module is a pending FFI implementation snapshot"],
+  "formal_phase_acceptance": false,
+  "files": {
+    "crates/sigma-ffi/src/result.rs": "18472a50d7c0c1851aaf29bee8bf51b7a4cd4294f6703b4ae00f32e3609a3d61",
+    "docs/rust/ABI.md": "6ba96d37c63a2d7fed9b60df82bb988bdc84061d82d5efef00679b8d39362cab",
+    "docs/rust/design/sigma.h": "9dd62cb23e8229bdc6896dc8013b010ef31f8cfe05ef6a278dacac1840a3b312",
+    "docs/rust/COMPATIBILITY-CONTRACT.md": "9b7ee668f9f93f699887340e774c8a454e0faa936fb9e15a45581fb64f6d01b2",
+    "crates/sigma-core/src/rounds/trajectory.rs": "a227bfe1556532b1da0b356ccd11e12dd9729d6d5ff6cbabfb453aba4bda3c25",
+    "crates/sigma-core/src/outputs/digest.rs": "376c7012a03097bfa3407b1dded4974b2fa20c3fc862bc8d48a37b83de4d1a91"
+  }
+}

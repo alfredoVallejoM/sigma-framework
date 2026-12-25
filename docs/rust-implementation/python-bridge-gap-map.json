@@ -1,0 +1,2009 @@
+{
+  "schema": "sigma-python-private-bridge-gap-map-v1",
+  "kind": "design-only; no symbols, implementation or acceptance",
+  "reviewer": "rust_readiness",
+  "base_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "plan_commit": "a9ea0bf16e8a772f2d5bd6277cb69ba8f082e5a9",
+  "public_c_symbols": [
+    "sigma_v1_abi",
+    "sigma_v1_capabilities",
+    "sigma_v1_version",
+    "sigma_v1_context_new",
+    "sigma_v1_context_parse",
+    "sigma_v1_context_copy",
+    "sigma_v1_context_free",
+    "sigma_v1_options_new",
+    "sigma_v1_options_limits",
+    "sigma_v1_options_backend",
+    "sigma_v1_options_custom",
+    "sigma_v1_options_observe",
+    "sigma_v1_options_free",
+    "sigma_v1_cancel_new",
+    "sigma_v1_cancel_request",
+    "sigma_v1_cancel_free",
+    "sigma_v1_source_bytes",
+    "sigma_v1_source_file",
+    "sigma_v1_source_reader",
+    "sigma_v1_source_replay",
+    "sigma_v1_source_free",
+    "sigma_v1_hash_bytes",
+    "sigma_v1_evaluate",
+    "sigma_v1_inspect",
+    "sigma_v1_verify",
+    "sigma_v1_verify_prepared",
+    "sigma_v1_validate_trace",
+    "sigma_v1_result_info",
+    "sigma_v1_result_copy",
+    "sigma_v1_counts_len",
+    "sigma_v1_counts_get",
+    "sigma_v1_capture_len",
+    "sigma_v1_capture_algorithm",
+    "sigma_v1_result_free",
+    "sigma_v1_hasher_new",
+    "sigma_v1_hasher_update",
+    "sigma_v1_hasher_info",
+    "sigma_v1_hasher_checkpoint",
+    "sigma_v1_hasher_finalize",
+    "sigma_v1_hasher_free",
+    "sigma_v1_tasks_len",
+    "sigma_v1_task_get",
+    "sigma_v1_task_submit"
+  ],
+  "public_c_symbol_count": 43,
+  "python_module_count": 38,
+  "frozen_signature_entry_count": 648,
+  "count_caveat": "Signature entries include generated methods, private helpers and repeated aliases; not a count of distinct required C entry points.",
+  "coverage_conclusion": "Normal public C operations do not cover all submodule helpers. Keep public ABI and add a separate versioned private bridge required by CAPABILITY-MATRIX.",
+  "families": {
+    "C": "Existing normal C operation plus language facade; not a claim implementation is accepted",
+    "P": "Python presentation, classes/protocols/enums/equality/hash/repr/exceptions/strict type checks, without canonical algorithm",
+    "V": "Private native stateless values/codecs/constructors/projection/metadata/derivations",
+    "H": "Private native mutable owner/cursor/iterator with checked state and frozen response copy",
+    "IO": "Private synchronous input/output adapters for replay, ByteReader, chunk iterables and TranscriptSink",
+    "B": "Private independent backend batch execution, distinct direct and canonical validation",
+    "O": "Private explicit observation handle per Python context and optional typed phase callback",
+    "K": "RUST-5.2 private canonical continuation adapters only; no research campaign execution"
+  },
+  "minimum_extensions": [
+    {
+      "family": "V",
+      "requirement": "Closed, typed stateless request/response transport for native codecs/values/projection/derivations; never infer evaluated provenance from imported fields."
+    },
+    {
+      "family": "H",
+      "requirement": "Opaque mutable owners for accumulators, XOF, writer, source iterators/spools and observation accumulators; read/digest/finish exactly once followed by pure copy queries."
+    },
+    {
+      "family": "IO",
+      "requirement": "Reuse current source/cancel handles where sufficient; add synchronous ByteReader and output/chunk adapters; preserve length, partial-failure and foreign-exception contracts."
+    },
+    {
+      "family": "B",
+      "requirement": "Direct task-batch endpoint using native serial/thread/process or external validation; empty/arbitrary-position direct batches remain distinct from execute_deep_tasks."
+    },
+    {
+      "family": "O",
+      "requirement": "Explicit per-binding-context observation ownership passed to calls and installed only while native code executes; checked aggregate capture, nested merge and optional typed phases."
+    }
+  ],
+  "private_hooks_5_2": [
+    "sigma.rounds.trajectory._initial_state",
+    "sigma.rounds.trajectory._history_deep_tasks",
+    "sigma.rounds.trajectory._history_wide_transition",
+    "sigma.rounds.trajectory._history_deep_transition"
+  ],
+  "module_map": [
+    {
+      "module": "sigma",
+      "file": "sigma/__init__.py",
+      "sha256": "b757db19f29751a0f35c2218a92113630c8cf83ca2093d2fb41421e39b67def3",
+      "explicit_exports": [
+        "Checkpoint",
+        "Context",
+        "Digest",
+        "Hasher",
+        "Suite",
+        "evaluate",
+        "hash_bytes",
+        "hash_file",
+        "hash_reader",
+        "verify",
+        "verify_structure"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [
+        "__version__",
+        "__author__"
+      ],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P"
+      ],
+      "gap": [
+        "root aliases; package metadata"
+      ]
+    },
+    {
+      "module": "sigma.api",
+      "file": "sigma/api.py",
+      "sha256": "52f602dfdf9dd03092d7cee0c6677d839bd12d92d78a5fe893b50948ef51cb88",
+      "explicit_exports": [
+        "Checkpoint",
+        "Context",
+        "Digest",
+        "Hasher",
+        "Suite",
+        "evaluate",
+        "hash_bytes",
+        "hash_file",
+        "hash_reader",
+        "verify",
+        "verify_structure"
+      ],
+      "owned_public_functions": [
+        "evaluate",
+        "hash_bytes",
+        "hash_file",
+        "hash_reader",
+        "verify_structure",
+        "verify"
+      ],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 6,
+      "signature_reference": "source.modules[\"sigma.api\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P"
+      ],
+      "gap": [
+        "Python type and keyword validation; StructureVerification projection"
+      ]
+    },
+    {
+      "module": "sigma.backends",
+      "file": "sigma/backends/__init__.py",
+      "sha256": "a00c04e97fd19f7c5863901a55aa9bc764706cc22d95a786c951676779fba5d6",
+      "explicit_exports": [
+        "SERIAL_DEEP_BRANCH_BACKEND",
+        "DeepBranchBackend",
+        "DeepBranchExecutionError",
+        "DeepBranchResult",
+        "DeepBranchTask",
+        "ProcessDeepBranchBackend",
+        "SerialDeepBranchBackend",
+        "ThreadDeepBranchBackend"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.backends\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "B",
+        "V"
+      ],
+      "gap": [
+        "backend and task/result aliases"
+      ]
+    },
+    {
+      "module": "sigma.backends.branches",
+      "file": "sigma/backends/branches.py",
+      "sha256": "4e6087856d580fc203335ebf77912e73f04bdfc3fba13a73e8b69427939b1f18",
+      "explicit_exports": [
+        "MAX_DEEP_WORKERS",
+        "SERIAL_DEEP_BRANCH_BACKEND",
+        "DeepBranchBackend",
+        "DeepBranchExecutionError",
+        "DeepBranchResult",
+        "DeepBranchTask",
+        "ProcessDeepBranchBackend",
+        "SerialDeepBranchBackend",
+        "ThreadDeepBranchBackend",
+        "execute_deep_tasks"
+      ],
+      "owned_public_functions": [
+        "execute_deep_tasks"
+      ],
+      "owned_public_classes": [
+        "DeepBranchTask",
+        "DeepBranchResult",
+        "DeepBranchExecutionError",
+        "DeepBranchBackend",
+        "SerialDeepBranchBackend",
+        "ThreadDeepBranchBackend",
+        "ProcessDeepBranchBackend"
+      ],
+      "owned_class_methods_and_properties": {
+        "DeepBranchTask": [],
+        "DeepBranchResult": [],
+        "DeepBranchExecutionError": [],
+        "DeepBranchBackend": [
+          "name",
+          "execute"
+        ],
+        "SerialDeepBranchBackend": [
+          "name",
+          "execute"
+        ],
+        "ThreadDeepBranchBackend": [
+          "name",
+          "execute"
+        ],
+        "ProcessDeepBranchBackend": [
+          "name",
+          "execute"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "MAX_DEEP_WORKERS",
+        "SERIAL_DEEP_BRANCH_BACKEND"
+      ],
+      "frozen_signature_entries": 53,
+      "signature_reference": "source.modules[\"sigma.backends.branches\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "B",
+        "V"
+      ],
+      "gap": [
+        "independent direct execution; canonical execute_deep_tasks; task/result constructors"
+      ]
+    },
+    {
+      "module": "sigma.binding",
+      "file": "sigma/binding/__init__.py",
+      "sha256": "a23ec60bea3d157d4b88dd2707c101f2833cc5c7f8e4df258668582f7fef95bb",
+      "explicit_exports": [
+        "HISTORY_ALGORITHM",
+        "Anchor",
+        "ByteReader",
+        "CardinalityDescriptor",
+        "HistoryCommitment",
+        "JointSignature",
+        "LengthSignature",
+        "MessageSink",
+        "PersistentBinding",
+        "PreparedBinding",
+        "PublicTrajectoryHeader",
+        "RoundBinding",
+        "TrajectoryParameters",
+        "TrajectoryWindow",
+        "derive_length_signature",
+        "derive_trajectory_parameters",
+        "history_seed",
+        "history_step",
+        "prepare_anchor",
+        "prepare_binding",
+        "prepare_input",
+        "sample_uniform"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.binding\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V",
+        "IO"
+      ],
+      "gap": [
+        "binding aliases"
+      ]
+    },
+    {
+      "module": "sigma.binding.history",
+      "file": "sigma/binding/history.py",
+      "sha256": "478a84b44e066364068f6d56718a2e3f25b00a1d8b34baceb61b0030b549056d",
+      "explicit_exports": [
+        "HISTORY_ALGORITHM",
+        "HistoryCommitment",
+        "RoundBinding",
+        "history_seed",
+        "history_step"
+      ],
+      "owned_public_functions": [
+        "history_seed",
+        "history_step"
+      ],
+      "owned_public_classes": [
+        "HistoryCommitment",
+        "RoundBinding"
+      ],
+      "owned_class_methods_and_properties": {
+        "HistoryCommitment": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "RoundBinding": [
+          "to_bytes",
+          "from_bytes"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "HISTORY_ALGORITHM"
+      ],
+      "frozen_signature_entries": 29,
+      "signature_reference": "source.modules[\"sigma.binding.history\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "V"
+      ],
+      "gap": [
+        "HistoryCommitment/RoundBinding constructors and codecs; history_seed/history_step"
+      ]
+    },
+    {
+      "module": "sigma.binding.parameters",
+      "file": "sigma/binding/parameters.py",
+      "sha256": "e8292c501bbfbe205e588321ee1b790a0d880e745bbd11ede988588e6dd5ae98",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "sample_uniform",
+        "derive_trajectory_parameters"
+      ],
+      "owned_public_classes": [
+        "ByteReader"
+      ],
+      "owned_class_methods_and_properties": {
+        "ByteReader": [
+          "read"
+        ]
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 6,
+      "signature_reference": "source.modules[\"sigma.binding.parameters\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "V",
+        "IO"
+      ],
+      "gap": [
+        "parameter derivation; sample_uniform with callback ByteReader"
+      ]
+    },
+    {
+      "module": "sigma.binding.prepare",
+      "file": "sigma/binding/prepare.py",
+      "sha256": "c8b7f84424108a984a189a29e1d003d8ca1c2b8205a8ad74569e884977072acb",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "derive_length_signature",
+        "prepare_anchor",
+        "prepare_input",
+        "prepare_binding"
+      ],
+      "owned_public_classes": [
+        "MessageSink",
+        "PreparedBinding"
+      ],
+      "owned_class_methods_and_properties": {
+        "MessageSink": [
+          "update"
+        ],
+        "PreparedBinding": []
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 20,
+      "signature_reference": "source.modules[\"sigma.binding.prepare\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "V",
+        "IO"
+      ],
+      "gap": [
+        "prepare_anchor/prepare_binding/prepare_input; derive_length_signature; optional second-pass sink"
+      ]
+    },
+    {
+      "module": "sigma.binding.types",
+      "file": "sigma/binding/types.py",
+      "sha256": "f76302c4aed1ce3065e3057a4066112ab4c015361cb7a43aefefe58550626b3e",
+      "explicit_exports": null,
+      "owned_public_functions": [],
+      "owned_public_classes": [
+        "CardinalityDescriptor",
+        "Anchor",
+        "LengthSignature",
+        "JointSignature",
+        "PersistentBinding",
+        "TrajectoryParameters",
+        "PublicTrajectoryHeader",
+        "TrajectoryWindow"
+      ],
+      "owned_class_methods_and_properties": {
+        "CardinalityDescriptor": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "Anchor": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "LengthSignature": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "JointSignature": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "PersistentBinding": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "TrajectoryParameters": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "PublicTrajectoryHeader": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "TrajectoryWindow": [
+          "to_bytes",
+          "from_bytes"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "MAX_U64",
+        "MAX_STATE_SIZE"
+      ],
+      "frozen_signature_entries": 105,
+      "signature_reference": "source.modules[\"sigma.binding.types\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V"
+      ],
+      "gap": [
+        "all declared value constructors/codecs/projection"
+      ]
+    },
+    {
+      "module": "sigma.cli",
+      "file": "sigma/cli.py",
+      "sha256": "08f4c6f816c891334591fe6b1e04a8ee50e4c381d6aa422b4076bb79a1f06fe7",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "build_parser",
+        "main"
+      ],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 6,
+      "signature_reference": "source.modules[\"sigma.cli\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P"
+      ],
+      "gap": [
+        "argparse-compatible build_parser/main and entry point"
+      ]
+    },
+    {
+      "module": "sigma.crypto",
+      "file": "sigma/crypto/__init__.py",
+      "sha256": "5da4ff0f7de280cdb08ebcde5655c183f5b093fd01b2276f02cd80fc1b15a5f4",
+      "explicit_exports": [
+        "HashAccumulator",
+        "ShakeReader",
+        "hash_bytes"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.crypto\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V",
+        "H"
+      ],
+      "gap": [
+        "primitive aliases"
+      ]
+    },
+    {
+      "module": "sigma.crypto.primitives",
+      "file": "sigma/crypto/primitives.py",
+      "sha256": "7b04cd04ef2ca6b11fed8ebf1fce23a0054757826914f8b3a9a0006ade6035d1",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "domain_tag",
+        "hash_bytes"
+      ],
+      "owned_public_classes": [
+        "HashAccumulator",
+        "ShakeReader"
+      ],
+      "owned_class_methods_and_properties": {
+        "HashAccumulator": [
+          "__init__",
+          "update",
+          "digest"
+        ],
+        "ShakeReader": [
+          "__init__",
+          "read",
+          "buffered_bytes"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "MAX_SHAKE_READER_BYTES"
+      ],
+      "frozen_signature_entries": 10,
+      "signature_reference": "source.modules[\"sigma.crypto.primitives\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "V",
+        "H",
+        "O"
+      ],
+      "gap": [
+        "primitive hash/domain_tag; mutable accumulator and XOF cursor"
+      ]
+    },
+    {
+      "module": "sigma.instrumentation",
+      "file": "sigma/instrumentation.py",
+      "sha256": "df35d04e736bae74e5ede47b052676e9c1105c9b9b459fa29e95d11696f3eeac",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "active_counters",
+        "record_primitive_call",
+        "count_primitives",
+        "active_capture",
+        "record_oracle_input",
+        "extend_oracle_inputs",
+        "capture_oracle_inputs"
+      ],
+      "owned_public_classes": [
+        "OracleInput",
+        "PrimitiveCount",
+        "PrimitiveCounters"
+      ],
+      "owned_class_methods_and_properties": {
+        "OracleInput": [],
+        "PrimitiveCount": [],
+        "PrimitiveCounters": [
+          "__init__",
+          "counts",
+          "merge"
+        ]
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 24,
+      "signature_reference": "source.modules[\"sigma.instrumentation\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "O"
+      ],
+      "gap": [
+        "nested observations across multiple native calls; active/record/extend helpers; phases"
+      ]
+    },
+    {
+      "module": "sigma.layout",
+      "file": "sigma/layout/__init__.py",
+      "sha256": "6ceda5d39be83432c97db097d18392154d0d4b0d3d7db04473a34f4ebb84d199",
+      "explicit_exports": [
+        "HistoryLayoutPlacement",
+        "HistoryLayoutPlan",
+        "LayoutPlacement",
+        "LayoutPlan",
+        "derive_history_layout",
+        "derive_layout",
+        "history_placed_length",
+        "iter_placed_binding",
+        "iter_placed_round_binding",
+        "place_binding",
+        "place_round_binding",
+        "placed_binding_length"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.layout\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V",
+        "IO"
+      ],
+      "gap": [
+        "layout aliases"
+      ]
+    },
+    {
+      "module": "sigma.layout.history",
+      "file": "sigma/layout/history.py",
+      "sha256": "925d98fc45ae7bec8927ec04d1a18680be4ac4b8678a4179173edcdf245e9aa2",
+      "explicit_exports": [
+        "HistoryLayoutPlacement",
+        "HistoryLayoutPlan",
+        "derive_history_layout",
+        "history_placed_length",
+        "iter_placed_round_binding",
+        "place_round_binding"
+      ],
+      "owned_public_functions": [
+        "derive_history_layout",
+        "history_placed_length",
+        "iter_placed_round_binding",
+        "place_round_binding"
+      ],
+      "owned_public_classes": [
+        "HistoryLayoutPlacement",
+        "HistoryLayoutPlan"
+      ],
+      "owned_class_methods_and_properties": {
+        "HistoryLayoutPlacement": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "HistoryLayoutPlan": [
+          "kind",
+          "to_bytes",
+          "from_bytes"
+        ]
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 33,
+      "signature_reference": "source.modules[\"sigma.layout.history\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V",
+        "IO"
+      ],
+      "gap": [
+        "history layout constructors/codecs/derivation/lengths/streaming placement"
+      ]
+    },
+    {
+      "module": "sigma.layout.schedule",
+      "file": "sigma/layout/schedule.py",
+      "sha256": "3c0cd321adb52b7ab07082db894a3f6ce7ffd906be0515e9cadb6aa7db6e60fa",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "derive_layout",
+        "placed_binding_length",
+        "iter_placed_binding",
+        "place_binding"
+      ],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [
+        "PLACED_STREAM_MAGIC",
+        "PLACED_STREAM_VERSION"
+      ],
+      "frozen_signature_entries": 7,
+      "signature_reference": "source.modules[\"sigma.layout.schedule\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "V",
+        "IO"
+      ],
+      "gap": [
+        "layout derivation/lengths/streaming placement/materialization"
+      ]
+    },
+    {
+      "module": "sigma.layout.types",
+      "file": "sigma/layout/types.py",
+      "sha256": "5d66ddf0e9c02cb51f86b32ede7aa131f426322d2497a1ccab26f4cd1d00e525",
+      "explicit_exports": null,
+      "owned_public_functions": [],
+      "owned_public_classes": [
+        "LayoutPlacement",
+        "LayoutPlan"
+      ],
+      "owned_class_methods_and_properties": {
+        "LayoutPlacement": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "LayoutPlan": [
+          "to_bytes",
+          "from_bytes"
+        ]
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 26,
+      "signature_reference": "source.modules[\"sigma.layout.types\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V"
+      ],
+      "gap": [
+        "layout value constructors/codecs/projection"
+      ]
+    },
+    {
+      "module": "sigma.outputs",
+      "file": "sigma/outputs/__init__.py",
+      "sha256": "f3b43f7e989c7378ed0848ba7e7f97f5728a9711d749e9c6f0d8b9e6034c3302",
+      "explicit_exports": [
+        "Digest",
+        "ExplicitAuditEvidence"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.outputs\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "V"
+      ],
+      "gap": [
+        "digest and explicit evidence aliases"
+      ]
+    },
+    {
+      "module": "sigma.outputs.digest",
+      "file": "sigma/outputs/digest.py",
+      "sha256": "d0f03d7c4f2e4fd9c32eebbef81160fd184ccc6a7571360f44153452b7761263",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "digest_from_evaluation",
+        "verify_structure",
+        "verify_prepared",
+        "verify_full",
+        "verify_explicit_full"
+      ],
+      "owned_public_classes": [
+        "Digest",
+        "ExplicitAuditEvidence",
+        "StructureVerification"
+      ],
+      "owned_class_methods_and_properties": {
+        "Digest": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "ExplicitAuditEvidence": [
+          "to_bytes",
+          "from_bytes"
+        ],
+        "StructureVerification": []
+      },
+      "declared_constants_and_aliases": [
+        "Evaluation"
+      ],
+      "frozen_signature_entries": 39,
+      "signature_reference": "source.modules[\"sigma.outputs.digest\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "V"
+      ],
+      "gap": [
+        "independent constructors; digest_from_evaluation for compatible external objects"
+      ]
+    },
+    {
+      "module": "sigma.rounds",
+      "file": "sigma/rounds/__init__.py",
+      "sha256": "704afee84096277498bb80a394df85967f00d05552cd5ea31886bf798e9d627a",
+      "explicit_exports": null,
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.rounds\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P"
+      ],
+      "gap": [
+        "namespace without own public declarations"
+      ]
+    },
+    {
+      "module": "sigma.rounds.control",
+      "file": "sigma/rounds/control.py",
+      "sha256": "c72d626b167866447b832def70763b47e054241554f1bec1ed059d5e7bf42097",
+      "explicit_exports": [
+        "CancellableSource",
+        "CancellationToken",
+        "EvaluationCancelled",
+        "check_cancellation",
+        "checked_source"
+      ],
+      "owned_public_functions": [
+        "checked_source",
+        "check_cancellation"
+      ],
+      "owned_public_classes": [
+        "EvaluationCancelled",
+        "CancellationToken",
+        "CancellableSource"
+      ],
+      "owned_class_methods_and_properties": {
+        "EvaluationCancelled": [],
+        "CancellationToken": [
+          "__init__",
+          "cancel",
+          "cancelled",
+          "raise_if_cancelled"
+        ],
+        "CancellableSource": [
+          "__init__",
+          "byte_length",
+          "iter_chunks"
+        ]
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 10,
+      "signature_reference": "source.modules[\"sigma.rounds.control\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "H",
+        "IO"
+      ],
+      "gap": [
+        "token facade; checked_source/check_cancellation; CancellableSource"
+      ]
+    },
+    {
+      "module": "sigma.rounds.evaluate",
+      "file": "sigma/rounds/evaluate.py",
+      "sha256": "3787f1728c07ca182b7c684fb9d76899fd6b35bdc4745c4c8b4de8b1f9b75d11",
+      "explicit_exports": [
+        "Evaluation",
+        "evaluate"
+      ],
+      "owned_public_functions": [
+        "evaluate",
+        "evaluate",
+        "evaluate",
+        "evaluate"
+      ],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 1,
+      "signature_reference": "source.modules[\"sigma.rounds.evaluate\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P"
+      ],
+      "gap": [
+        "typed evaluation aliases and dispatch"
+      ]
+    },
+    {
+      "module": "sigma.rounds.framing",
+      "file": "sigma/rounds/framing.py",
+      "sha256": "5f7bae67f4973129a4a7a1626b0a9c50ce3ab21984fe61d93082159f9a7e066e",
+      "explicit_exports": [
+        "DeepBranchFrame",
+        "DeepFoldFrame",
+        "RoundFrame",
+        "StateFrame",
+        "VectorRoundFrame"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [
+        "InitFrame",
+        "RoundFrame",
+        "VectorRoundFrame",
+        "DeepBranchFrame",
+        "DeepFoldFrame"
+      ],
+      "owned_class_methods_and_properties": {
+        "InitFrame": [
+          "encoded_length",
+          "write_to",
+          "to_bytes"
+        ],
+        "RoundFrame": [
+          "to_bytes"
+        ],
+        "VectorRoundFrame": [
+          "to_bytes"
+        ],
+        "DeepBranchFrame": [
+          "to_bytes"
+        ],
+        "DeepFoldFrame": [
+          "to_bytes"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "MAX_MATERIALIZED_FRAME",
+        "StateFrame"
+      ],
+      "frozen_signature_entries": 51,
+      "signature_reference": "source.modules[\"sigma.rounds.framing\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V",
+        "IO"
+      ],
+      "gap": [
+        "independent frame construction/length/to_bytes/write_to"
+      ]
+    },
+    {
+      "module": "sigma.rounds.trajectory",
+      "file": "sigma/rounds/trajectory.py",
+      "sha256": "db7926568145a31af96c493e253aeb9c37372f5450f075dc1ca7cc07cac50367",
+      "explicit_exports": [
+        "DeepEvaluation",
+        "DeepVectorEvaluation",
+        "Evaluation",
+        "WideEvaluation",
+        "evaluate_deep",
+        "evaluate_deep_bytes",
+        "evaluate_deep_vector",
+        "evaluate_deep_vector_bytes",
+        "evaluate_wide",
+        "evaluate_wide_bytes"
+      ],
+      "owned_public_functions": [
+        "evaluate_wide",
+        "evaluate_wide_bytes",
+        "evaluate_deep",
+        "evaluate_deep_vector",
+        "evaluate_deep_bytes",
+        "evaluate_deep_vector_bytes"
+      ],
+      "owned_public_classes": [
+        "WideEvaluation",
+        "DeepEvaluation",
+        "DeepVectorEvaluation",
+        "WindowEvaluation"
+      ],
+      "owned_class_methods_and_properties": {
+        "WideEvaluation": [
+          "__init__"
+        ],
+        "DeepEvaluation": [
+          "__init__"
+        ],
+        "DeepVectorEvaluation": [
+          "__init__"
+        ],
+        "WindowEvaluation": [
+          "__init__"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "Evaluation",
+        "DeepEvaluationLike"
+      ],
+      "frozen_signature_entries": 52,
+      "signature_reference": "source.modules[\"sigma.rounds.trajectory\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "V",
+        "K"
+      ],
+      "gap": [
+        "suite-specific factories and evaluation representations; private canonical compatibility hooks"
+      ]
+    },
+    {
+      "module": "sigma.sources",
+      "file": "sigma/sources/__init__.py",
+      "sha256": "1ad06c88b29ab7fbcba91a3a14f784227a4e8efffe008fefbb8f66a3e8c81f2e",
+      "explicit_exports": [
+        "BytesSource",
+        "CanonicalSource",
+        "IncrementalSpoolSource",
+        "MmapFileSource",
+        "SourceChangedError",
+        "SourceClosedError",
+        "SourceLimitError",
+        "SpoolingStreamSource",
+        "StableFileSource"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.sources\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "H",
+        "IO"
+      ],
+      "gap": [
+        "source aliases"
+      ]
+    },
+    {
+      "module": "sigma.sources.canonical",
+      "file": "sigma/sources/canonical.py",
+      "sha256": "3851efdff7ba6aee1496aae0bfb270a6da65e1be940d7983c61e6dcd5b51adb4",
+      "explicit_exports": null,
+      "owned_public_functions": [],
+      "owned_public_classes": [
+        "SourceChangedError",
+        "SourceClosedError",
+        "SourceLimitError",
+        "CanonicalSource",
+        "BytesSource",
+        "StableFileSource",
+        "MmapFileSource",
+        "SpoolingStreamSource",
+        "IncrementalSpoolSource"
+      ],
+      "owned_class_methods_and_properties": {
+        "SourceChangedError": [],
+        "SourceClosedError": [],
+        "SourceLimitError": [],
+        "CanonicalSource": [
+          "byte_length",
+          "iter_chunks",
+          "close",
+          "__enter__",
+          "__exit__"
+        ],
+        "BytesSource": [
+          "__init__",
+          "byte_length",
+          "iter_chunks"
+        ],
+        "StableFileSource": [
+          "__init__",
+          "byte_length",
+          "iter_chunks",
+          "close"
+        ],
+        "MmapFileSource": [
+          "__init__",
+          "byte_length",
+          "iter_chunks",
+          "close"
+        ],
+        "SpoolingStreamSource": [
+          "__init__",
+          "byte_length",
+          "__enter__",
+          "rolled_to_disk",
+          "closed",
+          "iter_chunks",
+          "close"
+        ],
+        "IncrementalSpoolSource": [
+          "__init__",
+          "byte_length",
+          "current_length",
+          "rolled_to_disk",
+          "closed",
+          "update",
+          "snapshot",
+          "finalize",
+          "iter_chunks",
+          "close"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "MAX_U64",
+        "DEFAULT_CHUNK_SIZE",
+        "DEFAULT_MAX_MEMORY_BYTES",
+        "DEFAULT_MAX_SPOOL_BYTES",
+        "MAX_SOURCE_CHUNK_SIZE"
+      ],
+      "frozen_signature_entries": 41,
+      "signature_reference": "source.modules[\"sigma.sources.canonical\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "H",
+        "IO"
+      ],
+      "gap": [
+        "source pull/length/close/state; spool update/finalize/snapshot; temp_dir"
+      ]
+    },
+    {
+      "module": "sigma.sources.incremental",
+      "file": "sigma/sources/incremental.py",
+      "sha256": "087ca525ae50258e7f1834d87767b01cdc281253cf787befdc495f774ab934d4",
+      "explicit_exports": [
+        "Checkpoint",
+        "Hasher"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [
+        "Checkpoint",
+        "Hasher"
+      ],
+      "owned_class_methods_and_properties": {
+        "Checkpoint": [],
+        "Hasher": [
+          "__init__",
+          "offset",
+          "rolled_to_disk",
+          "update",
+          "checkpoint",
+          "finalize",
+          "close",
+          "__enter__",
+          "__exit__"
+        ]
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 17,
+      "signature_reference": "source.modules[\"sigma.sources.incremental\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P"
+      ],
+      "gap": [
+        "Hasher and Checkpoint ownership/fields/close"
+      ]
+    },
+    {
+      "module": "sigma.sources.io",
+      "file": "sigma/sources/io.py",
+      "sha256": "4d423c762c0b19c44286e53c544f2302735d551eace51bef90d7c41dfa143e64",
+      "explicit_exports": [
+        "digest_file",
+        "evaluate_file",
+        "evaluate_reader"
+      ],
+      "owned_public_functions": [
+        "evaluate_file",
+        "digest_file",
+        "evaluate_reader"
+      ],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 5,
+      "signature_reference": "source.modules[\"sigma.sources.io\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P"
+      ],
+      "gap": [
+        "evaluate_file/evaluate_reader/digest_file facade"
+      ]
+    },
+    {
+      "module": "sigma.spec",
+      "file": "sigma/spec/__init__.py",
+      "sha256": "4325a08956e503a54f278c827ea56de8d1c5b290f3d8ef5737836d8b8efb446c",
+      "explicit_exports": [
+        "Context",
+        "Suite"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.spec\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P"
+      ],
+      "gap": [
+        "Context and Suite aliases"
+      ]
+    },
+    {
+      "module": "sigma.spec.codec",
+      "file": "sigma/spec/codec.py",
+      "sha256": "11f9f268364f50ee66d64387bc69ef0439e694e07935b2bcf5fb357a39cecd51",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "validate_record_prefix",
+        "encode_record",
+        "decode_record",
+        "encode_bytes_sequence",
+        "decode_bytes_sequence"
+      ],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [
+        "RECORD_VERSION",
+        "MAX_SEQUENCE_ITEMS",
+        "MAX_SEQUENCE_ITEM_LENGTH",
+        "MAX_RECORD_BODY_LENGTH"
+      ],
+      "frozen_signature_entries": 5,
+      "signature_reference": "source.modules[\"sigma.spec.codec\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "V"
+      ],
+      "gap": [
+        "generic record and byte-sequence codecs/prefix validation"
+      ]
+    },
+    {
+      "module": "sigma.spec.context",
+      "file": "sigma/spec/context.py",
+      "sha256": "94ada7417a5f55751d5d017c1270b7675baa499843d5a5fb20924ecbe02b0840",
+      "explicit_exports": null,
+      "owned_public_functions": [],
+      "owned_public_classes": [
+        "ContextFieldId",
+        "Context"
+      ],
+      "owned_class_methods_and_properties": {
+        "ContextFieldId": [],
+        "Context": [
+          "for_suite",
+          "to_bytes",
+          "from_bytes"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "CONTEXT_MAGIC",
+        "MAX_CONTEXT_COMPONENT_BYTES",
+        "MAX_STATE_SIZE",
+        "MAX_TARGET_ROUND",
+        "MAX_STATE_COUNT"
+      ],
+      "frozen_signature_entries": 15,
+      "signature_reference": "source.modules[\"sigma.spec.context\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "V"
+      ],
+      "gap": [
+        "23-field constructor and projection; ContextFieldId"
+      ]
+    },
+    {
+      "module": "sigma.spec.encoding",
+      "file": "sigma/spec/encoding.py",
+      "sha256": "221a29c2dfcdc4fd228067375ccd0f80f30b25e5916f51ca777efcc0c8116d7a",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "encode_uint",
+        "decode_uint",
+        "encode_tlv_field",
+        "encode_tlv",
+        "decode_tlv",
+        "encode_u16_sequence",
+        "decode_u16_sequence",
+        "domain_tag"
+      ],
+      "owned_public_classes": [
+        "DecodeError"
+      ],
+      "owned_class_methods_and_properties": {
+        "DecodeError": []
+      },
+      "declared_constants_and_aliases": [
+        "MAX_FIELD_LENGTH"
+      ],
+      "frozen_signature_entries": 9,
+      "signature_reference": "source.modules[\"sigma.spec.encoding\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V"
+      ],
+      "gap": [
+        "generic uint/TLV/u16-sequence codecs; historical SIGMADST domain_tag"
+      ]
+    },
+    {
+      "module": "sigma.spec.ids",
+      "file": "sigma/spec/ids.py",
+      "sha256": "672a4c2bd151aa9ee3b866c356d7024b28cfb869ffd1caefbfac0e7b2e28217d",
+      "explicit_exports": null,
+      "owned_public_functions": [],
+      "owned_public_classes": [
+        "Suite",
+        "EvidenceId",
+        "AlgorithmId",
+        "InputProfileId",
+        "AnchorProfileId",
+        "RoundProfileId",
+        "OutputProfileId",
+        "CardinalityProfileId",
+        "JointProfileId",
+        "LayoutProfileId",
+        "TrajectoryProfileId",
+        "BindingFieldId",
+        "RoundBindingFieldId",
+        "LayoutKind",
+        "DomainId"
+      ],
+      "owned_class_methods_and_properties": {
+        "Suite": [],
+        "EvidenceId": [],
+        "AlgorithmId": [],
+        "InputProfileId": [],
+        "AnchorProfileId": [],
+        "RoundProfileId": [],
+        "OutputProfileId": [],
+        "CardinalityProfileId": [],
+        "JointProfileId": [],
+        "LayoutProfileId": [],
+        "TrajectoryProfileId": [],
+        "BindingFieldId": [],
+        "RoundBindingFieldId": [],
+        "LayoutKind": [],
+        "DomainId": []
+      },
+      "declared_constants_and_aliases": [
+        "ALGORITHM_OUTPUT_SIZE"
+      ],
+      "frozen_signature_entries": 45,
+      "signature_reference": "source.modules[\"sigma.spec.ids\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V"
+      ],
+      "gap": [
+        "explicit metadata/enums; validate against native metadata"
+      ]
+    },
+    {
+      "module": "sigma.spec.transcript",
+      "file": "sigma/spec/transcript.py",
+      "sha256": "563ddf5a06dafbd03059c137db2de283eaa0b7faf114b73e931acc4653572cb5",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "encode_transcript"
+      ],
+      "owned_public_classes": [
+        "TranscriptSink",
+        "TranscriptWriter"
+      ],
+      "owned_class_methods_and_properties": {
+        "TranscriptSink": [
+          "update"
+        ],
+        "TranscriptWriter": [
+          "__init__",
+          "write_field",
+          "write_bytes",
+          "finish"
+        ]
+      },
+      "declared_constants_and_aliases": [
+        "TRANSCRIPT_MAGIC",
+        "TRANSCRIPT_VERSION",
+        "MAX_TRANSCRIPT_FIELD_LENGTH"
+      ],
+      "frozen_signature_entries": 13,
+      "signature_reference": "source.modules[\"sigma.spec.transcript\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V",
+        "H",
+        "IO"
+      ],
+      "gap": [
+        "transcript encoding and mutable streaming writer/sink"
+      ]
+    },
+    {
+      "module": "sigma.suites",
+      "file": "sigma/suites/__init__.py",
+      "sha256": "aba0b21c088f7249e14d1a718da38b167623311696359e12eb96041601c58846",
+      "explicit_exports": [
+        "DEEP",
+        "DEEP_VECTOR",
+        "WIDE",
+        "SuiteDescriptor",
+        "get_suite"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.suites\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V"
+      ],
+      "gap": [
+        "registered descriptor aliases and lookups"
+      ]
+    },
+    {
+      "module": "sigma.suites.registry",
+      "file": "sigma/suites/registry.py",
+      "sha256": "bf10b3c7f2302009232367edb1ab6a4d3a01b82016da152b1c602f299d6b970a",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "get_suite",
+        "get_evidence_envelope"
+      ],
+      "owned_public_classes": [
+        "SuiteDescriptor",
+        "EvidenceEnvelopeDescriptor"
+      ],
+      "owned_class_methods_and_properties": {
+        "SuiteDescriptor": [],
+        "EvidenceEnvelopeDescriptor": []
+      },
+      "declared_constants_and_aliases": [
+        "REFERENCE_ALGORITHMS",
+        "WIDE",
+        "DEEP",
+        "DEEP_VECTOR",
+        "EXPLICIT_AUDIT_ENVELOPE"
+      ],
+      "frozen_signature_entries": 18,
+      "signature_reference": "source.modules[\"sigma.suites.registry\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P",
+        "V"
+      ],
+      "gap": [
+        "suite/evidence descriptor metadata and checked constructors"
+      ]
+    },
+    {
+      "module": "sigma.validation",
+      "file": "sigma/validation.py",
+      "sha256": "52fa0dcc4c8ea5f6e6ecf6a74f45debc1504ae7f26e66c13b485aa95dd05266f",
+      "explicit_exports": null,
+      "owned_public_functions": [
+        "require_int"
+      ],
+      "owned_public_classes": [
+        "ValidationError"
+      ],
+      "owned_class_methods_and_properties": {
+        "ValidationError": []
+      },
+      "declared_constants_and_aliases": [],
+      "frozen_signature_entries": 2,
+      "signature_reference": "source.modules[\"sigma.validation\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "P"
+      ],
+      "gap": [
+        "dual-inheritance ValidationError; strict Python require_int before C conversion"
+      ]
+    },
+    {
+      "module": "sigma.version",
+      "file": "sigma/version.py",
+      "sha256": "707ba54e8d16939224b5b45cba93ae1f00258307de708b60ae3607896214eab9",
+      "explicit_exports": [
+        "ACTIVE_SUITE_FAMILIES",
+        "CONTEXT_WIRE_VERSION",
+        "DIGEST_WIRE_VERSION",
+        "EVIDENCE_WIRE_VERSION",
+        "PACKAGE_VERSION",
+        "SUPPORTED_SUITE_FAMILIES",
+        "TRANSITIONAL_SUITE_FAMILIES"
+      ],
+      "owned_public_functions": [],
+      "owned_public_classes": [],
+      "owned_class_methods_and_properties": {},
+      "declared_constants_and_aliases": [
+        "PACKAGE_VERSION",
+        "CONTEXT_WIRE_VERSION",
+        "DIGEST_WIRE_VERSION",
+        "EVIDENCE_WIRE_VERSION",
+        "ACTIVE_SUITE_FAMILIES",
+        "TRANSITIONAL_SUITE_FAMILIES",
+        "SUPPORTED_SUITE_FAMILIES"
+      ],
+      "frozen_signature_entries": 0,
+      "signature_reference": "source.modules[\"sigma.version\"].signatures in docs/rust-implementation/evidence/freeze.json",
+      "coverage_families": [
+        "C",
+        "P",
+        "V"
+      ],
+      "gap": [
+        "wire versions and suite-family metadata; package/binary identity"
+      ]
+    }
+  ],
+  "observed_consumers": [
+    {
+      "file": "experiments/seeds.py",
+      "sha256": "0346ae589501761bf82779e4827d0c13e35c80b0aa6fbe0be1cc8f9b83c1d846",
+      "static_imports": [
+        {
+          "module": "sigma.spec.context",
+          "names": [
+            "Context"
+          ]
+        },
+        {
+          "module": "sigma.spec.ids",
+          "names": [
+            "Suite"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "experiments/runner.py",
+      "sha256": "8694180be4e0a2755476e843e66cf79399d32eafee8b654682da7d633c701468",
+      "static_imports": [
+        {
+          "module": "sigma",
+          "names": [
+            "Suite"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "experiments/conformity.py",
+      "sha256": "7fbe6cb3d404c4914d1a634d92e319fbe51528425dc48b6edadc6c624a26f50f",
+      "static_imports": [
+        {
+          "module": "sigma",
+          "names": [
+            "Context",
+            "Digest",
+            "Hasher",
+            "Suite",
+            "hash_bytes",
+            "hash_file",
+            "hash_reader",
+            "verify"
+          ]
+        },
+        {
+          "module": "sigma.backends",
+          "names": [
+            "ProcessDeepBranchBackend",
+            "ThreadDeepBranchBackend"
+          ]
+        },
+        {
+          "module": "sigma.binding",
+          "names": [
+            "HistoryCommitment",
+            "PersistentBinding",
+            "RoundBinding",
+            "TrajectoryWindow"
+          ]
+        },
+        {
+          "module": "sigma.layout",
+          "names": [
+            "HistoryLayoutPlan"
+          ]
+        },
+        {
+          "module": "sigma.outputs.digest",
+          "names": [
+            "digest_from_evaluation"
+          ]
+        },
+        {
+          "module": "sigma.rounds.framing",
+          "names": [
+            "DeepBranchFrame",
+            "DeepFoldFrame",
+            "InitFrame",
+            "RoundFrame",
+            "VectorRoundFrame"
+          ]
+        },
+        {
+          "module": "sigma.rounds.trajectory",
+          "names": [
+            "DeepEvaluation",
+            "DeepVectorEvaluation"
+          ]
+        },
+        {
+          "module": "sigma.sources",
+          "names": [
+            "BytesSource"
+          ]
+        },
+        {
+          "module": "sigma",
+          "names": [
+            "evaluate"
+          ]
+        },
+        {
+          "module": "sigma",
+          "names": [
+            "evaluate"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "experiments/construction.py",
+      "sha256": "51dd27441a165144965195d9f572403430ba99c1fec05806f24c2f2527cf5310",
+      "static_imports": [
+        {
+          "module": "sigma",
+          "names": [
+            "Context",
+            "Digest",
+            "Suite"
+          ]
+        },
+        {
+          "module": "sigma.backends.branches",
+          "names": [
+            "SERIAL_DEEP_BRANCH_BACKEND",
+            "DeepBranchBackend",
+            "DeepBranchTask",
+            "execute_deep_tasks"
+          ]
+        },
+        {
+          "module": "sigma.binding",
+          "names": [
+            "HistoryCommitment",
+            "PreparedBinding",
+            "PublicTrajectoryHeader",
+            "RoundBinding",
+            "TrajectoryParameters",
+            "TrajectoryWindow",
+            "derive_trajectory_parameters",
+            "history_seed",
+            "prepare_input"
+          ]
+        },
+        {
+          "module": "sigma.crypto.primitives",
+          "names": [
+            "hash_bytes"
+          ]
+        },
+        {
+          "module": "sigma.layout",
+          "names": [
+            "LayoutPlan",
+            "derive_layout",
+            "iter_placed_binding"
+          ]
+        },
+        {
+          "module": "sigma.layout.history",
+          "names": [
+            "HistoryLayoutPlan",
+            "derive_history_layout"
+          ]
+        },
+        {
+          "module": "sigma.rounds.control",
+          "names": [
+            "CancellationToken",
+            "check_cancellation",
+            "checked_source"
+          ]
+        },
+        {
+          "module": "sigma.rounds.framing",
+          "names": [
+            "DeepFoldFrame",
+            "RoundFrame"
+          ]
+        },
+        {
+          "module": "sigma.rounds.trajectory",
+          "names": [
+            "_history_deep_tasks",
+            "_history_deep_transition",
+            "_history_wide_transition",
+            "_initial_state"
+          ]
+        },
+        {
+          "module": "sigma.sources",
+          "names": [
+            "CanonicalSource"
+          ]
+        },
+        {
+          "module": "sigma.spec.codec",
+          "names": [
+            "encode_bytes_sequence"
+          ]
+        },
+        {
+          "module": "sigma.spec.encoding",
+          "names": [
+            "encode_uint"
+          ]
+        },
+        {
+          "module": "sigma.spec.ids",
+          "names": [
+            "DomainId",
+            "LayoutKind"
+          ]
+        },
+        {
+          "module": "sigma.spec.transcript",
+          "names": [
+            "encode_transcript"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "experiments/dependency.py",
+      "sha256": "1b1231ffcbdd243960b6d5272d607a4b5776bcbb7861e9209753d78ad0a6bcc5",
+      "static_imports": [
+        {
+          "module": "sigma",
+          "names": [
+            "Context",
+            "Suite",
+            "evaluate"
+          ]
+        },
+        {
+          "module": "sigma.backends",
+          "names": [
+            "SERIAL_DEEP_BRANCH_BACKEND"
+          ]
+        },
+        {
+          "module": "sigma.binding",
+          "names": [
+            "HistoryCommitment",
+            "PersistentBinding",
+            "PreparedBinding"
+          ]
+        },
+        {
+          "module": "sigma.rounds.trajectory",
+          "names": [
+            "_history_deep_transition"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "experiments/adaptivity.py",
+      "sha256": "0ea2f967b2bf4021010a04939d46c41773d0530b27d6995f83d91e3991ce0197",
+      "static_imports": [
+        {
+          "module": "sigma",
+          "names": [
+            "Context",
+            "Suite"
+          ]
+        },
+        {
+          "module": "sigma.binding",
+          "names": [
+            "HistoryCommitment",
+            "PersistentBinding",
+            "PreparedBinding",
+            "RoundBinding",
+            "history_seed"
+          ]
+        },
+        {
+          "module": "sigma.layout.history",
+          "names": [
+            "derive_history_layout",
+            "place_round_binding"
+          ]
+        },
+        {
+          "module": "sigma.sources",
+          "names": [
+            "BytesSource"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "experiments/performance.py",
+      "sha256": "d4abe0260861e04d825af3fefc56db2c019d79023931394d03596e9ee9985704",
+      "static_imports": [
+        {
+          "module": "sigma",
+          "names": [
+            "Context",
+            "Digest",
+            "Hasher",
+            "Suite",
+            "hash_bytes",
+            "verify",
+            "verify_structure"
+          ]
+        },
+        {
+          "module": "sigma.backends.branches",
+          "names": [
+            "ProcessDeepBranchBackend",
+            "ThreadDeepBranchBackend"
+          ]
+        },
+        {
+          "module": "sigma.binding",
+          "names": [
+            "prepare_anchor",
+            "prepare_input"
+          ]
+        },
+        {
+          "module": "sigma.instrumentation",
+          "names": [
+            "count_primitives"
+          ]
+        },
+        {
+          "module": "sigma.outputs.digest",
+          "names": [
+            "digest_from_evaluation"
+          ]
+        },
+        {
+          "module": "sigma.rounds.control",
+          "names": [
+            "EvaluationCancelled"
+          ]
+        },
+        {
+          "module": "sigma.rounds.evaluate",
+          "names": [
+            "evaluate"
+          ]
+        },
+        {
+          "module": "sigma.sources",
+          "names": [
+            "BytesSource",
+            "SpoolingStreamSource"
+          ]
+        },
+        {
+          "module": "sigma.spec.ids",
+          "names": [
+            "DomainId"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "scripts/fuzz_codecs.py",
+      "sha256": "e515b9560ebcf138d5e486fee7becee461a3d1ca630a7c30d61279eddee445cd",
+      "static_imports": [
+        {
+          "module": "sigma.binding",
+          "names": [
+            "HistoryCommitment",
+            "PersistentBinding",
+            "TrajectoryWindow"
+          ]
+        },
+        {
+          "module": "sigma.layout",
+          "names": [
+            "HistoryLayoutPlan"
+          ]
+        },
+        {
+          "module": "sigma.outputs.digest",
+          "names": [
+            "Digest",
+            "digest_from_evaluation"
+          ]
+        },
+        {
+          "module": "sigma.rounds.evaluate",
+          "names": [
+            "evaluate"
+          ]
+        },
+        {
+          "module": "sigma.sources",
+          "names": [
+            "BytesSource"
+          ]
+        },
+        {
+          "module": "sigma.spec.context",
+          "names": [
+            "Context"
+          ]
+        },
+        {
+          "module": "sigma.spec.encoding",
+          "names": [
+            "DecodeError"
+          ]
+        },
+        {
+          "module": "sigma.spec.ids",
+          "names": [
+            "Suite"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "scripts/fuzz_atheris.py",
+      "sha256": "8a866ebd3b2ba98c9295728a528fd2c7e1a5e619c7ad720545a2a57aa80700bf",
+      "static_imports": [
+        {
+          "module": "sigma.spec.encoding",
+          "names": [
+            "DecodeError"
+          ]
+        }
+      ],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": []
+    },
+    {
+      "file": "scripts/validate_project.py",
+      "sha256": "2c8371c9b38304f00edd6cc58bcfc90dd2072173373439d27992bd75403928f9",
+      "static_imports": [],
+      "literal_dynamic_modules": [],
+      "parseable_embedded_string_imports": [
+        {
+          "module": "sigma",
+          "names": []
+        },
+        {
+          "module": "sigma",
+          "names": [
+            "Context",
+            "Digest",
+            "Hasher",
+            "Suite",
+            "hash_bytes",
+            "hash_reader",
+            "verify"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Read-only source/contract analysis and generated map only; no Cargo or consumer execution.",
+    "AST imports and parseable literal strings cannot discover arbitrary computed imports or monkeypatches; installed API and consumer integration remain required.",
+    "No experiment controls, statistical acquisition, cryptanalysis or hardness work was executed or proposed.",
+    "Private bridge operation payloads and symbols remain proposed and require independent design review."
+  ],
+  "formal_phase_acceptance": false,
+  "anchors": {
+    "docs/rust/design/sigma.h": "9dd62cb23e8229bdc6896dc8013b010ef31f8cfe05ef6a278dacac1840a3b312",
+    "docs/rust/CAPABILITY-MATRIX.md": "5dcb519d59b3fe99bafe716fc2e8fd7ac5858ea78852e042d5fcd7f3ce1e3e72",
+    "docs/rust/COMPATIBILITY-CONTRACT.md": "9b7ee668f9f93f699887340e774c8a454e0faa936fb9e15a45581fb64f6d01b2",
+    "docs/rust/ABI.md": "6ba96d37c63a2d7fed9b60df82bb988bdc84061d82d5efef00679b8d39362cab",
+    "docs/rust-implementation/evidence/freeze.json": "285376f49802b154a129910723a705f15ceb70c9a6fbd79baae333d36d72f303",
+    "docs/rust-implementation/python-bridge-gap-map.md": "3274668b3ecc4aa0edec667df0805af85edfe1d128ed97c4bb4c9d3f34cc0568"
+  }
+}

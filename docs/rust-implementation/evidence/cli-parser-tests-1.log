@@ -1,0 +1,14 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+   Compiling sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+   Compiling sigma-cli v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli)
+    Finished `release` profile [optimized] target(s) in 11.12s
+     Running unittests src/main.rs (target/release/deps/sigma-7befd036629d19f0)
+
+running 4 tests
+test tests::attached_output_paths_keep_native_non_utf8_bytes ... ok
+test tests::every_option_occurrence_is_validated_and_flags_are_never_consumed_as_paths ... ok
+test tests::verify_requires_even_empty_context_components_and_output_is_hash_only ... ok
+test tests::python_hex_whitespace_is_only_accepted_between_complete_bytes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

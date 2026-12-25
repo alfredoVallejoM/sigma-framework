@@ -66,12 +66,23 @@ for line in sys.stdin:
     def test_first_disagreement_keeps_raw_stdout_and_cannot_be_overwritten(self):
         with tempfile.TemporaryDirectory() as folder:
             args = self.make_run(folder, wrong=True)
+            cases = list(records(args.codecs))
+            second = {**cases[0], "case_id":"codec/context/test/001", "index":1}
+            args.codecs.write_text("".join(canonical(case) + "\n" for case in [*cases, second]))
+            manifest = args.codecs.parent / "manifest.json"
+            data = strict_json(manifest.read_text())
+            data["files"]["cases.jsonl"] = sha256(args.codecs)
+            manifest.write_text(canonical(data))
+            args.case_id.append(second["case_id"])
             with patch("conformance.native.source_manifest", return_value={}), patch("conformance.native.candidate_sources", return_value={}):
-                with self.assertRaisesRegex(ValueError, "JSONL comparison"):
+                with self.assertRaisesRegex(ValueError, "immediate native outputs"):
                     run(args)
             diagnostic = args.run / "first-diagnostic.json"
             first = diagnostic.read_bytes()
             self.assertEqual(strict_json(first)["status"], "error")
+            self.assertEqual(strict_json(first)["path"], "outputs.accepted")
+            self.assertEqual(len(list(records(args.run / "native-requests.jsonl"))), 1)
+            self.assertEqual(len(list(records(args.run / "native-results.jsonl"))), 1)
             self.assertIn(b'"accepted": true', (args.run / "native-results.jsonl").read_bytes())
             with self.assertRaises(FileExistsError):
                 run(args)

@@ -3,7 +3,8 @@
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use sigma_core::{
-    Context, Error, Result,
+    Context, Error, Result, api,
+    backends::{ProcessDeepBranchBackend, ThreadDeepBranchBackend},
     binding::{
         TrajectoryWindow,
         history::{HistoryCommitment, RoundBinding},
@@ -17,7 +18,7 @@ use sigma_core::{
             DeepBranchFrame, DeepFoldFrame, InitFrame, RoundFrame, StateFrame, VectorRoundFrame,
         },
     },
-    sources::{CanonicalSource, SourceChunks},
+    sources::{BytesSource, CanonicalSource, FileOptions, Hasher, SourceChunks, SourcePolicy},
     spec::{ids::RoundProfileId, transcript::TranscriptSink},
 };
 use std::{
@@ -143,13 +144,32 @@ fn evaluate_request(request: &Value) -> Result<Value> {
         read_bytes: Cell::new(0),
         max_chunk: Cell::new(0),
     };
-    let evaluation = evaluate(&context, &source, None, None, true)?;
+    let bytes = if text(request, "mode")? == "route" {
+        if length > (1 << 20) + 1 {
+            return Err(Error::LimitExceeded("operational baseline input"));
+        }
+        let message = std::fs::read(&source.path)?;
+        if message.len() as u64 != length {
+            return Err(Error::SourceChanged("operational input length changed"));
+        }
+        Some(BytesSource::new(message))
+    } else {
+        None
+    };
+    let selected: &dyn CanonicalSource = bytes
+        .as_ref()
+        .map_or(&source as &dyn CanonicalSource, |source| source);
+    let evaluation = if bytes.is_some() {
+        api::evaluate(&context, selected, None, None)?
+    } else {
+        evaluate(&context, selected, None, None, true)?
+    };
     let trace = evaluation
         .trace()
         .ok_or(Error::InvalidState("conformance requires trace"))?;
     let prepared = evaluation.prepared();
     let binding = prepared.binding();
-    let initial = InitFrame::new(&context, prepared, trace.init_layout(), &source)?;
+    let initial = InitFrame::new(&context, prepared, trace.init_layout(), selected)?;
     let init_frame = if text(request, "mode")? == "large" {
         let file = OpenOptions::new()
             .write(true)
@@ -268,23 +288,102 @@ fn evaluate_request(request: &Value) -> Result<Value> {
     Ok(outputs)
 }
 
+fn route_request(request: &Value) -> Result<Value> {
+    let route = text(request, "route")?;
+    if route == "bytes" {
+        return evaluate_request(request);
+    }
+    let context = Context::from_bytes(&unhex(text(request, "context_hex")?)?)?;
+    let path = PathBuf::from(text(request, "message_file")?);
+    let length = request["message_size"]
+        .as_u64()
+        .ok_or(Error::InvalidInput("missing input length"))?;
+    if length > (1 << 20) + 1 {
+        return Err(Error::LimitExceeded("operational baseline input"));
+    }
+    if path.metadata()?.len() != length {
+        return Err(Error::SourceChanged("operational input length changed"));
+    }
+    let digest = match route {
+        "file" => api::hash_file(
+            &context,
+            &path,
+            FileOptions {
+                snapshot: true,
+                use_mmap: false,
+            },
+            None,
+            None,
+        )?,
+        "reader-4096" | "reader-65536" => {
+            let read_size = route[7..]
+                .parse()
+                .map_err(|_| Error::InvalidInput("invalid reader chunk size"))?;
+            api::hash_reader(
+                &context,
+                &mut File::open(&path)?,
+                SourcePolicy {
+                    read_size,
+                    ..SourcePolicy::default()
+                },
+                None,
+                None,
+            )?
+        }
+        "incremental-1" | "incremental-4096" | "incremental-1048576" => {
+            let size: usize = route[12..]
+                .parse()
+                .map_err(|_| Error::InvalidInput("invalid incremental chunk size"))?;
+            let mut input = File::open(&path)?;
+            let mut buffer = vec![0; size];
+            let mut hasher = Hasher::new(context.clone(), None, SourcePolicy::default())?;
+            loop {
+                let mut filled = 0;
+                while filled < size {
+                    match input.read(&mut buffer[filled..]) {
+                        Ok(0) => break,
+                        Ok(count) => filled += count,
+                        Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+                        Err(error) => return Err(error.into()),
+                    }
+                }
+                if filled == 0 {
+                    break;
+                }
+                hasher.update(&buffer[..filled])?;
+            }
+            hasher.finalize(None)?
+        }
+        "thread-2" | "thread-4" => {
+            let message = std::fs::read(&path)?;
+            let workers = if route == "thread-2" { 2 } else { 4 };
+            api::hash_bytes(
+                &context,
+                &message,
+                Some(&ThreadDeepBranchBackend::new(workers)?),
+                None,
+            )?
+        }
+        "process-2" | "process-4" => {
+            let message = std::fs::read(&path)?;
+            let workers = if route == "process-2" { 2 } else { 4 };
+            let backend = ProcessDeepBranchBackend::new(workers, text(request, "worker_file")?)?;
+            api::hash_bytes(&context, &message, Some(&backend), None)?
+        }
+        _ => return Err(Error::InvalidInput("unknown operational route")),
+    };
+    Ok(json!({"context":blob(&context.to_bytes()?),"digest":blob(&digest.to_bytes()?)}))
+}
+
 fn codec_request(request: &Value) -> Result<Value> {
     let input = unhex(text(request, "input_hex")?)?;
     let result = match text(request, "parser")? {
         "context" => Context::from_bytes(&input).and_then(|value| value.to_bytes()),
-        "binding" => {
-            PersistentBinding::from_bytes(&input).and_then(|value| value.to_bytes())
-        }
-        "window" => {
-            TrajectoryWindow::from_bytes(&input).and_then(|value| value.to_bytes())
-        }
+        "binding" => PersistentBinding::from_bytes(&input).and_then(|value| value.to_bytes()),
+        "window" => TrajectoryWindow::from_bytes(&input).and_then(|value| value.to_bytes()),
         "digest" => SigmaDigest::from_bytes(&input).and_then(|value| value.to_bytes()),
-        "history" => {
-            HistoryCommitment::from_bytes(&input).and_then(|value| value.to_bytes())
-        }
-        "layout-plan" => {
-            HistoryLayoutPlan::from_bytes(&input).and_then(|value| value.to_bytes())
-        }
+        "history" => HistoryCommitment::from_bytes(&input).and_then(|value| value.to_bytes()),
+        "layout-plan" => HistoryLayoutPlan::from_bytes(&input).and_then(|value| value.to_bytes()),
         _ => return Err(Error::InvalidInput("unknown conformance parser")),
     };
     Ok(match result {
@@ -295,6 +394,10 @@ fn codec_request(request: &Value) -> Result<Value> {
 
 fn run() -> std::result::Result<(), Box<dyn std::error::Error>> {
     let source_commit = env::args().nth(1).ok_or("source commit is required")?;
+    if source_commit == "--build-id" {
+        println!("{}", sigma_core::version::BUILD_ID);
+        return Ok(());
+    }
     if source_commit.len() != 40
         || !source_commit
             .bytes()
@@ -338,6 +441,7 @@ fn run() -> std::result::Result<(), Box<dyn std::error::Error>> {
         let result = match text(&request, "mode")? {
             "evaluate" | "large" => evaluate_request(&request),
             "codec" => codec_request(&request),
+            "route" => route_request(&request),
             _ => Err(Error::InvalidInput("unknown native request mode")),
         };
         let (status, outputs) = match result {

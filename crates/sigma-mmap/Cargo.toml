@@ -1,0 +1,13 @@
+[package]
+name = "sigma-mmap"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Private immutable file snapshot adapter for sigma-core"
+publish = false
+
+[dependencies]
+memmap2 = "=0.9.12"
+tempfile = "=3.27.0"

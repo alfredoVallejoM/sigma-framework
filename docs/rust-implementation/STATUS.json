@@ -89,16 +89,20 @@
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "2.5": {
+      "evidence": [
+        "differential-validation.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "independent_review": "review-differential.json",
+      "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "3.1": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "3.2": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "3.3": {
       "independent_acceptance": false,
@@ -110,15 +114,15 @@
     },
     "3.5": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "4.1": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "4.2": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "4.3": {
       "independent_acceptance": false,

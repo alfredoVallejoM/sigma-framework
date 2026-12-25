@@ -2,6 +2,7 @@ use super::types::{PersistentBinding, TrajectoryParameters};
 use crate::{
     Context, Error, Result,
     crypto::primitives::ShakeReader,
+    instrumentation::{Phase, phase},
     spec::{ids::DomainId, transcript::encode_transcript},
     suites::get_suite,
 };
@@ -47,6 +48,7 @@ pub fn derive_trajectory_parameters(
     context: &Context,
     binding: &PersistentBinding,
 ) -> Result<TrajectoryParameters> {
+    let _phase = phase(Phase::Parameters);
     if binding.anchor().suite_id() != context.fields().suite_id {
         return Err(Error::InvalidInput(
             "binding and context suites do not match",

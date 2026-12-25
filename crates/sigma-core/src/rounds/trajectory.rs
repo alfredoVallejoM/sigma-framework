@@ -2,7 +2,7 @@
 
 use crate::{
     Context, Error, Result,
-    backends::{DeepBranchBackend, DeepBranchTask, SERIAL_DEEP_BRANCH_BACKEND, execute_deep_tasks},
+    backends::{BackendEvaluation, DeepBranchBackend, DeepBranchTask, SERIAL_DEEP_BRANCH_BACKEND},
     binding::{
         PreparedBinding, PublicTrajectoryHeader, TrajectoryParameters, TrajectoryWindow,
         derive_trajectory_parameters,
@@ -10,6 +10,7 @@ use crate::{
         prepare_input,
     },
     crypto::primitives::{HashAccumulator, hash_bytes},
+    instrumentation::{Phase, phase},
     layout::{
         LayoutPlan,
         history::{HistoryLayoutPlan, derive_history_layout},
@@ -157,6 +158,8 @@ impl Evaluation {
                 "trace contains an incorrect branch set count",
             ));
         }
+        let cancellation = CancellationToken::new();
+        let mut backend = BackendEvaluation::new(&SERIAL_DEEP_BRANCH_BACKEND, &cancellation);
         for index in 0..expected_count - 1 {
             let transition = transition(
                 &self.context,
@@ -164,7 +167,7 @@ impl Evaluation {
                 index as u64,
                 &trace.states[index],
                 &trace.histories[index],
-                &SERIAL_DEEP_BRANCH_BACKEND,
+                &mut backend,
             )?;
             if transition.layout != trace.round_layouts[index] {
                 return Err(Error::InvalidInput(
@@ -187,6 +190,7 @@ impl Evaluation {
                 ));
             }
         }
+        backend.finish()?;
         Ok(())
     }
 }
@@ -218,6 +222,7 @@ fn initial_state(
     layout: &LayoutPlan,
     source: &dyn CanonicalSource,
 ) -> Result<Vec<u8>> {
+    let _phase = phase(Phase::Init);
     let frame = InitFrame::new(context, prepared, layout, source)?;
     if context.fields().round_profile != RoundProfileId::DeepVector {
         let mut accumulator =
@@ -265,8 +270,9 @@ fn transition(
     index: u64,
     state: &[u8],
     history: &HistoryCommitment,
-    backend: &dyn DeepBranchBackend,
+    backend: &mut BackendEvaluation<'_>,
 ) -> Result<Transition> {
+    let _phase = phase(Phase::Rounds);
     let binding = prepared.binding();
     let round_binding = RoundBinding::new(binding.clone(), history.clone());
     let layout = derive_history_layout(context, &round_binding, index, state.len() as u64)?;
@@ -314,8 +320,16 @@ fn transition(
                     )
                 })
                 .collect::<Result<Vec<_>>>()?;
-            let branches = execute_deep_tasks(backend, &tasks)?;
+            let branches = {
+                let _phase = phase(Phase::Branches);
+                backend
+                    .execute(index, &tasks)?
+                    .into_iter()
+                    .map(|result| result.value().to_vec())
+                    .collect::<Vec<_>>()
+            };
             let successor = if profile == RoundProfileId::Deep {
+                let _phase = phase(Phase::Fold);
                 let fold = DeepFoldFrame::new(context, index, &branches)?;
                 hash_bytes(
                     context.fields().state_algorithm,
@@ -354,6 +368,7 @@ fn evaluate_profile(
     let default_token = CancellationToken::new();
     let token = cancellation.unwrap_or(&default_token);
     token.raise_if_cancelled()?;
+    let mut backend = BackendEvaluation::new(backend, token);
     let source = CancellableSource::new(source, token);
     let prepared = prepare_input(context, &source, None, token)?;
     let binding = prepared.binding();
@@ -382,7 +397,7 @@ fn evaluate_profile(
         .ok_or(Error::LimitExceeded("trajectory transition count overflow"))?;
     for index in 0..count {
         token.raise_if_cancelled()?;
-        let next = transition(context, &prepared, index, &state, &history, backend)?;
+        let next = transition(context, &prepared, index, &state, &history, &mut backend)?;
         token.raise_if_cancelled()?;
         state = next.state;
         history = next.history;
@@ -400,6 +415,8 @@ fn evaluate_profile(
     }
     let header = make_header(&prepared, &parameters)?;
     let window = TrajectoryWindow::new(parameters, window_states)?;
+    token.raise_if_cancelled()?;
+    backend.finish()?;
     token.raise_if_cancelled()?;
     Ok(Evaluation {
         context: context.clone(),

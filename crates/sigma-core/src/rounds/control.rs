@@ -71,12 +71,20 @@ impl CanonicalSource for CancellableSource<'_> {
                 done = true;
                 return Some(Err(error));
             }
-            let chunk = chunks.next();
+            let chunk = match chunks.next() {
+                Some(Err(error)) => {
+                    // Python's iterator exception propagates before its next
+                    // cancellation check. Preserve every source error here.
+                    done = true;
+                    return Some(Err(error));
+                }
+                chunk => chunk,
+            };
             if let Err(error) = self.token.raise_if_cancelled() {
                 done = true;
                 return Some(Err(error));
             }
-            if chunk.as_ref().is_none_or(Result::is_err) {
+            if chunk.is_none() {
                 done = true;
             }
             chunk

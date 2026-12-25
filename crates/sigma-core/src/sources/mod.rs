@@ -1,5 +1,17 @@
 //! Replayable canonical byte sources. Borrowing a source never closes it.
 
+pub mod canonical;
+pub mod file;
+pub mod incremental;
+pub mod io;
+pub mod spool;
+
+pub use canonical::{DEFAULT_MAX_MEMORY_BYTES, DEFAULT_MAX_SPOOL_BYTES, SourcePolicy};
+pub use file::{MmapFileSource, StableFileSource};
+pub use incremental::{Checkpoint, Hasher};
+pub use io::{FileOptions, digest_file, evaluate_file, evaluate_reader};
+pub use spool::{IncrementalSpoolSource, SpoolingStreamSource};
+
 use std::borrow::Cow;
 
 use crate::{Error, Result};

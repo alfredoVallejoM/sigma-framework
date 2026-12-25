@@ -562,3 +562,44 @@ fn cancellation_is_monotonic_and_checks_before_and_after_user_reads() -> Result<
     assert!(matches!(collect(&cancellable, 1), Err(Error::Cancelled)));
     Ok(())
 }
+
+#[test]
+fn source_errors_keep_precedence_over_cancellation_from_the_same_read() -> Result<()> {
+    struct FailsAndCancels {
+        token: CancellationToken,
+        kind: u8,
+    }
+    impl CanonicalSource for FailsAndCancels {
+        fn byte_length(&self) -> Result<u64> {
+            Ok(1)
+        }
+        fn iter_chunks(&self, _: usize) -> Result<SourceChunks<'_>> {
+            Ok(Box::new(std::iter::once_with(|| {
+                self.token.cancel();
+                Err(match self.kind {
+                    0 => Error::Io(std::io::Error::other("sentinel read failure")),
+                    1 => Error::SourceChanged("sentinel source change"),
+                    _ => Error::LimitExceeded("sentinel source limit"),
+                })
+            })))
+        }
+    }
+    for kind in 0..3 {
+        let token = CancellationToken::new();
+        let source = FailsAndCancels {
+            token: token.clone(),
+            kind,
+        };
+        let cancellable = CancellableSource::new(&source, &token);
+        let mut chunks = replay(&cancellable, 1)?;
+        let error = chunks.next().unwrap().unwrap_err();
+        assert!(match kind {
+            0 => matches!(error, Error::Io(_)),
+            1 => matches!(error, Error::SourceChanged(_)),
+            _ => matches!(error, Error::LimitExceeded(_)),
+        });
+        assert!(token.cancelled());
+        assert!(chunks.next().is_none());
+    }
+    Ok(())
+}

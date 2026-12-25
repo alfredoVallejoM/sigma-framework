@@ -1,0 +1,14 @@
+{
+  "captured_recipe_build_id": "0a5b7626d31f892ed5df1570c7a3bda69fb1bb11aa0b2dcbb5027fd9f6481ffa",
+  "independent_tests_executed": 0,
+  "native_compilation_executed": false,
+  "native_worker_build_id": "8abedb0c5b2f6f35b6177adcfa73cf2e09f52f62c6b9c7e9fb5d9ddce05cfd4a",
+  "next_step": "Wait for the final frozen candidate, then capture its complete build-input list and verify the worker handshake before reproducing existing test binaries.",
+  "production_defect": false,
+  "reason": "Snapshot and native build belong to different intermediate candidates; build.rs gained example membership after the 93-test build and Callback changed later.",
+  "review_recipe_note": "The initial capture recipe listed the original build inputs and did not add the newly included conformance example. Final capture will use the actual build-script emitted file set.",
+  "schema": "sigma-rust3-review-preflight-stopped-v1",
+  "snapshot": "docs/rust-implementation/evidence/rust3-precallback-source.json",
+  "snapshot_sha256": "bdddf5c1410cbb8cc6d145eb8506762eb3250fcb8615a652fdd833efd7142910",
+  "status": "stopped-before-tests"
+}

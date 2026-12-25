@@ -4,6 +4,7 @@ use super::types::PersistentBinding;
 use crate::{
     Context, Error, Result,
     crypto::hash_bytes,
+    instrumentation::{Phase, phase},
     spec::{
         codec::{decode_record, encode_record},
         encoding::decode_uint,
@@ -96,6 +97,7 @@ fn validate_history_context(context: &Context, binding: &PersistentBinding) -> R
 }
 
 pub fn history_seed(context: &Context, binding: &PersistentBinding) -> Result<HistoryCommitment> {
+    let _phase = phase(Phase::History);
     validate_history_context(context, binding)?;
     let transcript = encode_transcript(
         DomainId::HistorySeed,
@@ -117,6 +119,7 @@ pub fn history_step(
     round_index: u64,
     state: &[u8],
 ) -> Result<HistoryCommitment> {
+    let _phase = phase(Phase::History);
     validate_history_context(context, binding)?;
     let next = round_index
         .checked_add(1)

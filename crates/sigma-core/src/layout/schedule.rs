@@ -10,6 +10,7 @@ use crate::{
         parameters::sample_uniform, prepare::derive_length_signature, types::PersistentBinding,
     },
     crypto::ShakeReader,
+    instrumentation::{Phase, phase},
     sources::SourceChunks,
     spec::{
         ids::{DomainId, LayoutKind},
@@ -44,6 +45,7 @@ pub fn derive_layout(
     round_index: u64,
     base_length: u64,
 ) -> Result<LayoutPlan> {
+    let _phase = phase(Phase::Layout);
     validate_persistent_binding(context, binding)?;
     if kind == LayoutKind::Init && round_index != 0 {
         return Err(Error::InvalidInput(

@@ -1,0 +1,24 @@
+{
+  "author": "/root/rust_primitives",
+  "binary_sha256": "fdc8f24278145aee72cbec6a8f4d08a1151db77d8d756cb4c0fd81ead6de6ea6",
+  "candidate_commit": "51b55dcbb02a6284199bc7b737761434883a0cac",
+  "candidate_source_files": 41,
+  "committed_source_sha256_matches": true,
+  "compared_results": 12684,
+  "independent_regressions": "evidence/differential-runner-independent-2.log",
+  "inspection": [
+    "Producer receives raw contexts, messages and codec inputs only; expected data stays in trusted runner.",
+    "Streaming reference adapter preserves original domain prefixes, records, placement order and round functions; small complete-reference tests cover all suites.",
+    "Full driver checks identity, completeness, duplicate/missing responses, complete outputs and first diagnostic.",
+    "Build receipt, committed source hashes and preserved executable jointly bind the historical candidate; argv commit alone does not."
+  ],
+  "large_stream_bytes": 2013285516,
+  "large_streams": 12,
+  "open_mandatory_defects": [],
+  "receipt_path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/differential-20261225-51b55dc/full/receipt.json",
+  "receipt_sha256": "42c9d62b51d421cb2ff1f5581323d7cd90f51d234bb97b40d487f846272e7d2c",
+  "reviewer": "/root",
+  "schema": "sigma-independent-differential-review-v1",
+  "scope": "Historical 51b55dc core-only 2.5 acceptance evidence; later operational routes and installed clients require their own receipts.",
+  "status": "PASS"
+}

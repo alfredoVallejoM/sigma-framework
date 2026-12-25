@@ -2,6 +2,12 @@
 
 use std::{cell::RefCell, collections::BTreeMap, rc::Rc};
 
+mod parallel;
+pub(crate) use parallel::ParallelObservations;
+pub use parallel::{
+    Phase, PhaseEvent, PhaseEventKind, PhaseGuard, PhaseScope, observe_phases, phase,
+};
+
 use crate::{
     Error, Result,
     spec::ids::{AlgorithmId, DomainId},
@@ -141,6 +147,12 @@ impl CaptureScope {
     }
     pub fn retained_bytes(&self) -> usize {
         self.state.borrow().allocated
+    }
+    pub(crate) fn take_records(&self) -> Vec<OracleInput> {
+        let mut state = self.state.borrow_mut();
+        let records = std::mem::take(&mut state.records);
+        state.allocated -= records.iter().map(|item| item.data.len()).sum::<usize>();
+        records
     }
 }
 

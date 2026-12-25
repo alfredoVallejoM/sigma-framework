@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/sigma-core"]
+members = ["crates/sigma-core", "crates/sigma-mmap", "crates/sigma-cli"]
 resolver = "3"
 
 [workspace.package]

@@ -1,10 +1,11 @@
-use std::any::{Any, TypeId};
+use std::{any::Any, sync::Arc};
 
 use subtle::ConstantTimeEq;
 
 use crate::{
     Error, Result,
     crypto::primitives::hash_bytes,
+    instrumentation::{OracleInput, PrimitiveCount},
     spec::ids::{ALGORITHM_OUTPUT_SIZE, AlgorithmId, DomainId},
 };
 
@@ -12,7 +13,7 @@ use crate::{
 pub struct DeepBranchTask {
     position: u16,
     algorithm: AlgorithmId,
-    frame: Vec<u8>,
+    frame: Arc<Vec<u8>>,
     domain: DomainId,
 }
 
@@ -29,7 +30,7 @@ impl DeepBranchTask {
         Ok(Self {
             position,
             algorithm,
-            frame,
+            frame: Arc::new(frame),
             domain,
         })
     }
@@ -52,6 +53,7 @@ impl DeepBranchTask {
 pub struct DeepBranchResult {
     position: u16,
     value: Vec<u8>,
+    observations: super::ipc::TaskObservations,
 }
 
 impl DeepBranchResult {
@@ -59,7 +61,11 @@ impl DeepBranchResult {
         if value.is_empty() {
             return Err(Error::InvalidInput("branch value must be non-empty"));
         }
-        Ok(Self { position, value })
+        Ok(Self {
+            position,
+            value,
+            observations: super::ipc::TaskObservations::default(),
+        })
     }
 
     pub fn position(&self) -> u16 {
@@ -67,6 +73,23 @@ impl DeepBranchResult {
     }
     pub fn value(&self) -> &[u8] {
         &self.value
+    }
+
+    pub fn primitive_counts(&self) -> &[PrimitiveCount] {
+        &self.observations.compatibility
+    }
+    pub fn physical_counts(&self) -> &[PrimitiveCount] {
+        &self.observations.physical
+    }
+    pub fn oracle_inputs(&self) -> &[OracleInput] {
+        &self.observations.inputs
+    }
+
+    pub(crate) fn set_observations(&mut self, observations: super::ipc::TaskObservations) {
+        self.observations = observations;
+    }
+    pub(crate) fn take_observations(&mut self) -> super::ipc::TaskObservations {
+        std::mem::take(&mut self.observations)
     }
 }
 
@@ -101,6 +124,13 @@ pub fn execute_deep_tasks(
     backend: &dyn DeepBranchBackend,
     tasks: &[DeepBranchTask],
 ) -> Result<Vec<Vec<u8>>> {
+    Ok(super::session::execute_validated_once(backend, tasks)?
+        .into_iter()
+        .map(|result| result.value)
+        .collect())
+}
+
+pub(crate) fn validate_tasks(tasks: &[DeepBranchTask]) -> Result<()> {
     if tasks.is_empty()
         || tasks
             .iter()
@@ -111,7 +141,14 @@ pub fn execute_deep_tasks(
             "branch task positions must be canonical",
         ));
     }
-    let mut results = backend.execute(tasks)?;
+    Ok(())
+}
+
+pub(crate) fn validate_results(
+    tasks: &[DeepBranchTask],
+    mut results: Vec<DeepBranchResult>,
+    trusted: bool,
+) -> Result<Vec<DeepBranchResult>> {
     if results.len() != tasks.len() {
         return Err(Error::InvalidState(
             "backend returned incomplete component set",
@@ -131,7 +168,7 @@ pub fn execute_deep_tasks(
         }
     }
     // Native trust comes from the concrete type; an extension cannot opt in by name.
-    if Any::type_id(backend) != TypeId::of::<SerialDeepBranchBackend>() {
+    if !trusted {
         for (result, task) in results.iter().zip(tasks) {
             let expected = evaluate_task(task)?;
             if !bool::from(result.value.ct_eq(&expected.value)) {
@@ -139,7 +176,7 @@ pub fn execute_deep_tasks(
             }
         }
     }
-    Ok(results.into_iter().map(|result| result.value).collect())
+    Ok(results)
 }
 
 #[cfg(test)]

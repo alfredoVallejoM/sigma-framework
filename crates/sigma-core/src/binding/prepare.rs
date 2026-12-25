@@ -8,6 +8,7 @@ use super::types::{
 use crate::{
     Context, Error, Result,
     crypto::primitives::{HashAccumulator, hash_bytes},
+    instrumentation::{Phase, phase},
     rounds::control::{CancellableSource, CancellationToken},
     sources::CanonicalSource,
     spec::{
@@ -139,6 +140,7 @@ fn anchor_pass(
     source: &dyn CanonicalSource,
     cancel: &CancellationToken,
 ) -> Result<(Anchor, [u8; 32])> {
+    let _phase = phase(Phase::Anchor);
     cancel.raise_if_cancelled()?;
     let cardinality = CardinalityDescriptor::new(source.byte_length()?);
     let context_bytes = context.to_bytes()?;
@@ -193,6 +195,7 @@ pub fn prepare_input(
 ) -> Result<PreparedBinding> {
     let source = CancellableSource::new(source, cancel);
     let (anchor, identity) = anchor_pass(context, &source, cancel)?;
+    let _phase = phase(Phase::JointAndLength);
     let cardinality = CardinalityDescriptor::new(anchor.message_length());
     let context_bytes = context.to_bytes()?;
     let cardinality_bytes = cardinality.to_bytes()?;

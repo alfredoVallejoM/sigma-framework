@@ -10,6 +10,7 @@ use crate::{
         history::RoundBinding, parameters::sample_uniform, prepare::derive_length_signature,
     },
     crypto::ShakeReader,
+    instrumentation::{Phase, phase},
     sources::SourceChunks,
     spec::{
         codec::{decode_record, encode_record},
@@ -184,6 +185,7 @@ pub fn derive_history_layout(
     round_index: u64,
     base_length: u64,
 ) -> Result<HistoryLayoutPlan> {
+    let _phase = phase(Phase::Layout);
     validate_round_binding(context, binding)?;
     if binding.history().round_index() != round_index {
         return Err(Error::InvalidInput(

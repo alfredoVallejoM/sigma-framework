@@ -1,0 +1,37 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+   Compiling sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+    Checking sigma-mmap v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-mmap)
+error: this `if` statement can be collapsed
+   --> crates/sigma-core/src/backends/ipc.rs:403:9
+    |
+403 | /         if let Ok(hash) = &mut accumulator {
+404 | |             if let Err(error) = hash.update(chunk) {
+405 | |                 accumulator = Err(error);
+406 | |             }
+407 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+403 ~         if let Ok(hash) = &mut accumulator
+404 ~             && let Err(error) = hash.update(chunk) {
+405 |                 accumulator = Err(error);
+406 ~             }
+    |
+
+error: this block may be rewritten with the `?` operator
+   --> crates/sigma-core/src/backends/thread.rs:228:13
+    |
+228 | /             if let Err(error) = response.result {
+229 | |                 return Err(error);
+230 | |             }
+    | |_____________^ help: replace it with: `response.result?;`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#question_mark
+    = note: `-D clippy::question-mark` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::question_mark)]`
+
+error: could not compile `sigma-core` (lib) due to 2 previous errors

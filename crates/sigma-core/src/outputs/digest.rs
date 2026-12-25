@@ -63,6 +63,7 @@ impl Digest {
     }
 
     pub fn to_bytes(&self) -> Result<Vec<u8>> {
+        let _phase = crate::instrumentation::phase(crate::instrumentation::Phase::Serialization);
         encode_record(
             MAGIC,
             &[

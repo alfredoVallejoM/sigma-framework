@@ -1,0 +1,34 @@
+{
+  "files": {
+    "crates/sigma-core/src/rounds/control.rs": "5d2087d1e2ee05ccc728d7d69f34c4a00f804b64e3fe4e0104593af1ec4cc80d",
+    "crates/sigma-core/tests/primitives.rs": "58aa4985bc591912b7a0d08003232d17c3ef3b8b77891e792223074b15bd7863"
+  },
+  "history": [
+    {
+      "basis": "Python iterator exception propagates before the following cancellation check; Rust previously checked token unconditionally after receiving Option<Result>.",
+      "state": "OPEN"
+    },
+    {
+      "implementation": "Any Some(Err(error)) is returned before the following token check. Successful chunks and normal EOF retain the posterior cancellation check.",
+      "state": "FIXED",
+      "test": "source_errors_keep_precedence_over_cancellation_from_the_same_read covers Io, SourceChanged and LimitExceeded; generic branch preserves any future source error.",
+      "validation": {
+        "execution_owner": "/root",
+        "independent_reviewer": "/root",
+        "log": "docs/rust-implementation/evidence/rust3-tests-2.log",
+        "log_identity": {
+          "bytes": 10752,
+          "sha256": "e263f0b176380e3367b42cab3fe2f816a2f8fdcf9f56ebb811a6c99434bc32f1"
+        },
+        "primitive_tests_passed": 10,
+        "state": "VERIFIED",
+        "verification": "Root inspected generic Err propagation before subsequent cancellation and compared original Python.",
+        "workspace_tests_passed": 93
+      }
+    }
+  ],
+  "independent_verification_claimed": true,
+  "issue": "Iterator error was replaced by cancellation triggered by the same next call.",
+  "previous_receipts_unchanged": true,
+  "schema": "sigma-cancellable-source-precedence-fix-v1"
+}

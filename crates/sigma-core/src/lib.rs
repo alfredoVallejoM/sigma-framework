@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 
+pub mod api;
 pub mod backends;
 pub mod binding;
 pub mod crypto;

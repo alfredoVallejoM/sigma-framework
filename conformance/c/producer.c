@@ -53,6 +53,56 @@ static size_t numeric_suffix(const char *route, const char *prefix) {
     if (errno || *end || !value || value > (1u << 24)) fail("route argument", 0);
     return (size_t)value;
 }
+static unsigned wire_kind(const char *argument) {
+    if (!strcmp(argument, "1")) return SIGMA_DIGEST;
+    if (!strcmp(argument, "2")) return SIGMA_EXPLICIT;
+    fail("wire kind", 0);
+}
+static void inspect_wire(unsigned kind, const char *path) {
+    sigma_result *result = NULL;
+    size_t n, i;
+    unsigned char *wire = read_file(path, &n);
+    sigma_status status = sigma_v1_inspect(kind, wire, n, &result);
+    free(wire);
+    printf("status %d\n", status);
+    if (status == SIGMA_OK) {
+        ok("inspect query", sigma_v1_result_copy(result,
+            kind == SIGMA_EXPLICIT ? SIGMA_AUDIT_WIRE : SIGMA_WIRE, 0, 0, NULL, 0, &n));
+        wire = (unsigned char *)malloc(n ? n : 1);
+        if (!wire) fail("inspect allocation", 0);
+        ok("inspect copy", sigma_v1_result_copy(result,
+            kind == SIGMA_EXPLICIT ? SIGMA_AUDIT_WIRE : SIGMA_WIRE, 0, 0, wire, n, &n));
+        printf("wire ");
+        for (i = 0; i < n; ++i) printf("%02x", wire[i]);
+        putchar('\n');
+        free(wire);
+    }
+    sigma_v1_result_free(result);
+}
+static void verify_wire(const char *context_path, const char *message_path,
+                        unsigned kind, const char *wire_path) {
+    sigma_context *context = NULL;
+    sigma_source *source = NULL;
+    size_t n;
+    uint8_t matched = 0;
+    unsigned char *wire = read_file(context_path, &n);
+    sigma_status status = sigma_v1_context_parse(wire, n, &context);
+    free(wire);
+    if (status == SIGMA_OK) {
+        wire = read_file(message_path, &n);
+        status = sigma_v1_source_bytes(wire, n, &source);
+        free(wire);
+    }
+    if (status == SIGMA_OK) {
+        wire = read_file(wire_path, &n);
+        status = sigma_v1_verify(context, source, kind, wire, n, NULL, &matched);
+        free(wire);
+    }
+    printf("status %d\n", status);
+    if (status == SIGMA_OK) printf("match %u\n", matched);
+    sigma_v1_source_free(source);
+    sigma_v1_context_free(context);
+}
 int main(int argc, char **argv) {
     sigma_context *context = NULL;
     sigma_options *options = NULL;
@@ -67,15 +117,25 @@ int main(int argc, char **argv) {
     uint32_t flags = 0;
     const char *route;
     unsigned branch;
-    if (argc != 4) fail("usage: producer context-file message-file route", 0);
     if (sigma_v1_abi() != (1u << 16)) fail("ABI", 0);
+    if (argc == 4 && !strcmp(argv[1], "--inspect")) {
+        inspect_wire(wire_kind(argv[2]), argv[3]);
+        if (fflush(stdout) || ferror(stdout)) fail("output write", errno);
+        return 0;
+    }
+    if (argc == 6 && !strcmp(argv[1], "--verify")) {
+        verify_wire(argv[2], argv[3], wire_kind(argv[4]), argv[5]);
+        if (fflush(stdout) || ferror(stdout)) fail("output write", errno);
+        return 0;
+    }
+    if (argc != 4) fail("usage: producer context-file message-file route, --inspect kind wire, or --verify context message kind wire", 0);
     route = argv[3];
     wire = read_file(argv[1], &n);
     ok("context", sigma_v1_context_parse(wire, n, &context));
     free(wire);
     ok("options", sigma_v1_options_new(&options));
-    if (!strcmp(route, "bytes")) {
-        ok("trace", sigma_v1_options_observe(options, SIGMA_TRACE, 0));
+    if (!strcmp(route, "bytes") || !strcmp(route, "bytes-untraced")) {
+        if (!strcmp(route, "bytes")) ok("trace", sigma_v1_options_observe(options, SIGMA_TRACE, 0));
         message = read_file(argv[2], &message_n);
         ok("hash_bytes", sigma_v1_hash_bytes(context, message, message_n, NULL, NULL, &direct));
         ok("bytes source", sigma_v1_source_bytes(message, message_n, &source));

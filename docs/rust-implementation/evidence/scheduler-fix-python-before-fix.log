@@ -1,0 +1,33 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ SourceBindingTests.test_replaced_builtin_scheduler_cannot_supply_forged_components _
+
+self = <test_sources_backends.SourceBindingTests testMethod=test_replaced_builtin_scheduler_cannot_supply_forged_components>
+
+    def test_replaced_builtin_scheduler_cannot_supply_forged_components(self):
+        from unittest.mock import patch
+        import sigma.backends.branches as branches
+    
+        class ForgedPool:
+            def __init__(self, **kwargs):
+                pass
+    
+            def map(self, function, payloads):
+                return iter(DeepBranchResult(index, b'x' * 64)
+                    for index, _ in enumerate(payloads))
+    
+            def shutdown(self, **kwargs):
+                pass
+    
+        tasks = (DeepBranchTask(0, AlgorithmId.SHA512, b'a'),)
+        context = Context.for_suite(Suite.DEEP, salt=b'', challenge=b'', application_context=b'')
+        with patch.object(branches, 'ThreadPoolExecutor', ForgedPool):
+            backend = ThreadDeepBranchBackend(2)
+>           with self.assertRaisesRegex(DeepBranchExecutionError, 'incorrect component'):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: DeepBranchExecutionError not raised
+
+../../../../.sigma-worktrees/rust-core/bindings/python/tests/test_sources_backends.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../.sigma-worktrees/rust-core/bindings/python/tests/test_sources_backends.py::SourceBindingTests::test_replaced_builtin_scheduler_cannot_supply_forged_components
+1 failed, 17 deselected in 0.31s

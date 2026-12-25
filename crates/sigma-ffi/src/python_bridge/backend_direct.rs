@@ -157,20 +157,23 @@ pub(crate) unsafe extern "C" fn sigma_py_v1_backend_execute(
                     }
                     _ => return Err(ARGUMENT),
                 };
+                let execute = || {
+                    if canonical == 1 {
+                        execute_deep_tasks(backend.as_ref(), &tasks).and_then(|values| {
+                            tasks
+                                .iter()
+                                .zip(values)
+                                .map(|(task, value)| DeepBranchResult::new(task.position(), value))
+                                .collect()
+                        })
+                    } else {
+                        backend.execute(&tasks)
+                    }
+                };
                 let result = if kind == 4 {
-                    backend.execute(&tasks).and_then(|results| {
-                        sigma_core::backends::branches::validate_trusted_results(&tasks, results)
-                    })
-                } else if canonical == 1 {
-                    execute_deep_tasks(backend.as_ref(), &tasks).and_then(|values| {
-                        tasks
-                            .iter()
-                            .zip(values)
-                            .map(|(task, value)| DeepBranchResult::new(task.position(), value))
-                            .collect()
-                    })
+                    sigma_core::instrumentation::without_compatibility(execute)
                 } else {
-                    backend.execute(&tasks)
+                    execute()
                 }
                 .map_err(status::core)?;
                 project(result)
@@ -197,7 +200,7 @@ mod tests {
     }
 
     #[test]
-    fn explicitly_replaced_builtin_scheduler_preserves_trust_without_rehashing() {
+    fn replaced_scheduler_results_are_recomputed_with_physical_accounting() {
         use sigma_core::instrumentation::count_primitives;
         let task = task(0, b"native primitive input");
         let value = [17; 64];
@@ -209,18 +212,24 @@ mod tests {
             },
         };
         let counts = count_primitives();
-        // This private mode is selected only for an explicitly replaced built-in
-        // scheduler, matching the original Python exact-type trust boundary.
+        // A replaced scheduler cannot supply unchecked values. Verification is
+        // physical work, separate from the original Python compatibility view.
         unsafe {
             let mut out = ptr::null_mut();
             assert_eq!(
                 sigma_py_v1_backend_execute(4, 0, 1, &task, 1, &result, 1, &mut out),
-                status::OK
+                status::BACKEND
             );
-            let response = Box::from_raw(out);
-            assert_eq!(response.blobs, [value.to_vec()]);
+            assert!(out.is_null());
             assert!(counts.counts().is_empty());
-            assert!(counts.physical_counts().is_empty());
+            assert_eq!(
+                counts
+                    .physical_counts()
+                    .iter()
+                    .map(|row| row.calls)
+                    .sum::<u64>(),
+                1
+            );
             assert_eq!(
                 sigma_py_v1_backend_execute(0, 0, 1, &task, 1, &result, 1, &mut out),
                 status::BACKEND

@@ -1,0 +1,63 @@
+{
+  "compiler_guard": {
+    "cpu_or_wall_time_limits": null,
+    "jobs": 1,
+    "memory_max_kernel": 1999998976,
+    "swap": 0
+  },
+  "defect_id": "rust-builtin-scheduler-public-trust",
+  "patch": {
+    "bytes": 10093,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/backend-validation-fix-20261225-1/fix.patch",
+    "sha256": "9ddd265f2d36034e165924f49578dbcc23e25ea99c2e2a756bbcc69f77da0eb4"
+  },
+  "previous_candidate": "68d7886/native8/wheel10",
+  "regressions": {
+    "core": {
+      "bytes": 477,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/backend-validation-fix-20261225-1/core-regression.log",
+      "sha256": "d6d456b133db916cb2b441f2eb90aeabe7f893e268daa488ae5c3317b6e52600"
+    },
+    "ffi": {
+      "bytes": 632,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/backend-validation-fix-20261225-1/ffi-regression.log",
+      "sha256": "91d0b731ecdc013fe7be2837e6de2dd6aa949bae88a937b9c5b9f541203d45f7"
+    },
+    "python_before_fix": {
+      "bytes": 1806,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/backend-validation-fix-20261225-1/python-before-fix.log",
+      "sha256": "db37134ecbba83133bdd0b5c41d3c745a2e749189be10ea58c33d47fb4a58ddb"
+    }
+  },
+  "results": {
+    "core_forged_scheduler_and_honest_accounting": "PASS",
+    "private_mode4_forged_value_rejected_physical_count1_compatibility_count0": "PASS",
+    "python_regression_on_new_native9": "PENDING",
+    "python_regression_on_old_wheel10": "EXPECTED_FAIL: forged values accepted; first diagnostic preserved"
+  },
+  "schema": "sigma-external-scheduler-value-fix-v1",
+  "scope": "All external callbacks recompute values. BuiltinSchedulerBackend selects only compatibility accounting suppression; physical provider work is retained. The public trusted-result helper has been removed. Private scheduler mode4 also recomputes values.",
+  "source_state": "working tree; native9 rebuild and independent verification pending",
+  "sources": {
+    "bindings/python/tests/test_sources_backends.py": {
+      "bytes": 18493,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/bindings/python/tests/test_sources_backends.py",
+      "sha256": "859676c0195c1e5e4ef79cb488bee9090dc1bf251dd1f9b4f4abac9313ed2d6d"
+    },
+    "crates/sigma-core/src/backends/branches.rs": {
+      "bytes": 9245,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/branches.rs",
+      "sha256": "931a063923726694803e4cc7c5e5ad28907d8b06218e952dc9de896ab1594a2a"
+    },
+    "crates/sigma-core/src/backends/session.rs": {
+      "bytes": 12839,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/session.rs",
+      "sha256": "9874157f3ad73786748a4a635d162461647228a2178ca7fdd148b76f8d9ffcc6"
+    },
+    "crates/sigma-ffi/src/python_bridge/backend_direct.rs": {
+      "bytes": 13211,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/backend_direct.rs",
+      "sha256": "437cf3ed3a81f8dc2e74b5f36487ddc7e0f672c030d27e8fc164aa30e8b35d06"
+    }
+  }
+}

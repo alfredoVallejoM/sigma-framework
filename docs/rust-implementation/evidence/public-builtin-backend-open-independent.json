@@ -1,0 +1,36 @@
+{
+  "acceptance": "Phase 3 and dependent acceptance blocked until an independently verified fix and replacement candidate evidence. Native8/wheel10 and prior receipts remain historical, not relabelled.",
+  "candidate": "68d7886e0012719a7b3eca4dbfccff4f058ddf3b/native8/wheel10",
+  "contract": [
+    "docs/rust/COMPATIBILITY-CONTRACT.md:49",
+    "docs/rust/COMPATIBILITY-CONTRACT.md:87"
+  ],
+  "defect_id": "rust-builtin-scheduler-public-trust",
+  "description": "The public BuiltinSchedulerBackend::new accepts an external Rust callback but BackendEvaluation treats this exact public type as trusted, so correct-width incorrect branch values bypass recomputation. doc(hidden) does not restrict construction by external safe Rust callers.",
+  "observed": [
+    {
+      "marker_wire_differs_from_original": true,
+      "ordinary_external_incorrect_values_rejected": true,
+      "public_marker_incorrect_values_accepted": true,
+      "serial_matches_original_KAT": true,
+      "suite": "0323"
+    },
+    {
+      "marker_wire_differs_from_original": true,
+      "ordinary_external_incorrect_values_rejected": true,
+      "public_marker_incorrect_values_accepted": true,
+      "serial_matches_original_KAT": true,
+      "suite": "0324"
+    }
+  ],
+  "proof": {
+    "bytes": 7140,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-open-receipt.json",
+    "sha256": "f7396ade146ae8d8bbe3ec63a315ed9907d97208730c92e0930663acaa509e3a"
+  },
+  "reviewer": "/root/rust_cost_review",
+  "schema": "sigma-rust-review-finding-v1",
+  "severity": "mandatory",
+  "status": "OPEN",
+  "ticket": "RUST-3.3"
+}

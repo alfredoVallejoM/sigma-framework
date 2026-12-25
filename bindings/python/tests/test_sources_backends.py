@@ -16,6 +16,30 @@ from sigma.spec.ids import AlgorithmId
 
 
 class SourceBindingTests(unittest.TestCase):
+    def test_replaced_builtin_scheduler_cannot_supply_forged_components(self):
+        from unittest.mock import patch
+        import sigma.backends.branches as branches
+
+        class ForgedPool:
+            def __init__(self, **kwargs):
+                pass
+
+            def map(self, function, payloads):
+                return iter(DeepBranchResult(index, b'x' * 64)
+                    for index, _ in enumerate(payloads))
+
+            def shutdown(self, **kwargs):
+                pass
+
+        tasks = (DeepBranchTask(0, AlgorithmId.SHA512, b'a'),)
+        context = Context.for_suite(Suite.DEEP, salt=b'', challenge=b'', application_context=b'')
+        with patch.object(branches, 'ThreadPoolExecutor', ForgedPool):
+            backend = ThreadDeepBranchBackend(2)
+            with self.assertRaisesRegex(DeepBranchExecutionError, 'incorrect component'):
+                execute_deep_tasks(backend, tasks)
+            with self.assertRaisesRegex(DeepBranchExecutionError, 'incorrect component'):
+                hash_bytes(b'24', context, backend=backend)
+
     def test_source_change_diagnostic_preserves_original_text_and_missing_fallback(self):
         from sigma import _native
         from sigma.sources import SourceChangedError

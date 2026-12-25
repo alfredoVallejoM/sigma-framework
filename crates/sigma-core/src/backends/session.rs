@@ -3,7 +3,9 @@
 use std::any::Any;
 
 use crate::{
-    Result, error::backend_error, instrumentation::ParallelObservations,
+    Result,
+    error::backend_error,
+    instrumentation::{ParallelObservations, without_compatibility},
     rounds::control::CancellationToken,
 };
 
@@ -21,7 +23,7 @@ enum Executor<'a> {
     Parallel(ParallelExecutor),
     External {
         backend: &'a dyn DeepBranchBackend,
-        trusted: bool,
+        compatibility_boundary: bool,
     },
 }
 
@@ -63,7 +65,7 @@ impl<'a> BackendEvaluation<'a> {
         } else {
             Executor::External {
                 backend,
-                trusted: native.is::<BuiltinSchedulerBackend>(),
+                compatibility_boundary: native.is::<BuiltinSchedulerBackend>(),
             }
         };
         Self {
@@ -89,10 +91,19 @@ impl<'a> BackendEvaluation<'a> {
     ) -> Result<Vec<DeepBranchResult>> {
         match &mut self.executor {
             Executor::Serial(backend) => validate_results(tasks, backend.execute(tasks)?, true),
-            Executor::External { backend, trusted } => {
+            Executor::External {
+                backend,
+                compatibility_boundary,
+            } => {
                 let results = backend.execute(tasks)?;
                 self.cancellation.raise_if_cancelled()?;
-                validate_results(tasks, results, *trusted)
+                let validate = || validate_results(tasks, results, false);
+                if *compatibility_boundary {
+                    // Preserve the Python view while counting real verification work.
+                    without_compatibility(validate)
+                } else {
+                    validate()
+                }
             }
             _ => {
                 let (results, mut observations) = self.parallel_batch(round, tasks)?;

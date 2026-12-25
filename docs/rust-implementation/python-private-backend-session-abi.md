@@ -49,14 +49,16 @@ still calls the packaged Rust primitive. Such an extension is selected by
 explicit replacement only, never by catching native errors.
 
 The private options setter wraps the original same-thread callback in the
-concrete core `BuiltinSchedulerBackend` marker. Only Python exact built-in
-Thread/Process objects with an explicitly replaced executor select it. Core
-still validates result cardinality, positions and widths. The ordinary public
-custom callback remains untrusted and verifies values as before; no name or
-worker count grants trust. The built-in scheduler adapter calls Rust for every
-hash and uses the existing private trusted-results validator, so it performs
-no second primitive evaluation. This preserves the original exact-type
-scheduler extension boundary rather than creating a fallback after failure.
+concrete core `BuiltinSchedulerBackend` accounting adapter. Only Python exact
+built-in Thread/Process objects with an explicitly replaced executor select it.
+Every external result is recomputed, including this adapter and the direct
+private mode 4. Neither the public constructor nor a backend name grants trust.
+The adapter suppresses only the additional compatibility events and capture
+while verifying, using `without_compatibility`; actual provider finalizations
+remain in the physical ledger. Replaced executor lifetime and valid results
+retain the original Python view, while forged values are rejected. The former
+public shape-only trusted-results helper has been removed. Earlier native4–8
+receipts below describe the historical behavior before this correction.
 
 `_native.options` opens a lazy Python session only for this explicit extension
 and closes it in a contextmanager finally block. The ordinary path continues

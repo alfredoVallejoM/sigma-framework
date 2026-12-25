@@ -100,8 +100,8 @@ pub trait DeepBranchBackend: Any {
 
 type SchedulerOperation = dyn Fn(&[DeepBranchTask]) -> Result<Vec<DeepBranchResult>>;
 
-/// Explicit private adapter for the original built-in Python scheduler boundary.
-/// User-defined backends retain their ordinary untrusted result validation.
+/// Compatibility accounting adapter for the original Python scheduler boundary.
+/// Its results are always recomputed, just like every other external backend.
 #[doc(hidden)]
 pub struct BuiltinSchedulerBackend {
     operation: Box<SchedulerOperation>,
@@ -170,16 +170,6 @@ pub(crate) fn validate_tasks(tasks: &[DeepBranchTask]) -> Result<()> {
         ));
     }
     Ok(())
-}
-
-/// Preserve the original built-in scheduler extension boundary without rehashing.
-#[doc(hidden)]
-pub fn validate_trusted_results(
-    tasks: &[DeepBranchTask],
-    results: Vec<DeepBranchResult>,
-) -> Result<Vec<DeepBranchResult>> {
-    validate_tasks(tasks)?;
-    validate_results(tasks, results, true).map_err(crate::error::backend_error)
 }
 
 pub(crate) fn validate_results(
@@ -275,6 +265,38 @@ mod tests {
                 "extension {kind}"
             );
         }
+    }
+
+    #[test]
+    fn scheduler_adapter_cannot_supply_unchecked_values() {
+        let tasks = tasks();
+        let forged = BuiltinSchedulerBackend::new(|tasks| {
+            tasks
+                .iter()
+                .map(|task| DeepBranchResult::new(task.position(), vec![17; 64]))
+                .collect()
+        });
+        assert!(execute_deep_tasks(&forged, &tasks).is_err());
+
+        let expected = execute_deep_tasks(&SERIAL_DEEP_BRANCH_BACKEND, &tasks).unwrap();
+        let honest =
+            BuiltinSchedulerBackend::new(|tasks| SERIAL_DEEP_BRANCH_BACKEND.execute(tasks));
+        let counters = crate::instrumentation::count_primitives();
+        let capture = crate::instrumentation::capture_oracle_inputs(4096);
+        assert_eq!(execute_deep_tasks(&honest, &tasks).unwrap(), expected);
+        assert_eq!(
+            counters.counts().iter().map(|row| row.calls).sum::<u64>(),
+            4
+        );
+        assert_eq!(
+            counters
+                .physical_counts()
+                .iter()
+                .map(|row| row.calls)
+                .sum::<u64>(),
+            8
+        );
+        assert_eq!(capture.records().len(), 4);
     }
 
     #[test]

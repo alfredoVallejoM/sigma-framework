@@ -1,0 +1,172 @@
+{
+  "candidate_commit": "68d7886e0012719a7b3eca4dbfccff4f058ddf3b",
+  "compilers_invoked_in_this_review_stage": false,
+  "evidence": {
+    "equivalence-receipt.json": {
+      "bytes": 81381,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/equivalence-receipt.json",
+      "sha256": "5f6c5e70a4602d1fd03017dd6e76e9c710af0702f1d408ef3788493932933184"
+    },
+    "evidence/final-installed-candidate-validation.json": {
+      "bytes": 4566,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/reviewed-evidence/evidence/final-installed-candidate-validation.json",
+      "sha256": "ab8da595330c21c8cd27cb8992a1dc6b83858efa8f5f56bc27a9ee38d966cd4c"
+    },
+    "evidence/public-builtin-backend-open-independent.json": {
+      "bytes": 1673,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/reviewed-evidence/evidence/public-builtin-backend-open-independent.json",
+      "sha256": "8d467a6d2fb089e81705b7724bb36cdff60bdbc8d89b7d332dafed3724250f8d"
+    },
+    "final-abi-commands.json": {
+      "bytes": 1419,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/final-abi-commands.json",
+      "sha256": "805f6538901817b591348ee5bd4d5f845c3860364db1fb43490533017fc6e88b"
+    },
+    "installed-final-review-receipt.json": {
+      "bytes": 12205,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/installed-final-review-receipt.json",
+      "sha256": "436bf9d00a402479f265c72dd23ba10b4a5a49bd2fcc90d18d9d8f995650e871"
+    },
+    "native8": {
+      "bytes": 14438,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-8/manifest.json",
+      "sha256": "678084fad9596436db693892953265b88a8963feb1fac4458cd428e9d39d5d6d"
+    },
+    "public-native7-validation.json": {
+      "bytes": 4133,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/reviewed-evidence/public-native7-validation.json",
+      "sha256": "bbc06a6419477c07f0ccd047f663afde9e94e0803d99db4abb3e0c2d3e52b740"
+    },
+    "review-candidate-functional-native7.json": {
+      "bytes": 12579,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/reviewed-evidence/review-candidate-functional-native7.json",
+      "sha256": "f3775b82cc4ee57f135e2a1431f446438b3bd2e5442d68172cff837650698dc7"
+    },
+    "review-installed-python-common.json": {
+      "bytes": 5202,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/reviewed-evidence/review-installed-python-common.json",
+      "sha256": "67cfebae6a6d4ef7e65acaa5f65fb7250e3df3cc1cf3a8d924b025e70c7f7b95"
+    },
+    "review-native7-client-sanitizers.json": {
+      "bytes": 14674,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/reviewed-evidence/review-native7-client-sanitizers.json",
+      "sha256": "9695e58af1e74a1cc02fb60d260facde93dbe49030fb77155226e50abd544f45"
+    },
+    "unsafe-complete-receipt.json": {
+      "bytes": 1776,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/final-candidate-review-20261225-1/unsafe-complete-receipt.json",
+      "sha256": "9f0bc30f82ba608721b5e5956e9e07567cb8f32422586071db98712d25ef5288"
+    },
+    "wheel10": {
+      "bytes": 1257429,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-10/dist/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl",
+      "sha256": "cf4c435fe2bce714e71de40b976174523ff7a01588f9959a192aafc5f811c30b"
+    }
+  },
+  "evidence_equivalence": {
+    "Python_AST_equivalent_modules": 43,
+    "attribution": "Earlier native7/wheel9 raw runs keep their original identifiers. Exact native/source identity and AST custody justify their behavioral applicability only to native8/wheel10; no later changed binary is covered.",
+    "exact_native_binaries": 4,
+    "installed_final_modules_per_interpreter": 43,
+    "native_sources": 111,
+    "sdist9_to10_changes": [
+      "same canonical.py comment",
+      "its source inventory hash"
+    ],
+    "wheel9_to10_changes": [
+      "one canonical.py explanatory comment",
+      "clean native8 provenance manifest",
+      "wheel RECORD"
+    ]
+  },
+  "formal_acceptance": false,
+  "global_delivery_accepted": false,
+  "limitations": [
+    "Large installed-SDK cases compare all fields sealed by that corpus:context,digest,header,parameters,window. Full large INIT stream comparison belongs to the separately identified core execution.",
+    "Client ASan/UBSan does not instrument Rust internals. Miri component is unavailable in installed toolchain1.99.0; Valgrind absent; neither analysis was executed.",
+    "Source review does not certify arbitrary invalid C pointers, caller contract violations or every concurrent interleaving.",
+    "Consumer5.2 approval, once dependencies close, is functional dependency/adapter compatibility only; complete scientific modules and studies remain outside this validation.",
+    "No other-platform PASS, manylinux promise, performance/cost conclusion, phase6 acceptance, main merge or release approval is implied."
+  ],
+  "mandatory_dependency_defect": {
+    "defect_id": "rust-builtin-scheduler-public-trust",
+    "independent_reviewer": "/root/rust_cost_review",
+    "initial_action": "OPEN",
+    "initial_event": 103,
+    "reproduction": {
+      "bytes": 7140,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-open-receipt.json",
+      "sha256": "f7396ade146ae8d8bbe3ec63a315ed9907d97208730c92e0930663acaa509e3a"
+    },
+    "ticket": "RUST-3.3",
+    "verified_reproduction_sha256": "f7396ade146ae8d8bbe3ec63a315ed9907d97208730c92e0930663acaa509e3a"
+  },
+  "original_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "outstanding_before_acceptance": [
+    "Correct and independently verify mandatory RUST-3.3 backend-trust defect, preserving its original reproduction and append-only ledger history.",
+    "Identify the new exact clean source and binaries. Native8/wheel10 evidence must not be silently relabeled or credited to a changed binary.",
+    "Close predecessor phases0\u20133 and repeat/justify all affected functional groups on the corrected candidate before accepting phases4\u20135.",
+    "Provide actual C11-client evidence for the48original negatives required by ACCEPTANCE; the C1096 producer has no negative operation and the located48-case receipts are C++/Go only.",
+    "Provide or locate actual C11-client64/256MiB resource cases: the current C conformance harness only admits core/routes, and the88-command cost preflight uses original KATs rather than the12large_io cases. Core/SDK large runs do not silently substitute for C.",
+    "Link the final corrected package installation/rollback and independent source review to that exact candidate."
+  ],
+  "phase4": {
+    "applicable_groups": [
+      "F",
+      "G",
+      "H"
+    ],
+    "dependency_finding": "Safe Rust public BuiltinSchedulerBackend::new admits externally supplied results while session marks it trusted and bypasses result-value revalidation. A documentation-hidden public type is externally constructible; corrected core and new candidate evidence are required.",
+    "local_memory_or_ABI_findings": [],
+    "predecessor": "RUST-3.3 / formal RUST-3 acceptance",
+    "ticket_evidence": {
+      "4.1": "Public43 exports/header agreement; C11/C++17 actual static/dynamic links and runs; client ASan/UBSan. Native8 archive/shared library byte-identical to native7.",
+      "4.2": "All public source/options/callback/error/cancellation families exercised by actual C/Python clients; output-clear/range/order/ownership focal replays repeated against installed final10.",
+      "4.3": "C1096 common cases; C++/Go48original negatives each;139112 independently decoded public field values across C/C++/Go; task/result buffers/provenance/observations and wrong-context no-read checks. A separate actual C11 replay of the48original negatives has not yet been located and is not inferred from the C++/Go runs.",
+      "4.4": "618 individually inventoried unsafe syntax sites across all crates:442production/176tests;6 actual C/C++ ownership clients including2client-only sanitizer runs. Miri/Valgrind availability exclusions retained."
+    },
+    "verdict": "BLOQUEADA"
+  },
+  "phase5": {
+    "applicable_groups": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "fresh_independent_boundary_lease_checks_per_interpreter": 3,
+    "fresh_independent_paused_cursor_close_cases_per_interpreter": 15,
+    "fresh_independent_public_states_per_interpreter": 59,
+    "local_binding_or_packaging_findings": [],
+    "native_adapter_junit_entries_including_subtests": 106,
+    "native_adapter_methods": 49,
+    "original_functions_per_interpreter": 394,
+    "predecessor": "RUST-4 and RUST-3.3",
+    "ticket_evidence": {
+      "5.1": "Installed SDK common per interpreter384core/814routes/12large/12288codecs+48original/42explicit negatives on wheel9, explicitly linked by final10 equivalence; final10 fresh394original functions+49adapter methods/106JUnit entries, signatures/import exports and74state/cursor cases.",
+      "5.2": "Declared functional consumer scope only:55observed Sigma import rows from10files resolved,2functional integration tests and256physical provider calls per interpreter. No unresolved dynamic calls were found in the observed inventory. Complete study modules/entrypoints were not imported or executed.",
+      "5.3": "Actual C++RAII/Go cgo clients384core+48original negatives each, all public operation groups, cross-wire parsing/verification and sources/backends/resource/error/lifetime contracts;27fresh selected public binary replays independently checked.",
+      "5.4": "Final wheel/sdist positive inventories audited132/234files,43modules,95native source inputs,79license files/27Linux registry dependencies; real final10 installation in both isolated interpreters. Final rollback raw receipt retained; separate reviewer signs that execution."
+    },
+    "verdict": "BLOQUEADA"
+  },
+  "phase6": "PENDIENTE",
+  "plan_commit": "a9ea0bf16e8a772f2d5bd6277cb69ba8f082e5a9",
+  "preserved_validator_failures": "Exact-comment indentation assumptions, absent optional typing marker, informational ledger entry classification and integer aggregation type mistakes are preserved in verifier versions/raw diagnostics; none was a product behavior failure.",
+  "production_edited_by_reviewer": false,
+  "review_date": "2026-12-25",
+  "reviewer": "/root/rust_candidate_review",
+  "schema": "sigma-independent-native8-wheel10-phases4-5-review-v1",
+  "scientific_acquisition": false,
+  "scope": "Independent functional/ABI/bindings/packaging review of native8/wheel10 on Linux x86_64 GNU, CPython3.10.22/3.13.18. This record remains tied to that candidate.",
+  "status": "BLOQUEADA_POR_DEPENDENCIA_RUST_3_3",
+  "target": {
+    "libc": "glibc2.39",
+    "other_platforms": "PENDIENTE and excluded from accredited support",
+    "triple": "x86_64-unknown-linux-gnu"
+  }
+}

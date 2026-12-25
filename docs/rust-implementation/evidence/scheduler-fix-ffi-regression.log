@@ -1,0 +1,10 @@
+   Compiling sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+   Compiling sigma-ffi v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi)
+    Finished `test` profile [unoptimized] target(s) in 4.90s
+     Running unittests src/lib.rs (target/debug/deps/sigma-fc8823ed16442f2a)
+
+running 1 test
+test python_bridge::backend_direct::tests::replaced_scheduler_results_are_recomputed_with_physical_accounting ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+

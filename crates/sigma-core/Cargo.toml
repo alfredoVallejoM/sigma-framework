@@ -1,0 +1,17 @@
+[package]
+name = "sigma-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Byte-compatible native core for the registered Sigma suites"
+
+[dependencies]
+sha2 = "=0.10.9"
+sha3 = "=0.10.8"
+blake2 = "=0.10.6"
+subtle = "=2.6.1"
+
+[dev-dependencies]
+serde_json = "=1.0.157"

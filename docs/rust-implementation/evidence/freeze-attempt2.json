@@ -1,0 +1,33 @@
+{
+  "differences": [
+    {
+      "field": "signatures",
+      "installed": "(context: 'Context', message: 'bytes', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x7ed0e826d070>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepEvaluation | WindowEvaluation'",
+      "key": "evaluate_deep_bytes",
+      "module": "sigma.rounds.trajectory",
+      "source": "(context: 'Context', message: 'bytes', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x74683b056960>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepEvaluation | WindowEvaluation'"
+    },
+    {
+      "field": "signatures",
+      "installed": "(context: 'Context', message: 'bytes', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x7ed0e826d070>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepVectorEvaluation | WindowEvaluation'",
+      "key": "evaluate_deep_vector_bytes",
+      "module": "sigma.rounds.trajectory",
+      "source": "(context: 'Context', message: 'bytes', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x74683b056960>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepVectorEvaluation | WindowEvaluation'"
+    },
+    {
+      "field": "signatures",
+      "installed": "(context: 'Context', source: 'CanonicalSource', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x7ed0e826d070>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepEvaluation | WindowEvaluation'",
+      "key": "evaluate_deep",
+      "module": "sigma.rounds.trajectory",
+      "source": "(context: 'Context', source: 'CanonicalSource', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x74683b056960>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepEvaluation | WindowEvaluation'"
+    },
+    {
+      "field": "signatures",
+      "installed": "(context: 'Context', source: 'CanonicalSource', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x7ed0e826d070>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepVectorEvaluation | WindowEvaluation'",
+      "key": "evaluate_deep_vector",
+      "module": "sigma.rounds.trajectory",
+      "source": "(context: 'Context', source: 'CanonicalSource', backend: 'DeepBranchBackend' = <sigma.backends.branches.SerialDeepBranchBackend object at 0x74683b056960>, *, cancellation: 'CancellationToken | None' = None, retain_trace: 'bool' = True) -> 'DeepVectorEvaluation | WindowEvaluation'"
+    }
+  ],
+  "status": "rejected"
+}

@@ -1,0 +1,42 @@
+{
+  "files_sha256": {
+    "tools/rust_fixture_audit.py": "cd407db29942723364c1dd8ed9db7c36862d0f7e21f6b41ff7f5edc638c14bb5",
+    "tools/rust_reference_replay.py": "50c9aa3c811da162f81d31ebdb4381a76987145fa01a7247be8a7cc71cb75981",
+    "tools/rust_review_events.py": "344e04f218bd46f999a691cd24759458de5327a0085bcd55532041c61421c575"
+  },
+  "findings": [
+    {
+      "consequence": "An altered package inside the selected virtual environment could parse expectations while the audit still reports installed_reference=true.",
+      "file": "tools/rust_fixture_audit.py",
+      "finding": "Installed reference location is checked, but installed sigma file hashes are not compared to the frozen manifest. Source hashes checked earlier belong to the checkout.",
+      "id": "EVIDENCE-AUDIT-001",
+      "severity": "P2",
+      "status": "VERIFIED",
+      "suggested_fix": "Before parsing fixtures, verify all frozen sigma source entries against the installed package and require isolated mode."
+    },
+    {
+      "consequence": "A later inconsistent descriptor could pass the independent audit when an earlier descriptor using the same metadata was valid.",
+      "file": "tools/rust_fixture_audit.py",
+      "finding": "Message verification cache is keyed only by claimed size and sha256. Later cases with the same claims skip checking their actual hex/file/recipe descriptor.",
+      "id": "EVIDENCE-AUDIT-002",
+      "severity": "P2",
+      "status": "VERIFIED",
+      "suggested_fix": "Cache by the complete canonical message descriptor, or require equal descriptors for each reused identity."
+    }
+  ],
+  "formal_phase_acceptance": false,
+  "mode": "static-only-no-rerun",
+  "other_tools": "No concrete append-chain or reference-output mismatch found by static inspection; their source-custody claims still rely on the separately recorded freeze.",
+  "reviewer": "/root/rust_memory_guard",
+  "schema": "sigma-rust-evidence-tools-static-review-v1",
+  "tests_rerun": true,
+  "verification": {
+    "audit_source_sha256": "c953d37b59b26efc0110050149e5a2ee5c905c1695c7bc1cdf6ec55322838624",
+    "failed": 0,
+    "mode": "independent-isolated-python-regression",
+    "passed": 2,
+    "resource_warnings": "error",
+    "test_source_sha256": "5864506f426aa811da34c1f400dbbfa20c167976147348efcec2abbde48638e4",
+    "tests": 2
+  }
+}

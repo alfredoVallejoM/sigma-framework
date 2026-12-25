@@ -1,0 +1,98 @@
+{
+  "candidate_base_commit": "a9ea0bf16e8a772f2d5bd6277cb69ba8f082e5a9",
+  "candidate_scope": "uncommitted sources identified by SHA-256 below",
+  "checks": {
+    "explicit_custody": {
+      "exact_unique_ids": 42,
+      "hashes_match": true,
+      "parent_original_binary_preserved": true
+    },
+    "independent_frozen_python_replay": {
+      "exit_code": 0,
+      "explicit_rejections": 42,
+      "full_case_ids_match": true,
+      "installed_digest_source_hash_compared_with_frozen_manifest": true,
+      "interpreter": "isolated installed python-base/bin/python -I -B",
+      "new_acquisition": false,
+      "wrong_message_rejections": 3
+    },
+    "independent_runtime": {
+      "command": "run-limited target/debug/deps/outputs-5ad7262ae926873f --test-threads=1",
+      "exit_code": 0,
+      "failed": 0,
+      "log": "docs/rust-implementation/evidence/outputs-independent.log",
+      "memory_max_observed": 1999998976,
+      "rebuilt": false,
+      "swap_max_observed": 0,
+      "tests_passed": 4
+    },
+    "manual_byte_contract_comparison": "Compared outputs implementation and callers against frozen sigma/outputs/digest.py, strict prefix discrimination, complete wire comparison and expected context before I/O",
+    "original_negative_custody": {
+      "exact_unique_ids": 48,
+      "full_verification_rejections": 12,
+      "hashes_match": true,
+      "original_binary_unchanged": true,
+      "structural_rejections": 36
+    },
+    "source_changed_review": "Long/short/empty/oversized chunks return SourceChanged, underlying I/O and cancellation remain unchanged, replay is exhausted after error. Regression inspected; whole primitives binary not independently rerun."
+  },
+  "date": "2026-12-25",
+  "excluded_own_implementation": [
+    "binding/types.rs",
+    "binding/prepare.rs",
+    "binding/parameters.rs",
+    "binding/mod.rs"
+  ],
+  "files_sha256": {
+    "conformance/explicit-fixtures/cases.bin": "f9508ae858218086f945d8403e142e8b366b722fe691a5c151a02c898b8cc838",
+    "conformance/explicit-fixtures/manifest.json": "109bf2780029936b50328b89b94a90f8342524f8c38a4e57c43fbd4d0e92c0ae",
+    "conformance/generate_explicit.py": "dee05527284d96a37f7fdfd70f5a0f3b45aa50317223c00444338e421442d2af",
+    "conformance/generate_outputs.py": "cab320372262a3addd7a95f57d8c979173132ae4b8005e3c771bdcc8962a1b3f",
+    "conformance/negative-fixtures/cases.bin": "0da5fb8a1cded243d4c6181b6a2533725ba87c544219485e59f7015ff83bef40",
+    "conformance/negative-fixtures/manifest.json": "5782f3f9baaca4cdd0bc3c7df3c08d31f025177500ef26bf72ae17a34c12f874",
+    "crates/sigma-core/src/error.rs": "186fdad138de5c22f3bb935558987ddbf05426d294d3c1b3893a8b1ef0f9f8d4",
+    "crates/sigma-core/src/outputs/digest.rs": "f3135cd59e46e9d4f9e37605205628908909bc0cdaee8bf0f10b50d1c69ae449",
+    "crates/sigma-core/src/outputs/evidence.rs": "f07156f99bd12fcca687b9cdaf560bea4b61849cce2a16960391889b8355df7e",
+    "crates/sigma-core/src/outputs/verify.rs": "de442893961ee8ee38b20782bbb779b12de823cd4045c0c177201e6ef1e34984",
+    "crates/sigma-core/src/sources/mod.rs": "db90a8d87276ec9a3a812b11553f8b80e8c426c9d3e7b880eabe421ed7c0d28f",
+    "crates/sigma-core/tests/outputs.rs": "85789a55d33f12ec4d3e465473583ebee03abc96dcd11ed66c27b20320c28a13",
+    "crates/sigma-core/tests/primitives.rs": "a0ca278f5129c7cd7a795c2049611862e11a8300adf12725cd128f2ed1cacd99",
+    "docs/rust-implementation/evidence/outputs-independent.log": "049ae569e172f821f6ad877e445731e8093cad891a1a4dbe8232f3d6297f7a6c",
+    "docs/rust-implementation/evidence/rust2-outputs-2.log": "b79444745b5f684a40cd3132cf3eadee542b8833b6df617b90236de5d637bfa1",
+    "target/debug/deps/outputs-5ad7262ae926873f": "d31839b0bc51e8aec99489913b3008354a3ae178341be4990587056f3b283dda"
+  },
+  "findings": [
+    {
+      "fix": "Only InvalidInput becomes Decode; operational errors propagate unchanged",
+      "id": "OUT-001",
+      "priority": "P1",
+      "regression": "valid_parsers_preserve_capture_quota_errors: valid digest/envelope under zero capture budget and late envelope exhaustion",
+      "status": "VERIFIED",
+      "title": "Operational resource errors were converted to malformed-document errors"
+    },
+    {
+      "fix": "Separate frozen-reference corpus of 42 explicit rejection inputs plus wrong-message, matching-context cancellation and I/O checks",
+      "id": "OUT-002",
+      "priority": "P2",
+      "regression": "explicit_envelope_rejects_all_reference_negatives_and_operational_failures",
+      "status": "VERIFIED",
+      "title": "Explicit envelope negative and operational verification paths lacked tests"
+    }
+  ],
+  "formal_phase_acceptance": false,
+  "limitations": [
+    "Release final build and complete integrated suite remain with the root reviewer",
+    "No ABI, foreign bindings, platform matrix or performance accreditation",
+    "This review does not certify cryptographic strength or accept the whole migration"
+  ],
+  "reference_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "reviewer": "/root/rust_memory_guard",
+  "role": "independent reviewer; not outputs implementer",
+  "schema": "sigma-independent-outputs-review-v1",
+  "scope": [
+    "RUST-2.4 outputs, explicit envelopes, verification and original negative capture",
+    "Error::SourceChanged, SourceReplay and inspected source regression"
+  ],
+  "timezone": "Europe/Madrid",
+  "verdict": "Corrected reviewed scope is satisfactory; no remaining finding in this scope"
+}

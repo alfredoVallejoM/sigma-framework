@@ -1,0 +1,49 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+    Checking sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+error[E0308]: arguments to this function are incorrect
+   --> crates/sigma-core/src/rounds/trajectory.rs:276:9
+    |
+276 |         Context::for_suite(suite, b"trajectory-test".to_vec(), vec![], vec![]).unwrap()
+    |         ^^^^^^^^^^^^^^^^^^
+    |
+note: expected `&[u8]`, found `Vec<u8>`
+   --> crates/sigma-core/src/rounds/trajectory.rs:276:35
+    |
+276 |         Context::for_suite(suite, b"trajectory-test".to_vec(), vec![], vec![]).unwrap()
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: expected reference `&[u8]`
+                  found struct `Vec<u8>`
+note: expected `&[u8]`, found `Vec<_>`
+   --> crates/sigma-core/src/rounds/trajectory.rs:276:64
+    |
+276 |         Context::for_suite(suite, b"trajectory-test".to_vec(), vec![], vec![]).unwrap()
+    |                                                                ^^^^^^
+    = note: expected reference `&[u8]`
+                  found struct `Vec<_>`
+note: expected `&[u8]`, found `Vec<_>`
+   --> crates/sigma-core/src/rounds/trajectory.rs:276:72
+    |
+276 |         Context::for_suite(suite, b"trajectory-test".to_vec(), vec![], vec![]).unwrap()
+    |                                                                        ^^^^^^
+    = note: expected reference `&[u8]`
+                  found struct `Vec<_>`
+note: associated function defined here
+   --> crates/sigma-core/src/spec/context.rs:81:12
+    |
+ 81 |     pub fn for_suite(
+    |            ^^^^^^^^^
+ 82 |         suite: Suite,
+ 83 |         salt: &[u8],
+    |         -----------
+ 84 |         challenge: &[u8],
+    |         ----------------
+ 85 |         application_context: &[u8],
+    |         --------------------------
+help: try removing the method call
+    |
+276 -         Context::for_suite(suite, b"trajectory-test".to_vec(), vec![], vec![]).unwrap()
+276 +         Context::for_suite(suite, b"trajectory-test", vec![], vec![]).unwrap()
+    |
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `sigma-core` (lib test) due to 1 previous error

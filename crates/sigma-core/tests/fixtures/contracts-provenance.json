@@ -1,0 +1,94 @@
+{
+  "class": "engineering",
+  "contexts": [
+    {
+      "component_length": 0,
+      "path": "context-0321-0.bin",
+      "sha256": "33ff2af5dafe76b50ab3e4e972138082867b155df98dbbc0b56a25f0f209d7e5",
+      "suite": 801
+    },
+    {
+      "component_length": 1,
+      "path": "context-0321-1.bin",
+      "sha256": "2ec8d7720d001a38996a3ea95f96eda51a1ce6be73ac09938ce0c54538d0b6fd",
+      "suite": 801
+    },
+    {
+      "component_length": 4095,
+      "path": "context-0321-4095.bin",
+      "sha256": "14c0db54aa12680803b3453e213caa97635065c2b8cff788a8b46a990ce95e2e",
+      "suite": 801
+    },
+    {
+      "component_length": 4096,
+      "path": "context-0321-4096.bin",
+      "sha256": "4ebf755ad307cd5d8e066bf43ab1c0842d9d156d449ab10a299e738f38e33b0f",
+      "suite": 801
+    },
+    {
+      "component_length": 0,
+      "path": "context-0323-0.bin",
+      "sha256": "22bdaa03a977739f3e81e650ad2a527b48b1da41701177234b6683b2976199ac",
+      "suite": 803
+    },
+    {
+      "component_length": 1,
+      "path": "context-0323-1.bin",
+      "sha256": "2842a4b1bfd94cb211e68169f6c17ba97e674f1544d6d1cc13953dd3321ff5b6",
+      "suite": 803
+    },
+    {
+      "component_length": 4095,
+      "path": "context-0323-4095.bin",
+      "sha256": "dd12de3d0bd843af084395b64c0aa0d57f0238090dc52525c73b24767b39bda1",
+      "suite": 803
+    },
+    {
+      "component_length": 4096,
+      "path": "context-0323-4096.bin",
+      "sha256": "164e330e846627fdf5448c8b99504734a527776de8ed773dfe9b93104a61c351",
+      "suite": 803
+    },
+    {
+      "component_length": 0,
+      "path": "context-0324-0.bin",
+      "sha256": "d0ebe26d3de0c8d55b8ced1716e2b7a63ff80294821d06417ec645723a6d8bc5",
+      "suite": 804
+    },
+    {
+      "component_length": 1,
+      "path": "context-0324-1.bin",
+      "sha256": "d582be5aa030e6464812b40ef75123f83acaabef948dcb26cfab4a3280fc3ead",
+      "suite": 804
+    },
+    {
+      "component_length": 4095,
+      "path": "context-0324-4095.bin",
+      "sha256": "2c7c6dc62f7d30853595f83ca8c6697cacb2eec89f047eadcb93d2f89beb55ac",
+      "suite": 804
+    },
+    {
+      "component_length": 4096,
+      "path": "context-0324-4096.bin",
+      "sha256": "207c60ad1ff0ab94a647672e0577dab51c96650668739de060488e0d6bf3388d",
+      "suite": 804
+    }
+  ],
+  "known_generic_asymmetry": "decode_tlv accepts tag 0 only when explicitly allowed; encode_tlv_field rejects it",
+  "parser_cases": {
+    "accepted": 44,
+    "count": 1860,
+    "path": "context-parser-cases.bin",
+    "sha256": "6b16a0f936804d0047308cd5d3638e9ce4e6fc94db84f5924ab61d5774753550"
+  },
+  "reference_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "schema": "sigma-rust-contract-fixtures-v1",
+  "sources_sha256": {
+    "reference/sigma_reference.py": "d3dd0d9735069495896693fbfa500864556ef053f3e7f6456a31bb2b9a6eb5c1",
+    "sigma/spec/codec.py": "11f9f268364f50ee66d64387bc69ef0439e694e07935b2bcf5fb357a39cecd51",
+    "sigma/spec/context.py": "94ada7417a5f55751d5d017c1270b7675baa499843d5a5fb20924ecbe02b0840",
+    "sigma/spec/encoding.py": "221a29c2dfcdc4fd228067375ccd0f80f30b25e5916f51ca777efcc0c8116d7a",
+    "sigma/spec/ids.py": "672a4c2bd151aa9ee3b866c356d7024b28cfb869ffd1caefbfac0e7b2e28217d",
+    "sigma/suites/registry.py": "bf10b3c7f2302009232367edb1ab6a4d3a01b82016da152b1c602f299d6b970a"
+  }
+}

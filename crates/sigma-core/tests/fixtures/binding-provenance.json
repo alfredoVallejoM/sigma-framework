@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "message_size": 0,
+      "state_count": 3,
+      "suite": 801,
+      "target_round": 16
+    },
+    {
+      "message_size": 1,
+      "state_count": 3,
+      "suite": 801,
+      "target_round": 29
+    },
+    {
+      "message_size": 63,
+      "state_count": 3,
+      "suite": 801,
+      "target_round": 13
+    },
+    {
+      "message_size": 64,
+      "state_count": 2,
+      "suite": 801,
+      "target_round": 22
+    },
+    {
+      "message_size": 257,
+      "state_count": 4,
+      "suite": 801,
+      "target_round": 8
+    },
+    {
+      "message_size": 4097,
+      "state_count": 3,
+      "suite": 801,
+      "target_round": 20
+    },
+    {
+      "message_size": 1048575,
+      "state_count": 3,
+      "suite": 801,
+      "target_round": 14
+    },
+    {
+      "message_size": 1048576,
+      "state_count": 4,
+      "suite": 801,
+      "target_round": 10
+    },
+    {
+      "message_size": 1048577,
+      "state_count": 4,
+      "suite": 801,
+      "target_round": 31
+    },
+    {
+      "message_size": 0,
+      "state_count": 4,
+      "suite": 803,
+      "target_round": 6
+    },
+    {
+      "message_size": 1,
+      "state_count": 3,
+      "suite": 803,
+      "target_round": 21
+    },
+    {
+      "message_size": 63,
+      "state_count": 4,
+      "suite": 803,
+      "target_round": 3
+    },
+    {
+      "message_size": 64,
+      "state_count": 4,
+      "suite": 803,
+      "target_round": 7
+    },
+    {
+      "message_size": 257,
+      "state_count": 4,
+      "suite": 803,
+      "target_round": 24
+    },
+    {
+      "message_size": 4097,
+      "state_count": 2,
+      "suite": 803,
+      "target_round": 23
+    },
+    {
+      "message_size": 1048575,
+      "state_count": 3,
+      "suite": 803,
+      "target_round": 3
+    },
+    {
+      "message_size": 1048576,
+      "state_count": 4,
+      "suite": 803,
+      "target_round": 31
+    },
+    {
+      "message_size": 1048577,
+      "state_count": 4,
+      "suite": 803,
+      "target_round": 22
+    },
+    {
+      "message_size": 0,
+      "state_count": 2,
+      "suite": 804,
+      "target_round": 11
+    },
+    {
+      "message_size": 1,
+      "state_count": 4,
+      "suite": 804,
+      "target_round": 2
+    },
+    {
+      "message_size": 63,
+      "state_count": 3,
+      "suite": 804,
+      "target_round": 26
+    },
+    {
+      "message_size": 64,
+      "state_count": 3,
+      "suite": 804,
+      "target_round": 13
+    },
+    {
+      "message_size": 257,
+      "state_count": 2,
+      "suite": 804,
+      "target_round": 27
+    },
+    {
+      "message_size": 4097,
+      "state_count": 2,
+      "suite": 804,
+      "target_round": 30
+    },
+    {
+      "message_size": 1048575,
+      "state_count": 2,
+      "suite": 804,
+      "target_round": 19
+    },
+    {
+      "message_size": 1048576,
+      "state_count": 3,
+      "suite": 804,
+      "target_round": 5
+    },
+    {
+      "message_size": 1048577,
+      "state_count": 4,
+      "suite": 804,
+      "target_round": 7
+    }
+  ],
+  "class": "engineering",
+  "comparison": "full bytes from independent reference and original Python before Rust exists",
+  "input_recipe": "message[i]=(i*37+11)&255; context fixed in generator",
+  "payload_sha256": "53148573af86b68e1d07f65dcd4a0052b1525844278180ceb2478fc75e905aaa",
+  "reference_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "schema": "sigma-rust-binding-fixtures-v1",
+  "sources_sha256": {
+    "reference/sigma_reference.py": "d3dd0d9735069495896693fbfa500864556ef053f3e7f6456a31bb2b9a6eb5c1",
+    "sigma/binding/parameters.py": "e8292c501bbfbe205e588321ee1b790a0d880e745bbd11ede988588e6dd5ae98",
+    "sigma/binding/prepare.py": "c8b7f84424108a984a189a29e1d003d8ca1c2b8205a8ad74569e884977072acb",
+    "sigma/binding/types.py": "f76302c4aed1ce3065e3057a4066112ab4c015361cb7a43aefefe58550626b3e"
+  }
+}

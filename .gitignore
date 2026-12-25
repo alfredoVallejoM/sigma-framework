@@ -5,6 +5,7 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+/target/
 mutants/
 
 # R15 confirmatory acquisition outputs are external/archive data, not source.

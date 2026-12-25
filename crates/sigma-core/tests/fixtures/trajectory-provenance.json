@@ -1,0 +1,1146 @@
+{
+  "base_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "candidate_evaluated": false,
+  "cases": 282,
+  "classes": {
+    "engineering-window-coverage": 279,
+    "original-kat": 3
+  },
+  "fixture_bytes": 10855457,
+  "fixture_manifest_sha256": "48bb4385012542ed001bc05842bfa2025fac8679f7e49e5b09b1ffc357aaff52",
+  "fixture_sha256": "0afd7e17476f6a1117fc1672b361890ef0d0f78b33c9b36c198dc5373969fe9b",
+  "format": "SIGMATJ1, u32 count, then length-prefixed case id/message/context/binding/parameters/init-layout; counted states/histories/layouts/round-bindings; counted groups of branch outputs; counted fold frames; header/window/digest. Integers and blob lengths are big-endian u32.",
+  "planning_commit": "a9ea0bf16e8a772f2d5bd6277cb69ba8f082e5a9",
+  "reference_recomputed": false,
+  "schema": "sigma-trajectory-fixture-extraction-v1",
+  "sources": {
+    "kat/0321": {
+      "expected_file": "expected/kat/0321.json.gz",
+      "sha256": "b86cd0a512b8b6521c5c0071c3a6748d4d7b7be58816f370352e0ad60f493b13"
+    },
+    "kat/0323": {
+      "expected_file": "expected/kat/0323.json.gz",
+      "sha256": "642994d52b46a8d93abdadb3a05c6166f11ddb70f0a32af4139644e0a7eda215"
+    },
+    "kat/0324": {
+      "expected_file": "expected/kat/0324.json.gz",
+      "sha256": "ad7883543ec7668ff3c62fcdbfc6c362a6020bb6e5fcfdc738d8d119760ff2ac"
+    },
+    "windows/0321/10/2": {
+      "expected_file": "expected/windows/0321/10/2.json.gz",
+      "sha256": "e926ff1fba95352dd4ab928436056da4f52cc55fedfaf29b4832181a7d2a08f4"
+    },
+    "windows/0321/10/3": {
+      "expected_file": "expected/windows/0321/10/3.json.gz",
+      "sha256": "8e9bde82779eeda049285a017845ab047d876b6c709b94070be8c9e8cb843a14"
+    },
+    "windows/0321/10/4": {
+      "expected_file": "expected/windows/0321/10/4.json.gz",
+      "sha256": "0ce1d04b4a94ab5ab72ff08540e1122f8980a04c41ac97a67cff3d0e5cdd48a6"
+    },
+    "windows/0321/11/2": {
+      "expected_file": "expected/windows/0321/11/2.json.gz",
+      "sha256": "0456f558067a2bf5d904254fa005ff7a2b8d011ef7fe5a55c394926e74bdc5a7"
+    },
+    "windows/0321/11/3": {
+      "expected_file": "expected/windows/0321/11/3.json.gz",
+      "sha256": "cf671e537043fe5fb07beb50d082dfb1a0e1539aaac1f34a2af988f581896e4f"
+    },
+    "windows/0321/11/4": {
+      "expected_file": "expected/windows/0321/11/4.json.gz",
+      "sha256": "9178f0e644655bf3ca14138d7226d1bb2c3c05e31fb5c95b064ce8a740f19bd0"
+    },
+    "windows/0321/12/2": {
+      "expected_file": "expected/windows/0321/12/2.json.gz",
+      "sha256": "54af94bbc3cc9406483676ffc7df42c340050f11f9076eabb4f19b756972c6f6"
+    },
+    "windows/0321/12/3": {
+      "expected_file": "expected/windows/0321/12/3.json.gz",
+      "sha256": "f8ce4c9ccd53de40bec3ee4faf2ff498df1d05789131b8b4dd87ca8848b4a4e3"
+    },
+    "windows/0321/12/4": {
+      "expected_file": "expected/windows/0321/12/4.json.gz",
+      "sha256": "55c21b639daee0952a3f3ee1e06af177e0412c387e7a2250adba781364e50fd1"
+    },
+    "windows/0321/13/2": {
+      "expected_file": "expected/windows/0321/13/2.json.gz",
+      "sha256": "bb7e5a4f9404344b7a1998bc28fcbf5923595599c24f537ccf36389760c70026"
+    },
+    "windows/0321/13/3": {
+      "expected_file": "expected/windows/0321/13/3.json.gz",
+      "sha256": "2c917957530a67d2e39d2e8915fae4fbde87c21c450bca8c5fdd6314f142d5a6"
+    },
+    "windows/0321/13/4": {
+      "expected_file": "expected/windows/0321/13/4.json.gz",
+      "sha256": "9a877e7408a6f13b83b097c2ae2bf1ce3ddde01642a6834d5648ebfc12821839"
+    },
+    "windows/0321/14/2": {
+      "expected_file": "expected/windows/0321/14/2.json.gz",
+      "sha256": "9612b1d6f788d632442ee1b4d342038ce5d787b7a1aa4bbe549c41ca5f7268ef"
+    },
+    "windows/0321/14/3": {
+      "expected_file": "expected/windows/0321/14/3.json.gz",
+      "sha256": "824f9e64c21821ff2ceb66292e79ab9755f4443f8b174ee0559b6d36441d5b94"
+    },
+    "windows/0321/14/4": {
+      "expected_file": "expected/windows/0321/14/4.json.gz",
+      "sha256": "ed8be0f489a52a96e8cf55f409c4c560e6ec39e62c7a090a901009c4dad47d16"
+    },
+    "windows/0321/15/2": {
+      "expected_file": "expected/windows/0321/15/2.json.gz",
+      "sha256": "240a3c66bad8167322ab34116c84a8d5dd52f20c4a84153c76c1c9b15e9edea2"
+    },
+    "windows/0321/15/3": {
+      "expected_file": "expected/windows/0321/15/3.json.gz",
+      "sha256": "1a8fa418920a2a6698b3b4580a7cff920ea0298e0e9732eb3212fd5e0d6f7a15"
+    },
+    "windows/0321/15/4": {
+      "expected_file": "expected/windows/0321/15/4.json.gz",
+      "sha256": "3401ac0e7316a091813b98d30471c20f672c927ba4390f26cfc32695a80b0858"
+    },
+    "windows/0321/16/2": {
+      "expected_file": "expected/windows/0321/16/2.json.gz",
+      "sha256": "4eacb68b38408eafbc87c8c4a290f3e0f35e543ef13c94814544aeef57533a33"
+    },
+    "windows/0321/16/3": {
+      "expected_file": "expected/windows/0321/16/3.json.gz",
+      "sha256": "e36058129eb796e94750f434c78bb27743870cdef5c89160fbc81dcb2c786607"
+    },
+    "windows/0321/16/4": {
+      "expected_file": "expected/windows/0321/16/4.json.gz",
+      "sha256": "61fad0175d09ee27a9c1ca3feb941bc618bf4fb5f395970b749e3765eafdec12"
+    },
+    "windows/0321/17/2": {
+      "expected_file": "expected/windows/0321/17/2.json.gz",
+      "sha256": "25780a4936b0569360f5918e8bf7c9d7b1f933f4d5781943d4bc4c22d77fc9ea"
+    },
+    "windows/0321/17/3": {
+      "expected_file": "expected/windows/0321/17/3.json.gz",
+      "sha256": "d0263056708247a9c4e6b03c148d5a150293f32e43b3eb038a6ce241aa6a4a01"
+    },
+    "windows/0321/17/4": {
+      "expected_file": "expected/windows/0321/17/4.json.gz",
+      "sha256": "5008650dd8e3e10ea056082b4277dd705ab818dfea9348b30540f631e87b296b"
+    },
+    "windows/0321/18/2": {
+      "expected_file": "expected/windows/0321/18/2.json.gz",
+      "sha256": "dae9a6e898661e22ab732481ab85cd9f9b1a3ab82c91d6b526503de9f9193c63"
+    },
+    "windows/0321/18/3": {
+      "expected_file": "expected/windows/0321/18/3.json.gz",
+      "sha256": "3901fc2c01c832a3854716af8d80f63aa6b1b64180e367702588a6442ea2ab95"
+    },
+    "windows/0321/18/4": {
+      "expected_file": "expected/windows/0321/18/4.json.gz",
+      "sha256": "a26537735b22c240b23f9eb792fbb3360fb88753b1d5a00ea7406b1687898740"
+    },
+    "windows/0321/19/2": {
+      "expected_file": "expected/windows/0321/19/2.json.gz",
+      "sha256": "830b4eee02e0c9c0bc148af89c9aef52231c4977d9e49dddb678a8d9eac2a3e4"
+    },
+    "windows/0321/19/3": {
+      "expected_file": "expected/windows/0321/19/3.json.gz",
+      "sha256": "74d9aab8cf97e696ab0ad57d2534a6b41d49602598de6b6522f84714bbe735f9"
+    },
+    "windows/0321/19/4": {
+      "expected_file": "expected/windows/0321/19/4.json.gz",
+      "sha256": "5e26eccdb4858d4ef8ad3df5aaea9ac993bec65b7643a0eb64260b7f630fc96f"
+    },
+    "windows/0321/2/2": {
+      "expected_file": "expected/windows/0321/2/2.json.gz",
+      "sha256": "94347479ddd442aa847e57644d42d7a8910e65b1960b222af0dda715eedf28fe"
+    },
+    "windows/0321/2/3": {
+      "expected_file": "expected/windows/0321/2/3.json.gz",
+      "sha256": "13b1303d563aac2660e6a7a4862f75bfd8baf03cf08ef3ba78eec74a496869bf"
+    },
+    "windows/0321/2/4": {
+      "expected_file": "expected/windows/0321/2/4.json.gz",
+      "sha256": "94508e5dcbfa433eec0923bac29694933025b7b4e580ddd6ae052333eacd9504"
+    },
+    "windows/0321/20/2": {
+      "expected_file": "expected/windows/0321/20/2.json.gz",
+      "sha256": "0529ca13c75e59e444f76e807b277ecc540ad9aa816d9e31912100b7e40bdb56"
+    },
+    "windows/0321/20/3": {
+      "expected_file": "expected/windows/0321/20/3.json.gz",
+      "sha256": "6344189713031e4bcd2d36fdc6dc5a4c569d5212e1c1750ecb6a5215753a61a9"
+    },
+    "windows/0321/20/4": {
+      "expected_file": "expected/windows/0321/20/4.json.gz",
+      "sha256": "ffe4611e221cadfcbb34fe096507551561b460272bde6de738e844adb4dbcb2d"
+    },
+    "windows/0321/21/2": {
+      "expected_file": "expected/windows/0321/21/2.json.gz",
+      "sha256": "452f9f7e3983a5b4f51df46087880ecb617cb8c1ceaef127e1d4055a249b2472"
+    },
+    "windows/0321/21/3": {
+      "expected_file": "expected/windows/0321/21/3.json.gz",
+      "sha256": "aeac0872635456b0303dc0eca5bf74b663dde577ccb18e8fa4a4a3af6b8ac893"
+    },
+    "windows/0321/21/4": {
+      "expected_file": "expected/windows/0321/21/4.json.gz",
+      "sha256": "fca3c45249d07cb3fdf850f62c21755ba85484bfb5bd35eed979ea21fe2f4b2a"
+    },
+    "windows/0321/22/2": {
+      "expected_file": "expected/windows/0321/22/2.json.gz",
+      "sha256": "9fe08041dd0701511441a8137f68556ef1e50da2f34fba49bf5baba4f8aa7c19"
+    },
+    "windows/0321/22/3": {
+      "expected_file": "expected/windows/0321/22/3.json.gz",
+      "sha256": "3a8b5b815f50de70ad2b553533cbb791fd1f079961ed36e347f43acde013a74f"
+    },
+    "windows/0321/22/4": {
+      "expected_file": "expected/windows/0321/22/4.json.gz",
+      "sha256": "7c83a56be38ba979de445ebc38f6eb9477df172b9f37f157b72cc3a8a910c6ec"
+    },
+    "windows/0321/23/2": {
+      "expected_file": "expected/windows/0321/23/2.json.gz",
+      "sha256": "d99b698b404e9edf7adada3f17934459cecce29640bb664d670b6a23c41a1fb1"
+    },
+    "windows/0321/23/3": {
+      "expected_file": "expected/windows/0321/23/3.json.gz",
+      "sha256": "71fb73c366ddc8d3ec3787ca8673b319db270cf83d8c2c1dfdbceccf30e9cd62"
+    },
+    "windows/0321/23/4": {
+      "expected_file": "expected/windows/0321/23/4.json.gz",
+      "sha256": "11ea3f2c6a32eecab09e35ae59bb93e48904c7ebcf2660d6dfb6a8fbdbdfd07d"
+    },
+    "windows/0321/24/2": {
+      "expected_file": "expected/windows/0321/24/2.json.gz",
+      "sha256": "b69708b9479abfe8a17b3095d45a3b0b18655323d5e272fc6fbdd35d251a115c"
+    },
+    "windows/0321/24/3": {
+      "expected_file": "expected/windows/0321/24/3.json.gz",
+      "sha256": "a4136d8e48fdcc0993be104268e95088f1601360e6f933b3a1a19fedbfe91d30"
+    },
+    "windows/0321/24/4": {
+      "expected_file": "expected/windows/0321/24/4.json.gz",
+      "sha256": "4ae857a5eefdf6c9d0ae756511b6de10e03d0c63b23a369a76da2c6325fef147"
+    },
+    "windows/0321/25/2": {
+      "expected_file": "expected/windows/0321/25/2.json.gz",
+      "sha256": "9561ab26eebf31f54501d4fd8fbe0894bf168366ca0b71634115ac5ea7434f18"
+    },
+    "windows/0321/25/3": {
+      "expected_file": "expected/windows/0321/25/3.json.gz",
+      "sha256": "468eca699c4612bb0d0fa131f62b446a4d74c72d736b613e75bdc14481f5d2b6"
+    },
+    "windows/0321/25/4": {
+      "expected_file": "expected/windows/0321/25/4.json.gz",
+      "sha256": "b49e1f3dac2ce922c7b0c643be9014a6b021b59b1576da3585b73189ad600fcb"
+    },
+    "windows/0321/26/2": {
+      "expected_file": "expected/windows/0321/26/2.json.gz",
+      "sha256": "6b0aa26a4d69d61bea290306b0bc7e94f53fcab65ccf0b061ab35914ea74fab6"
+    },
+    "windows/0321/26/3": {
+      "expected_file": "expected/windows/0321/26/3.json.gz",
+      "sha256": "6036c2da46c48c025297bd392fcf0f60c4971bf6738107c55cd637dbfbf3dae8"
+    },
+    "windows/0321/26/4": {
+      "expected_file": "expected/windows/0321/26/4.json.gz",
+      "sha256": "d276ba399146d238756e9170e449d4364a58f0e2b0995a9bb5be9e8fe748412a"
+    },
+    "windows/0321/27/2": {
+      "expected_file": "expected/windows/0321/27/2.json.gz",
+      "sha256": "20f6c2d88f3cea64de0e87d9686e90b8a6373510493e2672edfbaf9ca514c238"
+    },
+    "windows/0321/27/3": {
+      "expected_file": "expected/windows/0321/27/3.json.gz",
+      "sha256": "443dc6f123ea0774ee634016f3b427681884d88d517e76c6a077b96851037bd9"
+    },
+    "windows/0321/27/4": {
+      "expected_file": "expected/windows/0321/27/4.json.gz",
+      "sha256": "f684c67626bbbac8b90e11880ee84ed2fa717ae133afb565565c6a9327dc1795"
+    },
+    "windows/0321/28/2": {
+      "expected_file": "expected/windows/0321/28/2.json.gz",
+      "sha256": "3bb0387c123c5260e3405438e3b1ec580d014389e91d70dc35e3bee6b4710ce9"
+    },
+    "windows/0321/28/3": {
+      "expected_file": "expected/windows/0321/28/3.json.gz",
+      "sha256": "352b8945d8e5271bc95a353d5667790661212793a4f2e9becbbbf6580df1bd2b"
+    },
+    "windows/0321/28/4": {
+      "expected_file": "expected/windows/0321/28/4.json.gz",
+      "sha256": "7dfc9f53820ecb789387142d3943f03238339c4be66f68311c255b722fc41b6b"
+    },
+    "windows/0321/29/2": {
+      "expected_file": "expected/windows/0321/29/2.json.gz",
+      "sha256": "1c76331024a446e7ffcc8072a716a3de925ebde59c181e35b1135882e2d58c1a"
+    },
+    "windows/0321/29/3": {
+      "expected_file": "expected/windows/0321/29/3.json.gz",
+      "sha256": "c7c4774d9de9010f124082a9fc02886f3e91166684682f9dc552721797e12351"
+    },
+    "windows/0321/29/4": {
+      "expected_file": "expected/windows/0321/29/4.json.gz",
+      "sha256": "14d8acbf54f61e244ddbe531d48c2db061a9412cf236d612341128ae9046611e"
+    },
+    "windows/0321/3/2": {
+      "expected_file": "expected/windows/0321/3/2.json.gz",
+      "sha256": "0e20fe57309b722eb5cd409080eca47ea44eb9792d7f80b5c9cdd2aec4114cfa"
+    },
+    "windows/0321/3/3": {
+      "expected_file": "expected/windows/0321/3/3.json.gz",
+      "sha256": "61d5213ae6091ace33e72af4936d925e714d86c3bebb1757a975479a9292899d"
+    },
+    "windows/0321/3/4": {
+      "expected_file": "expected/windows/0321/3/4.json.gz",
+      "sha256": "3f8e6ad171b5a44d5cc6129a349ac0f76fe5b1116b0139e1314ea25b7bda0808"
+    },
+    "windows/0321/30/2": {
+      "expected_file": "expected/windows/0321/30/2.json.gz",
+      "sha256": "d36bc5bfbb5cfeb5629a9a5869c943ec06cd06a8819e6dc1d046ad0fe3f7f1bf"
+    },
+    "windows/0321/30/3": {
+      "expected_file": "expected/windows/0321/30/3.json.gz",
+      "sha256": "b822c1290d20a2073789ae5f2321efd248cc711b298a8b7d5c09efcd57576238"
+    },
+    "windows/0321/30/4": {
+      "expected_file": "expected/windows/0321/30/4.json.gz",
+      "sha256": "609eb655e665947cec992a49ac7ff9a1dd6e228273bfd2326f102aa9dd733635"
+    },
+    "windows/0321/31/2": {
+      "expected_file": "expected/windows/0321/31/2.json.gz",
+      "sha256": "a1b76229f86c4038f4448a0aad4f92bcb4f8d051b2d2f590d00ef9193b4f5007"
+    },
+    "windows/0321/31/3": {
+      "expected_file": "expected/windows/0321/31/3.json.gz",
+      "sha256": "584259a6705748e65f2dae3d14c26f58ccabbfe83771cdf6111f0ff582fa858a"
+    },
+    "windows/0321/31/4": {
+      "expected_file": "expected/windows/0321/31/4.json.gz",
+      "sha256": "2091e20a729d2aa6e9d8b75ff756c1ac342aff8e8ea778eb897ef62beedf1a07"
+    },
+    "windows/0321/32/2": {
+      "expected_file": "expected/windows/0321/32/2.json.gz",
+      "sha256": "87280094150aeb95dc0f90306cda9425ea4b05a340426c5f86f64cd306f66a96"
+    },
+    "windows/0321/32/3": {
+      "expected_file": "expected/windows/0321/32/3.json.gz",
+      "sha256": "87e884c59a4313d1247b18fabe23b64aca46beba678d212f6cd50d97eac631ed"
+    },
+    "windows/0321/32/4": {
+      "expected_file": "expected/windows/0321/32/4.json.gz",
+      "sha256": "e6eb3a8b69dbea2306ff1bae33dd633de44f8e411ed0f9b7424008dadd8d75b6"
+    },
+    "windows/0321/4/2": {
+      "expected_file": "expected/windows/0321/4/2.json.gz",
+      "sha256": "e4256bf06b27d826a7beef365d5440ba7a7a2e002e7112c81449e0374d41c6be"
+    },
+    "windows/0321/4/3": {
+      "expected_file": "expected/windows/0321/4/3.json.gz",
+      "sha256": "5754937c506b71106532f8d03c813f89156858a543a54dc15c12012b8ad2763e"
+    },
+    "windows/0321/4/4": {
+      "expected_file": "expected/windows/0321/4/4.json.gz",
+      "sha256": "2a58743de8c3c1d8e06bf6fb13377641f6befe98cae4eb71de1b93f3513da893"
+    },
+    "windows/0321/5/2": {
+      "expected_file": "expected/windows/0321/5/2.json.gz",
+      "sha256": "d2364eb635419ff9b6707e75554f6dcfade56ca441988e5f1b0a99cbb81dde50"
+    },
+    "windows/0321/5/3": {
+      "expected_file": "expected/windows/0321/5/3.json.gz",
+      "sha256": "90cd12c2c0a2d5e4761d5f967ac1ac0c401407759cbb595b3287915bf1833bc3"
+    },
+    "windows/0321/5/4": {
+      "expected_file": "expected/windows/0321/5/4.json.gz",
+      "sha256": "e3430f04ac46d7adf22c6cbfc00015750481a257d2346b5587984933804cc511"
+    },
+    "windows/0321/6/2": {
+      "expected_file": "expected/windows/0321/6/2.json.gz",
+      "sha256": "8b8b9c452cc5e6cb9b977af2492f34331fb8fdbe3ca8b11ff0e2900443283d37"
+    },
+    "windows/0321/6/3": {
+      "expected_file": "expected/windows/0321/6/3.json.gz",
+      "sha256": "811d6af3138222118045c61e954fb9b7accda12a14bc059cd1dab2bcff1bed3b"
+    },
+    "windows/0321/6/4": {
+      "expected_file": "expected/windows/0321/6/4.json.gz",
+      "sha256": "af3b2e31731c9fd9cc5755503b8b7f552405c181e58f5c92a4119743d957506e"
+    },
+    "windows/0321/7/2": {
+      "expected_file": "expected/windows/0321/7/2.json.gz",
+      "sha256": "04f19e20dbd79f101c48b157c9ea653c18c113a764d13a44cec528dea4b98e11"
+    },
+    "windows/0321/7/3": {
+      "expected_file": "expected/windows/0321/7/3.json.gz",
+      "sha256": "813be19f819028ec8071bc3cf511a7746af5c060b24f81105dbe62cc18b3be96"
+    },
+    "windows/0321/7/4": {
+      "expected_file": "expected/windows/0321/7/4.json.gz",
+      "sha256": "fd12b471e3e6f72ed23896fe82d9e2292bf5694cafcd4eec8b730750134c31b8"
+    },
+    "windows/0321/8/2": {
+      "expected_file": "expected/windows/0321/8/2.json.gz",
+      "sha256": "434d13eee91535e80beb473817eab1ef634e140262d6acf954736ff3808d6ff1"
+    },
+    "windows/0321/8/3": {
+      "expected_file": "expected/windows/0321/8/3.json.gz",
+      "sha256": "e0b62c781e2e6db51e79a10d2a15ec933b0b39bda988921264c08a26769cc0b9"
+    },
+    "windows/0321/8/4": {
+      "expected_file": "expected/windows/0321/8/4.json.gz",
+      "sha256": "9975e0f31fddf23abf5a7313600736d2dc2ad896b5ac8bfa362350b8912d83e9"
+    },
+    "windows/0321/9/2": {
+      "expected_file": "expected/windows/0321/9/2.json.gz",
+      "sha256": "f01f220250babf9b2ad26a4aff1e131a4526e5d0b248b5c777f8a3327a7a877b"
+    },
+    "windows/0321/9/3": {
+      "expected_file": "expected/windows/0321/9/3.json.gz",
+      "sha256": "062c919d59c6cdb62465bb7b7885ef422f7cf4353b85daeb19415904b85e56be"
+    },
+    "windows/0321/9/4": {
+      "expected_file": "expected/windows/0321/9/4.json.gz",
+      "sha256": "bfa7bb24a097aa62bd118e59840d3cfeba5eabfc9befb2644b9678910ee8017f"
+    },
+    "windows/0323/10/2": {
+      "expected_file": "expected/windows/0323/10/2.json.gz",
+      "sha256": "1dd0c3f51c77aaf0747e5d36efb8b4f897853cbcb043fba180582868a9fd99ad"
+    },
+    "windows/0323/10/3": {
+      "expected_file": "expected/windows/0323/10/3.json.gz",
+      "sha256": "acf942f6538791dabf3c1bfb422e0aee10eb85addafcad5853f42e251e69d293"
+    },
+    "windows/0323/10/4": {
+      "expected_file": "expected/windows/0323/10/4.json.gz",
+      "sha256": "ed5f62356f7d9a527ce1290cde78a16d7670ebc5d13968402edc0a1b65861a47"
+    },
+    "windows/0323/11/2": {
+      "expected_file": "expected/windows/0323/11/2.json.gz",
+      "sha256": "640f8ce8e182097b32c23fe457c490b1de99d0f6ca5be08c65b985c4b30a22b6"
+    },
+    "windows/0323/11/3": {
+      "expected_file": "expected/windows/0323/11/3.json.gz",
+      "sha256": "40aae5a389c576956f98508fa4b9c8054703f3da0181d3eecbabcdcf86b72017"
+    },
+    "windows/0323/11/4": {
+      "expected_file": "expected/windows/0323/11/4.json.gz",
+      "sha256": "9b4ea45f4a2bb1d5b1f9030d3e3d260097f1b57091cbba8b0e8454488aab9559"
+    },
+    "windows/0323/12/2": {
+      "expected_file": "expected/windows/0323/12/2.json.gz",
+      "sha256": "2d956a3000874acbdee3e9821d02604c1ea2d7684ab53018915046bce6d23daf"
+    },
+    "windows/0323/12/3": {
+      "expected_file": "expected/windows/0323/12/3.json.gz",
+      "sha256": "2165ce2bf5da4be9d3511e528a655fef66613a89ffac944afa4e1615e08ee325"
+    },
+    "windows/0323/12/4": {
+      "expected_file": "expected/windows/0323/12/4.json.gz",
+      "sha256": "da7702bf4f29f49f6c58fa4c110fc2c6b0ae968e589e4e9265c9da09804325f1"
+    },
+    "windows/0323/13/2": {
+      "expected_file": "expected/windows/0323/13/2.json.gz",
+      "sha256": "5c2f4a6036389fc27bcbf6daff5a8bd850b54cd2e299d1cb443ae8cd22e31dd1"
+    },
+    "windows/0323/13/3": {
+      "expected_file": "expected/windows/0323/13/3.json.gz",
+      "sha256": "c9eb45296b6ad672e97d37a247b243a197690ae3e6cb88d5dffbf8e46dd1c4a1"
+    },
+    "windows/0323/13/4": {
+      "expected_file": "expected/windows/0323/13/4.json.gz",
+      "sha256": "f5e66770d6cf0136893aeebb73f01f18d12eb4efd36b00f28fd599c9b4914f49"
+    },
+    "windows/0323/14/2": {
+      "expected_file": "expected/windows/0323/14/2.json.gz",
+      "sha256": "0d2159cb1f6f1cd746ed6a461947e2948f70d8dcc93441d22038891e2d37cb30"
+    },
+    "windows/0323/14/3": {
+      "expected_file": "expected/windows/0323/14/3.json.gz",
+      "sha256": "6a5b760c2621b877f1c6eeb1bd9c3112ffffda704b9f6e79826d27f7402161db"
+    },
+    "windows/0323/14/4": {
+      "expected_file": "expected/windows/0323/14/4.json.gz",
+      "sha256": "ca485bf9e4066f7cc667ea3ce43c0c8b03b41e64a65748dc55deb4d9878cd104"
+    },
+    "windows/0323/15/2": {
+      "expected_file": "expected/windows/0323/15/2.json.gz",
+      "sha256": "10de3dfb5c9348b6ae0e879bde27c5e2f7d8aec7b089811420cee3d15dcbfad5"
+    },
+    "windows/0323/15/3": {
+      "expected_file": "expected/windows/0323/15/3.json.gz",
+      "sha256": "750d249e7a3402d13630602fea03de8c27ff65e68ebdd51d47bfda54f98c8e39"
+    },
+    "windows/0323/15/4": {
+      "expected_file": "expected/windows/0323/15/4.json.gz",
+      "sha256": "8b4e785d086c47c7c7135919dc46896d6e1eb10db408cfb578e8104aa9d70854"
+    },
+    "windows/0323/16/2": {
+      "expected_file": "expected/windows/0323/16/2.json.gz",
+      "sha256": "5f4e95b2ec19441a46342578954891d75666e0d2e5f3069f24f2d6b07abc7365"
+    },
+    "windows/0323/16/3": {
+      "expected_file": "expected/windows/0323/16/3.json.gz",
+      "sha256": "ad3ff0407b24f9497d7bb6ca0b61f9d9c66fb9ff80e52438e8c702858dc4c856"
+    },
+    "windows/0323/16/4": {
+      "expected_file": "expected/windows/0323/16/4.json.gz",
+      "sha256": "f99ec975286568dd00dfb842572876e7ad61c260e8a8abcdf184374ccf933d68"
+    },
+    "windows/0323/17/2": {
+      "expected_file": "expected/windows/0323/17/2.json.gz",
+      "sha256": "7b3253d3aec5e4059645e84c9dbc347862417db64e7ccc0735d23a4cd2d90b78"
+    },
+    "windows/0323/17/3": {
+      "expected_file": "expected/windows/0323/17/3.json.gz",
+      "sha256": "40f728e07598d66064f1d23f9f3eabab1e20a15cdbac329e6d6a01e72a667b10"
+    },
+    "windows/0323/17/4": {
+      "expected_file": "expected/windows/0323/17/4.json.gz",
+      "sha256": "0d8c564b13c91e51f111e86e111f69e5c2a25f8ff5dc82a81da0c8982abb1785"
+    },
+    "windows/0323/18/2": {
+      "expected_file": "expected/windows/0323/18/2.json.gz",
+      "sha256": "99c6fdfe394f9a6885c3615f24a62c23ab191ceae4818b0e3a827b631fab076c"
+    },
+    "windows/0323/18/3": {
+      "expected_file": "expected/windows/0323/18/3.json.gz",
+      "sha256": "074abc37b2567cb45eb4a58a4f0da4aeaec04c0bf513179b3329b7842ceb61b2"
+    },
+    "windows/0323/18/4": {
+      "expected_file": "expected/windows/0323/18/4.json.gz",
+      "sha256": "78f05bfc262e11e5fbf04282ac514fde5d0b0075c4e2c25d5375cf7aa72bb5b0"
+    },
+    "windows/0323/19/2": {
+      "expected_file": "expected/windows/0323/19/2.json.gz",
+      "sha256": "ff317364a901fde11d2e7c55812f93049899557ee1db2f45374059078a672f0e"
+    },
+    "windows/0323/19/3": {
+      "expected_file": "expected/windows/0323/19/3.json.gz",
+      "sha256": "f3a1ac39e54f5727ca20d7e1136efc66dd62aeb341ef812b9fa34ab9abfe1d01"
+    },
+    "windows/0323/19/4": {
+      "expected_file": "expected/windows/0323/19/4.json.gz",
+      "sha256": "a31ec0c2d1446d73608d6e2f58eeff1852dabb9586d5ab034cd80811a534714f"
+    },
+    "windows/0323/2/2": {
+      "expected_file": "expected/windows/0323/2/2.json.gz",
+      "sha256": "597d296092e56267de6f55566d2f106b1b11689065bec09968fa75c71abda434"
+    },
+    "windows/0323/2/3": {
+      "expected_file": "expected/windows/0323/2/3.json.gz",
+      "sha256": "7ff8d3c4e258c08f6fe8982c379f7bdedcd6e617b8c42decef387666d9a61050"
+    },
+    "windows/0323/2/4": {
+      "expected_file": "expected/windows/0323/2/4.json.gz",
+      "sha256": "f1bccac4872c5ca13a66c4ff105a78cc6179ded7fd4f2549e44317428c36ecd6"
+    },
+    "windows/0323/20/2": {
+      "expected_file": "expected/windows/0323/20/2.json.gz",
+      "sha256": "587b457955add6bb8d15088d372d7ed95fd36a957f152712780d8dae94b3d473"
+    },
+    "windows/0323/20/3": {
+      "expected_file": "expected/windows/0323/20/3.json.gz",
+      "sha256": "7f47452e4e8f9661e88ea4d8ef536a5b59b1fa820d61268c963d15afb9ce6c3f"
+    },
+    "windows/0323/20/4": {
+      "expected_file": "expected/windows/0323/20/4.json.gz",
+      "sha256": "d292013da4a7a5a9769a7320c3a71d559fa5f7a45c62d090f77845b24e504bd9"
+    },
+    "windows/0323/21/2": {
+      "expected_file": "expected/windows/0323/21/2.json.gz",
+      "sha256": "d689be83920d2545270da0937ed66d7d8c6a51e5324a1580890b5600644578d2"
+    },
+    "windows/0323/21/3": {
+      "expected_file": "expected/windows/0323/21/3.json.gz",
+      "sha256": "91af85a2aab19c344ad59073cee103e5aae571bde201d8673b3c0d6201d6b956"
+    },
+    "windows/0323/21/4": {
+      "expected_file": "expected/windows/0323/21/4.json.gz",
+      "sha256": "2addfe1366eff8973e1c7ea17546329c36ac34d3ae317756e11bd6e46a4477ad"
+    },
+    "windows/0323/22/2": {
+      "expected_file": "expected/windows/0323/22/2.json.gz",
+      "sha256": "04e601d19ea5f1293c7aedb7fc7fdc96121f69b65ff5dd4a54b1d05db90bc911"
+    },
+    "windows/0323/22/3": {
+      "expected_file": "expected/windows/0323/22/3.json.gz",
+      "sha256": "bfc906933da0015df8465deecb1b8c63ebf0ac455ccb2667d0e08aa65f04dc01"
+    },
+    "windows/0323/22/4": {
+      "expected_file": "expected/windows/0323/22/4.json.gz",
+      "sha256": "84ba3c5d3821c080317b5c3bfbe4b3a7bd8c79db3ecbae5a0dc9fa14b7825dd0"
+    },
+    "windows/0323/23/2": {
+      "expected_file": "expected/windows/0323/23/2.json.gz",
+      "sha256": "10476b406deed498e65efefad0f10e1484c9335284f2097621214f9f1b4746b0"
+    },
+    "windows/0323/23/3": {
+      "expected_file": "expected/windows/0323/23/3.json.gz",
+      "sha256": "1bf7ba364082e2e658f2cd719482fe6d097675a16d6e8e577e53694f12c66ee4"
+    },
+    "windows/0323/23/4": {
+      "expected_file": "expected/windows/0323/23/4.json.gz",
+      "sha256": "d142435e66859861dafb49dce07ce42074e9cef85b3bcef05a9895299c59ceb9"
+    },
+    "windows/0323/24/2": {
+      "expected_file": "expected/windows/0323/24/2.json.gz",
+      "sha256": "254b10a05acf15fa69bca0b2072135a5e04ce6b63e11c8fcb28d24b00a3b8369"
+    },
+    "windows/0323/24/3": {
+      "expected_file": "expected/windows/0323/24/3.json.gz",
+      "sha256": "9d494dad5246fb1fc87cd0a311ce9e0555de8d347624db9ce359b45e9a712143"
+    },
+    "windows/0323/24/4": {
+      "expected_file": "expected/windows/0323/24/4.json.gz",
+      "sha256": "a4a643f3e58eed87a8e459a9b491ae4859fc80d9e341e2665690b2e7d5e829f6"
+    },
+    "windows/0323/25/2": {
+      "expected_file": "expected/windows/0323/25/2.json.gz",
+      "sha256": "f99bca6c011b3a277fc3498d42a174f0254673f23516ea6c11ae8deb7ecf36f9"
+    },
+    "windows/0323/25/3": {
+      "expected_file": "expected/windows/0323/25/3.json.gz",
+      "sha256": "357cd4aa2099e44bafb91c2f2584cb2f6c9fd3e8ea6d627ec592c0e1ff77a601"
+    },
+    "windows/0323/25/4": {
+      "expected_file": "expected/windows/0323/25/4.json.gz",
+      "sha256": "81a433b4e7bfef11a4279396be7175d07c87f998777e29a81ab31a42068d2a5f"
+    },
+    "windows/0323/26/2": {
+      "expected_file": "expected/windows/0323/26/2.json.gz",
+      "sha256": "b3bc3707c02828cc31d228f3c022d24ae1dd04eb084ca5acb3c6a12f33997d0d"
+    },
+    "windows/0323/26/3": {
+      "expected_file": "expected/windows/0323/26/3.json.gz",
+      "sha256": "79adb0a3fff09181d96148af02e78e445fcc28d7d646a41d7248e5b21525d801"
+    },
+    "windows/0323/26/4": {
+      "expected_file": "expected/windows/0323/26/4.json.gz",
+      "sha256": "a016a3d170971822371e886ccc7c15b025d791160cf3db52f5a67f1619cfa7ec"
+    },
+    "windows/0323/27/2": {
+      "expected_file": "expected/windows/0323/27/2.json.gz",
+      "sha256": "06d6f6ffb81f5993a598911e7a29a2cdb368e04e908b3649c0b9d37bdc04a3af"
+    },
+    "windows/0323/27/3": {
+      "expected_file": "expected/windows/0323/27/3.json.gz",
+      "sha256": "44ca2ae3a7f336d10a113b7bed03d70b7a82fb81ff26070e8f4cacbb74e9adc9"
+    },
+    "windows/0323/27/4": {
+      "expected_file": "expected/windows/0323/27/4.json.gz",
+      "sha256": "d43da2cb22abdc1cc576f4cb6aa0514cd3bcd01bacfb1e43dfb72649954f4611"
+    },
+    "windows/0323/28/2": {
+      "expected_file": "expected/windows/0323/28/2.json.gz",
+      "sha256": "0227a1b97b8aa07633234dc30e92e90ac98024c6057ab0b1d2fc4d0486b4033d"
+    },
+    "windows/0323/28/3": {
+      "expected_file": "expected/windows/0323/28/3.json.gz",
+      "sha256": "571605efbcaf98d20e7c6cefb3bc415f80c6ae71cbc6cd09d0a2562216b1a7a7"
+    },
+    "windows/0323/28/4": {
+      "expected_file": "expected/windows/0323/28/4.json.gz",
+      "sha256": "184d4f6f0c70af1c028747fb9e6dcb1dd853b07cf28f62bb2eb1ce24897d33b6"
+    },
+    "windows/0323/29/2": {
+      "expected_file": "expected/windows/0323/29/2.json.gz",
+      "sha256": "f24bacb38de877634205d2d54afeb4a6a1ce0fac14fbd451174812bb38b1b7a4"
+    },
+    "windows/0323/29/3": {
+      "expected_file": "expected/windows/0323/29/3.json.gz",
+      "sha256": "3685de8a82d3f9540a9b974144f94fd3e4b3baf6159e8debe999ca391d73a681"
+    },
+    "windows/0323/29/4": {
+      "expected_file": "expected/windows/0323/29/4.json.gz",
+      "sha256": "f40a8a987029e5f8bb203c5949b7f079ac65416f0361d6a6891e5f40c1a3dcd6"
+    },
+    "windows/0323/3/2": {
+      "expected_file": "expected/windows/0323/3/2.json.gz",
+      "sha256": "d2e63f1c79a6ab00c995ea1da15a2066d3e9a481e179c9d5ceedcb9527164cab"
+    },
+    "windows/0323/3/3": {
+      "expected_file": "expected/windows/0323/3/3.json.gz",
+      "sha256": "cf1feb7d5bffeebe418a74b3d90ddc0b521a25a7ce47336d023337e7cdbdb063"
+    },
+    "windows/0323/3/4": {
+      "expected_file": "expected/windows/0323/3/4.json.gz",
+      "sha256": "6f9115fdf594582372631febf814bcb640fdf7f6ead36923b123f86257ad85c6"
+    },
+    "windows/0323/30/2": {
+      "expected_file": "expected/windows/0323/30/2.json.gz",
+      "sha256": "cb2a4500ab8f6d3776d91b3ed3c323fe6f2747f5ee90ea5d1036caaf17c7064b"
+    },
+    "windows/0323/30/3": {
+      "expected_file": "expected/windows/0323/30/3.json.gz",
+      "sha256": "d06957d8b8519fdf393ed547adf17a1310748db078acda334dbe055e51d1181c"
+    },
+    "windows/0323/30/4": {
+      "expected_file": "expected/windows/0323/30/4.json.gz",
+      "sha256": "f82a2c6c6409b137807cc8418ba4de1655ea3b0f602ce5c6bfab53f13f28de37"
+    },
+    "windows/0323/31/2": {
+      "expected_file": "expected/windows/0323/31/2.json.gz",
+      "sha256": "4067b0e883a0cc94a091fb1e5afa6ea56fc64e3252b67b4d0d2b41e0ecf91819"
+    },
+    "windows/0323/31/3": {
+      "expected_file": "expected/windows/0323/31/3.json.gz",
+      "sha256": "4a2da96694e1c417e4232c4bf288671a919f84d5edbc705633677d3f42299150"
+    },
+    "windows/0323/31/4": {
+      "expected_file": "expected/windows/0323/31/4.json.gz",
+      "sha256": "e46201168352f0ef5a0dc872826bd4de4fe9c42a219eb66c075dccae1b1125d3"
+    },
+    "windows/0323/32/2": {
+      "expected_file": "expected/windows/0323/32/2.json.gz",
+      "sha256": "fd6f617fcf3d8a5e3232353d5b9a49802e7f8d1b245137afa149ceaadef15c30"
+    },
+    "windows/0323/32/3": {
+      "expected_file": "expected/windows/0323/32/3.json.gz",
+      "sha256": "c2c1d7f9e842b09224f56f1f946f1f4e90063eaab1fb3b706a95a67df1fcfc22"
+    },
+    "windows/0323/32/4": {
+      "expected_file": "expected/windows/0323/32/4.json.gz",
+      "sha256": "c74d3c13bfff7dd40c067ccadd2f68e39cb9b1a6306318cba9b884caae3545c9"
+    },
+    "windows/0323/4/2": {
+      "expected_file": "expected/windows/0323/4/2.json.gz",
+      "sha256": "6e1ebf04c000dffb02a33a57daabcd3697d2fec1c515dd9866225e8675475e8f"
+    },
+    "windows/0323/4/3": {
+      "expected_file": "expected/windows/0323/4/3.json.gz",
+      "sha256": "f63808dc2b137ec09fd40e4aa025d15c4141772db5a284872cf2bd9cd3799375"
+    },
+    "windows/0323/4/4": {
+      "expected_file": "expected/windows/0323/4/4.json.gz",
+      "sha256": "a3639942f971a26a8681976f35f35d34e823c6ca6ea40047bcacce40e08964f1"
+    },
+    "windows/0323/5/2": {
+      "expected_file": "expected/windows/0323/5/2.json.gz",
+      "sha256": "e6f7894529f6bf7f3556c31e69a3d7d74ac9c406ea54caaa127cd0a17be5c665"
+    },
+    "windows/0323/5/3": {
+      "expected_file": "expected/windows/0323/5/3.json.gz",
+      "sha256": "e6d1d51c222c5d8a9475631a0147c187a097acc29cf904fdd2485268389305ab"
+    },
+    "windows/0323/5/4": {
+      "expected_file": "expected/windows/0323/5/4.json.gz",
+      "sha256": "4119fe4cd113ec5deb55fc7a76ec48f58b295e879c9ae0b9cfb94d9dc720dcec"
+    },
+    "windows/0323/6/2": {
+      "expected_file": "expected/windows/0323/6/2.json.gz",
+      "sha256": "af1b7bf2966612cf58ea7e630216363c04d527f56f2da517e11d6071950bb663"
+    },
+    "windows/0323/6/3": {
+      "expected_file": "expected/windows/0323/6/3.json.gz",
+      "sha256": "9bda96774e0a9b86d8a5e4246804f3809206022b256415f3a15703077627874d"
+    },
+    "windows/0323/6/4": {
+      "expected_file": "expected/windows/0323/6/4.json.gz",
+      "sha256": "6a82a48f790ef4412d745cb4681dc4b64ce39d95c927a2e3f255bae384f302ad"
+    },
+    "windows/0323/7/2": {
+      "expected_file": "expected/windows/0323/7/2.json.gz",
+      "sha256": "8f6ed2bbb15bb31be37bfc0b61f6dd90828c66435b482643edbdedca5cf85438"
+    },
+    "windows/0323/7/3": {
+      "expected_file": "expected/windows/0323/7/3.json.gz",
+      "sha256": "0ef2cea7442e0dbf66d7d92fe2faa6b967ba6825828da56ffbd0bc1b1cb71f80"
+    },
+    "windows/0323/7/4": {
+      "expected_file": "expected/windows/0323/7/4.json.gz",
+      "sha256": "7d891b823ffad6eb51f8faa188815f69c2c2bbdc374d75ad32615613fa862aaa"
+    },
+    "windows/0323/8/2": {
+      "expected_file": "expected/windows/0323/8/2.json.gz",
+      "sha256": "549f8294319b4dbf48b4d733c5edc8fcd1114d8ac3dbe37180a1503f3591fb60"
+    },
+    "windows/0323/8/3": {
+      "expected_file": "expected/windows/0323/8/3.json.gz",
+      "sha256": "a862b79672517e8132348dfa217d7c7fe617e738d5b49c45e46e10ec708a2a7e"
+    },
+    "windows/0323/8/4": {
+      "expected_file": "expected/windows/0323/8/4.json.gz",
+      "sha256": "3f7e69d8bfc02505dd379c1f327689e187299d1d04853077e9a746dec9950042"
+    },
+    "windows/0323/9/2": {
+      "expected_file": "expected/windows/0323/9/2.json.gz",
+      "sha256": "2b8779763dac7f517a30f904457646b47964f6be07f5c63d888ce6b0024624b5"
+    },
+    "windows/0323/9/3": {
+      "expected_file": "expected/windows/0323/9/3.json.gz",
+      "sha256": "009716ef5878922b11b3f9ee30337b19dd0ca671a8ce718c87d127edba033c06"
+    },
+    "windows/0323/9/4": {
+      "expected_file": "expected/windows/0323/9/4.json.gz",
+      "sha256": "1cf917f183ce4b06ecb0c3ce5604c0b09f00cf782c9b897d00d67c3fbf9bd64d"
+    },
+    "windows/0324/10/2": {
+      "expected_file": "expected/windows/0324/10/2.json.gz",
+      "sha256": "d4aeea75409ea11862f099f75d0005018704c48510973b0374c7e27f0a6a447a"
+    },
+    "windows/0324/10/3": {
+      "expected_file": "expected/windows/0324/10/3.json.gz",
+      "sha256": "aabe50e7163fe8322d076f8cea1350bd0807fc802ece7acb926365141559688d"
+    },
+    "windows/0324/10/4": {
+      "expected_file": "expected/windows/0324/10/4.json.gz",
+      "sha256": "34654c1e8241d28855a18211d9e730cdb04c10e76f6effb87fdf528fc8724899"
+    },
+    "windows/0324/11/2": {
+      "expected_file": "expected/windows/0324/11/2.json.gz",
+      "sha256": "828a2c3e68e21ec85806f7daf5c19afcf020b1fb4dadbc3e08140456868a86b4"
+    },
+    "windows/0324/11/3": {
+      "expected_file": "expected/windows/0324/11/3.json.gz",
+      "sha256": "734741e9c4e2b5e416b037e1f9f64e1042dfea52bce023db1312a213835a6b04"
+    },
+    "windows/0324/11/4": {
+      "expected_file": "expected/windows/0324/11/4.json.gz",
+      "sha256": "5b0cf902a3710d450f41da155b5cb2316e17f1c92777ae0cc6f86dd4538d892b"
+    },
+    "windows/0324/12/2": {
+      "expected_file": "expected/windows/0324/12/2.json.gz",
+      "sha256": "ef02e06969db6307d0ff123e7d131836ba220a947539ed823cab668d9284b3c1"
+    },
+    "windows/0324/12/3": {
+      "expected_file": "expected/windows/0324/12/3.json.gz",
+      "sha256": "cb84ce69c76cc3264df9a462079d2078a6b6e5cccdec42471f00b2552d11bd84"
+    },
+    "windows/0324/12/4": {
+      "expected_file": "expected/windows/0324/12/4.json.gz",
+      "sha256": "1f09e052d88545a1fb20708bd4b7e044f44a86d3512eb25c0dd7377f927d1351"
+    },
+    "windows/0324/13/2": {
+      "expected_file": "expected/windows/0324/13/2.json.gz",
+      "sha256": "01c8159e034832a4cdf2b3c777892cf84d86481b6a241ca1b2564e1ea3b6b230"
+    },
+    "windows/0324/13/3": {
+      "expected_file": "expected/windows/0324/13/3.json.gz",
+      "sha256": "c7c8e302083b9dd0820c4e999948c2c734839c95d760b955d1c2b43fa95c75d9"
+    },
+    "windows/0324/13/4": {
+      "expected_file": "expected/windows/0324/13/4.json.gz",
+      "sha256": "36c2566843cdcdd1c6937fcecf35137e6fd76de8e4a798d76a16f4ea7d7d6e14"
+    },
+    "windows/0324/14/2": {
+      "expected_file": "expected/windows/0324/14/2.json.gz",
+      "sha256": "34cc8e557c22eda161c1ef4f0c30c548f97b88d90b087ef8d06b4429ec0774a6"
+    },
+    "windows/0324/14/3": {
+      "expected_file": "expected/windows/0324/14/3.json.gz",
+      "sha256": "3c53d48798023302429caa8ed564e3e151d02d1ac9df5346fa5515e2bf756294"
+    },
+    "windows/0324/14/4": {
+      "expected_file": "expected/windows/0324/14/4.json.gz",
+      "sha256": "49123031462af4f6479506c44236aaa08b8065c806a19aeb8fdf90a4b8d94280"
+    },
+    "windows/0324/15/2": {
+      "expected_file": "expected/windows/0324/15/2.json.gz",
+      "sha256": "1faf58b1ac68b730679a239a13fab9816c370dafc23c57e0d0d94094443eb601"
+    },
+    "windows/0324/15/3": {
+      "expected_file": "expected/windows/0324/15/3.json.gz",
+      "sha256": "4e27ac43c7baa3d4957325db8ec3ae2f27a6bf788b4ae4582548a188362c9c0e"
+    },
+    "windows/0324/15/4": {
+      "expected_file": "expected/windows/0324/15/4.json.gz",
+      "sha256": "75d1ad8198147260f33b02600f9585d65f3d240eb4ad9d586b678abd458bb82e"
+    },
+    "windows/0324/16/2": {
+      "expected_file": "expected/windows/0324/16/2.json.gz",
+      "sha256": "4ab3d8a4381e5d0630acc241534dbe1ee37b1ba4782d94b7c4bcb340e1e24f91"
+    },
+    "windows/0324/16/3": {
+      "expected_file": "expected/windows/0324/16/3.json.gz",
+      "sha256": "68609f4c8828bb0dc9649e34e3815f70647d4ec319fb1098b9b57f7ca5225815"
+    },
+    "windows/0324/16/4": {
+      "expected_file": "expected/windows/0324/16/4.json.gz",
+      "sha256": "f7d6223f2f4a9107706e39836e2cc1222aae3d27ea03df64699d1c9121f9904b"
+    },
+    "windows/0324/17/2": {
+      "expected_file": "expected/windows/0324/17/2.json.gz",
+      "sha256": "fac2bba07a4ba7c451d3fa3ed348507c8012a4a07e13f0879959c90b8b854b25"
+    },
+    "windows/0324/17/3": {
+      "expected_file": "expected/windows/0324/17/3.json.gz",
+      "sha256": "dcb46dfcdf73ecd1be749c2075ce046db7578e326ea3e2e51cb9f034933d41d9"
+    },
+    "windows/0324/17/4": {
+      "expected_file": "expected/windows/0324/17/4.json.gz",
+      "sha256": "b96d02448fcf9eb7d8e3bc623f0a6416e8884d9548ed3411511f7e59bc2c95aa"
+    },
+    "windows/0324/18/2": {
+      "expected_file": "expected/windows/0324/18/2.json.gz",
+      "sha256": "bfbd2f0ee4970192c301a0eba1e396bc9d5d51e2baf5c43ca18f6427f1af2e9c"
+    },
+    "windows/0324/18/3": {
+      "expected_file": "expected/windows/0324/18/3.json.gz",
+      "sha256": "fbdb0faf182b5918652d4ad6251bdac53b0c093fd9ccc30887f287d2717afa77"
+    },
+    "windows/0324/18/4": {
+      "expected_file": "expected/windows/0324/18/4.json.gz",
+      "sha256": "f19013d25c1985a311aeeb7faf420aba523f6341571b38c8e5ea38fd83420ef7"
+    },
+    "windows/0324/19/2": {
+      "expected_file": "expected/windows/0324/19/2.json.gz",
+      "sha256": "87a07c17d48ee06a5c7c41ec96373897aa41a1425bd497c2093145c8d39d395e"
+    },
+    "windows/0324/19/3": {
+      "expected_file": "expected/windows/0324/19/3.json.gz",
+      "sha256": "81e7f7420f3e953a6c54fac73fe0e1c1bdcd723dd26e7b5cb4d8f5ee43523c2e"
+    },
+    "windows/0324/19/4": {
+      "expected_file": "expected/windows/0324/19/4.json.gz",
+      "sha256": "3fa7857ca175af3ae7a79ac9e1336d73d7cdbee3cff6b604eaf7b92352cb64ad"
+    },
+    "windows/0324/2/2": {
+      "expected_file": "expected/windows/0324/2/2.json.gz",
+      "sha256": "d8926341b85f9e4ddc9036f70599b82d361977d37f8daf710f6574ab8612a869"
+    },
+    "windows/0324/2/3": {
+      "expected_file": "expected/windows/0324/2/3.json.gz",
+      "sha256": "d384d7636b6ea92ff0330433a7a74016af74f19a0c0b1cbb653a07f5d015f531"
+    },
+    "windows/0324/2/4": {
+      "expected_file": "expected/windows/0324/2/4.json.gz",
+      "sha256": "cb3f1ff42f8b23a7c945da8cd18115b4d48b6057b093fbeaa157fdb745da6395"
+    },
+    "windows/0324/20/2": {
+      "expected_file": "expected/windows/0324/20/2.json.gz",
+      "sha256": "29745f4172670e5bde6bc05a32d586ba83c40a5dae02b4c2c62e45e1ffd0f860"
+    },
+    "windows/0324/20/3": {
+      "expected_file": "expected/windows/0324/20/3.json.gz",
+      "sha256": "c72fd6421c3ac1861bd759ac8e6b08fd67a4ce5feb90fd6a62f29260ea3ebf1d"
+    },
+    "windows/0324/20/4": {
+      "expected_file": "expected/windows/0324/20/4.json.gz",
+      "sha256": "f89aff9a0f5e87dd93719f050adac63130b395a2a10cfee82fd195622ab881be"
+    },
+    "windows/0324/21/2": {
+      "expected_file": "expected/windows/0324/21/2.json.gz",
+      "sha256": "df8baed80d67fe4197f2bd3fbe58ba3438ea54d3448ef752becd166d8b162776"
+    },
+    "windows/0324/21/3": {
+      "expected_file": "expected/windows/0324/21/3.json.gz",
+      "sha256": "c0fcadc935d32e30f234175f79c5a74f678ce21b0a7edd29ea08727861a4d23d"
+    },
+    "windows/0324/21/4": {
+      "expected_file": "expected/windows/0324/21/4.json.gz",
+      "sha256": "9c3bb516ebf9cd8ad4585df6360a25cec44e65d825750a2291873f1107c42c58"
+    },
+    "windows/0324/22/2": {
+      "expected_file": "expected/windows/0324/22/2.json.gz",
+      "sha256": "e29bf46f7794e60e948a8a2fa8764fa902755c26e8bca634513012588b209531"
+    },
+    "windows/0324/22/3": {
+      "expected_file": "expected/windows/0324/22/3.json.gz",
+      "sha256": "29a09dc86f3e7f220e5da57562de8be8412aef47394a442d14622e1e37204f0c"
+    },
+    "windows/0324/22/4": {
+      "expected_file": "expected/windows/0324/22/4.json.gz",
+      "sha256": "ddc43f25a0be31349eb0b7315630b413323da5d660c49599118845007268a96a"
+    },
+    "windows/0324/23/2": {
+      "expected_file": "expected/windows/0324/23/2.json.gz",
+      "sha256": "fb0a225966de9007480606d52611c012e6a3b3548368c862de64946f4ff75b7d"
+    },
+    "windows/0324/23/3": {
+      "expected_file": "expected/windows/0324/23/3.json.gz",
+      "sha256": "78fc12626f3daee21e42bb96b1add25fd5fde7d218a6df22458fc3004ea7a530"
+    },
+    "windows/0324/23/4": {
+      "expected_file": "expected/windows/0324/23/4.json.gz",
+      "sha256": "200e8829f83c7f308adbd621469cd9f3e376300227e4055bde2d8b1015250e92"
+    },
+    "windows/0324/24/2": {
+      "expected_file": "expected/windows/0324/24/2.json.gz",
+      "sha256": "2983cdd5594d117f924fed9c941d9414bf14f3f042ef6ee314192e8de80e5175"
+    },
+    "windows/0324/24/3": {
+      "expected_file": "expected/windows/0324/24/3.json.gz",
+      "sha256": "a82ef2c50f6b91a0beed7bf4776dd375c01b9ee013d141050c1d8ba575b6c6cd"
+    },
+    "windows/0324/24/4": {
+      "expected_file": "expected/windows/0324/24/4.json.gz",
+      "sha256": "8b755f8e49702f459144163291a475b83e1f60fcd4bff69ab14a19be01ead760"
+    },
+    "windows/0324/25/2": {
+      "expected_file": "expected/windows/0324/25/2.json.gz",
+      "sha256": "8d4afbeca9fdb906ac80bbfe19786feaeac0fcad39b11c864654ef822ae2f55a"
+    },
+    "windows/0324/25/3": {
+      "expected_file": "expected/windows/0324/25/3.json.gz",
+      "sha256": "44e72a629c4e28dc05bcd2d0659ced0bb21a5a6d749ffd0a01c094fabc09cec0"
+    },
+    "windows/0324/25/4": {
+      "expected_file": "expected/windows/0324/25/4.json.gz",
+      "sha256": "c6c505b0e6c4aeaf5399ba0ad204f2276918390009a8a88b918022eae1247417"
+    },
+    "windows/0324/26/2": {
+      "expected_file": "expected/windows/0324/26/2.json.gz",
+      "sha256": "247577ccef5489cba582d8ceb1aa272044b245df7fbc99a38dadcbb91ad8cf9a"
+    },
+    "windows/0324/26/3": {
+      "expected_file": "expected/windows/0324/26/3.json.gz",
+      "sha256": "2c4db88fb0c04835a778fe46e73b5a73520fd98b232ef36f8a97acd024344788"
+    },
+    "windows/0324/26/4": {
+      "expected_file": "expected/windows/0324/26/4.json.gz",
+      "sha256": "981898b87acabda0bf31c4c3c5c6096f2bdbf32a70d3a9004b2dd16b9761708e"
+    },
+    "windows/0324/27/2": {
+      "expected_file": "expected/windows/0324/27/2.json.gz",
+      "sha256": "88c77d4da1b0936644756a83e589854ac407a8b9a0bdf194ae4c09718c856d19"
+    },
+    "windows/0324/27/3": {
+      "expected_file": "expected/windows/0324/27/3.json.gz",
+      "sha256": "61d14d140fcf0cd0efd9b0c171f16bcb57c135b8d22deeba4e76b03b21717844"
+    },
+    "windows/0324/27/4": {
+      "expected_file": "expected/windows/0324/27/4.json.gz",
+      "sha256": "c3001c017c0b56638579d643844acdc5b2ef7ebf4b1415022925817b5a75bc7c"
+    },
+    "windows/0324/28/2": {
+      "expected_file": "expected/windows/0324/28/2.json.gz",
+      "sha256": "e2b24e2a1010ef635829f3d0033ba71dc565684350c30faf2f5407f37d0a8c33"
+    },
+    "windows/0324/28/3": {
+      "expected_file": "expected/windows/0324/28/3.json.gz",
+      "sha256": "f1a442634c69eec69de327e91d42cff90899227c37b897a087b3ca636020c529"
+    },
+    "windows/0324/28/4": {
+      "expected_file": "expected/windows/0324/28/4.json.gz",
+      "sha256": "75cd62ca458c08b5e2817a7f2cec974555212180561108a984f7b259d19f19e2"
+    },
+    "windows/0324/29/2": {
+      "expected_file": "expected/windows/0324/29/2.json.gz",
+      "sha256": "2e052d47a8549e36fd761474478b0fa000ca0c3229b055d311be7caa76fb7e94"
+    },
+    "windows/0324/29/3": {
+      "expected_file": "expected/windows/0324/29/3.json.gz",
+      "sha256": "14d916d852043adc4c4ce8524a50ac41b770ab3d5e98c5b44761da19aa84cab7"
+    },
+    "windows/0324/29/4": {
+      "expected_file": "expected/windows/0324/29/4.json.gz",
+      "sha256": "16c2de6dbf9e585f18318750fcef544cded4a38ac06fd79a2b5f0eaac9bfa722"
+    },
+    "windows/0324/3/2": {
+      "expected_file": "expected/windows/0324/3/2.json.gz",
+      "sha256": "5eaf8ad6fd3f11f77a48aa1a49822b8f4e81edc16e76fef964496dd9c72e7552"
+    },
+    "windows/0324/3/3": {
+      "expected_file": "expected/windows/0324/3/3.json.gz",
+      "sha256": "ab53283224c612d4a17a5726725107412625c6882d359f5148e6870877852533"
+    },
+    "windows/0324/3/4": {
+      "expected_file": "expected/windows/0324/3/4.json.gz",
+      "sha256": "90c5ad09c0d977febc9d445ddc4a6e4f4513ca99ddcf380cbb9624d44d03d362"
+    },
+    "windows/0324/30/2": {
+      "expected_file": "expected/windows/0324/30/2.json.gz",
+      "sha256": "82c56f18ad41b7806359a1407b986ac90640263b71b5ec26d7ba0d4c25ad5e1c"
+    },
+    "windows/0324/30/3": {
+      "expected_file": "expected/windows/0324/30/3.json.gz",
+      "sha256": "62973b53bb1bf830c9d39ba83c6c6cde74ebf8e567c1a7b9f291f47cbcabf2d3"
+    },
+    "windows/0324/30/4": {
+      "expected_file": "expected/windows/0324/30/4.json.gz",
+      "sha256": "b21d556e04640a565ed2c7ef75358d29f9b09ae053b622a6b7318d474ed56f4f"
+    },
+    "windows/0324/31/2": {
+      "expected_file": "expected/windows/0324/31/2.json.gz",
+      "sha256": "28811e2a9cbf9f125051c8376646079ff9c3d79c7bc532b5d23e5eb9b0b1838d"
+    },
+    "windows/0324/31/3": {
+      "expected_file": "expected/windows/0324/31/3.json.gz",
+      "sha256": "5348da5851c5c8ce261a8ddf0ec02f1342ab0cd487adf91f389a0881b6fbabae"
+    },
+    "windows/0324/31/4": {
+      "expected_file": "expected/windows/0324/31/4.json.gz",
+      "sha256": "40a81c2006fa43940214170695e478e8d2dcdf9df82b25e1f87131fadb817b2c"
+    },
+    "windows/0324/32/2": {
+      "expected_file": "expected/windows/0324/32/2.json.gz",
+      "sha256": "c3b064851ce6f7b9b363e00be344483a66228ed6edcec2538840b5576c9332aa"
+    },
+    "windows/0324/32/3": {
+      "expected_file": "expected/windows/0324/32/3.json.gz",
+      "sha256": "bbc4ab07474bb7fc37f2834258ac9a4025ca6751cb8e79099ad928aeb50bebc7"
+    },
+    "windows/0324/32/4": {
+      "expected_file": "expected/windows/0324/32/4.json.gz",
+      "sha256": "63215b285e197ded9506428e823f94c5d6c482a6e93c0d70056af210302aaae6"
+    },
+    "windows/0324/4/2": {
+      "expected_file": "expected/windows/0324/4/2.json.gz",
+      "sha256": "e768fdf83311cf88b8d12f0f0d560327dc9218cef2ec5a59d7dd27beb58aff39"
+    },
+    "windows/0324/4/3": {
+      "expected_file": "expected/windows/0324/4/3.json.gz",
+      "sha256": "565a151c310c11b98c20318258f2c25ae8162757c18369a803a60b4123ca39ca"
+    },
+    "windows/0324/4/4": {
+      "expected_file": "expected/windows/0324/4/4.json.gz",
+      "sha256": "6016b639d601ed40be33512d9ef640b1673c5826c08d73027aabf1547b05742b"
+    },
+    "windows/0324/5/2": {
+      "expected_file": "expected/windows/0324/5/2.json.gz",
+      "sha256": "a079ec7d3da4a0cacf7c98e6a665f36022d2756613ad5b726bdadcad7e90192d"
+    },
+    "windows/0324/5/3": {
+      "expected_file": "expected/windows/0324/5/3.json.gz",
+      "sha256": "55de1fcf2abf139d9282145c076979af27724ff206270e57ebc3666508518a90"
+    },
+    "windows/0324/5/4": {
+      "expected_file": "expected/windows/0324/5/4.json.gz",
+      "sha256": "4bd07c6c07ab26eabc7d1315eae22c2e0d298a6f3798be4a5272210907958e3a"
+    },
+    "windows/0324/6/2": {
+      "expected_file": "expected/windows/0324/6/2.json.gz",
+      "sha256": "5a39f3fd056882842453069a0f821472c6d8ad91d2b8dc85d5c3ab1b06159021"
+    },
+    "windows/0324/6/3": {
+      "expected_file": "expected/windows/0324/6/3.json.gz",
+      "sha256": "23f3515329d86ab82fe09c0f96f25d7485fec94058b9fd6d64b363e61dcfb108"
+    },
+    "windows/0324/6/4": {
+      "expected_file": "expected/windows/0324/6/4.json.gz",
+      "sha256": "f04814c118253282040691eb04e0f47987f537f057996f696f58b5e5dd33051f"
+    },
+    "windows/0324/7/2": {
+      "expected_file": "expected/windows/0324/7/2.json.gz",
+      "sha256": "587d6f06971244035f28d16a8121da51aed0e6b6d0a2345a201acc358dc78b3a"
+    },
+    "windows/0324/7/3": {
+      "expected_file": "expected/windows/0324/7/3.json.gz",
+      "sha256": "05a98ebfc189e2338caa267c11dba7febab39335d271453e0fe7da78990a2faf"
+    },
+    "windows/0324/7/4": {
+      "expected_file": "expected/windows/0324/7/4.json.gz",
+      "sha256": "1adb3d77c304091cc66f911ced81fcaf9dadc0630e159189b8f43227608a650e"
+    },
+    "windows/0324/8/2": {
+      "expected_file": "expected/windows/0324/8/2.json.gz",
+      "sha256": "6a8cd0faf7bce12995e848879be42be1bbf2ba4c60bdf634ac707d07a403885f"
+    },
+    "windows/0324/8/3": {
+      "expected_file": "expected/windows/0324/8/3.json.gz",
+      "sha256": "ec1f9b15b64f718488aebeecd120d90e2ba9ca48ea6fcb8b653e67170c173192"
+    },
+    "windows/0324/8/4": {
+      "expected_file": "expected/windows/0324/8/4.json.gz",
+      "sha256": "bb94324a0ed3de11b52c0793084db1add6e3ae91a29495020ee9651eacea2e3b"
+    },
+    "windows/0324/9/2": {
+      "expected_file": "expected/windows/0324/9/2.json.gz",
+      "sha256": "8e27cd01de8d5e954f076f70d099afe5b6d64d5924d821a7fabff21488eaa787"
+    },
+    "windows/0324/9/3": {
+      "expected_file": "expected/windows/0324/9/3.json.gz",
+      "sha256": "74432364487e7f5168adc0a2183c211cd5ce36f3eda17827d9318d3176094e38"
+    },
+    "windows/0324/9/4": {
+      "expected_file": "expected/windows/0324/9/4.json.gz",
+      "sha256": "c0990e1ebb3161a6e79b6f6335b9307fe9ac6c707332b28cfc5e7a436d1793f9"
+    }
+  }
+}

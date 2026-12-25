@@ -1,0 +1,7 @@
+{
+  "status": "rejected",
+  "reason": "New freeze helper was initially placed in scripts/, which is part of the frozen inventory selection.",
+  "correction": "Move the helper to tools/ outside the pinned-source selection, then rerun the original inventory unchanged.",
+  "original_sources_modified": false,
+  "original_expectations_modified": false
+}

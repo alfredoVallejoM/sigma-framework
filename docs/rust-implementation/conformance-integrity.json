@@ -1,0 +1,20 @@
+{
+  "candidate_executed": false,
+  "cases": 1108,
+  "classes": {
+    "engineering-independent-reference": 814,
+    "engineering-large-operational": 12,
+    "engineering-window-coverage": 279,
+    "original-kat": 3
+  },
+  "complete_window_shapes_per_suite": 93,
+  "compressed_fixture_bytes": 32592359,
+  "expectation_json_bytes": 192438065,
+  "independent_acceptance": "PENDING",
+  "largest_expectation_json_bytes": 2986725,
+  "manifest_sha256": "48bb4385012542ed001bc05842bfa2025fac8679f7e49e5b09b1ffc357aaff52",
+  "schema": "sigma-conformance-integrity-review-v1",
+  "unique_case_ids": 1108,
+  "unique_expectations": 492,
+  "verified_files": 511
+}

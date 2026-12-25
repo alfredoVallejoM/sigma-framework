@@ -1,0 +1,421 @@
+{
+  "accepted": 820,
+  "anchors_sha256": {
+    "conformance/fixtures/manifest.json": "48bb4385012542ed001bc05842bfa2025fac8679f7e49e5b09b1ffc357aaff52",
+    "docs/rust/checks/codecs.py": "1c57c337cc8593320b8b032d77d054e2c30d42541aa7292529bac97fe0a91c66",
+    "docs/rust/evidence/codecs.json": "ebb1cfd82177dfcba4e669ee06003ecc2b02f2c134d288f50ad85220acff89c5"
+  },
+  "base_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "candidate_executed": false,
+  "capture": "Original experiments.conformity.PARSERS calls inside mutation_block",
+  "case_ids_sha256": "47b3f72b37c341d6c203d6782615c9c226142dc22f4ecb7e2b0b9f5796fd1a07",
+  "cases": 12288,
+  "cells": [
+    {
+      "accepted": 0,
+      "class": "truncate",
+      "parser": "context",
+      "sha256": "72d89b7470d9336a6297af1abdfa1fae271acad180b6cb48bac7b7c83abe86a8",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "extend",
+      "parser": "context",
+      "sha256": "eec57c3106da608eabf3182a708a55877806346800a046de4bb63b3916bee622",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "identifier",
+      "parser": "context",
+      "sha256": "17dea3da2a16aea85cd133b469cf845d076a9c59ccf836197d2a3a6b42d18405",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "field-count",
+      "parser": "context",
+      "sha256": "360fcf3e2ee3630a4aa8a12a29550d2a9fe54b119c99efaef66ccbfff2fbd928",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "length",
+      "parser": "context",
+      "sha256": "9fa5f92ddefca332a0cae24b3648540696a81d4a3a808435865b52e02f9378b5",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "duplicate-or-order",
+      "parser": "context",
+      "sha256": "ae1f06fc0a68524c24d100715b14e624565df09a6faed5a8637039a43a45192d",
+      "trials": 256
+    },
+    {
+      "accepted": 53,
+      "class": "value",
+      "parser": "context",
+      "sha256": "b0303045b5006dd55bdb4bd74b6986fdac2b1ccce2d27f10fea190962c4083bb",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "boundary",
+      "parser": "context",
+      "sha256": "00789bdd9fcd08ad037fcc3e60e40f3bf2edbf5097e78a9898f030cec5f7674d",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "truncate",
+      "parser": "binding",
+      "sha256": "419387b66a4c1c14a1948ef4951bae2654b554066772541fd3ed5965ce2e7609",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "extend",
+      "parser": "binding",
+      "sha256": "b144ea798fece35873fe2d0b92a0a5e1a7840d5c15c0b7a6a7465b1fb0d143b0",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "identifier",
+      "parser": "binding",
+      "sha256": "45dff44abde0fddb05e98a241aa86bb2dac836bdf89c94ae43edb7c24d52cf44",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "field-count",
+      "parser": "binding",
+      "sha256": "59992dc1871ee6c3acf19a5237a45f966a320bd35f50ba77c82883ba5427f4f2",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "length",
+      "parser": "binding",
+      "sha256": "f3edad4e029fac618252690bccb486e5d8931ffa505813d1a36536f66d916388",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "duplicate-or-order",
+      "parser": "binding",
+      "sha256": "562dda852bd5afef94338474a6f0c764e5cea0456397f6f950658140fadd01e8",
+      "trials": 256
+    },
+    {
+      "accepted": 196,
+      "class": "value",
+      "parser": "binding",
+      "sha256": "0939e7d9e82ac06f5d16efbec1ffc88d563e1a3aadb690086eeb54dcfd90dc17",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "boundary",
+      "parser": "binding",
+      "sha256": "4a278557d35c3864c476d06e876498d72a8ca7ed59197589c266aedda09c5b57",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "truncate",
+      "parser": "history",
+      "sha256": "24543e48639072158a418aaecef8d4710044a7494060a0b85681961bda13b816",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "extend",
+      "parser": "history",
+      "sha256": "2266b7eb9b27cb0e92b1e4934f3203d881c07feed5f42be2eaa0ec7a19509526",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "identifier",
+      "parser": "history",
+      "sha256": "d8e8cf3f0904ebebfe17630e0305ea4555a821e82f6ae142d9567ff6c8d51a13",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "field-count",
+      "parser": "history",
+      "sha256": "d3ba8bd6b30fd089ae03798b0bf3a478a4949aed33c971f80e17588e44f7b255",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "length",
+      "parser": "history",
+      "sha256": "da8bfd3652a2abca3c8ed1717fb0514337dd6549b36759a5d21ebc041074c0b8",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "duplicate-or-order",
+      "parser": "history",
+      "sha256": "08a7388c9ce842c68d13e19118e2314001770472a59d959a478e59d9c8a16fd5",
+      "trials": 256
+    },
+    {
+      "accepted": 232,
+      "class": "value",
+      "parser": "history",
+      "sha256": "84f235f4d2aca89283dd9613f822fdc666e18d8f26aab20cf88df62094eebab6",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "boundary",
+      "parser": "history",
+      "sha256": "177645204869eb924d3fb1357a951feec6d949ad0f797d8ac714f7985eae6860",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "truncate",
+      "parser": "layout-plan",
+      "sha256": "f4c869bd0d71566f36e680ad57c5f2fe317cf8e554956e0d4942bfa60f2b6232",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "extend",
+      "parser": "layout-plan",
+      "sha256": "92aad7c2c5b289df1e2879436dd622f967680e60cda8635376d1234d16fc1a5e",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "identifier",
+      "parser": "layout-plan",
+      "sha256": "24d223c5bbc7a9eea33a8243bc18d1dd5a0f3a3bec693b3ee6fcaffce5209b4a",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "field-count",
+      "parser": "layout-plan",
+      "sha256": "decbcb8fbd787ce6e2692b6f94e5a385977feb06fc822d7a06857e240d187366",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "length",
+      "parser": "layout-plan",
+      "sha256": "2532d79cb4b967feef8d39c7f4b1dfe22a7e086d1412c11b9779eec27c9d6e86",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "duplicate-or-order",
+      "parser": "layout-plan",
+      "sha256": "e907f26705c10ee8ca6cc798f9164653e4ab0ecd7f3e0c6093e58aa70aa730b6",
+      "trials": 256
+    },
+    {
+      "accepted": 19,
+      "class": "value",
+      "parser": "layout-plan",
+      "sha256": "8da7c79c5bb86d8ec08a225aedcb3faed4720b0dab254d33210050d95094e960",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "boundary",
+      "parser": "layout-plan",
+      "sha256": "3bab617b1b400effd70673edf28e0b8bb184a7d13cdb45a602401ea2d992e7a1",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "truncate",
+      "parser": "window",
+      "sha256": "3a0aada2ddd0ceae29b2fb631a1dabb7a5755c9a0d4fbb4e44f7d02fc4e787ae",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "extend",
+      "parser": "window",
+      "sha256": "37dd71aa5ba0f05b975d00db92dc91b0de7caec00dce8cab93dc8d3a0a856acd",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "identifier",
+      "parser": "window",
+      "sha256": "5135ed00f48a10cd27a3b88a5a06955994f3db82a1e0ddd1e71ed9908455a3be",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "field-count",
+      "parser": "window",
+      "sha256": "c5c101cff4ad9993898be58bfc3f9a36acdd8f0407d30695350407efd7bbf8b4",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "length",
+      "parser": "window",
+      "sha256": "e8ff5f34ebe7648a223ea38de65d56b3467f00be8712b41c052ec47297987fa3",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "duplicate-or-order",
+      "parser": "window",
+      "sha256": "b3bbe58d0af466f60f903a39bc712485bcbd34f6112d0bc9660fe74fa16f4426",
+      "trials": 256
+    },
+    {
+      "accepted": 208,
+      "class": "value",
+      "parser": "window",
+      "sha256": "6892c1065b0ff960a27c2be9abcd8e55ee20bbfad8888bdb4a06a2e10fe31a05",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "boundary",
+      "parser": "window",
+      "sha256": "60b47ee9ca335bc1912dac5ba6450bb2003ba39a3378e85cf8e88e2a800d01d5",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "truncate",
+      "parser": "digest",
+      "sha256": "0af5c0942de82497679b99680575816b7fb2128bea75c638f52bf5d76bbfae16",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "extend",
+      "parser": "digest",
+      "sha256": "cb0d2a99b07679f55eb97e9bb2a97a497015793c18bbd4a1929470abcf752011",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "identifier",
+      "parser": "digest",
+      "sha256": "a85108b0b0d0664367218319a972d71bf460fb2c44fb7182adff84b390455c2d",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "field-count",
+      "parser": "digest",
+      "sha256": "45c75cec905af6f31325d499de908541e178cf3be1b3d053b2d54bb6f181c007",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "length",
+      "parser": "digest",
+      "sha256": "13dcc9d36210862679eed2ef02c54285bd97774d3b0585fefa0d4982b2e5ebb8",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "duplicate-or-order",
+      "parser": "digest",
+      "sha256": "6ee9837c27573db24aad99a2b67cef86de2af1132e850a4e88a41cf543d260da",
+      "trials": 256
+    },
+    {
+      "accepted": 112,
+      "class": "value",
+      "parser": "digest",
+      "sha256": "c43961a89f84950dd643a8efefb3b6726c5afb5b1d6a3fda2511abf454b159cd",
+      "trials": 256
+    },
+    {
+      "accepted": 0,
+      "class": "boundary",
+      "parser": "digest",
+      "sha256": "79a501b9739c3811e386516dfbbb95d1b35862acca3c0ccba0be41d26b5040c6",
+      "trials": 256
+    }
+  ],
+  "files": {
+    "cases.jsonl": {
+      "bytes": 16516608,
+      "sha256": "e5ee380c97cf857b8cefe15d1fa1e85274298b477762d1b2adef7ff0b794e623"
+    }
+  },
+  "generator_sha256": "fad1ec7819ca9c675a8565845a09253d5822ae0183195a1e3936fa11ba084ac6",
+  "installed_reference": true,
+  "rejected": 11468,
+  "schema": "sigma-conformance-codec-manifest-v1",
+  "seed_recipe": "sha256('sigma-port/check-1/{parser}/{mutation_class}')",
+  "source_sha256": {
+    "docs/rust/checks/baseline.py": "5896f902c39665db56caaebda141302b8092936e046f28875807ea794c0f063b",
+    "docs/rust/checks/codecs.py": "1c57c337cc8593320b8b032d77d054e2c30d42541aa7292529bac97fe0a91c66",
+    "docs/rust/checks/contracts.py": "b650d2af20b4db84c543f9d2eeb74b3b99d61fb0d68c76f072828ea8d4b55ffc",
+    "docs/rust/checks/inventory.py": "db49886eb5520bafd1c359ef3569b08724df2847d2e4aa9dddaf0ee5f43db4ba",
+    "docs/rust/checks/large_io.py": "e39abe823141b5444df3ec1b27f558bb2376c19d1c80ef16451d1af225307f2b",
+    "docs/rust/checks/validate.py": "ce0f36746b3fcacb0838c9c283f01a593f6920bcf14857e58a65184ef66b7529",
+    "docs/rust/checks/windows.py": "9631f765d6385c71457af74274ce8db683530d832c841e3d577ea3f68f560336",
+    "docs/rust/evidence/baseline.json": "cbacd4a488ce0af89a754e78e35ee99cbc2db114780908091bdcd6ac21bdeb8c",
+    "docs/rust/evidence/large_io.json": "6eebc2b40eb47b10257d7e87ae542bd1f072d27f1386557ff4515f1a9c4a2a0e",
+    "docs/rust/evidence/windows.csv": "1b1a2d40784654761e8a907c5e5c538ad9fd6794673ab9e13ad492697f74549a",
+    "experiments/conformity.py": "7fbe6cb3d404c4914d1a634d92e319fbe51528425dc48b6edadc6c624a26f50f",
+    "experiments/plan.json": "051762573c3509d956764f6c5c6685a956a3c4d4c80cd3421ee86e7fc4fd150b",
+    "experiments/seeds.py": "0346ae589501761bf82779e4827d0c13e35c80b0aa6fbe0be1cc8f9b83c1d846",
+    "reference/__init__.py": "36672580319563eb5c73d3dbe6adeb2eeef0dadc6856fef57474224e28d7d9e3",
+    "reference/sigma_reference.py": "d3dd0d9735069495896693fbfa500864556ef053f3e7f6456a31bb2b9a6eb5c1",
+    "sigma/__init__.py": "b757db19f29751a0f35c2218a92113630c8cf83ca2093d2fb41421e39b67def3",
+    "sigma/api.py": "52f602dfdf9dd03092d7cee0c6677d839bd12d92d78a5fe893b50948ef51cb88",
+    "sigma/backends/__init__.py": "a00c04e97fd19f7c5863901a55aa9bc764706cc22d95a786c951676779fba5d6",
+    "sigma/backends/branches.py": "4e6087856d580fc203335ebf77912e73f04bdfc3fba13a73e8b69427939b1f18",
+    "sigma/binding/__init__.py": "a23ec60bea3d157d4b88dd2707c101f2833cc5c7f8e4df258668582f7fef95bb",
+    "sigma/binding/history.py": "478a84b44e066364068f6d56718a2e3f25b00a1d8b34baceb61b0030b549056d",
+    "sigma/binding/parameters.py": "e8292c501bbfbe205e588321ee1b790a0d880e745bbd11ede988588e6dd5ae98",
+    "sigma/binding/prepare.py": "c8b7f84424108a984a189a29e1d003d8ca1c2b8205a8ad74569e884977072acb",
+    "sigma/binding/types.py": "f76302c4aed1ce3065e3057a4066112ab4c015361cb7a43aefefe58550626b3e",
+    "sigma/cli.py": "08f4c6f816c891334591fe6b1e04a8ee50e4c381d6aa422b4076bb79a1f06fe7",
+    "sigma/crypto/__init__.py": "5da4ff0f7de280cdb08ebcde5655c183f5b093fd01b2276f02cd80fc1b15a5f4",
+    "sigma/crypto/primitives.py": "7b04cd04ef2ca6b11fed8ebf1fce23a0054757826914f8b3a9a0006ade6035d1",
+    "sigma/instrumentation.py": "df35d04e736bae74e5ede47b052676e9c1105c9b9b459fa29e95d11696f3eeac",
+    "sigma/layout/__init__.py": "6ceda5d39be83432c97db097d18392154d0d4b0d3d7db04473a34f4ebb84d199",
+    "sigma/layout/history.py": "925d98fc45ae7bec8927ec04d1a18680be4ac4b8678a4179173edcdf245e9aa2",
+    "sigma/layout/schedule.py": "3c0cd321adb52b7ab07082db894a3f6ce7ffd906be0515e9cadb6aa7db6e60fa",
+    "sigma/layout/types.py": "5d66ddf0e9c02cb51f86b32ede7aa131f426322d2497a1ccab26f4cd1d00e525",
+    "sigma/outputs/__init__.py": "f3b43f7e989c7378ed0848ba7e7f97f5728a9711d749e9c6f0d8b9e6034c3302",
+    "sigma/outputs/digest.py": "d0f03d7c4f2e4fd9c32eebbef81160fd184ccc6a7571360f44153452b7761263",
+    "sigma/rounds/__init__.py": "704afee84096277498bb80a394df85967f00d05552cd5ea31886bf798e9d627a",
+    "sigma/rounds/control.py": "c72d626b167866447b832def70763b47e054241554f1bec1ed059d5e7bf42097",
+    "sigma/rounds/evaluate.py": "3787f1728c07ca182b7c684fb9d76899fd6b35bdc4745c4c8b4de8b1f9b75d11",
+    "sigma/rounds/framing.py": "5f7bae67f4973129a4a7a1626b0a9c50ce3ab21984fe61d93082159f9a7e066e",
+    "sigma/rounds/trajectory.py": "db7926568145a31af96c493e253aeb9c37372f5450f075dc1ca7cc07cac50367",
+    "sigma/sources/__init__.py": "1ad06c88b29ab7fbcba91a3a14f784227a4e8efffe008fefbb8f66a3e8c81f2e",
+    "sigma/sources/canonical.py": "3851efdff7ba6aee1496aae0bfb270a6da65e1be940d7983c61e6dcd5b51adb4",
+    "sigma/sources/incremental.py": "087ca525ae50258e7f1834d87767b01cdc281253cf787befdc495f774ab934d4",
+    "sigma/sources/io.py": "4d423c762c0b19c44286e53c544f2302735d551eace51bef90d7c41dfa143e64",
+    "sigma/spec/__init__.py": "4325a08956e503a54f278c827ea56de8d1c5b290f3d8ef5737836d8b8efb446c",
+    "sigma/spec/codec.py": "11f9f268364f50ee66d64387bc69ef0439e694e07935b2bcf5fb357a39cecd51",
+    "sigma/spec/context.py": "94ada7417a5f55751d5d017c1270b7675baa499843d5a5fb20924ecbe02b0840",
+    "sigma/spec/encoding.py": "221a29c2dfcdc4fd228067375ccd0f80f30b25e5916f51ca777efcc0c8116d7a",
+    "sigma/spec/ids.py": "672a4c2bd151aa9ee3b866c356d7024b28cfb869ffd1caefbfac0e7b2e28217d",
+    "sigma/spec/transcript.py": "563ddf5a06dafbd03059c137db2de283eaa0b7faf114b73e931acc4653572cb5",
+    "sigma/suites/__init__.py": "aba0b21c088f7249e14d1a718da38b167623311696359e12eb96041601c58846",
+    "sigma/suites/registry.py": "bf10b3c7f2302009232367edb1ab6a4d3a01b82016da152b1c602f299d6b970a",
+    "sigma/validation.py": "52fa0dcc4c8ea5f6e6ecf6a74f45debc1504ae7f26e66c13b485aa95dd05266f",
+    "sigma/version.py": "707ba54e8d16939224b5b45cba93ae1f00258307de708b60ae3607896214eab9",
+    "specification/test-vectors/conformance-v3-r12-5.json.gz.b64": "5ebeefd5bd25c21e2d4d70171ca96dc94b391e404cb1997156fc03e0734372f1",
+    "tests/vectors/test_sigma_vectors.py": "6fc01ffe9716d2ec99155ae6e011560b3b63d5cbd87d983c8a1edb0a1c71691c"
+  },
+  "validated_installed_sigma_files": 38,
+  "validated_source_files": 55
+}

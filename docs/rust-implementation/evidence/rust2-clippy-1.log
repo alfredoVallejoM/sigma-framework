@@ -1,0 +1,63 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling serde_json v1.0.157
+    Checking memchr v2.8.4
+    Checking itoa v1.0.19
+    Checking sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+error: this `if` statement can be collapsed
+   --> crates/sigma-core/src/binding/prepare.rs:122:9
+    |
+122 | /         if let Some(sink) = observer.as_mut() {
+123 | |             if let Err(error) = sink.update(chunk.as_ref()) {
+124 | |                 return Some(Err(error));
+125 | |             }
+126 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+122 ~         if let Some(sink) = observer.as_mut()
+123 ~             && let Err(error) = sink.update(chunk.as_ref()) {
+124 |                 return Some(Err(error));
+125 ~             }
+    |
+
+error: using `clone` on type `TrajectoryParameters` which implements the `Copy` trait
+   --> crates/sigma-core/src/rounds/trajectory.rs:148:35
+    |
+148 |             TrajectoryWindow::new(self.parameters.clone(), trace.states[start..].to_vec())?;
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^ help: try removing the `clone` call: `self.parameters`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#clone_on_copy
+    = note: `-D clippy::clone-on-copy` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::clone_on_copy)]`
+
+error: using `clone` on type `CardinalityDescriptor` which implements the `Copy` trait
+   --> crates/sigma-core/src/rounds/trajectory.rs:248:9
+    |
+248 |         binding.cardinality().clone(),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try dereferencing it: `*binding.cardinality()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#clone_on_copy
+
+error: using `clone` on type `TrajectoryParameters` which implements the `Copy` trait
+   --> crates/sigma-core/src/rounds/trajectory.rs:251:9
+    |
+251 |         parameters.clone(),
+    |         ^^^^^^^^^^^^^^^^^^ help: try dereferencing it: `*parameters`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#clone_on_copy
+
+error: using `clone` on type `TrajectoryParameters` which implements the `Copy` trait
+   --> crates/sigma-core/src/rounds/trajectory.rs:402:40
+    |
+402 |     let window = TrajectoryWindow::new(parameters.clone(), window_states)?;
+    |                                        ^^^^^^^^^^^^^^^^^^ help: try removing the `clone` call: `parameters`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#clone_on_copy
+
+error: could not compile `sigma-core` (lib) due to 5 previous errors

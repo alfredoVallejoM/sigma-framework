@@ -1,0 +1,13 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+   Compiling sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+    Finished `test` profile [unoptimized] target(s) in 2.44s
+     Running tests/outputs.rs (target/debug/deps/outputs-5ad7262ae926873f)
+
+running 4 tests
+test valid_parsers_preserve_capture_quota_errors ... ok
+test different_context_prevents_io_and_io_and_cancellation_remain_errors ... ok
+test explicit_envelope_rejects_all_reference_negatives_and_operational_failures ... ok
+test complete_python_wire_and_all_48_original_negative_contracts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+

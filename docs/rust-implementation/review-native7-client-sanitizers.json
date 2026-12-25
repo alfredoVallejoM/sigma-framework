@@ -1,0 +1,279 @@
+{
+  "artifact": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1",
+  "availability_and_support": {
+    "Clang": {
+      "binary_found_in_PATH": null,
+      "used": false
+    },
+    "Miri": {
+      "analysis_executed": false,
+      "availability_probe": {
+        "bytes": 330,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/miri-version.json",
+        "sha256": "df12055384ff1da9aaecb70b6f0085b5aa2d8ee2d9ce365fe0a78539df1b302a"
+      },
+      "diagnostic": "error: the 'miri' component which provides the command 'cargo-miri' is not available for the '1.99.0-x86_64-unknown-linux-gnu' toolchain",
+      "note": "cargo-miri proxy exists, but its version probe reports the miri component unavailable for installed1.99.0-x86_64-unknown-linux-gnu. No alternative toolchain or dependency was installed.",
+      "status": "UNAVAILABLE_FOR_CURRENT_TOOLCHAIN"
+    },
+    "Valgrind": {
+      "analysis_executed": false,
+      "binary_found_in_PATH": null,
+      "status": "NOT_INSTALLED_IN_CURRENT_PATH",
+      "support_tested": false
+    }
+  },
+  "cases_per_client": {
+    "common_discovery_error_checks": 1,
+    "custom_backend_lifetime": 1,
+    "frozen_original_known_answer_suites": 3,
+    "incremental_lifetime_suites": 3,
+    "native_file_path_ownership_and_lazy_io": 1,
+    "ownership_round_trip_suites": 3,
+    "reader_replay_suites": 3
+  },
+  "clients": {
+    "c-dynamic": {
+      "binary": {
+        "bytes": 101376,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/c-dynamic",
+        "sha256": "2260e670b5a1e802cb69840956d0b6c4564fba5420b7bcbaf037ac4b603c9196"
+      },
+      "build": {
+        "bytes": 0,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/c-dynamic-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "bytes": 48,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/c-dynamic-run.log",
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "PASS"
+    },
+    "c-dynamic-asan-ubsan": {
+      "binary": {
+        "bytes": 256464,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/c-dynamic-asan-ubsan",
+        "sha256": "217e5ded645e67d03635aa380c05dc3391423235523eb15be07d1b83696bde51"
+      },
+      "build": {
+        "bytes": 0,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/c-dynamic-asan-ubsan-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "bytes": 48,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/c-dynamic-asan-ubsan-run.log",
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "PASS"
+    },
+    "c-static": {
+      "binary": {
+        "bytes": 7111104,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/c-static",
+        "sha256": "bebd3b58549e7bb0f1da52d74a8520af5facea77825fbb83614c140c8958df4d"
+      },
+      "build": {
+        "bytes": 0,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/c-static-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "bytes": 48,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/c-static-run.log",
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "PASS"
+    },
+    "cpp-dynamic": {
+      "binary": {
+        "bytes": 104720,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/cpp-dynamic",
+        "sha256": "a195c7cc70ac39434edbaf14d10dff3d9021265a880fbf8238fe8b0b74936ed5"
+      },
+      "build": {
+        "bytes": 0,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/cpp-dynamic-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "bytes": 48,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/cpp-dynamic-run.log",
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "PASS"
+    },
+    "cpp-dynamic-asan-ubsan": {
+      "binary": {
+        "bytes": 258872,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/cpp-dynamic-asan-ubsan",
+        "sha256": "820d8575ba879eb3277583956e019a2f43d87c1ea8fe59250bcfed95ddf86cc8"
+      },
+      "build": {
+        "bytes": 0,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/cpp-dynamic-asan-ubsan-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "bytes": 48,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/cpp-dynamic-asan-ubsan-run.log",
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "PASS"
+    },
+    "cpp-static": {
+      "binary": {
+        "bytes": 7114424,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/cpp-static",
+        "sha256": "fe19b9e6c1d5604e8179d4c9ae522699d8401ba63b7c9c2fbb05edf547d03a76"
+      },
+      "build": {
+        "bytes": 0,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/cpp-static-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run": {
+        "bytes": 48,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/cpp-static-run.log",
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "PASS"
+    }
+  },
+  "compiler_versions": {
+    "C": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "C++": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "custody": {
+    "bytes": 35554,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/custody-after.json",
+    "sha256": "4dc9d7cdf2aff529906491cb242b7cdc2c225a42a62a47033be2b179d37f9d04"
+  },
+  "dynamic_sections": {
+    "c-dynamic": [
+      "0x0000000000000001 (NEEDED)             Shared library: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/libsigma.so]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+      "0x000000000000001d (RUNPATH)            Library runpath: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1]"
+    ],
+    "c-dynamic-asan-ubsan": [
+      "0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]",
+      "0x0000000000000001 (NEEDED)             Shared library: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/libsigma.so]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+      "0x000000000000001d (RUNPATH)            Library runpath: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1]"
+    ],
+    "c-static": [
+      "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]",
+      "0x000000000000001d (RUNPATH)            Library runpath: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1]"
+    ],
+    "cpp-dynamic": [
+      "0x0000000000000001 (NEEDED)             Shared library: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/libsigma.so]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+      "0x000000000000001d (RUNPATH)            Library runpath: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1]"
+    ],
+    "cpp-dynamic-asan-ubsan": [
+      "0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]",
+      "0x0000000000000001 (NEEDED)             Shared library: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/libsigma.so]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+      "0x000000000000001d (RUNPATH)            Library runpath: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1]"
+    ],
+    "cpp-static": [
+      "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]",
+      "0x000000000000001d (RUNPATH)            Library runpath: [/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1]"
+    ]
+  },
+  "formal_acceptance": false,
+  "guard": {
+    "actual_kernel_memory_max_bytes": 1999998976,
+    "capture": {
+      "bytes": 535,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/guard-before.json",
+      "sha256": "d92c35b47b9486a4e7477e0dcf1ee7acafea80e9969eebdffaca49aaaa263d91"
+    },
+    "cpu_or_wall_limit": null,
+    "jobs": 1,
+    "launcher": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/run-limited",
+    "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "requested_maximum_bytes": 2000000000,
+    "service_memory_peak_bytes": 286875648,
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/guarded-run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 232,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/guarded-run.stdout",
+      "sha256": "72b253bb0de36bf92f660919056e583ff5fd51ab5b99938d8cd76a5e6e103a00"
+    },
+    "swap_max_bytes": 0
+  },
+  "host": {
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39"
+  },
+  "kat_cases": [
+    "kat/0321",
+    "kat/0323",
+    "kat/0324"
+  ],
+  "limits": [
+    "ASan/UBSan instrument only C/C++ client code and their runtime allocations; this is not sanitizer coverage of Rust library internals.",
+    "Static refers to linking libsigma.a. The executable still uses the host C/C++ runtime and system libraries, and is not claimed to be a fully static OS binary.",
+    "Only the current Linux x86_64 GNU host was exercised. Miri and Valgrind analysis were not executed; their absence is not a PASS.",
+    "This is a native7 development artifact receipt. Final clean-candidate source/bin equivalence and phase acceptance remain separate."
+  ],
+  "native7_not_modified": true,
+  "native_library_sha256": "83a1b69c1156bc89bd4b9a9f0598ba06639b84ed2313cbf8da996b66ec79be82",
+  "native_static_archive_sha256": "3decd949fa812525d16c147d817d6dcacdffadef6fa43aa1087f32f53a608c13",
+  "native_worker_sha256": "a9dc807ec2f80d4fcd27b9c2e92aa9cf12da3639f23e53b122c621b417d7a2c0",
+  "no_new_dependencies_installed": true,
+  "production_edited_by_reviewer": false,
+  "receipt": {
+    "bytes": 9306,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/run/receipt.json",
+    "sha256": "2524c78904edf1920f1b5ea8d860f5bdeab546f15d5367561bc02a88beb4a071"
+  },
+  "reviewer": "/root/rust_candidate_review",
+  "sanitizer_scope": {
+    "flags": [
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer"
+    ],
+    "instrumented": [
+      "C11 dynamic client",
+      "C++17 dynamic client"
+    ],
+    "options": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "result": "Both instrumented client executions returned0 with the exact PASS line and no sanitizer diagnostics. Four additional static/dynamic client executions also passed.",
+    "rust_library_internals_instrumented": false
+  },
+  "schema": "sigma-independent-native7-c-client-ownership-sanitizers-v1",
+  "scientific_acquisition": false,
+  "setup": {
+    "bytes": 3055,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-ownership-native7-20261225-1/setup.json",
+    "sha256": "a1f22986a0be169d250fdeaaa8fbcd1e1dfe7f50919e368c9adada40098c8a88"
+  },
+  "source_clean": false,
+  "source_commit": "e6f40a4fbb68024440e685a0e4f02a8d05e73d85",
+  "status": "PASS"
+}

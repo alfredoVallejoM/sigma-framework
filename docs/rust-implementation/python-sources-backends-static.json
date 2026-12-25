@@ -1,13 +1,13 @@
 {
   "schema": "sigma-python-sources-static-v1",
-  "status": "STATIC_PASS_RUNTIME_PENDING",
+  "status": "STATIC_PASS_RUNTIME_PARTIAL",
   "reference_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
   "engine": "native-only",
   "records": [
     {
       "module": "sources/canonical.py",
       "reference_sha256": "3851efdff7ba6aee1496aae0bfb270a6da65e1be940d7983c61e6dcd5b51adb4",
-      "candidate_sha256": "04fb28659be5cc81e79816cf7b648f4d9548894f907693fe959984dca16e23fa",
+      "candidate_sha256": "ccd3d84a847c6e4a5133e3f2a82478e21a21e0fbabd0d8654c298b894058c5c1",
       "public_callable_count": 33,
       "public_argument_signatures": "PASS",
       "python_3_10_syntax": "PASS"
@@ -15,7 +15,7 @@
     {
       "module": "sources/incremental.py",
       "reference_sha256": "087ca525ae50258e7f1834d87767b01cdc281253cf787befdc495f774ab934d4",
-      "candidate_sha256": "8acefe3515149079cef24731044a48dd786f55eb8646ff734d82c37c70e1bda3",
+      "candidate_sha256": "514e89f22ccc320d210d7f8ee81a50664bb713eaf0a0e6c20ff0709416faf86d",
       "public_callable_count": 10,
       "public_argument_signatures": "PASS",
       "python_3_10_syntax": "PASS"
@@ -23,7 +23,7 @@
     {
       "module": "sources/io.py",
       "reference_sha256": "4d423c762c0b19c44286e53c544f2302735d551eace51bef90d7c41dfa143e64",
-      "candidate_sha256": "d2383f396f9c24c1f073fab9ffc9c0cf1d69b5477044e6ffea94ce37b2b1b0b9",
+      "candidate_sha256": "5b91e7864f337a469d34f7a219244b63b82d309e5f84f0057ffb3e708c1d5c57",
       "public_callable_count": 3,
       "public_argument_signatures": "PASS",
       "python_3_10_syntax": "PASS"
@@ -39,18 +39,48 @@
     {
       "module": "backends/branches.py",
       "reference_sha256": "4e6087856d580fc203335ebf77912e73f04bdfc3fba13a73e8b69427939b1f18",
-      "candidate_sha256": "414931bccdd5f888824805fbeb86719adb09590cda6bb1236b5bc4be311ca204",
+      "candidate_sha256": "7a372fd01f2775851da4ea8989d3d8f471175067ef151a0d8db31da1b583cd5d",
       "public_callable_count": 13,
+      "public_argument_signatures": "PASS",
+      "python_3_10_syntax": "PASS"
+    },
+    {
+      "module": "rounds/framing.py",
+      "reference_sha256": "5f7bae67f4973129a4a7a1626b0a9c50ce3ab21984fe61d93082159f9a7e066e",
+      "candidate_sha256": "9bc685fee9b2b72996b45369fcfa44146502b20a5bb536f8361582e398be27b6",
+      "public_callable_count": 12,
       "public_argument_signatures": "PASS",
       "python_3_10_syntax": "PASS"
     }
   ],
-  "callable_count": 68,
+  "callable_count": 80,
   "test_file": "bindings/python/tests/test_sources_backends.py",
-  "test_sha256": "72f68ceab48940bb0ca0330f0be18d8111ca26138489c0cc89e6bba1b8606f2c",
-  "test_count": 10,
-  "runtime": "Pending packaged native artifacts and coordinated integration run",
+  "test_sha256": "b8391cedf37742750c7d030456ca0f1cf993e04a810ce5a05e86e263006fe711",
+  "test_count": 12,
+  "runtime": "Current native4 wheel: 8 helper/session tests passed in each installed Python 3.10/3.13 environment. Earlier stage1 source/backend tests and frame-stage acceptance remain separately attributed to parent receipts; full library acceptance belongs to the integrated suite.",
   "limitations": [
     "Argument signatures checked by AST; runtime signatures and 38-module package acceptance belong to the integrated suite."
+  ],
+  "frame_tests": {
+    "path": "bindings/python/tests/test_frames.py",
+    "sha256": "714bc2886e1eae60bfc9ecff3616b3e5c204e874141455e1278e379d82db08c9",
+    "count": 3,
+    "runtime": "PENDING installed stage2"
+  },
+  "helper_runtime_runs": [
+    {
+      "receipt": "docs/rust-implementation/evidence/python-helper-tests-py310.json",
+      "sha256": "7d1422536b3ab71daebcd14f3e5e4176b9082e0a2ff7d985e7ac67441519bf00",
+      "tests_run": 8,
+      "status": "PASS",
+      "library_sha256": "620c2d62063fff458cef227705239a93254cfc7a07ae71aab011f10fe52f548e"
+    },
+    {
+      "receipt": "docs/rust-implementation/evidence/python-helper-tests-py313.json",
+      "sha256": "45969271ed883f91a3a6fc512420d451b5265736ada132e9dc869732739b6acf",
+      "tests_run": 8,
+      "status": "PASS",
+      "library_sha256": "620c2d62063fff458cef227705239a93254cfc7a07ae71aab011f10fe52f548e"
+    }
   ]
 }

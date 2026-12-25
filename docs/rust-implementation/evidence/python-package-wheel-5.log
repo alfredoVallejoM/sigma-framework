@@ -1,0 +1,206 @@
+running bdist_wheel
+running build
+running build_py
+creating build
+creating build/lib.linux-x86_64-cpython-312
+creating build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_trace_snapshot.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/api.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_streaming.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/validation.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/version.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/cli.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_native.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/instrumentation.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_values.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_invocation.py -> build/lib.linux-x86_64-cpython-312/sigma
+creating build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/transcript.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/context.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/ids.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/encoding.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/codec.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+creating build/lib.linux-x86_64-cpython-312/sigma/outputs
+copying sigma/outputs/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/outputs
+copying sigma/outputs/digest.py -> build/lib.linux-x86_64-cpython-312/sigma/outputs
+creating build/lib.linux-x86_64-cpython-312/sigma/crypto
+copying sigma/crypto/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/crypto
+copying sigma/crypto/primitives.py -> build/lib.linux-x86_64-cpython-312/sigma/crypto
+creating build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/io.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/canonical.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/incremental.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+creating build/lib.linux-x86_64-cpython-312/sigma/backends
+copying sigma/backends/branches.py -> build/lib.linux-x86_64-cpython-312/sigma/backends
+copying sigma/backends/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/backends
+creating build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/schedule.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/history.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/types.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+creating build/lib.linux-x86_64-cpython-312/sigma/suites
+copying sigma/suites/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/suites
+copying sigma/suites/registry.py -> build/lib.linux-x86_64-cpython-312/sigma/suites
+creating build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/parameters.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/prepare.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/history.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/types.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+creating build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/evaluate.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/control.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/framing.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/trajectory.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+creating build/lib.linux-x86_64-cpython-312/sigma/_lib
+copying sigma/_lib/artifacts.json -> build/lib.linux-x86_64-cpython-312/sigma/_lib
+copying sigma/_lib/libsigma.so -> build/lib.linux-x86_64-cpython-312/sigma/_lib
+copying sigma/_lib/sigma-worker -> build/lib.linux-x86_64-cpython-312/sigma/_lib
+warning: build_py: byte-compiling is disabled, skipping.
+
+running build_ext
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/transcript.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/context.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/ids.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/encoding.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/codec.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+creating build/bdist.linux-x86_64/wheel/sigma/outputs
+copying build/lib.linux-x86_64-cpython-312/sigma/outputs/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/outputs
+copying build/lib.linux-x86_64-cpython-312/sigma/outputs/digest.py -> build/bdist.linux-x86_64/wheel/sigma/outputs
+copying build/lib.linux-x86_64-cpython-312/sigma/_trace_snapshot.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/crypto
+copying build/lib.linux-x86_64-cpython-312/sigma/crypto/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/crypto
+copying build/lib.linux-x86_64-cpython-312/sigma/crypto/primitives.py -> build/bdist.linux-x86_64/wheel/sigma/crypto
+copying build/lib.linux-x86_64-cpython-312/sigma/api.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/_streaming.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/__init__.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/io.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/canonical.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/incremental.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+creating build/bdist.linux-x86_64/wheel/sigma/backends
+copying build/lib.linux-x86_64-cpython-312/sigma/backends/branches.py -> build/bdist.linux-x86_64/wheel/sigma/backends
+copying build/lib.linux-x86_64-cpython-312/sigma/backends/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/backends
+creating build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/schedule.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/history.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/types.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+creating build/bdist.linux-x86_64/wheel/sigma/suites
+copying build/lib.linux-x86_64-cpython-312/sigma/suites/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/suites
+copying build/lib.linux-x86_64-cpython-312/sigma/suites/registry.py -> build/bdist.linux-x86_64/wheel/sigma/suites
+creating build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/parameters.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/prepare.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/history.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/types.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/validation.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/version.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/cli.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/_native.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/evaluate.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/control.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/framing.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/trajectory.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/instrumentation.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_lib/artifacts.json -> build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_lib/sigma-worker -> build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_lib/libsigma.so -> build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_values.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/_invocation.py -> build/bdist.linux-x86_64/wheel/sigma
+warning: install_lib: byte-compiling is disabled, skipping.
+
+running install_egg_info
+running egg_info
+creating sigma_framework.egg-info
+writing sigma_framework.egg-info/PKG-INFO
+writing dependency_links to sigma_framework.egg-info/dependency_links.txt
+writing entry points to sigma_framework.egg-info/entry_points.txt
+writing top-level names to sigma_framework.egg-info/top_level.txt
+writing manifest file 'sigma_framework.egg-info/SOURCES.txt'
+reading manifest file 'sigma_framework.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'py.typed' under directory 'sigma'
+warning: no files found matching 'LICENSE' under directory 'native_sources'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '*.so' found anywhere in distribution
+warning: no previously-included files matching '*.a' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'sigma_framework.egg-info/SOURCES.txt'
+Copying sigma_framework.egg-info to build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.dist-info/WHEEL
+creating '/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-5/dist/.tmp-w6durn9e/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'sigma/__init__.py'
+adding 'sigma/_invocation.py'
+adding 'sigma/_native.py'
+adding 'sigma/_streaming.py'
+adding 'sigma/_trace_snapshot.py'
+adding 'sigma/_values.py'
+adding 'sigma/api.py'
+adding 'sigma/cli.py'
+adding 'sigma/instrumentation.py'
+adding 'sigma/validation.py'
+adding 'sigma/version.py'
+adding 'sigma/_lib/artifacts.json'
+adding 'sigma/_lib/libsigma.so'
+adding 'sigma/_lib/sigma-worker'
+adding 'sigma/backends/__init__.py'
+adding 'sigma/backends/branches.py'
+adding 'sigma/binding/__init__.py'
+adding 'sigma/binding/history.py'
+adding 'sigma/binding/parameters.py'
+adding 'sigma/binding/prepare.py'
+adding 'sigma/binding/types.py'
+adding 'sigma/crypto/__init__.py'
+adding 'sigma/crypto/primitives.py'
+adding 'sigma/layout/__init__.py'
+adding 'sigma/layout/history.py'
+adding 'sigma/layout/schedule.py'
+adding 'sigma/layout/types.py'
+adding 'sigma/outputs/__init__.py'
+adding 'sigma/outputs/digest.py'
+adding 'sigma/rounds/__init__.py'
+adding 'sigma/rounds/control.py'
+adding 'sigma/rounds/evaluate.py'
+adding 'sigma/rounds/framing.py'
+adding 'sigma/rounds/trajectory.py'
+adding 'sigma/sources/__init__.py'
+adding 'sigma/sources/canonical.py'
+adding 'sigma/sources/incremental.py'
+adding 'sigma/sources/io.py'
+adding 'sigma/spec/__init__.py'
+adding 'sigma/spec/codec.py'
+adding 'sigma/spec/context.py'
+adding 'sigma/spec/encoding.py'
+adding 'sigma/spec/ids.py'
+adding 'sigma/spec/transcript.py'
+adding 'sigma/suites/__init__.py'
+adding 'sigma/suites/registry.py'
+adding 'sigma_framework-3.0.0a1.dist-info/LICENSE'
+adding 'sigma_framework-3.0.0a1.dist-info/METADATA'
+adding 'sigma_framework-3.0.0a1.dist-info/WHEEL'
+adding 'sigma_framework-3.0.0a1.dist-info/entry_points.txt'
+adding 'sigma_framework-3.0.0a1.dist-info/top_level.txt'
+adding 'sigma_framework-3.0.0a1.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl
+{"files": 52, "native_payload": {"abi": 65536, "build_manifest": {"bytes": 13367, "sha256": "b8e70b510ad9a473f2edf66a75c80ebc43ae4de1580f0dc5e24e8416e56a742e"}, "files": {"libsigma.so": {"bytes": 1844136, "sha256": "620c2d62063fff458cef227705239a93254cfc7a07ae71aab011f10fe52f548e"}, "sigma-worker": {"bytes": 591344, "sha256": "c492f49c58eea8e5e260d59fec8e00dbf59ac0fcbc7f1fa082e1d7d4b1da7615"}}, "formal_acceptance": false, "package_version": "3.0.0a1", "platform_tag": "linux_x86_64", "schema": "sigma-python-native-payload-v1", "source_clean": false, "source_commit": "36a37b3fdd1ca7e383c4f44cf3a81d6a2b3b62e5"}, "python_modules": 43, "schema": "sigma-python-wheel-audit-v1", "status": "ok"}

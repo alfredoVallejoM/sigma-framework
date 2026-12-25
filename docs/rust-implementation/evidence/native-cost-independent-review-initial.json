@@ -1,0 +1,123 @@
+{
+  "compilation_run": false,
+  "confirmed_design": [
+    "Init authenticates isolated original modules/interpreters and refuses dirty reviewed sources before freezing a real run.",
+    "Ordinary elapsed measurements omit observers, capture and profiling.",
+    "Separate observer phase validates actual compatible counters and keeps unavailable physical counters null.",
+    "Reference generation and complete-wire comparisons occur outside ordinary client timers.",
+    "Unknown interrupted measurements fail closed; failures retain raw streams and first diagnostics instead of becoming cheap or selectively repeated samples.",
+    "cProfile explicitly covers Python calls/boundary; process-wide perf capability alone does not establish native instruction/function attribution.",
+    "The 102-vector / 814-route inventory comes from authenticated conformance fixtures; study controllers are not imported."
+  ],
+  "findings": [
+    {
+      "fix": "Acquire the parent run lock for the whole prepare/run operation, consistently before the diagnostic-directory lock.",
+      "id": "cost-diagnostic-parent-lock",
+      "location": "tools/rust_native_cost_diagnostics.py:271",
+      "priority": "must_fix_before_acquisition",
+      "problem": "Diagnostic run acquires only its child-directory lock. A parent CostRun already holding its measurement lock does not prevent the fake diagnostic run from executing all clients and returning PASS. Preparation also does not hold the parent lock.",
+      "reproduction": "reproduce_findings.py with fake transports; accepted_while_parent_measurement_lock_held=PASS"
+    },
+    {
+      "fix": "Require exact positive integer elapsed_ns for both total records and add malformed-total checks.",
+      "id": "cost-diagnostic-total-elapsed",
+      "location": "tools/rust_native_cost_diagnostics.py:50",
+      "priority": "should_fix_before_acquisition",
+      "problem": "consumer-total and checkpoint-total records without elapsed_ns are accepted, so a PASS supplement can omit the total cost it promises.",
+      "reproduction": "reproduce_findings.py accepts both total records with elapsed_ns absent."
+    },
+    {
+      "fix": "Add the minimal separate A/D diagnostic with frozen parent P7 cases, Context/Digest parsing outside the timer, public verify inside, and a checked verdict outside; do not combine it with ordinary ratios.",
+      "id": "cost-diagnostic-p7-prebuilt",
+      "location": "benchmarks/native/python_diagnostics.py:135",
+      "priority": "plan_obligation_pending",
+      "problem": "The declared operations omit the separately required historical Python verification with an already constructed Digest. The ordinary verify_from_wire path correctly parses inside its timer and cannot substitute for that diagnostic.",
+      "reproduction": "Static call/mode inventory and PERFORMANCE P7 requirement."
+    }
+  ],
+  "formal_acceptance": false,
+  "installed_identity_check": {
+    "both_interpreters": "CPython 3.13.18 / cpython-313",
+    "engine_hash_work_executed": false,
+    "native_library_sha256": "83a1b69c1156bc89bd4b9a9f0598ba06639b84ed2313cbf8da996b66ec79be82",
+    "original_differences": [],
+    "original_modules_authenticated": 38
+  },
+  "limits": [
+    "No real initialization after clean commit was performed because the worktree remains under development.",
+    "No pilot, ordinary matrix, observer acquisition, full consumer pass, 64 MiB continuing session, cold-process timing or profiler run was executed by this reviewer.",
+    "Native perf attribution requires inspection of actual samples and symbols after an authorized later run."
+  ],
+  "production_files_edited": false,
+  "proofs": {
+    "reproduce.stderr": {
+      "bytes": 0,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-independent-review-20261225-1/reproduce.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reproduce.stdout": {
+      "bytes": 162,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-independent-review-20261225-1/reproduce.stdout",
+      "sha256": "190aab8dec747577cf580bc965b6fbd82b71b3e2b52e2d9bf3dafcf6af2e595d"
+    },
+    "reproduce_findings.py": {
+      "bytes": 1684,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-independent-review-20261225-1/reproduce_findings.py",
+      "sha256": "1e7e62f6e603f2ff0ac48966b7c80685c3a80362e8528596db1baacde05c41bc"
+    },
+    "unit-receipt.json": {
+      "bytes": 3110,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-independent-review-20261225-1/unit-receipt.json",
+      "sha256": "680f0219163c2341a04dccb42ae8076c1f1d7010bd87d6f01863653817e043a9"
+    },
+    "unittest-diagnostics-analysis.log": {
+      "bytes": 3446,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-independent-review-20261225-1/unittest-diagnostics-analysis.log",
+      "sha256": "31020b72f93e9f333987f9eb39b7a7e04f2aefdf603a7f68d9300e203abff4f6"
+    }
+  },
+  "reviewer": "/root/rust_cost_review",
+  "schema": "sigma-native-cost-independent-review-v1",
+  "scope": "Software implementation cost pipeline, provenance, restart/custody, diagnostics and paired analysis only; no cryptanalytic objective.",
+  "source_files": {
+    "benchmarks/native/python_client.py": {
+      "bytes": 5886,
+      "sha256": "88140d8047e5ce6d48fcde31a530ad8170074afa7122b472bd4bcb7b53a86c76"
+    },
+    "benchmarks/native/python_diagnostics.py": {
+      "bytes": 7399,
+      "sha256": "0400fc3f7a4a454c2b9cc731ce3bf7db639da7978d5c33bcf86b881819477cb9"
+    },
+    "docs/rust/PERFORMANCE.md": {
+      "bytes": 10128,
+      "sha256": "e5cde95dc5b0b868b9856cc57e1585a71daf9188bafec0c422d52feb927555bc"
+    },
+    "tools/rust_native_cost.py": {
+      "bytes": 44272,
+      "sha256": "bb677b100a29e21787ae25825dc1dfd304a62089fa05d65494b2afcc89e7b0b6"
+    },
+    "tools/rust_native_cost_analysis.py": {
+      "bytes": 21157,
+      "sha256": "19744e9ceaee35fd76d0c904ebd59188d9d6b860eb97f62ecc49183b1d1ad556"
+    },
+    "tools/rust_native_cost_diagnostics.py": {
+      "bytes": 19322,
+      "sha256": "9acd3fd6eb8ef1bbf0eb0a2aaee917e5bd7baecf8c6a83281d4352b744f9c412"
+    },
+    "tools/test_rust_native_cost_analysis.py": {
+      "bytes": 17636,
+      "sha256": "4e8fb191fed6df36b0deb703f20eba6a98f7d05f3bdeed127a16b6d6a847adfc"
+    },
+    "tools/test_rust_native_cost_diagnostics.py": {
+      "bytes": 10402,
+      "sha256": "e5c334bbd635dd66ff7de442707a1e85be26e1a15eed399980a934804a28b12b"
+    }
+  },
+  "source_stable_during_unit_tests": true,
+  "status": "CHANGES_REQUIRED",
+  "unit_tests": {
+    "count": 16,
+    "exit_code": 0,
+    "scope": "Fake transports/providers and fabricated timings; includes exact 50,000-replicate paired bootstrap, six-cell Bonferroni family, and PENDING without 960 observed responses."
+  }
+}

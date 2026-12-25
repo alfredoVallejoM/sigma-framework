@@ -1,0 +1,216 @@
+{
+  "artifact_directory": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4",
+  "formal_acceptance": false,
+  "harness_sources": {
+    "tools/rust_python_package.py": {
+      "bytes": 15210,
+      "sha256": "4bc9b37168adcc645de2860fb693fab1c33a38876f4f332823df79c143821c07"
+    },
+    "tools/rust_python_package_check.py": {
+      "bytes": 7830,
+      "sha256": "dea9e991c62e1181a8b9e4f009b44c5642120803c7d62f86f75c38fc205e8b52"
+    },
+    "tools/test_rust_python_package.py": {
+      "bytes": 9524,
+      "sha256": "01c64ced21ba66afffcbca55061118a6c485ef8687e9cab752ebd0d883561ee9"
+    }
+  },
+  "logs": {
+    "python-package-install-2.log": {
+      "bytes": 16920,
+      "sha256": "00853c0826a07640baaeec1bc020d9d60a37e2d3b7176b7b4850abdb1f22d59a"
+    },
+    "python-package-sdist-2.log": {
+      "bytes": 19996,
+      "sha256": "63aaced21543b6d0f1743039613183edbc8132a54287a97d3faf4ab92a4a6cc0"
+    },
+    "python-package-sdist-roundtrip-1.log": {
+      "bytes": 14627,
+      "sha256": "dd4d9da40c8bcf3bcd17232ce423ac3b926c04d7dc632bfe517dc2f50fa770bd"
+    },
+    "python-package-stage-4.log": {
+      "bytes": 19734,
+      "sha256": "97da7bc18d4d9a3c4990e98c8d83069a67f506ded011b0b2ab833d2fd5dba0fd"
+    },
+    "python-package-unit-1.log": {
+      "bytes": 1146,
+      "sha256": "6d51274bd21a286ea341ecb127bef6d554452e02a716268422925b86ed9f0b28"
+    },
+    "python-package-wheel-4.log": {
+      "bytes": 14522,
+      "sha256": "8fdb0b0e94542946d56550c532e53686c1f408ad06f93e4555edfd33d0efdb23"
+    }
+  },
+  "native_manifest": {
+    "bytes": 12833,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-2/manifest.json",
+    "sha256": "531291272f256f1d90ce3969a112c6632d73f438c98347e583447ca2a668a45b"
+  },
+  "native_source_inputs": 93,
+  "native_source_inventory": {
+    "bytes": 14010,
+    "sha256": "917978046a36f7b53445e09470f2aa7298b77bea34f2ddef74917260a73a57e3"
+  },
+  "preserved_diagnostics": [
+    {
+      "kind": "wheel payload incorrectly used .data/purelib; audit failed; setup Distribution corrected before run2",
+      "run": "python-packaging-20261225-1"
+    },
+    {
+      "first_diagnostic": {
+        "bytes": 3677,
+        "sha256": "21016278a76d7169f44574f56f2160814521dd85ccb982c8b30a5a2e2a71a7a7"
+      },
+      "kind": "new Python trajectory signatures paired with lib1; first runtime import failed and streams preserved",
+      "run": "python-packaging-20261225-3"
+    }
+  ],
+  "python_source_inventory": {
+    "bytes": 6668,
+    "sha256": "065d94f44ad962140449f57a2f2af9fca728e3c678d4e89efcb02c5aac90b496"
+  },
+  "schema": "sigma-python-package-validation-v1",
+  "scope": [
+    "New Python binding modules and Python sigmahash entry point; Linux x86_64 py3-none wheel only.",
+    "Native payload is exactly libsigma.so and sigma-worker; no original Python engine, research corpus or compiled static archive.",
+    "Source distribution contains frozen new Python modules and explicit native build inputs; no native binaries and no automatic compilation.",
+    "Installation, missing/corrupt-library tests and uninstall ran only in fresh private uv environments on Python3.10.22 and3.13.18.",
+    "Rollback restores those fresh environments to absent sigma; no legacy installation, user environment or global site-packages was changed.",
+    "No manylinux compatibility, Windows/macOS support, Python versions beyond those tested or formal release acceptance is claimed."
+  ],
+  "sdist": {
+    "audit": {
+      "files": 152,
+      "native_binaries": 0,
+      "native_sources": 93,
+      "python_modules": 43,
+      "schema": "sigma-python-sdist-audit-v1",
+      "status": "ok"
+    },
+    "bytes": 237595,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4/sdist/sigma-framework-3.0.0a1.tar.gz",
+    "sha256": "4e9da693beffc943ef744a5c8c97d7e0139fd978b91a07d04bbb2180ba0efd0a"
+  },
+  "sdist_roundtrip_wheel": {
+    "audit": {
+      "files": 52,
+      "native_payload": {
+        "abi": 65536,
+        "build_manifest": {
+          "bytes": 12833,
+          "sha256": "531291272f256f1d90ce3969a112c6632d73f438c98347e583447ca2a668a45b"
+        },
+        "files": {
+          "libsigma.so": {
+            "bytes": 1756968,
+            "sha256": "410b1d5ede182d291c53a4fd7ae54692adbdac229a7c8aa934c7ac4a82f28016"
+          },
+          "sigma-worker": {
+            "bytes": 585608,
+            "sha256": "2237f685db3ad7b5a8c12ef53bc70ae8ef7e9687fbe35d62d7b6437f0ea700c1"
+          }
+        },
+        "formal_acceptance": false,
+        "package_version": "3.0.0a1",
+        "platform_tag": "linux_x86_64",
+        "schema": "sigma-python-native-payload-v1",
+        "source_clean": false,
+        "source_commit": "8ec998b05a522282a9f69df8f58a6489542ccc84"
+      },
+      "python_modules": 43,
+      "schema": "sigma-python-wheel-audit-v1",
+      "status": "ok"
+    },
+    "bytes": 985395,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4/sdist-roundtrip-wheel/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl",
+    "sha256": "fa7bb53d0d530fb2f1b5d046af4fcccf49431e78664999ae0f64749d8894a4f1"
+  },
+  "source_clean": false,
+  "source_commit": "36a37b3fdd1ca7e383c4f44cf3a81d6a2b3b62e5",
+  "source_modules": 43,
+  "stage_receipt": {
+    "bytes": 23042,
+    "sha256": "a66c32c58b556f2b4fd33db80f1dc1cc9cc3090ee96a5299634579c0587b631e"
+  },
+  "status": "FUNCTIONAL_PASS_DEVELOPMENT_ONLY",
+  "validation": {
+    "installation_commands": 18,
+    "installed_interpreters": [
+      {
+        "errno": true,
+        "kat_cases": [
+          "0321",
+          "0323",
+          "0324"
+        ],
+        "library": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4/install/python-0/lib/python3.10/site-packages/sigma/_lib/libsigma.so",
+        "module": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4/install/python-0/lib/python3.10/site-packages/sigma/__init__.py",
+        "observation": true,
+        "rollback": "fresh private environment restored to absent package",
+        "version": "3.10.22",
+        "worker": true
+      },
+      {
+        "errno": true,
+        "kat_cases": [
+          "0321",
+          "0323",
+          "0324"
+        ],
+        "library": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4/install/python-1/lib/python3.13/site-packages/sigma/_lib/libsigma.so",
+        "module": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4/install/python-1/lib/python3.13/site-packages/sigma/__init__.py",
+        "observation": true,
+        "rollback": "fresh private environment restored to absent package",
+        "version": "3.13.18",
+        "worker": true
+      }
+    ],
+    "native_compilers_invoked": false,
+    "private_install_receipt": {
+      "bytes": 19538,
+      "sha256": "01dbd2e6af7e5f68896f011ad4bc735a1cb5cc18d8ec5734289241a25f01567d"
+    },
+    "runtime_PATH": "empty",
+    "sdist_explicit_preparation_and_rebuild": true,
+    "stdlib_unit_tests": 6,
+    "uv": {
+      "bytes": 39008472,
+      "path": "/home/alfred/.local/bin/uv",
+      "sha256": "c08c4ed6732dbf98df97084193c0bf37e377ffac7ea84be32e6ffd00e04c4b33"
+    }
+  },
+  "wheel": {
+    "audit": {
+      "files": 52,
+      "native_payload": {
+        "abi": 65536,
+        "build_manifest": {
+          "bytes": 12833,
+          "sha256": "531291272f256f1d90ce3969a112c6632d73f438c98347e583447ca2a668a45b"
+        },
+        "files": {
+          "libsigma.so": {
+            "bytes": 1756968,
+            "sha256": "410b1d5ede182d291c53a4fd7ae54692adbdac229a7c8aa934c7ac4a82f28016"
+          },
+          "sigma-worker": {
+            "bytes": 585608,
+            "sha256": "2237f685db3ad7b5a8c12ef53bc70ae8ef7e9687fbe35d62d7b6437f0ea700c1"
+          }
+        },
+        "formal_acceptance": false,
+        "package_version": "3.0.0a1",
+        "platform_tag": "linux_x86_64",
+        "schema": "sigma-python-native-payload-v1",
+        "source_clean": false,
+        "source_commit": "8ec998b05a522282a9f69df8f58a6489542ccc84"
+      },
+      "python_modules": 43,
+      "schema": "sigma-python-wheel-audit-v1",
+      "status": "ok"
+    },
+    "bytes": 985395,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-4/dist/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl",
+    "sha256": "0f584d7b34966ef25e8ec1ec997bc532e66fe5a28e9fe4a8cb29e3d4139471ae"
+  }
+}

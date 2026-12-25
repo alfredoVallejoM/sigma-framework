@@ -3,6 +3,8 @@
   "branch": "engineering/rust-core-implementation",
   "compilation_max_bytes": 2000000000,
   "complete": false,
+  "development_candidate": "native7 / wheel9; installed B\u2013F, original functional tests and true rollback pass; clean final artifact and cost acquisition remain pending",
+  "implementation_commit": "e6f40a4fbb68024440e685a0e4f02a8d05e73d85",
   "main_modified": false,
   "plan_commit": "a9ea0bf16e8a772f2d5bd6277cb69ba8f082e5a9",
   "schema": "sigma-rust-implementation-status-v1",
@@ -20,77 +22,89 @@
     },
     "0.2": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "0.3": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "1.1": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "1.2": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "1.3": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "1.4": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "2.1": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "2.2": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "2.3": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "2.4": {
       "evidence": [
-        "evidence/core-integration.json"
+        "evidence/core-integration.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "2.5": {
       "evidence": [
-        "differential-validation.json"
+        "differential-validation.json",
+        "evidence/native7-core-validation.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "independent_review": "review-differential.json",
@@ -101,7 +115,9 @@
         "evidence/cli-final-routes.json",
         "evidence/rust3-tests-release-final.log",
         "review-sources.json",
-        "sources-review-backends.json"
+        "sources-review-backends.json",
+        "evidence/native7-core-validation.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
@@ -111,7 +127,9 @@
         "evidence/cli-final-routes.json",
         "evidence/rust3-tests-release-final.log",
         "review-sources.json",
-        "sources-review-backends.json"
+        "sources-review-backends.json",
+        "evidence/native7-core-validation.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
@@ -121,7 +139,9 @@
         "evidence/cli-final-routes.json",
         "evidence/rust3-tests-release-final.log",
         "review-sources.json",
-        "sources-review-backends.json"
+        "sources-review-backends.json",
+        "evidence/native7-core-validation.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
@@ -131,7 +151,9 @@
         "evidence/cli-final-routes.json",
         "evidence/rust3-tests-release-final.log",
         "review-sources.json",
-        "sources-review-backends.json"
+        "sources-review-backends.json",
+        "evidence/native7-core-validation.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
@@ -143,46 +165,114 @@
         "review-sources.json",
         "sources-review-backends.json",
         "evidence/cli-final-check.json",
-        "cli-final-independent-review.json"
+        "cli-final-independent-review.json",
+        "evidence/native7-core-validation.json",
+        "evidence/candidate-required-debug-checks.json"
       ],
       "independent_acceptance": false,
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "4.1": {
+      "evidence": [
+        "public-native7-validation.json",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "review-native7-client-sanitizers.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "4.2": {
+      "evidence": [
+        "public-native7-validation.json",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "review-native7-client-sanitizers.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "4.3": {
+      "evidence": [
+        "public-native7-validation.json",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "4.4": {
+      "evidence": [
+        "public-native7-validation.json",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "5.1": {
+      "evidence": [
+        "python-runtime-signatures.md",
+        "python-package-validation.json",
+        "evidence/bridge-private-complete-tests-1.log",
+        "evidence/bridge-private-complete-clippy-1.log",
+        "python-installed-development-validation.json",
+        "review-paused-source-cursors.json",
+        "evidence/bridge-private-complete-tests-7.log",
+        "evidence/bridge-private-complete-clippy-7.log",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "5.2": {
+      "evidence": [
+        "python-installed-development-validation.json",
+        "python-consumer-classification.json",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "5.3": {
+      "evidence": [
+        "public-native7-validation.json",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "5.4": {
+      "evidence": [
+        "evidence/native-licenses-validation.json",
+        "python-installed-development-validation.json",
+        "evidence/review-candidate-functional-native7.json",
+        "review-installed-python-common.json",
+        "evidence/python-package-rollback-independent.json",
+        "evidence/candidate-required-debug-checks.json"
+      ],
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "implemented_independently_reviewed_pending_clean_candidate_acceptance"
     },
     "6.1": {
+      "evidence": [
+        "native-cost-clients-validation.json",
+        "evidence/native-cost-supervisor-independent-review.json",
+        "evidence/native-cost-independent-review-final.json",
+        "evidence/native-cost-analysis-development.json"
+      ],
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress_not_acquired"
     },
     "6.2": {
       "independent_acceptance": false,

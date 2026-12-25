@@ -1,0 +1,173 @@
+{
+  "acquisition_or_study_executed_by_reviewer": false,
+  "actual_run_checks": {
+    "candidate_issued_files_verified": 18,
+    "command_exit_statuses": [
+      0
+    ],
+    "commands": 26,
+    "isolated_interpreters": [
+      {
+        "all_13_commands_status_zero": true,
+        "authenticated_modules_before_and_after": 38,
+        "kat_hashes_before_and_after": 3,
+        "native_issued_files_custody_checked": 9,
+        "native_original_wire_readbacks": 3,
+        "native_payload_absent_after_rollback": true,
+        "python": "3.10.22",
+        "restored_original_native_wire_readbacks": 3
+      },
+      {
+        "all_13_commands_status_zero": true,
+        "authenticated_modules_before_and_after": 38,
+        "kat_hashes_before_and_after": 3,
+        "native_issued_files_custody_checked": 9,
+        "native_original_wire_readbacks": 3,
+        "native_payload_absent_after_rollback": true,
+        "python": "3.13.18",
+        "restored_original_native_wire_readbacks": 3
+      }
+    ],
+    "original_kat_files_anchored_and_crosschecked_against_authenticated_fixtures": 9,
+    "raw_streams_verified": 52
+  },
+  "actual_run_receipt": {
+    "bytes": 290955,
+    "mode": 436,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-package-rollback-20261225-1/receipt.json",
+    "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-package-rollback-20261225-1/receipt.json",
+    "sha256": "36f56c04bb649369c486bfafdee7cc6ade719fe0e1d12a92d62d4340306d3729"
+  },
+  "final_clean_wheel10_verification": "PENDING: rerun this same checker and independently inspect its receipt after the final clean source/artifact freeze; wheel9 development evidence does not substitute for that execution.",
+  "findings": [],
+  "formal_acceptance": false,
+  "independent_error_wrapper_tests": {
+    "first_child_diagnostic_preserved": true,
+    "fresh_supervisor_failure_recorded": true,
+    "installer_or_engine_executed": false,
+    "preexisting_directory_untouched": true
+  },
+  "limits": [
+    "This review does not accredit other host platforms or a final wheel10 that has not yet been built and installed.",
+    "No main-branch change, release publication, cost acquisition or scientific study was performed."
+  ],
+  "native_library_sha256": "83a1b69c1156bc89bd4b9a9f0598ba06639b84ed2313cbf8da996b66ec79be82",
+  "native_worker_sha256": "a9dc807ec2f80d4fcd27b9c2e92aa9cf12da3639f23e53b122c621b417d7a2c0",
+  "original_wheel": {
+    "bytes": 71619,
+    "mode": 436,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/python-tests/base-wheels/sigma_framework-3.0.0a1-py3-none-any.whl",
+    "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/python-tests/base-wheels/sigma_framework-3.0.0a1-py3-none-any.whl",
+    "sha256": "f8913d11d019a1f27220e1a21f56062b4d6ed1a105728db21cdac29f3b668598"
+  },
+  "packages_changed_by_reviewer": false,
+  "platform_scope": "Linux x86_64 GNU on the current host, CPython 3.10.22 and 3.13.18 only.",
+  "production_files_edited_by_reviewer": false,
+  "proofs": {
+    "failure-proof.stderr": {
+      "bytes": 0,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/failure-proof.stderr",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/failure-proof.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "failure-proof.stdout": {
+      "bytes": 157,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/failure-proof.stdout",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/failure-proof.stdout",
+      "sha256": "01bd12323556500f663847432f07b043da3a6c168482955275ce1e85bce46af8"
+    },
+    "inspect_actual_run.py": {
+      "bytes": 6944,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/inspect_actual_run.py",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/inspect_actual_run.py",
+      "sha256": "df98584804077dcd1c84a8c9b0425565e100726a8c0f9784d7bd583f1848c9fc"
+    },
+    "raw-review-receipt.json": {
+      "bytes": 40366,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/raw-review-receipt.json",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/raw-review-receipt.json",
+      "sha256": "18a7ef86460a8a2d2db5c83afd366eb9c120b72b12c7c860b801066c991d47e6"
+    },
+    "raw-review.stderr": {
+      "bytes": 0,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/raw-review.stderr",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/raw-review.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw-review.stdout": {
+      "bytes": 244,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/raw-review.stdout",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/raw-review.stdout",
+      "sha256": "dd531edad56a21bb25dd92665780bb245a369b078c58214ca3f650c262f3612c"
+    },
+    "source-anchor.json": {
+      "bytes": 250,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/source-anchor.json",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/source-anchor.json",
+      "sha256": "034321dac6da6515821528a40708e7c61b1f323bc322ceb6f3e2207f9beda0f3"
+    },
+    "verify_supervisor_failure.py": {
+      "bytes": 1817,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/verify_supervisor_failure.py",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/rollback-independent-review-20261225-1/verify_supervisor_failure.py",
+      "sha256": "464135be07bc1f63943018b1dded9a9596bb80bd61b6442147c1ee80d623c0b7"
+    }
+  },
+  "reviewed_git_head": "e6f40a4fbb68024440e685a0e4f02a8d05e73d85",
+  "reviewer": "/root/rust_cost_review",
+  "schema": "sigma-python-package-rollback-independent-review-v1",
+  "scope": [
+    "Review of the actual original\u2192native\u2192uninstall\u2192original sequence in two disposable uv environments, separate from the shared development environments.",
+    "Before and after original installations contain exactly the authenticated 38 Python module files; restored installations have neither _lib nor _native.py.",
+    "The installed native probe produces its three complete evidence wires itself and writes canonical context/message/evidence bytes. These 18 issued files remain identical throughout rollback.",
+    "Native reads/reencodes original evidence and verifies correct messages/contexts while rejecting wrong messages and contexts. Restored original reads/reencodes the evidence actually issued by native and repeats those positive/negative checks.",
+    "The original wheel archive itself was independently checked against all 38 frozen module hashes. The native wheel was audited and its library SHA matches native7.",
+    "All recorded commands match the exact reviewed embedded probes and installation sequence; all stdout/stderr identities, original KAT bytes, issued bytes and currently restored module bytes were inspected without changing packages."
+  ],
+  "source_files": {
+    "bindings/python/_sigma_build.py": {
+      "bytes": 13088,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/bindings/python/_sigma_build.py",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/bindings/python/_sigma_build.py",
+      "sha256": "74a4b743618926786f9baddf5ea5c9d46902a3b9c06166d70d79595c1792f865"
+    },
+    "docs/rust-implementation/evidence/freeze.json": {
+      "bytes": 137253,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/freeze.json",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/freeze.json",
+      "sha256": "285376f49802b154a129910723a705f15ceb70c9a6fbd79baae333d36d72f303"
+    },
+    "tools/rust_python_package.py": {
+      "bytes": 19143,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package.py",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package.py",
+      "sha256": "e9842ae8f060e00d9eddc39aa86f81c5010939a24c24764294d738d61dbef0a5"
+    },
+    "tools/rust_python_package_check.py": {
+      "bytes": 13763,
+      "mode": 436,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package_check.py",
+      "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package_check.py",
+      "sha256": "f97c3aacf1e30cef37fd4670bc5e27317c3a2cb7185e349d73de0cab9a9c1007"
+    }
+  },
+  "status": "PASS_DEVELOPMENT_SOURCE_AND_REAL_WHEEL9_ROLLBACK",
+  "wheel": {
+    "bytes": 1257383,
+    "mode": 436,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-9/dist/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl",
+    "resolved": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-9/dist/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl",
+    "sha256": "4ede2ec13f89ecfb707fc6ad4c4af3ebdec4c781a7181c79962349a99cefcd7c"
+  }
+}

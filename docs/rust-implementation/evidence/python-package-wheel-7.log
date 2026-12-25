@@ -1,0 +1,514 @@
+running bdist_wheel
+running build
+running build_py
+creating build
+creating build/lib.linux-x86_64-cpython-312
+creating build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_trace_snapshot.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/api.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_streaming.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/validation.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/version.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/cli.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_native.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/instrumentation.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_values.py -> build/lib.linux-x86_64-cpython-312/sigma
+copying sigma/_invocation.py -> build/lib.linux-x86_64-cpython-312/sigma
+creating build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/transcript.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/context.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/ids.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/encoding.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+copying sigma/spec/codec.py -> build/lib.linux-x86_64-cpython-312/sigma/spec
+creating build/lib.linux-x86_64-cpython-312/sigma/outputs
+copying sigma/outputs/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/outputs
+copying sigma/outputs/digest.py -> build/lib.linux-x86_64-cpython-312/sigma/outputs
+creating build/lib.linux-x86_64-cpython-312/sigma/crypto
+copying sigma/crypto/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/crypto
+copying sigma/crypto/primitives.py -> build/lib.linux-x86_64-cpython-312/sigma/crypto
+creating build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/io.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/canonical.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+copying sigma/sources/incremental.py -> build/lib.linux-x86_64-cpython-312/sigma/sources
+creating build/lib.linux-x86_64-cpython-312/sigma/backends
+copying sigma/backends/branches.py -> build/lib.linux-x86_64-cpython-312/sigma/backends
+copying sigma/backends/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/backends
+creating build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/schedule.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/history.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+copying sigma/layout/types.py -> build/lib.linux-x86_64-cpython-312/sigma/layout
+creating build/lib.linux-x86_64-cpython-312/sigma/suites
+copying sigma/suites/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/suites
+copying sigma/suites/registry.py -> build/lib.linux-x86_64-cpython-312/sigma/suites
+creating build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/parameters.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/prepare.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/history.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+copying sigma/binding/types.py -> build/lib.linux-x86_64-cpython-312/sigma/binding
+creating build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/evaluate.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/control.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/__init__.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/framing.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+copying sigma/rounds/trajectory.py -> build/lib.linux-x86_64-cpython-312/sigma/rounds
+creating build/lib.linux-x86_64-cpython-312/sigma/_lib
+copying sigma/_lib/artifacts.json -> build/lib.linux-x86_64-cpython-312/sigma/_lib
+copying sigma/_lib/libsigma.so -> build/lib.linux-x86_64-cpython-312/sigma/_lib
+copying sigma/_lib/sigma-worker -> build/lib.linux-x86_64-cpython-312/sigma/_lib
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses
+copying sigma/_licenses/manifest.json -> build/lib.linux-x86_64-cpython-312/sigma/_licenses
+copying sigma/_licenses/THIRD_PARTY_LICENSES.md -> build/lib.linux-x86_64-cpython-312/sigma/_licenses
+copying sigma/_licenses/NOTICE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses
+copying sigma/_licenses/cargo-tree-linux.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std
+copying sigma/_licenses/rust-std/COPYRIGHT-library.html -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/BSD-2-Clause.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/GCC-exception-3.1.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/ISC.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/Unicode-3.0.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/GPL-2.0-only.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/MIT.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/GPL-3.0-or-later.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/LLVM-exception.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/Apache-2.0.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/CC-BY-SA-4.0.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/NCSA.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+copying sigma/_licenses/rust-std/licenses/OFL-1.1.txt -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_core-1.0.230
+copying sigma/_licenses/cargo/serde_core-1.0.230/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_core-1.0.230
+copying sigma/_licenses/cargo/serde_core-1.0.230/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_core-1.0.230
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cpufeatures-0.2.17
+copying sigma/_licenses/cargo/cpufeatures-0.2.17/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cpufeatures-0.2.17
+copying sigma/_licenses/cargo/cpufeatures-0.2.17/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cpufeatures-0.2.17
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/generic-array-0.14.7
+copying sigma/_licenses/cargo/generic-array-0.14.7/LICENSE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/generic-array-0.14.7
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/errno-0.3.15
+copying sigma/_licenses/cargo/errno-0.3.15/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/errno-0.3.15
+copying sigma/_licenses/cargo/errno-0.3.15/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/errno-0.3.15
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/blake2-0.10.6
+copying sigma/_licenses/cargo/blake2-0.10.6/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/blake2-0.10.6
+copying sigma/_licenses/cargo/blake2-0.10.6/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/blake2-0.10.6
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memmap2-0.9.12
+copying sigma/_licenses/cargo/memmap2-0.9.12/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memmap2-0.9.12
+copying sigma/_licenses/cargo/memmap2-0.9.12/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memmap2-0.9.12
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7
+copying sigma/_licenses/cargo/rustix-1.1.7/COPYRIGHT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7
+copying sigma/_licenses/cargo/rustix-1.1.7/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7
+copying sigma/_licenses/cargo/rustix-1.1.7/LICENSE-Apache-2.0_WITH_LLVM-exception -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7
+copying sigma/_licenses/cargo/rustix-1.1.7/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/zmij-1.0.23
+copying sigma/_licenses/cargo/zmij-1.0.23/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/zmij-1.0.23
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/fastrand-2.5.0
+copying sigma/_licenses/cargo/fastrand-2.5.0/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/fastrand-2.5.0
+copying sigma/_licenses/cargo/fastrand-2.5.0/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/fastrand-2.5.0
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/getrandom-0.4.4
+copying sigma/_licenses/cargo/getrandom-0.4.4/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/getrandom-0.4.4
+copying sigma/_licenses/cargo/getrandom-0.4.4/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/getrandom-0.4.4
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/keccak-0.1.6
+copying sigma/_licenses/cargo/keccak-0.1.6/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/keccak-0.1.6
+copying sigma/_licenses/cargo/keccak-0.1.6/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/keccak-0.1.6
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/subtle-2.6.1
+copying sigma/_licenses/cargo/subtle-2.6.1/LICENSE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/subtle-2.6.1
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/digest-0.10.7
+copying sigma/_licenses/cargo/digest-0.10.7/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/digest-0.10.7
+copying sigma/_licenses/cargo/digest-0.10.7/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/digest-0.10.7
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/itoa-1.0.19
+copying sigma/_licenses/cargo/itoa-1.0.19/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/itoa-1.0.19
+copying sigma/_licenses/cargo/itoa-1.0.19/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/itoa-1.0.19
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/quote-1.0.47
+copying sigma/_licenses/cargo/quote-1.0.47/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/quote-1.0.47
+copying sigma/_licenses/cargo/quote-1.0.47/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/quote-1.0.47
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_json-1.0.157
+copying sigma/_licenses/cargo/serde_json-1.0.157/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_json-1.0.157
+copying sigma/_licenses/cargo/serde_json-1.0.157/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_json-1.0.157
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha2-0.10.9
+copying sigma/_licenses/cargo/sha2-0.10.9/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha2-0.10.9
+copying sigma/_licenses/cargo/sha2-0.10.9/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha2-0.10.9
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha3-0.10.8
+copying sigma/_licenses/cargo/sha3-0.10.8/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha3-0.10.8
+copying sigma/_licenses/cargo/sha3-0.10.8/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha3-0.10.8
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/crypto-common-0.1.7
+copying sigma/_licenses/cargo/crypto-common-0.1.7/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/crypto-common-0.1.7
+copying sigma/_licenses/cargo/crypto-common-0.1.7/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/crypto-common-0.1.7
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/libc-0.2.192
+copying sigma/_licenses/cargo/libc-0.2.192/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/libc-0.2.192
+copying sigma/_licenses/cargo/libc-0.2.192/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/libc-0.2.192
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memchr-2.8.4
+copying sigma/_licenses/cargo/memchr-2.8.4/COPYING -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memchr-2.8.4
+copying sigma/_licenses/cargo/memchr-2.8.4/UNLICENSE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memchr-2.8.4
+copying sigma/_licenses/cargo/memchr-2.8.4/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memchr-2.8.4
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/block-buffer-0.10.4
+copying sigma/_licenses/cargo/block-buffer-0.10.4/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/block-buffer-0.10.4
+copying sigma/_licenses/cargo/block-buffer-0.10.4/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/block-buffer-0.10.4
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/typenum-1.20.1
+copying sigma/_licenses/cargo/typenum-1.20.1/LICENSE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/typenum-1.20.1
+copying sigma/_licenses/cargo/typenum-1.20.1/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/typenum-1.20.1
+copying sigma/_licenses/cargo/typenum-1.20.1/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/typenum-1.20.1
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cfg-if-1.0.5
+copying sigma/_licenses/cargo/cfg-if-1.0.5/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cfg-if-1.0.5
+copying sigma/_licenses/cargo/cfg-if-1.0.5/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cfg-if-1.0.5
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/proc-macro2-1.0.107
+copying sigma/_licenses/cargo/proc-macro2-1.0.107/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/proc-macro2-1.0.107
+copying sigma/_licenses/cargo/proc-macro2-1.0.107/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/proc-macro2-1.0.107
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/version_check-0.9.5
+copying sigma/_licenses/cargo/version_check-0.9.5/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/version_check-0.9.5
+copying sigma/_licenses/cargo/version_check-0.9.5/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/version_check-0.9.5
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/tempfile-3.27.0
+copying sigma/_licenses/cargo/tempfile-3.27.0/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/tempfile-3.27.0
+copying sigma/_licenses/cargo/tempfile-3.27.0/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/tempfile-3.27.0
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying sigma/_licenses/cargo/linux-raw-sys-0.12.1/COPYRIGHT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-Apache-2.0_WITH_LLVM-exception -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/bitflags-2.13.2
+copying sigma/_licenses/cargo/bitflags-2.13.2/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/bitflags-2.13.2
+copying sigma/_licenses/cargo/bitflags-2.13.2/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/bitflags-2.13.2
+creating build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/once_cell-1.21.4
+copying sigma/_licenses/cargo/once_cell-1.21.4/LICENSE-APACHE -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/once_cell-1.21.4
+copying sigma/_licenses/cargo/once_cell-1.21.4/LICENSE-MIT -> build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/once_cell-1.21.4
+warning: build_py: byte-compiling is disabled, skipping.
+
+running build_ext
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/transcript.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/context.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/ids.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/encoding.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+copying build/lib.linux-x86_64-cpython-312/sigma/spec/codec.py -> build/bdist.linux-x86_64/wheel/sigma/spec
+creating build/bdist.linux-x86_64/wheel/sigma/outputs
+copying build/lib.linux-x86_64-cpython-312/sigma/outputs/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/outputs
+copying build/lib.linux-x86_64-cpython-312/sigma/outputs/digest.py -> build/bdist.linux-x86_64/wheel/sigma/outputs
+copying build/lib.linux-x86_64-cpython-312/sigma/_trace_snapshot.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/BSD-2-Clause.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/GCC-exception-3.1.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/ISC.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/Unicode-3.0.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/GPL-2.0-only.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/MIT.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/GPL-3.0-or-later.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/LLVM-exception.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/Apache-2.0.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/CC-BY-SA-4.0.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/NCSA.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/licenses/OFL-1.1.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std/licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/rust-std/COPYRIGHT-library.html -> build/bdist.linux-x86_64/wheel/sigma/_licenses/rust-std
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/manifest.json -> build/bdist.linux-x86_64/wheel/sigma/_licenses
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/serde_core-1.0.230
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_core-1.0.230/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/serde_core-1.0.230
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_core-1.0.230/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/serde_core-1.0.230
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/cpufeatures-0.2.17
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cpufeatures-0.2.17/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/cpufeatures-0.2.17
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cpufeatures-0.2.17/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/cpufeatures-0.2.17
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/generic-array-0.14.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/generic-array-0.14.7/LICENSE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/generic-array-0.14.7
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/errno-0.3.15
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/errno-0.3.15/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/errno-0.3.15
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/errno-0.3.15/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/errno-0.3.15
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/blake2-0.10.6
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/blake2-0.10.6/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/blake2-0.10.6
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/blake2-0.10.6/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/blake2-0.10.6
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/memmap2-0.9.12
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memmap2-0.9.12/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/memmap2-0.9.12
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memmap2-0.9.12/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/memmap2-0.9.12
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/rustix-1.1.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7/COPYRIGHT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/rustix-1.1.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/rustix-1.1.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7/LICENSE-Apache-2.0_WITH_LLVM-exception -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/rustix-1.1.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/rustix-1.1.7/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/rustix-1.1.7
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/zmij-1.0.23
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/zmij-1.0.23/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/zmij-1.0.23
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/fastrand-2.5.0
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/fastrand-2.5.0/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/fastrand-2.5.0
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/fastrand-2.5.0/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/fastrand-2.5.0
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/getrandom-0.4.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/getrandom-0.4.4/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/getrandom-0.4.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/getrandom-0.4.4/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/getrandom-0.4.4
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/keccak-0.1.6
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/keccak-0.1.6/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/keccak-0.1.6
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/keccak-0.1.6/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/keccak-0.1.6
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/subtle-2.6.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/subtle-2.6.1/LICENSE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/subtle-2.6.1
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/digest-0.10.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/digest-0.10.7/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/digest-0.10.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/digest-0.10.7/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/digest-0.10.7
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/itoa-1.0.19
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/itoa-1.0.19/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/itoa-1.0.19
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/itoa-1.0.19/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/itoa-1.0.19
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/quote-1.0.47
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/quote-1.0.47/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/quote-1.0.47
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/quote-1.0.47/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/quote-1.0.47
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/serde_json-1.0.157
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_json-1.0.157/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/serde_json-1.0.157
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/serde_json-1.0.157/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/serde_json-1.0.157
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/sha2-0.10.9
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha2-0.10.9/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/sha2-0.10.9
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha2-0.10.9/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/sha2-0.10.9
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/sha3-0.10.8
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha3-0.10.8/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/sha3-0.10.8
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/sha3-0.10.8/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/sha3-0.10.8
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/crypto-common-0.1.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/crypto-common-0.1.7/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/crypto-common-0.1.7
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/crypto-common-0.1.7/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/crypto-common-0.1.7
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/libc-0.2.192
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/libc-0.2.192/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/libc-0.2.192
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/libc-0.2.192/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/libc-0.2.192
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/memchr-2.8.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memchr-2.8.4/COPYING -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/memchr-2.8.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memchr-2.8.4/UNLICENSE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/memchr-2.8.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/memchr-2.8.4/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/memchr-2.8.4
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/block-buffer-0.10.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/block-buffer-0.10.4/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/block-buffer-0.10.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/block-buffer-0.10.4/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/block-buffer-0.10.4
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/typenum-1.20.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/typenum-1.20.1/LICENSE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/typenum-1.20.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/typenum-1.20.1/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/typenum-1.20.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/typenum-1.20.1/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/typenum-1.20.1
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/cfg-if-1.0.5
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cfg-if-1.0.5/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/cfg-if-1.0.5
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/cfg-if-1.0.5/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/cfg-if-1.0.5
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/proc-macro2-1.0.107
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/proc-macro2-1.0.107/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/proc-macro2-1.0.107
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/proc-macro2-1.0.107/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/proc-macro2-1.0.107
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/version_check-0.9.5
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/version_check-0.9.5/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/version_check-0.9.5
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/version_check-0.9.5/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/version_check-0.9.5
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/tempfile-3.27.0
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/tempfile-3.27.0/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/tempfile-3.27.0
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/tempfile-3.27.0/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/tempfile-3.27.0
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1/COPYRIGHT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-Apache-2.0_WITH_LLVM-exception -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/linux-raw-sys-0.12.1
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/bitflags-2.13.2
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/bitflags-2.13.2/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/bitflags-2.13.2
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/bitflags-2.13.2/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/bitflags-2.13.2
+creating build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/once_cell-1.21.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/once_cell-1.21.4/LICENSE-APACHE -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/once_cell-1.21.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo/once_cell-1.21.4/LICENSE-MIT -> build/bdist.linux-x86_64/wheel/sigma/_licenses/cargo/once_cell-1.21.4
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/THIRD_PARTY_LICENSES.md -> build/bdist.linux-x86_64/wheel/sigma/_licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/NOTICE -> build/bdist.linux-x86_64/wheel/sigma/_licenses
+copying build/lib.linux-x86_64-cpython-312/sigma/_licenses/cargo-tree-linux.txt -> build/bdist.linux-x86_64/wheel/sigma/_licenses
+creating build/bdist.linux-x86_64/wheel/sigma/crypto
+copying build/lib.linux-x86_64-cpython-312/sigma/crypto/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/crypto
+copying build/lib.linux-x86_64-cpython-312/sigma/crypto/primitives.py -> build/bdist.linux-x86_64/wheel/sigma/crypto
+copying build/lib.linux-x86_64-cpython-312/sigma/api.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/_streaming.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/__init__.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/io.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/canonical.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+copying build/lib.linux-x86_64-cpython-312/sigma/sources/incremental.py -> build/bdist.linux-x86_64/wheel/sigma/sources
+creating build/bdist.linux-x86_64/wheel/sigma/backends
+copying build/lib.linux-x86_64-cpython-312/sigma/backends/branches.py -> build/bdist.linux-x86_64/wheel/sigma/backends
+copying build/lib.linux-x86_64-cpython-312/sigma/backends/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/backends
+creating build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/schedule.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/history.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+copying build/lib.linux-x86_64-cpython-312/sigma/layout/types.py -> build/bdist.linux-x86_64/wheel/sigma/layout
+creating build/bdist.linux-x86_64/wheel/sigma/suites
+copying build/lib.linux-x86_64-cpython-312/sigma/suites/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/suites
+copying build/lib.linux-x86_64-cpython-312/sigma/suites/registry.py -> build/bdist.linux-x86_64/wheel/sigma/suites
+creating build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/parameters.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/prepare.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/history.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/binding/types.py -> build/bdist.linux-x86_64/wheel/sigma/binding
+copying build/lib.linux-x86_64-cpython-312/sigma/validation.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/version.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/cli.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/_native.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/evaluate.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/control.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/__init__.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/framing.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/rounds/trajectory.py -> build/bdist.linux-x86_64/wheel/sigma/rounds
+copying build/lib.linux-x86_64-cpython-312/sigma/instrumentation.py -> build/bdist.linux-x86_64/wheel/sigma
+creating build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_lib/artifacts.json -> build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_lib/sigma-worker -> build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_lib/libsigma.so -> build/bdist.linux-x86_64/wheel/sigma/_lib
+copying build/lib.linux-x86_64-cpython-312/sigma/_values.py -> build/bdist.linux-x86_64/wheel/sigma
+copying build/lib.linux-x86_64-cpython-312/sigma/_invocation.py -> build/bdist.linux-x86_64/wheel/sigma
+warning: install_lib: byte-compiling is disabled, skipping.
+
+running install_egg_info
+running egg_info
+creating sigma_framework.egg-info
+writing sigma_framework.egg-info/PKG-INFO
+writing dependency_links to sigma_framework.egg-info/dependency_links.txt
+writing entry points to sigma_framework.egg-info/entry_points.txt
+writing top-level names to sigma_framework.egg-info/top_level.txt
+writing manifest file 'sigma_framework.egg-info/SOURCES.txt'
+reading manifest file 'sigma_framework.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'py.typed' under directory 'sigma'
+warning: no files found matching 'LICENSE' under directory 'native_sources'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '*.so' found anywhere in distribution
+warning: no previously-included files matching '*.a' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'sigma_framework.egg-info/SOURCES.txt'
+Copying sigma_framework.egg-info to build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.dist-info/WHEEL
+creating '/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-7/dist/.tmp-w5_81qb_/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'sigma/__init__.py'
+adding 'sigma/_invocation.py'
+adding 'sigma/_native.py'
+adding 'sigma/_streaming.py'
+adding 'sigma/_trace_snapshot.py'
+adding 'sigma/_values.py'
+adding 'sigma/api.py'
+adding 'sigma/cli.py'
+adding 'sigma/instrumentation.py'
+adding 'sigma/validation.py'
+adding 'sigma/version.py'
+adding 'sigma/_lib/artifacts.json'
+adding 'sigma/_lib/libsigma.so'
+adding 'sigma/_lib/sigma-worker'
+adding 'sigma/_licenses/NOTICE'
+adding 'sigma/_licenses/THIRD_PARTY_LICENSES.md'
+adding 'sigma/_licenses/cargo-tree-linux.txt'
+adding 'sigma/_licenses/manifest.json'
+adding 'sigma/_licenses/cargo/bitflags-2.13.2/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/bitflags-2.13.2/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/blake2-0.10.6/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/blake2-0.10.6/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/block-buffer-0.10.4/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/block-buffer-0.10.4/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/cfg-if-1.0.5/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/cfg-if-1.0.5/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/cpufeatures-0.2.17/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/cpufeatures-0.2.17/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/crypto-common-0.1.7/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/crypto-common-0.1.7/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/digest-0.10.7/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/digest-0.10.7/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/errno-0.3.15/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/errno-0.3.15/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/fastrand-2.5.0/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/fastrand-2.5.0/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/generic-array-0.14.7/LICENSE'
+adding 'sigma/_licenses/cargo/getrandom-0.4.4/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/getrandom-0.4.4/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/itoa-1.0.19/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/itoa-1.0.19/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/keccak-0.1.6/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/keccak-0.1.6/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/libc-0.2.192/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/libc-0.2.192/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/linux-raw-sys-0.12.1/COPYRIGHT'
+adding 'sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-Apache-2.0_WITH_LLVM-exception'
+adding 'sigma/_licenses/cargo/linux-raw-sys-0.12.1/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/memchr-2.8.4/COPYING'
+adding 'sigma/_licenses/cargo/memchr-2.8.4/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/memchr-2.8.4/UNLICENSE'
+adding 'sigma/_licenses/cargo/memmap2-0.9.12/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/memmap2-0.9.12/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/once_cell-1.21.4/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/once_cell-1.21.4/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/proc-macro2-1.0.107/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/proc-macro2-1.0.107/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/quote-1.0.47/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/quote-1.0.47/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/rustix-1.1.7/COPYRIGHT'
+adding 'sigma/_licenses/cargo/rustix-1.1.7/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/rustix-1.1.7/LICENSE-Apache-2.0_WITH_LLVM-exception'
+adding 'sigma/_licenses/cargo/rustix-1.1.7/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/serde_core-1.0.230/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/serde_core-1.0.230/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/serde_json-1.0.157/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/serde_json-1.0.157/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/sha2-0.10.9/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/sha2-0.10.9/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/sha3-0.10.8/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/sha3-0.10.8/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/subtle-2.6.1/LICENSE'
+adding 'sigma/_licenses/cargo/tempfile-3.27.0/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/tempfile-3.27.0/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/typenum-1.20.1/LICENSE'
+adding 'sigma/_licenses/cargo/typenum-1.20.1/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/typenum-1.20.1/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/version_check-0.9.5/LICENSE-APACHE'
+adding 'sigma/_licenses/cargo/version_check-0.9.5/LICENSE-MIT'
+adding 'sigma/_licenses/cargo/zmij-1.0.23/LICENSE-MIT'
+adding 'sigma/_licenses/rust-std/COPYRIGHT-library.html'
+adding 'sigma/_licenses/rust-std/licenses/Apache-2.0.txt'
+adding 'sigma/_licenses/rust-std/licenses/BSD-2-Clause.txt'
+adding 'sigma/_licenses/rust-std/licenses/CC-BY-SA-4.0.txt'
+adding 'sigma/_licenses/rust-std/licenses/GCC-exception-3.1.txt'
+adding 'sigma/_licenses/rust-std/licenses/GPL-2.0-only.txt'
+adding 'sigma/_licenses/rust-std/licenses/GPL-3.0-or-later.txt'
+adding 'sigma/_licenses/rust-std/licenses/ISC.txt'
+adding 'sigma/_licenses/rust-std/licenses/LLVM-exception.txt'
+adding 'sigma/_licenses/rust-std/licenses/MIT.txt'
+adding 'sigma/_licenses/rust-std/licenses/NCSA.txt'
+adding 'sigma/_licenses/rust-std/licenses/OFL-1.1.txt'
+adding 'sigma/_licenses/rust-std/licenses/Unicode-3.0.txt'
+adding 'sigma/backends/__init__.py'
+adding 'sigma/backends/branches.py'
+adding 'sigma/binding/__init__.py'
+adding 'sigma/binding/history.py'
+adding 'sigma/binding/parameters.py'
+adding 'sigma/binding/prepare.py'
+adding 'sigma/binding/types.py'
+adding 'sigma/crypto/__init__.py'
+adding 'sigma/crypto/primitives.py'
+adding 'sigma/layout/__init__.py'
+adding 'sigma/layout/history.py'
+adding 'sigma/layout/schedule.py'
+adding 'sigma/layout/types.py'
+adding 'sigma/outputs/__init__.py'
+adding 'sigma/outputs/digest.py'
+adding 'sigma/rounds/__init__.py'
+adding 'sigma/rounds/control.py'
+adding 'sigma/rounds/evaluate.py'
+adding 'sigma/rounds/framing.py'
+adding 'sigma/rounds/trajectory.py'
+adding 'sigma/sources/__init__.py'
+adding 'sigma/sources/canonical.py'
+adding 'sigma/sources/incremental.py'
+adding 'sigma/sources/io.py'
+adding 'sigma/spec/__init__.py'
+adding 'sigma/spec/codec.py'
+adding 'sigma/spec/context.py'
+adding 'sigma/spec/encoding.py'
+adding 'sigma/spec/ids.py'
+adding 'sigma/spec/transcript.py'
+adding 'sigma/suites/__init__.py'
+adding 'sigma/suites/registry.py'
+adding 'sigma_framework-3.0.0a1.dist-info/LICENSE'
+adding 'sigma_framework-3.0.0a1.dist-info/METADATA'
+adding 'sigma_framework-3.0.0a1.dist-info/WHEEL'
+adding 'sigma_framework-3.0.0a1.dist-info/entry_points.txt'
+adding 'sigma_framework-3.0.0a1.dist-info/top_level.txt'
+adding 'sigma_framework-3.0.0a1.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl
+{"files": 132, "native_payload": {"abi": 65536, "build_manifest": {"bytes": 13732, "sha256": "e613dec593838d6dc45ebacdf0f9935f2b1dd38b73f81a6a1ae5785e7cfdb7d2"}, "files": {"libsigma.so": {"bytes": 1846384, "sha256": "83a1b69c1156bc89bd4b9a9f0598ba06639b84ed2313cbf8da996b66ec79be82"}, "sigma-worker": {"bytes": 591192, "sha256": "a9dc807ec2f80d4fcd27b9c2e92aa9cf12da3639f23e53b122c621b417d7a2c0"}}, "formal_acceptance": false, "licenses": {"bytes": 35759, "sha256": "47a1761bbb57e54803c02d79369643e0cb4c716d0bd15cc18cb9b1e9ecc94402"}, "package_version": "3.0.0a1", "platform_tag": "linux_x86_64", "schema": "sigma-python-native-payload-v1", "source_clean": false, "source_commit": "36a37b3fdd1ca7e383c4f44cf3a81d6a2b3b62e5"}, "python_modules": 43, "schema": "sigma-python-wheel-audit-v1", "status": "ok", "third_party_licenses": {"files": 80, "linux_registry_packages": 27, "pending_outside_linux": ["r-efi 7.2.0", "serde 1.0.230", "serde_derive 1.0.230", "syn 3.0.10", "unicode-ident 1.0.27", "windows-link 0.2.1", "windows-link 0.101.0", "windows-sys 0.61.2", "windows-sys 0.101.0"]}}

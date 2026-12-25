@@ -1,0 +1,80 @@
+{
+  "codec_negative_receipt": {
+    "bytes": 9382,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-installed-codec-negative-20261225-1/receipt.json",
+    "sha256": "a04deb73af8d6cadbd2c59df22fa56fa36e88371f069537367b2beb7a4a82ccb"
+  },
+  "common_receipt": {
+    "bytes": 5624,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/installed-common-complete-receipt.json",
+    "sha256": "f2b2a8a05aa9a7d5d016772331885b96b416760649791629873dbdbc4499d6e2"
+  },
+  "compilation_performed": false,
+  "coverage_per_interpreter": {
+    "codec_accepted_and_canonical_reserialized": 820,
+    "codec_cases": 12288,
+    "codec_rejected": 11468,
+    "core_complete_intermediates_and_frames": 384,
+    "explicit_negative_envelopes": 42,
+    "large_64_and_256_MiB_routes": 12,
+    "operational_routes": 814,
+    "original_full_verification_mismatches": 12,
+    "original_structural_negatives": 36,
+    "positive_codec_verification_checks": 21
+  },
+  "delegated_reviewer": "/root/rust_candidate_review/python_codec_negatives",
+  "formal_acceptance": false,
+  "interpreters": [
+    "CPython3.10.22",
+    "CPython3.13.18"
+  ],
+  "limits": [
+    "Large cases compare all fields actually sealed in their corpus: context,digest,header,parameters,window. Full large INIT stream byte comparison remains separately accredited by the core run, not by this installed-SDK run.",
+    "The installed wheel9 sources differ from the committed canonical.py by one AST-equivalent explanatory comment. Bind this evidence to the final clean package/commit by explicit source equivalence; do not silently relabel wheel9 as another build.",
+    "No performance acquisition, new sanitizer/Miri run, allocation-failure injection, final rollback or non-Linux host was executed here. This receipt does not accept phase6 or global delivery."
+  ],
+  "native": "python-native-20261225-7",
+  "native_library_sha256": "83a1b69c1156bc89bd4b9a9f0598ba06639b84ed2313cbf8da996b66ec79be82",
+  "oracle": "Only previously frozen fixture bytes and verdicts. Candidate SDK responses are never supplied as expected results. No expectation generator or study entrypoint was called. The trusted outer runner reuses selected_cases/materialize_input from conformance.native and difference/expected_outputs from conformance.driver; the imported reference module definitions are never evaluated as an alternate engine.",
+  "original_failures_preserved": {
+    "codec_validator1": "Per-cell index wrongly compared with global index, stopped after256 matching rows; version2 changes that check only.",
+    "common_first_complete_attempt": "All384core+814routes passed; first large response omitted three sealed metadata fields. Context/digest bytes were already exact. Only large output projection changed, verified by AST for unchanged core/operation calls; all12large replayed and every sealed field compared.",
+    "common_preflight1": "Venv symlink resolution dropped the environment; fixed in preflight2 launcher only.",
+    "detached_large_launch2": "Tool process lifetime did not start detached validators; no validator directory/output, retained launch diagnostics. Final large runs used tracked foreground sessions."
+  },
+  "production_edited_by_reviewers": false,
+  "recording_commit": "e6f40a4fbb68024440e685a0e4f02a8d05e73d85",
+  "reproducible_validation_sources": {
+    "conformance/python/codecs_negatives.py": {
+      "bytes": 16513,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/python/codecs_negatives.py",
+      "sha256": "2b9e9acc17cd12a69f418f3a480f048d1d148a99e0cd830f3dbf09a6f8097cc9"
+    },
+    "conformance/python/producer.py": {
+      "bytes": 7810,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/python/producer.py",
+      "sha256": "8976ce26b46709fe135955417c9ae46e441db33ecf4aa25ee3e0647c5485bf9a"
+    },
+    "tools/rust_python_conformance.py": {
+      "bytes": 8184,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_conformance.py",
+      "sha256": "912fabebd960d421472a7f47d8888490d9eccfacfa4803cb4fc9be5ef4bd1d76"
+    }
+  },
+  "reviewer": "/root/rust_candidate_review",
+  "same_candidate_custody": {
+    "cwd_and_PATH_isolated": true,
+    "installed_python_modules": 43,
+    "modules_match_stage9_exactly": true,
+    "native_library_and_worker_unchanged": true,
+    "pre_between_post_inventory_identical": true,
+    "producer_has_no_checkout_sys_path": true,
+    "scientific_modules_not_imported_by_producer": true
+  },
+  "schema": "sigma-independent-installed-python-b-f-review-v1",
+  "scientific_acquisition": false,
+  "source_clean": false,
+  "status": "PASS_FUNCTIONAL_INSTALLED_WHEEL9_LINUX_X86_64",
+  "verdict": "The installed Python package now has direct B/C/D/E and large-F corpus evidence in both required interpreter versions. The existing original resource/ownership tests and source-cursor close receipts remain separately attributed. No concrete mandatory defect remains open from this reviewer.",
+  "wheel": "python-packaging-20261225-9"
+}

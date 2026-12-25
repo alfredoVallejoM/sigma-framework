@@ -1,0 +1,117 @@
+{
+  "author": "/root/rust_spool_review",
+  "earlier_integration": {
+    "command": "python3 -B -m unittest tools.test_rust_native_cost tools.test_rust_native_cost_analysis -v",
+    "log": {
+      "bytes": 4742,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/cost-analysis-supervisor-integration-2.log",
+      "sha256": "1a732b6d63ec7978ff2ba7900e6dce8b0e8b12c4c96a200488f5c5b3740a85bd"
+    },
+    "passed": 24,
+    "scope": "Supervisor plus ten analyzer tests before the final observation-completeness correction; not presented as the current independent replay."
+  },
+  "first_test_failures": "The expanded zero-time assertion initially expected the analyzer-specific message; the shared supervisor validator now rejects this input first with its own positive-elapsed diagnostic. The assertion was corrected to require the elapsed/positive reason. Both failing logs are retained.",
+  "formal_acceptance": false,
+  "latest_tests": {
+    "command": "python3 -B -m unittest tools.test_rust_native_cost_analysis -v",
+    "log": {
+      "bytes": 2356,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/cost-analysis-tests-5.log",
+      "sha256": "9e863b04ecfadd83bacf2ad46e5d0988e291b8d605e3f257586ef4a7413f7622"
+    },
+    "passed": 11,
+    "scope": "Current final source, including the observation-completeness correction."
+  },
+  "limits": [
+    "All development tests use fabricated timings and tiny wire fixtures; no real cost estimate or performance improvement is claimed.",
+    "The final source needs independent replay before the real pilot and must be included among frozen artifacts.",
+    "No supplementary consumer/checkpoint/cold-start/profile acquisition or analysis is performed by this tool.",
+    "This tool changes no production Rust/Python engine, cryptographic provider, algorithm, canonical encoding or parameters."
+  ],
+  "measurements_acquired": false,
+  "previous_logs": {
+    "cost-analysis-supervisor-integration-1.log": {
+      "bytes": 4580,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/cost-analysis-supervisor-integration-1.log",
+      "sha256": "51eeb189b7cf3bfc895c6af3ec583c3a18d772a806de7783f0a94ab873ad1b6e"
+    },
+    "cost-analysis-tests-1.log": {
+      "bytes": 1628,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/cost-analysis-tests-1.log",
+      "sha256": "fb5b1592ccb049c598753ccc4264f4edd91e5d5b46e22dc8a0192e800e800c50"
+    },
+    "cost-analysis-tests-2.log": {
+      "bytes": 2673,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/cost-analysis-tests-2.log",
+      "sha256": "7d10e01adb8c153bc6d9145b0d2dcc704eff28255a9972b0172e204465e06009"
+    },
+    "cost-analysis-tests-3.log": {
+      "bytes": 2673,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/cost-analysis-tests-3.log",
+      "sha256": "86d74836a17ea4dfe2e946f3d31dd17dc99efacb00904cd8acc433fa4337863b"
+    },
+    "cost-analysis-tests-4.log": {
+      "bytes": 1974,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/cost-analysis-tests-4.log",
+      "sha256": "01b7857b676736d1edae5f5703104519925dc180a6f34b142f6e144c3ef841e0"
+    }
+  },
+  "review_findings": [
+    {
+      "id": "native-cost-analysis-observation-completeness",
+      "reason": "Require the separate 960 observation rows and completion receipt before COMPLETE or primary intervals; do not merge observation timings into ordinary data. A receipt claiming absent observations is invalid.",
+      "state": "FIXED_PENDING_INDEPENDENT_VERIFICATION",
+      "ticket": "RUST-6.3"
+    }
+  ],
+  "schema": "sigma-native-cost-analysis-development-v1",
+  "sigma_engines_executed_by_tests": false,
+  "sources": {
+    "docs/rust-implementation/native-cost-analysis.md": {
+      "bytes": 3158,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/native-cost-analysis.md",
+      "sha256": "d234d8856a812b6304058154b11b29fa6bc7a084d0502e739369bbfe6af19461"
+    },
+    "docs/rust/PERFORMANCE.md": {
+      "bytes": 10128,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust/PERFORMANCE.md",
+      "sha256": "e5cde95dc5b0b868b9856cc57e1585a71daf9188bafec0c422d52feb927555bc"
+    },
+    "tools/rust_native_cost.py": {
+      "bytes": 44272,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_native_cost.py",
+      "sha256": "bb677b100a29e21787ae25825dc1dfd304a62089fa05d65494b2afcc89e7b0b6"
+    },
+    "tools/rust_native_cost_analysis.py": {
+      "bytes": 21157,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_native_cost_analysis.py",
+      "sha256": "19744e9ceaee35fd76d0c904ebd59188d9d6b860eb97f62ecc49183b1d1ad556"
+    },
+    "tools/rust_performance_plan.py": {
+      "bytes": 3324,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_performance_plan.py",
+      "sha256": "2634f23172321c1572b2cb55d197f81aea6c692c9199a86b075f2353aca756a0"
+    },
+    "tools/test_rust_native_cost_analysis.py": {
+      "bytes": 17636,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/test_rust_native_cost_analysis.py",
+      "sha256": "4e8fb191fed6df36b0deb703f20eba6a98f7d05f3bdeed127a16b6d6a847adfc"
+    }
+  },
+  "statistical_contract": {
+    "bootstrap_replicates": 50000,
+    "bootstrap_seed": "SEED ^ 0x414E414C59534953, cell-specific random.Random string seed",
+    "family_confidence": 0.95,
+    "five_repeat_cells": "descriptive individual values and range/quartiles only",
+    "general_speedup_claim": null,
+    "ordinary_sample_counts": "1030 paired blocks / 4120 responses; 960 observations remain separate",
+    "paired_unit": "one complete frozen block with one distinct successful A/B/C/D response each",
+    "primary_family": "exactly the six P1 cells at 1 MiB and 64 MiB in suites 0321/0323/0324",
+    "quartiles": "linear interpolation at (n - 1) * probability",
+    "two_sided_percentiles": [
+      0.004166666666666667,
+      0.9958333333333333
+    ]
+  },
+  "status": "implemented_tested_pending_independent_review"
+}

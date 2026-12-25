@@ -13,7 +13,7 @@ PROBE = r'''
 import errno, importlib.metadata, json, os, pathlib, sys, tempfile
 import sigma
 from sigma import _native
-from sigma.api import Context, hash_bytes
+from sigma.api import Context, Digest, hash_bytes, verify
 from sigma.backends.branches import ProcessDeepBranchBackend
 from sigma.crypto.primitives import HashAccumulator, ShakeReader
 from sigma.instrumentation import count_primitives, capture_oracle_inputs, active_counters, active_capture
@@ -26,13 +26,27 @@ assert pathlib.Path(sigma.__file__).resolve().is_relative_to(prefix)
 assert _native.LIBRARY_PATH.is_relative_to(prefix)
 assert os.access(_native.LIBRARY_PATH.with_name('sigma-worker'), os.X_OK)
 directory = pathlib.Path(sys.argv[1])
+issued = pathlib.Path(sys.argv[2])
+issued.mkdir(exist_ok=False)
 cases = []
 for suite in ('0321', '0323', '0324'):
     base = directory / suite
     context = Context.from_bytes((base / 'context.bin').read_bytes())
     message = (base / 'message.bin').read_bytes()
     expected = (base / 'digest.bin').read_bytes()
-    assert hash_bytes(message, context).to_bytes() == expected
+    result = hash_bytes(message, context).to_bytes()
+    assert result == expected
+    original = Digest.from_bytes(expected)
+    assert original.to_bytes() == expected and verify(message, original, expected_context=context)
+    assert not verify(message + b'\0', original, expected_context=context)
+    other = directory / ('0323' if suite == '0321' else '0321')
+    wrong_context = Context.from_bytes((other / 'context.bin').read_bytes())
+    assert not verify(message, original, expected_context=wrong_context)
+    output = issued / suite
+    output.mkdir()
+    (output / 'context.bin').write_bytes(context.to_bytes())
+    (output / 'message.bin').write_bytes(message)
+    (output / 'digest.bin').write_bytes(result)
     if suite == '0323':
         assert hash_bytes(message, context, backend=ProcessDeepBranchBackend(2)).to_bytes() == expected
     cases.append(suite)
@@ -67,17 +81,60 @@ with tempfile.TemporaryDirectory() as temporary:
         assert error.errno == errno.ENOENT
     else:
         raise AssertionError('missing native file was accepted')
-print(json.dumps({'version':sys.version.split()[0], 'module':sigma.__file__, 'library':str(_native.LIBRARY_PATH), 'kat_cases':cases, 'worker':True, 'observation':True, 'errno':True}, sort_keys=True))
+print(json.dumps({'version':sys.version.split()[0], 'module':sigma.__file__, 'library':str(_native.LIBRARY_PATH), 'kat_cases':cases, 'original_evidence_readback_cases':len(cases), 'worker':True, 'observation':True, 'errno':True}, sort_keys=True))
 '''
 
 
-def run(wheel, interpreters, uv, destination, kat_dir):
-    wheel, uv, destination, kat_dir = (Path(value).resolve() for value in (wheel, uv, destination, kat_dir))
-    audit_wheel(wheel)
+ORIGINAL_PROBE = r'''
+import hashlib,importlib,json,pathlib,sys
+import sigma
+package=pathlib.Path(sigma.__file__).resolve().parent
+assert package.is_relative_to(pathlib.Path(sys.prefix).resolve())
+assert not hasattr(sigma,'_native') and not (package/'_lib').exists()
+modules=json.loads(sys.argv[2])
+assert {path.relative_to(package).as_posix() for path in package.rglob('*.py')} == {row['file'] for row in modules.values()}
+for name,row in modules.items():
+    module=importlib.import_module(name)
+    path=pathlib.Path(module.__file__).resolve()
+    assert path==package/row['file'] and hashlib.sha256(path.read_bytes()).hexdigest()==row['sha256'],name
+for suite in ('0321','0323','0324'):
+    folder=pathlib.Path(sys.argv[1])/suite
+    context=sigma.Context.from_bytes((folder/'context.bin').read_bytes())
+    assert sigma.hash_bytes((folder/'message.bin').read_bytes(),context).to_bytes()==(folder/'digest.bin').read_bytes()
+readback=0
+if len(sys.argv)>3:
+    issued=pathlib.Path(sys.argv[3])
+    for suite in ('0321','0323','0324'):
+        folder=issued/suite
+        encoded=(folder/'context.bin').read_bytes()
+        context=sigma.Context.from_bytes(encoded)
+        assert context.to_bytes()==encoded
+        encoded=(folder/'digest.bin').read_bytes()
+        evidence=sigma.Digest.from_bytes(encoded)
+        assert evidence.to_bytes()==encoded and evidence.context==context
+        message=(folder/'message.bin').read_bytes()
+        assert sigma.verify(message,evidence,expected_context=context)
+        assert not sigma.verify(message+b'\0',evidence,expected_context=context)
+        other=issued/('0323' if suite=='0321' else '0321')
+        wrong_context=sigma.Context.from_bytes((other/'context.bin').read_bytes())
+        assert not sigma.verify(message,evidence,expected_context=wrong_context)
+        readback+=1
+print(json.dumps(dict(module=str(package),authenticated_modules=len(modules),kat_cases=3,native_payload_absent=True,issued_readback_cases=readback),sort_keys=True))
+'''
+
+
+def _run(wheel, interpreters, uv, destination, kat_dir, original_wheel):
+    wheel, uv, destination, kat_dir, original_wheel = (Path(value).resolve()
+        for value in (wheel, uv, destination, kat_dir, original_wheel))
     destination.mkdir(parents=True, exist_ok=False)
+    audit_wheel(wheel)
     clean = destination / 'empty'; clean.mkdir()
     checks = backend(ROOT / 'bindings/python')
     wheel_identity = checks.identity(wheel)
+    original_identity = checks.identity(original_wheel)
+    kat_inputs = {str(path): checks.identity(path) for path in sorted(kat_dir.glob('*/*.bin'))}
+    if len(kat_inputs) != 9: raise ValueError('expected three complete original KATs')
+    original_modules = json.loads((ROOT / 'docs/rust-implementation/evidence/freeze.json').read_bytes())['installed']['modules']
     env = dict(os.environ, UV_CACHE_DIR=str(destination / 'uv-cache'),
         UV_PYTHON_DOWNLOADS='never', PYTHONDONTWRITEBYTECODE='1')
     commands, results = [], []
@@ -105,8 +162,15 @@ def run(wheel, interpreters, uv, destination, kat_dir):
         absent = "import importlib.util; assert importlib.util.find_spec('sigma') is None"
         command([python, '-I', '-c', absent], runtime=True)
         command([uv, '--offline', '--no-config', 'pip', 'install', '--no-index', '--no-deps',
-                 '--python', python, wheel])
-        observed = json.loads(command([python, '-I', '-c', PROBE, kat_dir], runtime=True))
+                 '--python', python, original_wheel])
+        before = json.loads(command([python, '-I', '-c', ORIGINAL_PROBE, kat_dir,
+            json.dumps(original_modules, sort_keys=True)], runtime=True))
+        command([uv, '--offline', '--no-config', 'pip', 'install', '--no-index', '--no-deps',
+                 '--reinstall', '--python', python, wheel])
+        issued = destination / f'candidate-issued-{index}'
+        observed = json.loads(command([python, '-I', '-c', PROBE, kat_dir, issued], runtime=True))
+        issued_inputs = {str(path): checks.identity(path) for path in sorted(issued.glob('*/*.bin'))}
+        if len(issued_inputs) != 9: raise RuntimeError('candidate evidence inventory differs')
         command([environment / 'bin/sigmahash', '--help'], runtime=True)
         library = Path(observed['library']); saved = library.with_name('libsigma.saved')
         original = checks.identity(library)
@@ -122,14 +186,42 @@ def run(wheel, interpreters, uv, destination, kat_dir):
         if checks.identity(library) != original: raise RuntimeError('library restoration differs')
         command([uv, '--offline', '--no-config', 'pip', 'uninstall', '--python', python, 'sigma-framework'])
         command([python, '-I', '-c', absent], runtime=True)
-        observed['rollback'] = 'fresh private environment restored to absent package'
+        command([uv, '--offline', '--no-config', 'pip', 'install', '--no-index', '--no-deps',
+                 '--python', python, original_wheel])
+        restored = json.loads(command([python, '-I', '-c', ORIGINAL_PROBE, kat_dir,
+            json.dumps(original_modules, sort_keys=True), issued], runtime=True))
+        if restored['issued_readback_cases'] != 3: raise RuntimeError('candidate readback was incomplete')
+        if {key: value for key, value in restored.items() if key != 'issued_readback_cases'} != {
+                key: value for key, value in before.items() if key != 'issued_readback_cases'}:
+            raise RuntimeError('restored original package differs from the pre-upgrade state')
+        if any(checks.identity(Path(path)) != identity for path, identity in issued_inputs.items()):
+            raise RuntimeError('candidate evidence changed during rollback')
+        observed['rollback'] = {'status': 'PASS', 'restored_original': restored,
+            'before_original': before, 'candidate_issued_inputs': issued_inputs}
         results.append(observed)
     if checks.identity(wheel) != wheel_identity: raise RuntimeError('wheel changed during installation tests')
+    if checks.identity(original_wheel) != original_identity: raise RuntimeError('original wheel changed during rollback tests')
+    if any(checks.identity(Path(path)) != identity for path, identity in kat_inputs.items()):
+        raise RuntimeError('original KAT changed during rollback tests')
     receipt = {'schema': 'sigma-python-private-install-v1', 'status': 'ok', 'wheel': wheel_identity,
+        'original_wheel': original_identity, 'original_kat_inputs': kat_inputs,
         'interpreters': results, 'commands': commands,
-        'scope': 'Private uv environments, frozen original KATs, worker, observations, errno, missing/corrupt library and rollback to absence. No system package changed.'}
+        'scope': 'Private uv environments upgraded from the authenticated frozen original, native KATs/worker/observations/errors, bidirectional evidence reading and verification with correct/incorrect messages and contexts, uninstall and rollback to the exact original modules. No system package changed.'}
     checks.write_json(destination / 'receipt.json', receipt)
     return receipt
+
+
+def run(wheel, interpreters, uv, destination, kat_dir, original_wheel):
+    output = Path(destination).resolve()
+    existed = output.exists()
+    try:
+        return _run(wheel, interpreters, uv, output, kat_dir, original_wheel)
+    except Exception as error:
+        diagnostic = output / 'first-diagnostic.json'
+        if not existed and output.is_dir() and not diagnostic.exists():
+            backend(ROOT / 'bindings/python').write_json(diagnostic, {
+                'stage': 'supervisor', 'exception': type(error).__name__, 'message': str(error)})
+        raise
 
 
 if __name__ == '__main__':
@@ -139,5 +231,6 @@ if __name__ == '__main__':
     parser.add_argument('--uv', type=Path, required=True)
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--kat-dir', type=Path, required=True)
+    parser.add_argument('--original-wheel', type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(run(args.wheel, args.python, args.uv, args.run, args.kat_dir), sort_keys=True))
+    print(json.dumps(run(args.wheel, args.python, args.uv, args.run, args.kat_dir, args.original_wheel), sort_keys=True))

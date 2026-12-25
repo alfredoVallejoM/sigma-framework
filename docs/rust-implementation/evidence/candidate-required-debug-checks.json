@@ -1,0 +1,84 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--locked",
+        "--all-targets"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "status": 0
+    }
+  ],
+  "compilation_guard": {
+    "cpu_or_wall_time_limits": null,
+    "jobs": 1,
+    "kernel_memory_max_bytes": 1999998976,
+    "memory_max_bytes_requested": 2000000000,
+    "swap_max_bytes": 0
+  },
+  "debug_tests": {
+    "failed": 0,
+    "groups": 21,
+    "ignored": 0,
+    "passed": 183
+  },
+  "formal_acceptance": false,
+  "logs": {
+    "candidate-check-debug-1.log": {
+      "bytes": 455,
+      "sha256": "2fd2388a6b372f1047cd81dc618305fd71808bc27abde77141589f73635beec7"
+    },
+    "candidate-clippy-debug-1.log": {
+      "bytes": 455,
+      "sha256": "dafcfb4339544df315646f065fa6b2af149237dd2e185dbdd011974d66bf3e79"
+    },
+    "candidate-fmt-check-1.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-tests-debug-1.log": {
+      "bytes": 20805,
+      "sha256": "5773fcd3365b3ec8677704cb6b8d4cfc3ddf6e4728bd66100e56bcaa5ff61e85"
+    }
+  },
+  "mismatches": [],
+  "native7_sources_compared": 111,
+  "schema": "sigma-rust-required-checks-development-v1",
+  "scope": "Same 111 native7 source hashes; fresh debug workspace checks and retained individual compiler logs. Release checks and clean candidate packaging are separate.",
+  "source_clean": false,
+  "source_commit": "e6f40a4fbb68024440e685a0e4f02a8d05e73d85"
+}

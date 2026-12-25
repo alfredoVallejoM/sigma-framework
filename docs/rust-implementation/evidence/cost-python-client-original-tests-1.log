@@ -1,0 +1,36 @@
+.
+======================================================================
+ERROR: test_all_operation_routes_match_the_original_known_answers (__main__.PythonCostClientTests) (suite=<Suite.WIDE: 801>, operation='structure_from_wire')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/test_rust_python_cost.py", line 33, in test_all_operation_routes_match_the_original_known_answers
+    wire, verdict = client.operation(name, context, message, path, expected, None, 4096)
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/benchmarks/native/python_client.py", line 40, in operation
+    return None, result.structurally_verified
+AttributeError: 'StructureVerification' object has no attribute 'structurally_verified'
+
+======================================================================
+ERROR: test_all_operation_routes_match_the_original_known_answers (__main__.PythonCostClientTests) (suite=<Suite.DEEP: 803>, operation='structure_from_wire')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/test_rust_python_cost.py", line 33, in test_all_operation_routes_match_the_original_known_answers
+    wire, verdict = client.operation(name, context, message, path, expected, None, 4096)
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/benchmarks/native/python_client.py", line 40, in operation
+    return None, result.structurally_verified
+AttributeError: 'StructureVerification' object has no attribute 'structurally_verified'
+
+======================================================================
+ERROR: test_all_operation_routes_match_the_original_known_answers (__main__.PythonCostClientTests) (suite=<Suite.DEEP_VECTOR: 804>, operation='structure_from_wire')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/test_rust_python_cost.py", line 33, in test_all_operation_routes_match_the_original_known_answers
+    wire, verdict = client.operation(name, context, message, path, expected, None, 4096)
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/benchmarks/native/python_client.py", line 40, in operation
+    return None, result.structurally_verified
+AttributeError: 'StructureVerification' object has no attribute 'structurally_verified'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.211s
+
+FAILED (errors=3)
+Functional client checks only; Sigma: /home/alfred/Documentos/python/sigma-framework/.sigma-runtime/python-tests/py310-base/lib/python3.10/site-packages/sigma/__init__.py prefix: /home/alfred/Documentos/python/sigma-framework/.sigma-runtime/python-tests/py310-base

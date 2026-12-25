@@ -1,0 +1,45 @@
+{
+  "compilation_run": false,
+  "files": {
+    "benchmarks/native/python_diagnostics.py": {
+      "bytes": 7399,
+      "sha256": "0400fc3f7a4a454c2b9cc731ce3bf7db639da7978d5c33bcf86b881819477cb9"
+    },
+    "docs/rust-implementation/native-cost-diagnostics.md": {
+      "bytes": 7408,
+      "sha256": "aea3fd80be71dd16cf5f2f1befa2c8fdbb44649178043aa169413d9a8462de01"
+    },
+    "tools/rust_native_cost_diagnostics.py": {
+      "bytes": 19322,
+      "sha256": "9acd3fd6eb8ef1bbf0eb0a2aaee917e5bd7baecf8c6a83281d4352b744f9c412"
+    },
+    "tools/test_rust_native_cost_diagnostics.py": {
+      "bytes": 10402,
+      "sha256": "e5c334bbd635dd66ff7de442707a1e85be26e1a15eed399980a934804a28b12b"
+    }
+  },
+  "formal_acceptance": false,
+  "functional_kat_cases": 6,
+  "functional_kat_receipt": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-diagnostics-functional-20261225-1/receipt.json",
+  "independent_review": "pending",
+  "pilot_or_confirmation_run": false,
+  "real_64mib_sessions": false,
+  "real_cold_measurements": false,
+  "real_consumer_run": false,
+  "real_profiles": false,
+  "schema": "sigma-native-cost-diagnostics-author-check-v1",
+  "scope": "Separate software implementation/interoperability diagnostics; source preparation plus tiny fake providers/transports and authorized untimed original KAT smoke only.",
+  "tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "tools.test_rust_native_cost_diagnostics",
+      "-v"
+    ],
+    "exit_code": 0,
+    "seconds": 0.035,
+    "tests": 5
+  }
+}

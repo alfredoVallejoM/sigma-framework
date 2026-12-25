@@ -1,0 +1,238 @@
+{
+  "purpose": "exploratory Python A only, one warmup, one cProfile pass per input",
+  "archive": "79ba245808d9ba5740b7525ec90d991609ce97f6b2ef851ab7f5d96570594d67",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+  "arch": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "results": [
+    {
+      "case": "p1/0321/128/00",
+      "source_update_callers": {},
+      "input_sha256": "40db6bf1bb132121c201d7839b8f4b9decbc8097fbea6b6dbb0ee55efdde1701",
+      "wire_sha256": "bd60e6a10cde0591cae47b65e56f0ad3d937004f7af414293c30852c382268cd",
+      "wire_equal": true,
+      "builtin_update_share": 0.010980500287193903,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.000162609,
+          "calls": 179
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 5.0460000000000005e-06,
+          "calls": 22
+        }
+      },
+      "profile_total_s": 0.01526843
+    },
+    {
+      "case": "p1/0321/8192/00",
+      "source_update_callers": {},
+      "input_sha256": "e34c61b001951793acbf1dc0083448888986d2e36e64cb6be945b61007ad0348",
+      "wire_sha256": "34bd19397db647cf4a712a4401cef93b8f18fb3ea1865428ec1163e3a1c1755f",
+      "wire_equal": true,
+      "builtin_update_share": 0.011174194032538276,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.000646305,
+          "calls": 399
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 2.3163e-05,
+          "calls": 22
+        }
+      },
+      "profile_total_s": 0.05991197199999997
+    },
+    {
+      "case": "p1/0321/1048576/00",
+      "source_update_callers": {},
+      "input_sha256": "d1d211cd6e27a0ebe9490b9298dd2ec41adff0ad388e0982ad0beb0cb86912f7",
+      "wire_sha256": "f0869de0db14bf0aa247acc3f4de733065ce79f29d2ae3d18ced1ca626df22ac",
+      "wire_equal": true,
+      "builtin_update_share": 0.5004957558273794,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.020177851,
+          "calls": 229
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.002221784,
+          "calls": 22
+        }
+      },
+      "profile_total_s": 0.044754894999999996
+    },
+    {
+      "case": "p1/0321/67108864/00",
+      "source_update_callers": {},
+      "input_sha256": "e38c78f8ad0e29d7dbf1163f034867202ccbc7effd1fec400e315c81874ea275",
+      "wire_sha256": "117fe3ddbc5617740634ddc760913152d25b545a928c9da6beb849a3394c22d7",
+      "wire_equal": true,
+      "builtin_update_share": 0.952504545646009,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 1.495727429,
+          "calls": 959
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.185029729,
+          "calls": 148
+        }
+      },
+      "profile_total_s": 1.764566023
+    },
+    {
+      "case": "p1/0323/128/00",
+      "source_update_callers": {},
+      "input_sha256": "648d8ab3356c251ac7aa76b8c40f40e493843022d6c7c5e0aa275da6c9fcf7ca",
+      "wire_sha256": "686cd4f1a63b3e92f5dba17a0d87a0aff72e21287654480c740253c3a653d7d8",
+      "wire_equal": true,
+      "builtin_update_share": 0.00929914129404694,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.0014197300000000001,
+          "calls": 611
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.000145141,
+          "calls": 86
+        }
+      },
+      "profile_total_s": 0.16828123700000006
+    },
+    {
+      "case": "p1/0323/8192/00",
+      "source_update_callers": {},
+      "input_sha256": "6ea43f25c865f2dc9d3005510fad4f6710d06668775529c719b533be2cf298cb",
+      "wire_sha256": "8100fd9885752ffec17b0d9c2ecdb0a0a9acf7f02cab210677890eff011ea725",
+      "wire_equal": true,
+      "builtin_update_share": 0.013190895656114471,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.000758285,
+          "calls": 227
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.00010227600000000001,
+          "calls": 38
+        }
+      },
+      "profile_total_s": 0.06523901200000001
+    },
+    {
+      "case": "p1/0323/1048576/00",
+      "source_update_callers": {},
+      "input_sha256": "0a4b7f9c98740fed26da5526d24589801c10635f229faea3121611ad7c138c44",
+      "wire_sha256": "ec52b78963e2a0316cab901c56a32cf22ae0176f51984b2f4512965c8fa1a785",
+      "wire_equal": true,
+      "builtin_update_share": 0.17061517966023326,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.02275773,
+          "calls": 403
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.002910073,
+          "calls": 60
+        }
+      },
+      "profile_total_s": 0.15044266899999997
+    },
+    {
+      "case": "p1/0323/67108864/00",
+      "source_update_callers": {},
+      "input_sha256": "973b45d7b02e64576d69d85096874fbe28380e6dbe683522ca6a31f89c849d6f",
+      "wire_sha256": "7edbdad263a913c5b0a8d9a70e337fe1b607e81e22fccfe2dda6a4bd3a61f090",
+      "wire_equal": true,
+      "builtin_update_share": 0.928839717613209,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 1.430440157,
+          "calls": 1033
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.18021272800000002,
+          "calls": 186
+        }
+      },
+      "profile_total_s": 1.7340482480000003
+    },
+    {
+      "case": "p1/0324/128/00",
+      "source_update_callers": {},
+      "input_sha256": "c55f36057ae0651582d4d13b1ceb320cd69cae13e39de7bbc70a3a7a497347d6",
+      "wire_sha256": "158bd893ea44a85c5f47909d5df555389c79b95ab6b07dd348c8560075dc689e",
+      "wire_equal": true,
+      "builtin_update_share": 0.010602750524794513,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.0018259620000000002,
+          "calls": 583
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.000186531,
+          "calls": 104
+        }
+      },
+      "profile_total_s": 0.189808578
+    },
+    {
+      "case": "p1/0324/8192/00",
+      "source_update_callers": {},
+      "input_sha256": "9eb2300242e6c89e09bfcfe40eb8dd0246f0cb14dedbbcc7fe62dcc531d49855",
+      "wire_sha256": "60ef571f178a502f5c336acf13f98865a1eb30b5be946a5a5a596fa94f4bfdfe",
+      "wire_equal": true,
+      "builtin_update_share": 0.02173018906389225,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.002935726,
+          "calls": 499
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.00016226900000000001,
+          "calls": 92
+        }
+      },
+      "profile_total_s": 0.14256640799999998
+    },
+    {
+      "case": "p1/0324/1048576/00",
+      "source_update_callers": {},
+      "input_sha256": "1a6c0d3c91ab3d1c30e255493d7f5125b73de8905a0bee771861357ae93a298b",
+      "wire_sha256": "f522fbc2341bff89ce735f07068d9e5d0c68adf24baed684ef20d6592988e494",
+      "wire_equal": true,
+      "builtin_update_share": 0.23628890080867943,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 0.030449113000000003,
+          "calls": 443
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.0044261380000000005,
+          "calls": 84
+        }
+      },
+      "profile_total_s": 0.14759580700000005
+    },
+    {
+      "case": "p1/0324/67108864/00",
+      "source_update_callers": {},
+      "input_sha256": "5e5be3c9c8b1b6428e53dcbec817eb46b544a0fad6511ae816f0392b774f7214",
+      "wire_sha256": "892bbdbe28fa50d6641a48607dcb077f9629b82b41211deefac6924e36969c0f",
+      "wire_equal": true,
+      "builtin_update_share": 0.9246703820753672,
+      "updates": {
+        "<method 'update' of '_hashlib.HASH' objects>": {
+          "self_s": 2.1135349210000003,
+          "calls": 1325
+        },
+        "<method 'update' of '_blake2.blake2b' objects>": {
+          "self_s": 0.27742072300000004,
+          "calls": 291
+        }
+      },
+      "profile_total_s": 2.5857383240000007
+    }
+  ]
+}

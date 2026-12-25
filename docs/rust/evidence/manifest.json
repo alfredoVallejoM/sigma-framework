@@ -1,0 +1,28 @@
+{
+  "base": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "sha256": {
+    "ABI.md": "6ba96d37c63a2d7fed9b60df82bb988bdc84061d82d5efef00679b8d39362cab",
+    "ACCEPTANCE.md": "f24505256f8998fe450c0b3c27577c52c1e102bd030667403e2272242d136d34",
+    "CAPABILITY-MATRIX.md": "5dcb519d59b3fe99bafe716fc2e8fd7ac5858ea78852e042d5fcd7f3ce1e3e72",
+    "COMPATIBILITY-CONTRACT.md": "9b7ee668f9f93f699887340e774c8a454e0faa936fb9e15a45581fb64f6d01b2",
+    "MIGRATION-PLAN.md": "088969cbb3d90bc33b49a4254557ec8dc93163ccbe64c03d88b18f6b56dc9d4d",
+    "PERFORMANCE.md": "e5cde95dc5b0b868b9856cc57e1585a71daf9188bafec0c422d52feb927555bc",
+    "README.md": "a49c3c06840b97a1d6d5cf24b2d10b0b96f03649823ee2aad512a8713dce82b0",
+    "REVIEW.md": "cc7b8322879f7623998199e2bc5dd343349c8d97ce31bf2c269fb53ea9938e6b",
+    "checks/baseline.py": "5896f902c39665db56caaebda141302b8092936e046f28875807ea794c0f063b",
+    "checks/codecs.py": "1c57c337cc8593320b8b032d77d054e2c30d42541aa7292529bac97fe0a91c66",
+    "checks/contracts.py": "b650d2af20b4db84c543f9d2eeb74b3b99d61fb0d68c76f072828ea8d4b55ffc",
+    "checks/inventory.py": "db49886eb5520bafd1c359ef3569b08724df2847d2e4aa9dddaf0ee5f43db4ba",
+    "checks/large_io.py": "e39abe823141b5444df3ec1b27f558bb2376c19d1c80ef16451d1af225307f2b",
+    "checks/validate.py": "ce0f36746b3fcacb0838c9c283f01a593f6920bcf14857e58a65184ef66b7529",
+    "checks/windows.py": "9631f765d6385c71457af74274ce8db683530d832c841e3d577ea3f68f560336",
+    "design/client.c": "8f727d25759ccb96264c5a701c4fc36734f604eb0b6c74c83e2c1bc8a26ada8d",
+    "design/sigma.h": "9dd62cb23e8229bdc6896dc8013b010ef31f8cfe05ef6a278dacac1840a3b312",
+    "evidence/baseline.json": "cbacd4a488ce0af89a754e78e35ee99cbc2db114780908091bdcd6ac21bdeb8c",
+    "evidence/codecs.json": "ebb1cfd82177dfcba4e669ee06003ecc2b02f2c134d288f50ad85220acff89c5",
+    "evidence/contracts.json": "46eea1b31b52b5ea2170042f59e46a286db9eecd5d1fda1cf62f4277e6405068",
+    "evidence/inventory.jsonl": "9cb2458d083f31e563692cf12d3ac71f721dfc018da48b5df40a9b0838f6ea07",
+    "evidence/large_io.json": "6eebc2b40eb47b10257d7e87ae542bd1f072d27f1386557ff4515f1a9c4a2a0e",
+    "evidence/windows.csv": "1b1a2d40784654761e8a907c5e5c538ad9fd6794673ab9e13ad492697f74549a"
+  }
+}

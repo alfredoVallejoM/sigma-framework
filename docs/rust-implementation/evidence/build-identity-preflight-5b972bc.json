@@ -1,0 +1,8 @@
+{
+  "actual_build_id": "236947da579f3c0c6f0c1c17a57dcf392290e280dd73704718ff849b924f6578",
+  "candidate": "5b972bcc3c86fa0b7f98a7b823748f8a89baa35c",
+  "expected_build_id": "31d94549cfc14eb58467bc19a280f93946b4ef532704c75ecc3cb5cdf8b1d9fb",
+  "reason": "Rust Path component ordering and Python full-path string ordering disagree for instrumentation.rs versus instrumentation/parallel.rs.",
+  "source_files": 58,
+  "status": "stopped_before_campaign"
+}

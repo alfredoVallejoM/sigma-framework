@@ -41,7 +41,13 @@ fn main() {
     }
     files.push(manifest.join("build.rs"));
     files.push(manifest.join("examples/conformance.rs"));
-    files.sort();
+    // The independent runner orders normalized path strings, not Path components.
+    files.sort_by_cached_key(|path| {
+        path.strip_prefix(root)
+            .unwrap()
+            .to_string_lossy()
+            .replace('\\', "/")
+    });
     let mut hash = Sha256::new();
     field(&mut hash, b"sigma-native-build-v1");
     for path in files {

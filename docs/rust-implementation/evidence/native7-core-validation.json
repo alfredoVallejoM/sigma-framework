@@ -1,0 +1,207 @@
+{
+  "build": {
+    "bytes": 7722,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-5833e44-20261225-1/build.json",
+    "sha256": "c9323a46ba1c4d062d835022dfd459690de447a146080fe37fc0a3466426d5e8"
+  },
+  "compilation_max_bytes": 2000000000,
+  "core_commit": "5833e44dcfb44cb8328db1a1d5eff35f6a0e621a",
+  "formal_acceptance": false,
+  "native_build_identity": "bb7c1ab5be2904c972e5d32255c024dcd17e81deda8f53ed0453fe01f80afd03",
+  "runs": [
+    {
+      "cases": 12684,
+      "commands": null,
+      "comparison": {
+        "cases": 12684,
+        "status": "ok"
+      },
+      "group": "all",
+      "receipt": {
+        "bytes": 407635,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-5833e44-20261225-1/run-all/receipt.json",
+        "sha256": "784fccedb6171ee9b770bda1af8e8ddb2cbe8f6b7c78e29790fd8126a785033b"
+      },
+      "streams": [
+        {
+          "actual_bytes": 67110497,
+          "actual_sha256": "ebed83d350645f653e5665ccebaafdcfd12eece1871e2ce250d9e15ed168d933",
+          "artifact": "artifacts/large-io/0321/64/bytes/init-frame.bin",
+          "bytes_compared": 67110497,
+          "case_id": "large-io/0321/64/bytes",
+          "expected_bytes": 67110497,
+          "expected_sha256": "ebed83d350645f653e5665ccebaafdcfd12eece1871e2ce250d9e15ed168d933",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 67110497,
+          "actual_sha256": "ebed83d350645f653e5665ccebaafdcfd12eece1871e2ce250d9e15ed168d933",
+          "artifact": "artifacts/large-io/0321/64/incremental-4096/init-frame.bin",
+          "bytes_compared": 67110497,
+          "case_id": "large-io/0321/64/incremental-4096",
+          "expected_bytes": 67110497,
+          "expected_sha256": "ebed83d350645f653e5665ccebaafdcfd12eece1871e2ce250d9e15ed168d933",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 67110497,
+          "actual_sha256": "e8655989404d7ce5545a94227210013eae3dcf72c3d0144a1ca4766f623822e2",
+          "artifact": "artifacts/large-io/0323/64/bytes/init-frame.bin",
+          "bytes_compared": 67110497,
+          "case_id": "large-io/0323/64/bytes",
+          "expected_bytes": 67110497,
+          "expected_sha256": "e8655989404d7ce5545a94227210013eae3dcf72c3d0144a1ca4766f623822e2",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 67110497,
+          "actual_sha256": "e8655989404d7ce5545a94227210013eae3dcf72c3d0144a1ca4766f623822e2",
+          "artifact": "artifacts/large-io/0323/64/incremental-4096/init-frame.bin",
+          "bytes_compared": 67110497,
+          "case_id": "large-io/0323/64/incremental-4096",
+          "expected_bytes": 67110497,
+          "expected_sha256": "e8655989404d7ce5545a94227210013eae3dcf72c3d0144a1ca4766f623822e2",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 67110497,
+          "actual_sha256": "906af44a36deb0019942b2d6b973ec72b27fb6ba66b8bc4791813d7347fc4e3a",
+          "artifact": "artifacts/large-io/0324/64/bytes/init-frame.bin",
+          "bytes_compared": 67110497,
+          "case_id": "large-io/0324/64/bytes",
+          "expected_bytes": 67110497,
+          "expected_sha256": "906af44a36deb0019942b2d6b973ec72b27fb6ba66b8bc4791813d7347fc4e3a",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 67110497,
+          "actual_sha256": "906af44a36deb0019942b2d6b973ec72b27fb6ba66b8bc4791813d7347fc4e3a",
+          "artifact": "artifacts/large-io/0324/64/incremental-4096/init-frame.bin",
+          "bytes_compared": 67110497,
+          "case_id": "large-io/0324/64/incremental-4096",
+          "expected_bytes": 67110497,
+          "expected_sha256": "906af44a36deb0019942b2d6b973ec72b27fb6ba66b8bc4791813d7347fc4e3a",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 268437089,
+          "actual_sha256": "9e799260c002a49bc1047a9ad4a9b891d2b7e49b2bfc88368379e7618802c63a",
+          "artifact": "artifacts/large-io/0321/256/file-snapshot/init-frame.bin",
+          "bytes_compared": 268437089,
+          "case_id": "large-io/0321/256/file-snapshot",
+          "expected_bytes": 268437089,
+          "expected_sha256": "9e799260c002a49bc1047a9ad4a9b891d2b7e49b2bfc88368379e7618802c63a",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 268437089,
+          "actual_sha256": "9e799260c002a49bc1047a9ad4a9b891d2b7e49b2bfc88368379e7618802c63a",
+          "artifact": "artifacts/large-io/0321/256/reader-spool/init-frame.bin",
+          "bytes_compared": 268437089,
+          "case_id": "large-io/0321/256/reader-spool",
+          "expected_bytes": 268437089,
+          "expected_sha256": "9e799260c002a49bc1047a9ad4a9b891d2b7e49b2bfc88368379e7618802c63a",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 268437089,
+          "actual_sha256": "cff638b22ca74ecdb26eafccfa3189d6d68eae83adb6d0295ed3ee7f274be225",
+          "artifact": "artifacts/large-io/0323/256/file-snapshot/init-frame.bin",
+          "bytes_compared": 268437089,
+          "case_id": "large-io/0323/256/file-snapshot",
+          "expected_bytes": 268437089,
+          "expected_sha256": "cff638b22ca74ecdb26eafccfa3189d6d68eae83adb6d0295ed3ee7f274be225",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 268437089,
+          "actual_sha256": "cff638b22ca74ecdb26eafccfa3189d6d68eae83adb6d0295ed3ee7f274be225",
+          "artifact": "artifacts/large-io/0323/256/reader-spool/init-frame.bin",
+          "bytes_compared": 268437089,
+          "case_id": "large-io/0323/256/reader-spool",
+          "expected_bytes": 268437089,
+          "expected_sha256": "cff638b22ca74ecdb26eafccfa3189d6d68eae83adb6d0295ed3ee7f274be225",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 268437089,
+          "actual_sha256": "a964f622a5dd5464754c4fe147bb970b9341b9bb23ec9b44f44b0ef1ad861159",
+          "artifact": "artifacts/large-io/0324/256/file-snapshot/init-frame.bin",
+          "bytes_compared": 268437089,
+          "case_id": "large-io/0324/256/file-snapshot",
+          "expected_bytes": 268437089,
+          "expected_sha256": "a964f622a5dd5464754c4fe147bb970b9341b9bb23ec9b44f44b0ef1ad861159",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        },
+        {
+          "actual_bytes": 268437089,
+          "actual_sha256": "a964f622a5dd5464754c4fe147bb970b9341b9bb23ec9b44f44b0ef1ad861159",
+          "artifact": "artifacts/large-io/0324/256/reader-spool/init-frame.bin",
+          "bytes_compared": 268437089,
+          "case_id": "large-io/0324/256/reader-spool",
+          "expected_bytes": 268437089,
+          "expected_sha256": "a964f622a5dd5464754c4fe147bb970b9341b9bb23ec9b44f44b0ef1ad861159",
+          "field": "init_frame",
+          "maximum_comparison_chunk": 1048576,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "cases": 814,
+      "commands": null,
+      "comparison": {
+        "cases": 814,
+        "status": "ok"
+      },
+      "group": "routes",
+      "receipt": {
+        "bytes": 49000,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-5833e44-20261225-1/run-routes/receipt.json",
+        "sha256": "b1ade6df436b356ba275bcf2ced8f6c4c38ee95cea98a4e2e955b35f1880e88e"
+      },
+      "streams": []
+    },
+    {
+      "cases": 105,
+      "commands": {
+        "bytes": 794848,
+        "sha256": "cdbcd77c5c8922512cb025b442493e458b8de7d73ba2ee5f9469469713162339"
+      },
+      "comparison": null,
+      "group": "cli",
+      "receipt": {
+        "bytes": 8959,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-5833e44-20261225-1/run-cli/receipt.json",
+        "sha256": "c4cf04e6ea3656aad3c18be299cb0663060f20fd501061b75579daf83cf4a234"
+      },
+      "streams": null
+    }
+  ],
+  "schema": "sigma-native7-functional-core-validation-v1",
+  "scientific_acquisition_performed": false,
+  "scope": "Actual committed core producer, operational sources/backends, canonical codecs/negative fixtures, streaming large-input fields and installed CLI. FFI/Python/public wrappers have separate actual-client receipts. Whole-tree and final cost/release acceptance are not implied.",
+  "status": "PASS"
+}

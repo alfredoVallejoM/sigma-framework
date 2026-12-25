@@ -1,0 +1,220 @@
+{
+  "binding_patch_after_commit": {
+    "bytes": 19027,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/bindings/python/sigma/sources/canonical.py",
+    "sha256": "29216a0e42918af34e2b8917067fcd76ec18f4084ff49f4e6a76b4e06362ca3e"
+  },
+  "candidate_commit": "5833e44dcfb44cb8328db1a1d5eff35f6a0e621a",
+  "checks": {
+    "abi_and_ownership": {
+      "310": {
+        "bytes": 2061,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/py310-native-wheel9/receipt.json",
+        "sha256": "e9c1e5c579f5dc25b3a71318e7d9a1a38fa633390b0216e6949333f88a38f2a8"
+      },
+      "313": {
+        "bytes": 2061,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/py313-native-wheel9/receipt.json",
+        "sha256": "3cd8b979ef01a8f78a3029a74edfb381108b3285beebe45cd4431601722ce79e"
+      }
+    },
+    "custody": {
+      "installed_candidate_modules_per_interpreter": 43,
+      "installed_original_modules_authenticated_to_frozen_base": 38,
+      "native_source_distribution_inputs": 95,
+      "native_sources_exact_to_commit_snapshot_and_working_tree": 111,
+      "package_auditor_regressions": 10,
+      "receipt": {
+        "bytes": 7250,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/custody-receipt-wheel9.json",
+        "sha256": "6f1438997c396884e3f1a82f2b6549b8fefe33b76711b52ad7a89855014859f8"
+      },
+      "sdist_archive_files": 234,
+      "wheel_archive_files": 132
+    },
+    "fixed_regressions": {
+      "commands": {
+        "bytes": 3583,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/wheel9-abi-focal-commands.json",
+        "sha256": "86ba14b0804b35f36ddeda0530d54566b5aeb2d94f4343a2259956c308d5774b"
+      },
+      "private_reader_length_boundary": {
+        "310": {
+          "bytes": 423,
+          "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/reader-boundary-py310.json",
+          "sha256": "f8f1b28f22f687abae678fa4ac4777a9efc356a47ace471fb4b9e361804dfe10"
+        },
+        "313": {
+          "bytes": 423,
+          "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/reader-boundary-py313.json",
+          "sha256": "c4100037e7d785b94f971036878fa4f88a9f73364b6a9b2072c49e4cba77240d"
+        }
+      },
+      "reports": {
+        "310": {
+          "bytes": 14364,
+          "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/fixed-regressions-wheel9-py310.xml",
+          "sha256": "39dea20f68b1557c74314c280a76bc07d1c739717df950008a5e08e46392a871"
+        },
+        "313": {
+          "bytes": 14314,
+          "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/fixed-regressions-wheel9-py313.xml",
+          "sha256": "26c48bb9daa3da6fa1de234fb0a2238baf18d87e6fb466b67ef152ee7538cb79"
+        }
+      },
+      "subtests_per_interpreter": 15,
+      "tests_per_interpreter": 93
+    },
+    "public_clients": {
+      "custody": {
+        "bytes": 1268,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/public-custody.json",
+        "sha256": "5450801d79d0082a2b21636fab911f333370cbe6337976519eb2aea0d0d97018"
+      },
+      "oracle": "Sealed original fixtures; route records are linked to byte counterparts only after exact context/digest equality. No candidate output supplies an expectation.",
+      "original_negative_verdicts_checked": {
+        "C++": 48,
+        "Go": 48
+      },
+      "public_field_values_compared": 139112,
+      "raw_matrices_independently_decoded": {
+        "C": 1096,
+        "C++": 384,
+        "Go": 384
+      },
+      "receipt": {
+        "bytes": 25323,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/public-v2/receipt.json",
+        "sha256": "5bb032c8faa4f63892062e697b3e204117ca7ae326777cb25ed722fb41c69ccd"
+      },
+      "selected_fresh_binary_replays": 27,
+      "supplemental_transports_checked": 236
+    },
+    "public_close_state_compatibility": {
+      "additional_pause_close_eof_grid_per_interpreter": 15,
+      "all_rows_exact_to_original": true,
+      "cases_per_interpreter": 59,
+      "commands": {
+        "bytes": 1861,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/wheel9-state-commands.json",
+        "sha256": "961ee1166260538d67c2248cde70d1c1dd587ff30abdc53c62726e2a030dc0cf"
+      },
+      "results": {
+        "310": {
+          "grid": {
+            "bytes": 3258,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/close-grid-py310-native-wheel9.json",
+            "sha256": "b0a0456944f539be52a219d14a179d5ee9495c249e02915df3372722c6458243"
+          },
+          "original_grid": {
+            "bytes": 3256,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/close-grid-py310-base.json",
+            "sha256": "0ae1f8e10912197d576472fbd80ecebb119984f749926b73a4816c025496ac1e"
+          },
+          "original_state": {
+            "bytes": 7603,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/state-py310-base.json",
+            "sha256": "d71d399c1377e97c91dc849952c7fd10c95df61fdd647d3d046e63850a6bbb1e"
+          },
+          "state": {
+            "bytes": 7605,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/state-py310-native-wheel9.json",
+            "sha256": "1be1d8ed2e1a6107af431e8b1177baedb5dbc6ba12342ca8c45a403e308af69a"
+          }
+        },
+        "313": {
+          "grid": {
+            "bytes": 3258,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/close-grid-py313-native-wheel9.json",
+            "sha256": "6fe311535e7a4e85e26c66023a850a227e5f87e7b7ce7be24df1c3aeea692bfe"
+          },
+          "original_grid": {
+            "bytes": 3256,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/close-grid-py313-base.json",
+            "sha256": "1f5c2f971ab8c201241d6507926457c129573c1b3aaf7b30c347ae9dfcb4fc86"
+          },
+          "original_state": {
+            "bytes": 7603,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/state-py313-base.json",
+            "sha256": "866699a6aae02fc2bf5d53b0b21e167dff4fe02fe2142fcc9839bb16e9726213"
+          },
+          "state": {
+            "bytes": 7605,
+            "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/state-py313-native-wheel9.json",
+            "sha256": "9645d47d2c011934c162a5fc6b296c9b8b923ee05e780aeb2e93cb3ca9f5b515"
+          }
+        }
+      }
+    },
+    "root_full_core_receipts": {
+      "inventory": {
+        "bytes": 3792,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1/core-receipts-inventory.json",
+        "sha256": "a9d6830f811ecffa4bc1e73235857111cad97ec79e776b39cd671226cacac773"
+      },
+      "reviewer_reran_full_corpus": false,
+      "root_reports_cli_cases": 105,
+      "root_reports_cli_commands": 335,
+      "root_reports_core_and_codecs": 12684,
+      "root_reports_routes": 814
+    }
+  },
+  "compilers_invoked_by_reviewer": false,
+  "cost_acquisition_executed": false,
+  "first_failures_preserved": {
+    "custody_review.py": "Concurrent author close-compatibility patch changed canonical.py after this reviewer began checking wheel8. v2 records it explicitly; wheel9 custody checks that reviewed patch in installed and staged sources.",
+    "native_review.py": "Reviewer harness shadowed its unittest result variable after successful assertions; final print failed. Receipts and stderr preserved. native_review_v2.py fixes only that variable name.",
+    "public_review.py": "Reviewer extension assumed all route fixtures included trace headers. The route fixtures contain only digest/context; v2 authenticates those against the sealed bytes counterpart before comparing trace fields.",
+    "wheel8_state_and_grid": "Initial 59-case sample exposed3 exception-category deviations;15-case close/EOF grid exposed10 differences. All original and candidate outputs remain separate from corrected wheel9 results."
+  },
+  "formal_acceptance": false,
+  "limits": [
+    "The Python close patch is reviewed by exact source hash, but is not yet a clean committed candidate. Rebind the receipt to that commit before formal acceptance.",
+    "This reviewer did not execute the full installed Python binding B–F common matrix, the full original394-test suite a second time on wheel9, installation rollback to the original, every resource boundary or an exhaustive concurrency interleaving.",
+    "No fresh sanitizers, Miri, allocation-failure injection or sanitizer coverage of Rust internals was run by this reviewer. Historical sanitizer runs are not attributed to native7.",
+    "Only the current Linux x86_64 GNU host and the two named CPython interpreters were checked. No other-platform PASS, manylinux promise, release approval or performance verdict is inferred."
+  ],
+  "native": "python-native-20261225-7",
+  "native_library_sha256": "83a1b69c1156bc89bd4b9a9f0598ba06639b84ed2313cbf8da996b66ec79be82",
+  "production_edited_by_reviewer": false,
+  "receipt_root": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/candidate-review-20261225-1",
+  "resolved_findings": [
+    "python-snapshot-cache",
+    "python-reader-length-before-copy",
+    "trajectory-private-chunk-validation-order",
+    "python-original-error-messages",
+    "python-parameter-reader-hook",
+    "python-paused-cursor-close-category"
+  ],
+  "reviewed_source_scope": [
+    "C public header and typed Python ABI table",
+    "Generic foreign pointer/range/clear-output/publish/free boundaries",
+    "Result provenance and task_get output semantics",
+    "Mutable owner poisoning and Options snapshot ownership",
+    "Python Owner leases, callback exception retention and deferred free",
+    "Private source cursor retained borrow/Rc drop order and closed-state paths",
+    "Fresh metadata audit, requested reader length and transcript replay ordering",
+    "PEP517 no-compile backend, prepared native inventory and wheel/sdist/license allowlists",
+    "Public iterator closing patch and original generator EOF order"
+  ],
+  "reviewer": "/root/rust_candidate_review",
+  "schema": "sigma-independent-native7-candidate-functional-review-v1",
+  "scientific_campaigns_executed": false,
+  "source_clean": false,
+  "status": "SCOPED_FUNCTIONAL_PASS_LINUX_X86_64",
+  "verdicts": {
+    "abi": "PASS for Linux x86_64 ABI1.0,43 declared exports, disjoint-output error clearing, result provenance, external backend recomputation, callbacks and sampled ownership/concurrency transitions.",
+    "bindings": "PASS for executed original/focal/state/cursor contracts on installed CPython3.10.22 and3.13.18. Full installed-binding B–F matrix is not evidenced by the394 original tests alone.",
+    "cost": "PENDIENTE; no performance acquisition or conclusion in this review.",
+    "functional": "PASS for the executed cases and authenticated referenced development evidence. No unverified concrete defect remains in this review after the close patch.",
+    "global_closure": "PENDIENTE; this report does not accept phase6 or complete the goal.",
+    "packaging": "PASS for wheel9/sdist9 inventory, exact native7 payload, installed module correspondence,79 license/notice files and27 selected Linux registry dependencies. Formal clean-commit and full rollback receipt remain separate.",
+    "platforms": {
+      "Linux_aarch64": "PENDIENTE",
+      "Linux_x86_64_GNU": "SCOPED_FUNCTIONAL_PASS",
+      "Windows_x86_64": "PENDIENTE",
+      "macOS_arm64": "PENDIENTE"
+    }
+  },
+  "wheel": "python-packaging-20261225-9"
+}

@@ -1,46 +1,47 @@
 {
+  "closed_iterator_correction": "Private Python adapter only; Rust/C source contracts unchanged. Final independent replay pending at receipt creation.",
   "compilation_max_bytes": 2000000000,
   "formal_acceptance": false,
   "independent_paused_sources": "review-paused-source-cursors.json",
   "junit_count_note": "Unittest subtests add JUnit testcase entries. Native method count is from pytest collection.",
   "native": "python-native-20261225-7",
-  "native_test_methods_per_interpreter": 48,
+  "native_test_methods_per_interpreter": 49,
   "original_functions_per_interpreter": 394,
   "remaining_failure": null,
   "reports": [
     {
       "errors": 0,
       "failures": 0,
-      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/native-adapters-py310.xml",
-      "seconds": 3.354,
-      "sha256": "261ed394237e12345382a1b6867ef64f7cd69cf228b5605519ae04db18303abf",
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-8/native-adapters-py310.xml",
+      "seconds": 3.368,
+      "sha256": "8806e907c132cec4990eafe994d2860c7f956bacf89a81a413b8e498d745fe6b",
       "skipped": 0,
-      "tests": 105
+      "tests": 106
     },
     {
       "errors": 0,
       "failures": 0,
-      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/native-adapters-py313.xml",
-      "seconds": 2.699,
-      "sha256": "821b8243af76ca14b06d84241e0e499802c68238d4b1997bda28b5f5adf0abf5",
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-8/native-adapters-py313.xml",
+      "seconds": 2.754,
+      "sha256": "de751ea71ef31b6f88a62658ff83e126a97e502824399534fbb6c0595643b8d0",
       "skipped": 0,
-      "tests": 105
+      "tests": 106
     },
     {
       "errors": 0,
       "failures": 0,
-      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/original-functional-py310.xml",
-      "seconds": 28.399,
-      "sha256": "fb784d5f482f8598e3fa930e2b80b9e131f72679c254935f632219b2e9bd768b",
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-8/original-functional-py310.xml",
+      "seconds": 27.061,
+      "sha256": "84d0927e035a26b3840f45cfe22d8ffa6e7c5643ccf1eedfa5f891f0c127dafb",
       "skipped": 0,
       "tests": 394
     },
     {
       "errors": 0,
       "failures": 0,
-      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/original-functional-py313.xml",
-      "seconds": 21.946,
-      "sha256": "88b6e3d6ec9d126b0ce596ded5c998a91ea7c2e150024505f884feec6d0a8eab",
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-8/original-functional-py313.xml",
+      "seconds": 20.912,
+      "sha256": "532b30d4664bb45b76d0530088edcf7049e5ef2506ca16ddbda2792b26059cfc",
       "skipped": 0,
       "tests": 394
     }
@@ -70,6 +71,7 @@
       "status": "PASS"
     }
   ],
+  "signatures_and_consumer_resolution_scope": "Previous wheel8 signatures/import receipts concern identical public signatures. Current module source changed only private iterator adaptation; final candidate installed audit remains separate.",
   "source_clean": false,
-  "wheel": "python-packaging-20261225-8"
+  "wheel": "python-packaging-20261225-9"
 }

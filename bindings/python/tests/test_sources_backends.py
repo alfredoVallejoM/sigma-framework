@@ -98,6 +98,39 @@ class SourceBindingTests(unittest.TestCase):
                 with source.snapshot() as snapshot:
                     self.assertEqual(b''.join(snapshot.iter_chunks(2)), b'abcdef')
 
+    def test_closed_paused_mapping_and_spool_iterators_keep_original_errors(self):
+        def incremental(memory):
+            source = IncrementalSpoolSource(max_memory_bytes=memory)
+            source.update(b'abcdef')
+            return source.finalize()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'data.bin'
+            path.write_bytes(b'abcdef')
+            factories = [(lambda: MmapFileSource(path), 'mmap closed or invalid', True)]
+            for memory, message in ((1, 'read of closed file'), (64, 'I/O operation on closed file.')):
+                factories += [(lambda m=memory: SpoolingStreamSource(io.BytesIO(b'abcdef'),
+                    max_memory_bytes=m), message, False),
+                    (lambda m=memory: incremental(m), message, False)]
+            for factory, message, mapped in factories:
+                source = factory()
+                replay = source.iter_chunks(2)
+                source.close()
+                with self.assertRaises(SourceClosedError):
+                    next(replay)
+                for chunks in (1, 3):
+                    with factory() as source:
+                        replay = source.iter_chunks(2)
+                        for _ in range(chunks):
+                            next(replay)
+                        source.close()
+                        if mapped and chunks == 3:
+                            with self.assertRaises(StopIteration):
+                                next(replay)
+                        else:
+                            with self.assertRaises(ValueError) as caught:
+                                next(replay)
+                            self.assertEqual(str(caught.exception), message)
+
     def test_chunks_are_lazy_and_spool_policies_are_distinct(self):
         source = BytesSource(b'abcdef')
         self.assertEqual(list(source.iter_chunks(2)), [b'ab', b'cd', b'ef'])

@@ -73,14 +73,23 @@ def _info(source):
     return length.value, flags.value
 
 
-def _iter_native(source, chunk_size, *, check_open=True):
+def _iter_native(source, chunk_size, *, check_open=True, closed_read=None):
     if check_open:
         source._ensure_open()
     _validate_chunk_size(chunk_size)
+    length, flags = _info(source) if closed_read else (None, 0)
+    # Original mapping iteration stops by length; spools attempt a final read.
+    remaining = length if closed_read == 'mmap' else None
+    closed_message = ('mmap closed or invalid' if closed_read == 'mmap' else
+        'read of closed file' if flags & 2 else 'I/O operation on closed file.')
     with n.create('source_cursor', 'sigma_py_v1_cursor_new', source._owner,
             chunk_size, keepalive=(source._owner,), free=n.fn('sigma_py_v1_cursor_free')) as cursor:
         while True:
+            if remaining == 0:
+                return
             if check_open:
+                if closed_read and source._closed:
+                    raise ValueError(closed_message)
                 source._ensure_open()
             has, output = n.U8(), n.H()
             adopt, cleanup = n._owner_adopter('private_response', output, free=n.fn('sigma_py_v1_free'))
@@ -91,6 +100,8 @@ def _iter_native(source, chunk_size, *, check_open=True):
                 return
             with response:
                 chunk = n.copy_bytes('sigma_py_v1_copy', response, 0)
+            if remaining is not None:
+                remaining -= len(chunk)
             yield chunk
 
 
@@ -260,7 +271,7 @@ class MmapFileSource(CanonicalSource):
             raise SourceChangedError('file metadata changed')
 
     def iter_chunks(self, chunk_size: int) -> Iterator[bytes]:
-        yield from _iter_native(self, chunk_size)
+        yield from _iter_native(self, chunk_size, closed_read='mmap')
 
     def close(self) -> None:
         if not self._closed:
@@ -302,7 +313,7 @@ class SpoolingStreamSource(CanonicalSource):
             raise SourceClosedError('source is closed')
 
     def iter_chunks(self, chunk_size: int) -> Iterator[bytes]:
-        yield from _iter_native(self, chunk_size)
+        yield from _iter_native(self, chunk_size, closed_read='spool')
 
     def close(self) -> None:
         if not self._closed:
@@ -377,7 +388,7 @@ class IncrementalSpoolSource(CanonicalSource):
 
     def iter_chunks(self, chunk_size: int) -> Iterator[bytes]:
         self._ensure_finalized()
-        yield from _iter_native(self, chunk_size)
+        yield from _iter_native(self, chunk_size, closed_read='spool')
 
     def close(self) -> None:
         if not self._closed:
@@ -494,4 +505,3 @@ def _evaluate_result(source, context, *, backend=None, cancellation=None, retain
             operation = 'sigma_py_v1_source_evaluate' if private else 'sigma_py_v1_evaluate'
             return n.create('result', operation, ctx, owner, options, _token_owner(cancellation),
                 callbacks=owner.callbacks + options.callbacks)
-

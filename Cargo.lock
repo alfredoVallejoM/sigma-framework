@@ -261,6 +261,7 @@ name = "sigma-core"
 version = "3.0.0-alpha.1"
 dependencies = [
  "blake2",
+ "libc",
  "serde_json",
  "sha2",
  "sha3",

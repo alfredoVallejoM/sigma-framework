@@ -20,3 +20,10 @@ El lote Linux x86_64 enlazado dinámicamente pasó los tres KAT y las pruebas de
 ownership, checkpoint y errores. El recibo y los binarios preservados constan en
 `docs/rust-implementation/wrappers-validation.json`. Las pruebas ampliadas y las
 otras plataformas requieren sus propios recibos.
+
+La ampliación funcional contra lib2 preservada pasó 384 casos (tres KAT, 102
+entradas y 279 ventanas), los 48 negativos originales y las combinaciones de
+fuentes/backends por suite. `conformance/cpp/producer.cpp` usa esta capa RAII
+real; `tools/rust_wrapper_conformance.py` compara sus bytes con las expectativas
+originales sin entregarlas al motor. Recibo de desarrollo y alcance exacto:
+`docs/rust-implementation/wrappers-conformance-validation.json`.

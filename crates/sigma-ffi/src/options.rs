@@ -6,7 +6,7 @@ use sigma_core::{
     Context,
     backends::{
         DeepBranchBackend, ProcessDeepBranchBackend, SerialDeepBranchBackend,
-        ThreadDeepBranchBackend,
+        ThreadDeepBranchBackend, branches::BuiltinSchedulerBackend,
     },
     sources::{SourcePolicy, validate_chunk_size},
     spec::ids::RoundProfileId,
@@ -25,6 +25,7 @@ enum BackendChoice {
     Threads(u16),
     Processes(u16),
     Custom(Arc<CallbackBackend>),
+    BuiltinScheduler(Arc<BuiltinSchedulerBackend>),
 }
 
 #[derive(Clone, Default)]
@@ -80,6 +81,24 @@ impl Options {
         Ok(())
     }
 
+    /// # Safety
+    /// Same synchronous callback lifetime as custom(); only the private Python
+    /// exact built-in scheduler adapter may select this compatibility boundary.
+    #[allow(clippy::arc_with_non_send_sync)]
+    pub(crate) unsafe fn builtin_scheduler(
+        &mut self,
+        run: Option<RunFn>,
+        user: *mut c_void,
+    ) -> FfiResult<()> {
+        let run = run.ok_or(ARGUMENT)?;
+        let callback = unsafe { CallbackBackend::new(run, user) };
+        self.backend =
+            BackendChoice::BuiltinScheduler(Arc::new(BuiltinSchedulerBackend::new(move |tasks| {
+                callback.execute(tasks)
+            })));
+        Ok(())
+    }
+
     pub fn observe(&mut self, flags: u32, limit: u64) -> FfiResult<()> {
         if flags & !15 != 0 || ((flags & 4 != 0) != (limit != 0)) {
             return Err(ARGUMENT);
@@ -123,6 +142,7 @@ impl Options {
                 ))
             }
             BackendChoice::Custom(backend) => Some(backend.clone()),
+            BackendChoice::BuiltinScheduler(backend) => Some(backend.clone()),
         })
     }
 

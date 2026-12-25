@@ -44,12 +44,19 @@ pub fn validate_record_prefix(
     if magic.len() != 8 {
         return Err(Error::InvalidInput("record magic must be exactly 8 bytes"));
     }
+    if data.len() < 14 || &data[..8] != magic {
+        return Err(Error::Decode("invalid record magic or truncated header"));
+    }
     let mut cursor = Cursor::new(record_body(data, magic)?);
     for (expected_tag, expected_value) in expected_fields {
+        if cursor.remaining() < 6 {
+            return Err(Error::Decode("truncated record discriminator"));
+        }
         let tag = cursor.read_uint(2)? as u16;
         let length = cursor.read_uint(4)? as usize;
         if tag != *expected_tag
             || length != expected_value.len()
+            || cursor.remaining() < length
             || cursor.take(length)? != *expected_value
         {
             return Err(Error::Decode("unexpected record discriminator"));
@@ -64,7 +71,7 @@ pub fn encode_record(magic: &[u8], fields: &[(u16, &[u8])]) -> Result<Vec<u8>> {
     }
     let length = tlv_length(fields)?;
     if length > MAX_RECORD_BODY_LENGTH {
-        return Err(Error::LimitExceeded("record body"));
+        return Err(Error::LimitExceeded("record body is too large"));
     }
     let mut output = buffer(14 + length)?;
     output.extend_from_slice(magic);

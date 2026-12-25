@@ -98,6 +98,34 @@ pub trait DeepBranchBackend: Any {
     fn execute(&self, tasks: &[DeepBranchTask]) -> Result<Vec<DeepBranchResult>>;
 }
 
+type SchedulerOperation = dyn Fn(&[DeepBranchTask]) -> Result<Vec<DeepBranchResult>>;
+
+/// Explicit private adapter for the original built-in Python scheduler boundary.
+/// User-defined backends retain their ordinary untrusted result validation.
+#[doc(hidden)]
+pub struct BuiltinSchedulerBackend {
+    operation: Box<SchedulerOperation>,
+}
+
+impl BuiltinSchedulerBackend {
+    pub fn new(
+        operation: impl Fn(&[DeepBranchTask]) -> Result<Vec<DeepBranchResult>> + 'static,
+    ) -> Self {
+        Self {
+            operation: Box::new(operation),
+        }
+    }
+}
+
+impl DeepBranchBackend for BuiltinSchedulerBackend {
+    fn name(&self) -> &str {
+        "python-builtin-scheduler"
+    }
+    fn execute(&self, tasks: &[DeepBranchTask]) -> Result<Vec<DeepBranchResult>> {
+        (self.operation)(tasks)
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default)]
 pub struct SerialDeepBranchBackend;
 
@@ -142,6 +170,16 @@ pub(crate) fn validate_tasks(tasks: &[DeepBranchTask]) -> Result<()> {
         ));
     }
     Ok(())
+}
+
+/// Preserve the original built-in scheduler extension boundary without rehashing.
+#[doc(hidden)]
+pub fn validate_trusted_results(
+    tasks: &[DeepBranchTask],
+    results: Vec<DeepBranchResult>,
+) -> Result<Vec<DeepBranchResult>> {
+    validate_tasks(tasks)?;
+    validate_results(tasks, results, true).map_err(crate::error::backend_error)
 }
 
 pub(crate) fn validate_results(

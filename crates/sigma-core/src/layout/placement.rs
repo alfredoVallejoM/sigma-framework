@@ -132,7 +132,9 @@ impl<'a> PlacedChunks<'a> {
             .offset
             .checked_add(chunk.len() as u64)
             .filter(|end| *end <= self.base_length)
-            .ok_or(Error::InvalidInput("base exceeds layout base_length"))?;
+            .ok_or(Error::InvalidInput(
+                "base exceeds layout base_length: input is longer than declared base",
+            ))?;
         let mut local = 0;
         while let Some(&(slot, _)) = self.records.front().filter(|(slot, _)| *slot <= end) {
             let boundary = usize::try_from(

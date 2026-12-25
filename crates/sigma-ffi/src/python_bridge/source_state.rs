@@ -36,6 +36,25 @@ enum NativeSource {
 }
 
 impl NativeSource {
+    fn with_python_canonical<T>(
+        &self,
+        operation: impl FnOnce(&dyn CanonicalSource) -> FfiResult<T>,
+    ) -> FfiResult<T> {
+        match self {
+            Self::Spool(value) => operation(&value.python_replay()),
+            Self::Incremental(value) => operation(&value.python_replay()),
+            _ => operation(self.canonical()),
+        }
+    }
+
+    fn python_chunks(&self, chunk_size: usize) -> sigma_core::Result<SourceChunks<'_>> {
+        match self {
+            Self::Spool(value) => value.python_iter_chunks(chunk_size),
+            Self::Incremental(value) => value.python_iter_chunks(chunk_size),
+            _ => self.canonical().iter_chunks(chunk_size),
+        }
+    }
+
     fn canonical(&self) -> &dyn CanonicalSource {
         match self {
             Self::Bytes(value) => value,
@@ -118,6 +137,16 @@ impl NativeSourceHandle {
         Self(Rc::new(SourceOwner::new(source)))
     }
 
+    pub(super) fn initial_stat_fingerprint(&self) -> FfiResult<Vec<i128>> {
+        self.0.ensure_open()?;
+        let source = self.0.source.try_borrow().map_err(|_| STATE)?;
+        match &*source {
+            NativeSource::Stable(value) => value.initial_stat_fingerprint().map_err(status::core),
+            NativeSource::Mmap(value) => value.initial_stat_fingerprint().map_err(status::core),
+            _ => Err(ARGUMENT),
+        }
+    }
+
     pub(crate) fn with_canonical<T>(
         &self,
         operation: impl FnOnce(&dyn CanonicalSource) -> FfiResult<T>,
@@ -126,8 +155,8 @@ impl NativeSourceHandle {
         if !self.0.finalized.get() {
             return Err(STATE);
         }
-        let source = self.0.source.try_borrow_mut().map_err(|_| STATE)?;
-        operation(source.canonical())
+        let source = self.0.source.try_borrow().map_err(|_| STATE)?;
+        source.with_python_canonical(operation)
     }
 }
 
@@ -156,10 +185,7 @@ impl CursorState {
         // SAFETY: this points into that same guarded, stable Rc allocation. Its
         // reference is used only while lease and source remain in CursorState.
         let value: &'static NativeSource = unsafe { &*(&*lease as *const NativeSource) };
-        let chunks = value
-            .canonical()
-            .iter_chunks(chunk_size)
-            .map_err(status::core)?;
+        let chunks = value.python_chunks(chunk_size).map_err(status::core)?;
         Ok(Self {
             chunks: Some(chunks),
             lease: Some(lease),
@@ -227,7 +253,7 @@ impl Read for CallbackReader {
     }
 }
 
-fn native_path(encoding: u32, bytes: &[u8]) -> FfiResult<PathBuf> {
+pub(super) fn native_path(encoding: u32, bytes: &[u8]) -> FfiResult<PathBuf> {
     if bytes.is_empty() {
         return Err(ARGUMENT);
     }
@@ -496,14 +522,14 @@ pub(crate) unsafe extern "C" fn sigma_py_v1_source_snapshot(
     out: *mut *mut NativeSourceHandle,
 ) -> Status {
     status::boundary(|| {
-        // The output slot is initialized before borrowing the mutable source.
+        // Snapshot shares the Python replay owner and borrows storage only while copying.
         unsafe {
             buffer::publish(out, || {
                 let source = &buffer::handle(source)?.0;
                 source.ensure_open()?;
-                match &mut *source.source.try_borrow_mut().map_err(|_| STATE)? {
+                match &*source.source.try_borrow().map_err(|_| STATE)? {
                     NativeSource::Incremental(value) => Ok(NativeSourceHandle::new(
-                        NativeSource::Spool(value.snapshot().map_err(status::core)?),
+                        NativeSource::Spool(value.python_snapshot().map_err(status::core)?),
                     )),
                     _ => Err(STATE),
                 }
@@ -554,14 +580,16 @@ pub(crate) unsafe extern "C" fn sigma_py_v1_source_evaluate(
                 let (_, result) = observed_for_python(&options, || {
                     Ok((
                         (),
-                        sigma_core::rounds::evaluate::evaluate(
-                            context,
-                            source.canonical(),
-                            backend.as_deref(),
-                            cancellation,
-                            options.flags() & FLAG_TRACE != 0,
-                        )
-                        .map_err(status::core)?,
+                        source.with_python_canonical(|source| {
+                            sigma_core::rounds::evaluate::evaluate(
+                                context,
+                                source,
+                                backend.as_deref(),
+                                cancellation,
+                                options.flags() & FLAG_TRACE != 0,
+                            )
+                            .map_err(status::core)
+                        })?,
                     ))
                 })?;
                 Ok(result)
@@ -682,7 +710,7 @@ mod tests {
     }
 
     #[test]
-    fn canonical_helper_requires_finalized_open_source_and_excludes_active_cursors() {
+    fn canonical_helper_requires_finalized_open_source_and_shares_python_replays() {
         let mut source = NativeSourceHandle::new(NativeSource::Incremental(
             IncrementalSpoolSource::new(SourcePolicy::default()).unwrap(),
         ));
@@ -704,11 +732,35 @@ mod tests {
             Ok(0)
         );
         let cursor = CursorState::new(source.0.clone(), 1).unwrap();
-        assert_eq!(source.with_canonical(|_| Ok(())), Err(STATE));
+        assert_eq!(source.with_canonical(|_| Ok(())), Ok(()));
         drop(cursor);
         assert_eq!(source.with_canonical(|_| Ok(())), Ok(()));
         source.0.close().unwrap();
         assert_eq!(source.with_canonical(|_| Ok(())), Err(STATE));
+    }
+
+    #[test]
+    fn immutable_source_helpers_preserve_an_already_started_cursor() {
+        let source =
+            NativeSourceHandle::new(NativeSource::Bytes(BytesSource::new(b"abcde".to_vec())));
+        let mut cursor = CursorState::new(source.0.clone(), 2).unwrap();
+        assert_eq!(cursor.next().unwrap(), Some(b"ab".to_vec()));
+        let context = Context::for_suite(Suite::Deep, &[], &[], &[]).unwrap();
+        source
+            .with_canonical(|input| {
+                sigma_core::binding::prepare::prepare_input(
+                    &context,
+                    input,
+                    None,
+                    &CancellationToken::new(),
+                )
+                .map(|_| ())
+                .map_err(status::core)
+            })
+            .unwrap();
+        assert_eq!(cursor.next().unwrap(), Some(b"cd".to_vec()));
+        assert_eq!(cursor.next().unwrap(), Some(b"e".to_vec()));
+        assert_eq!(cursor.next().unwrap(), None);
     }
 
     #[test]
@@ -745,9 +797,13 @@ mod tests {
             snapshot = ptr::null_mut();
             assert_eq!(sigma_py_v1_source_finalize(source), OK);
             assert_eq!(sigma_py_v1_cursor_new(source, 2, &mut cursor), OK);
-            assert_eq!(sigma_py_v1_source_snapshot(source, &mut snapshot), STATE);
-            assert!(snapshot.is_null());
+            assert_eq!(pull(cursor).unwrap(), Some(b"ab".to_vec()));
+            assert_eq!(sigma_py_v1_source_snapshot(source, &mut snapshot), OK);
+            assert!(!snapshot.is_null());
+            assert_eq!(pull(cursor), Err(status::CHANGED));
             sigma_py_v1_cursor_free(cursor);
+            sigma_py_v1_source_free(snapshot);
+            snapshot = ptr::null_mut();
             assert_eq!(sigma_py_v1_source_snapshot(source, &mut snapshot), OK);
             assert_eq!(sigma_py_v1_cursor_new(snapshot, 2, &mut cursor), OK);
             assert_eq!(collect(cursor), b"abcdef");

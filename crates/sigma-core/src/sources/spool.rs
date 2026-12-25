@@ -3,8 +3,9 @@
 use std::{
     borrow::Cow,
     cell::{RefCell, RefMut},
-    fs::File,
+    fs::{File, OpenOptions},
     io::{Read, Seek, SeekFrom, Write},
+    path::{Path, PathBuf},
 };
 
 use crate::{Error, Result};
@@ -125,12 +126,52 @@ impl Spool {
             .expect("open spool")
             .seek(SeekFrom::Start(0))?;
         Ok(Box::new(SpoolChunks {
-            storage,
+            storage: ReplayLease::Exclusive(storage),
             chunk_size,
             expected: self.length,
+            length_changed: "spool length changed",
             read: 0,
             done: false,
         }))
+    }
+
+    fn python_chunks(
+        &self,
+        chunk_size: usize,
+        length_changed: &'static str,
+    ) -> Result<SourceChunks<'_>> {
+        self.ensure_open()?;
+        validate_chunk_size(chunk_size)?;
+        self.storage
+            .try_borrow_mut()
+            .map_err(|_| Error::InvalidState("a spool operation is already active"))?
+            .as_mut()
+            .expect("open spool")
+            .seek(SeekFrom::Start(0))?;
+        Ok(Box::new(SpoolChunks {
+            storage: ReplayLease::Shared(&self.storage),
+            chunk_size,
+            expected: self.length,
+            length_changed,
+            read: 0,
+            done: false,
+        }))
+    }
+
+    fn python_snapshot(&self) -> Result<SpoolingStreamSource> {
+        self.ensure_open()?;
+        let mut storage = self
+            .storage
+            .try_borrow_mut()
+            .map_err(|_| Error::InvalidState("a spool operation is already active"))?;
+        let storage = storage.as_mut().expect("open spool");
+        storage.seek(SeekFrom::Start(0))?;
+        let mut policy = self.policy.clone();
+        policy.temp_dir = None;
+        let result = SpoolingStreamSource::new(storage, policy);
+        // The original Python snapshot restores EOF even when copying fails.
+        storage.seek(SeekFrom::End(0))?;
+        result
     }
 
     fn snapshot(&mut self) -> Result<SpoolingStreamSource> {
@@ -160,10 +201,16 @@ impl Spool {
     }
 }
 
+enum ReplayLease<'a> {
+    Exclusive(RefMut<'a, Option<Storage>>),
+    Shared(&'a RefCell<Option<Storage>>),
+}
+
 struct SpoolChunks<'a> {
-    storage: RefMut<'a, Option<Storage>>,
+    storage: ReplayLease<'a>,
     chunk_size: usize,
     expected: u64,
+    length_changed: &'static str,
     read: u64,
     done: bool,
 }
@@ -176,23 +223,38 @@ impl<'a> Iterator for SpoolChunks<'a> {
             return None;
         }
         let mut buffer = vec![0; self.chunk_size];
-        match self
-            .storage
-            .as_mut()
-            .expect("open borrowed spool")
-            .read(&mut buffer)
-        {
+        let shared_python_cursor = matches!(self.storage, ReplayLease::Shared(_));
+        let result = match &mut self.storage {
+            ReplayLease::Exclusive(storage) => storage
+                .as_mut()
+                .expect("open borrowed spool")
+                .read(&mut buffer),
+            ReplayLease::Shared(storage) => {
+                let Ok(mut storage) = storage.try_borrow_mut() else {
+                    self.done = true;
+                    return Some(Err(Error::InvalidState(
+                        "a spool operation is already active",
+                    )));
+                };
+                let Some(storage) = storage.as_mut() else {
+                    self.done = true;
+                    return Some(Err(Error::SourceClosed("source is closed")));
+                };
+                storage.read(&mut buffer)
+            }
+        };
+        match result {
             Ok(0) => {
                 self.done = true;
                 (self.read != self.expected)
-                    .then_some(Err(Error::SourceChanged("spool length changed")))
+                    .then_some(Err(Error::SourceChanged(self.length_changed)))
             }
             Ok(count) => {
                 self.read = match self.read.checked_add(count as u64) {
-                    Some(total) if total <= self.expected => total,
+                    Some(total) if shared_python_cursor || total <= self.expected => total,
                     _ => {
                         self.done = true;
-                        return Some(Err(Error::SourceChanged("spool length changed")));
+                        return Some(Err(Error::SourceChanged(self.length_changed)));
                     }
                 };
                 buffer.truncate(count);
@@ -210,7 +272,43 @@ pub struct SpoolingStreamSource {
     spool: Spool,
 }
 
+struct PythonSpoolReplay<'a> {
+    spool: &'a Spool,
+    finalized: bool,
+    length_changed: &'static str,
+}
+
+impl CanonicalSource for PythonSpoolReplay<'_> {
+    fn byte_length(&self) -> Result<u64> {
+        if !self.finalized {
+            return Err(Error::InvalidState("incremental source is not finalized"));
+        }
+        self.spool.ensure_open()?;
+        Ok(self.spool.length)
+    }
+
+    fn iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
+        self.byte_length()?;
+        self.spool.python_chunks(chunk_size, self.length_changed)
+    }
+}
+
 impl SpoolingStreamSource {
+    /// Preserve the original Python shared seek cursor without changing Rust replay leases.
+    #[doc(hidden)]
+    pub fn python_replay(&self) -> impl CanonicalSource + '_ {
+        PythonSpoolReplay {
+            spool: &self.spool,
+            finalized: true,
+            length_changed: "spool length changed",
+        }
+    }
+
+    #[doc(hidden)]
+    pub fn python_iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
+        self.spool.python_chunks(chunk_size, "spool length changed")
+    }
+
     pub fn new(reader: &mut dyn Read, policy: SourcePolicy) -> Result<Self> {
         let policy = policy.for_reader()?;
         let mut buffer = vec![0; policy.read_size];
@@ -257,6 +355,27 @@ pub struct IncrementalSpoolSource {
 }
 
 impl IncrementalSpoolSource {
+    #[doc(hidden)]
+    pub fn python_replay(&self) -> impl CanonicalSource + '_ {
+        PythonSpoolReplay {
+            spool: &self.spool,
+            finalized: self.finalized,
+            length_changed: "incremental spool length changed",
+        }
+    }
+
+    #[doc(hidden)]
+    pub fn python_iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
+        self.ensure_finalized()?;
+        self.spool
+            .python_chunks(chunk_size, "incremental spool length changed")
+    }
+
+    #[doc(hidden)]
+    pub fn python_snapshot(&self) -> Result<SpoolingStreamSource> {
+        self.spool.python_snapshot()
+    }
+
     pub fn new(policy: SourcePolicy) -> Result<Self> {
         Ok(Self {
             spool: Spool::new(policy.for_incremental()?),
@@ -333,21 +452,66 @@ pub fn private_file_snapshot(
     source: &dyn CanonicalSource,
     cancellation: Option<&crate::rounds::control::CancellationToken>,
 ) -> Result<SpoolingStreamSource> {
-    use crate::rounds::control::check_cancellation;
     let mut spool = Spool::new(SourcePolicy {
         max_spool_bytes: u64::MAX,
         ..SourcePolicy::default()
     });
     spool.storage = RefCell::new(Some(Storage::Disk(tempfile::tempfile()?)));
+    copy_consistent_snapshot(source, cancellation, |chunk| spool.append(chunk))?;
+    Ok(SpoolingStreamSource { spool })
+}
+
+fn copy_consistent_snapshot(
+    source: &dyn CanonicalSource,
+    cancellation: Option<&crate::rounds::control::CancellationToken>,
+    mut write: impl FnMut(&[u8]) -> Result<()>,
+) -> Result<()> {
+    use crate::rounds::control::check_cancellation;
     for chunk in super::replay(source, super::DEFAULT_CHUNK_SIZE)? {
         let chunk = chunk?;
         check_cancellation(cancellation)?;
-        spool.append(&chunk)?;
+        write(&chunk)?;
         check_cancellation(cancellation)?;
     }
     for chunk in super::replay(source, super::DEFAULT_CHUNK_SIZE)? {
         chunk?;
         check_cancellation(cancellation)?;
     }
-    Ok(SpoolingStreamSource { spool })
+    Ok(())
+}
+
+/// Named private path required by the original `_immutable_snapshot` helper.
+/// The same two-pass capture routine serves anonymous and named snapshots.
+#[doc(hidden)]
+pub struct NamedFileSnapshot {
+    directory: tempfile::TempDir,
+    path: PathBuf,
+}
+
+impl NamedFileSnapshot {
+    pub fn new(
+        path: &Path,
+        cancellation: Option<&crate::rounds::control::CancellationToken>,
+    ) -> Result<Self> {
+        let source = super::StableFileSource::new(path)?;
+        let directory = tempfile::Builder::new()
+            .prefix("sigma-file-snapshot-")
+            .tempdir()?;
+        let path = directory.path().join("input.bin");
+        let mut output = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&path)?;
+        copy_consistent_snapshot(&source, cancellation, |chunk| {
+            output.write_all(chunk)?;
+            Ok(())
+        })?;
+        drop(output);
+        Ok(Self { directory, path })
+    }
+
+    pub fn path(&self) -> &Path {
+        debug_assert_eq!(self.path.parent(), Some(self.directory.path()));
+        &self.path
+    }
 }

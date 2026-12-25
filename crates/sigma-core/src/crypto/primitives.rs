@@ -24,6 +24,7 @@ pub fn domain_tag(domain: DomainId) -> [u8; 10] {
     tag
 }
 
+#[derive(Clone)]
 enum HashState {
     Sha512(Sha512),
     Sha3(Sha3_512),
@@ -32,6 +33,15 @@ enum HashState {
 }
 
 impl HashState {
+    fn new(algorithm: AlgorithmId) -> Self {
+        match algorithm {
+            AlgorithmId::Sha512 => Self::Sha512(Sha512::new()),
+            AlgorithmId::Sha3_512 => Self::Sha3(Sha3_512::new()),
+            AlgorithmId::Blake2b512 => Self::Blake2(Blake2b512::new()),
+            AlgorithmId::Shake256_512 => Self::Shake(Shake256::default()),
+        }
+    }
+
     fn update(&mut self, data: &[u8]) {
         match self {
             Self::Sha512(hash) => Update::update(hash, data),
@@ -55,6 +65,54 @@ impl HashState {
     }
 }
 
+/// A raw provider snapshot for the original Python `_new_hash` factory.
+///
+/// This adapter has no Sigma domain or prefix. Like the original factory, its
+/// work is outside both the logical and physical ledgers of Sigma operations;
+/// assigning an artificial DomainId would misattribute raw provider work.
+/// Only the incremental provider state is retained, never its input transcript.
+#[doc(hidden)]
+#[derive(Clone)]
+pub struct RawHashAdapter {
+    algorithm: AlgorithmId,
+    hash: HashState,
+}
+
+impl RawHashAdapter {
+    pub fn new(algorithm: AlgorithmId) -> Self {
+        Self {
+            algorithm,
+            hash: HashState::new(algorithm),
+        }
+    }
+
+    pub fn update(&mut self, data: &[u8]) {
+        self.hash.update(data);
+    }
+
+    /// Return a snapshot without finalizing or advancing this provider.
+    pub fn digest(&self, length: usize) -> Result<Vec<u8>> {
+        if self.algorithm != AlgorithmId::Shake256_512 {
+            if length != ALGORITHM_OUTPUT_SIZE {
+                return Err(Error::InvalidInput(
+                    "fixed hash output must contain 64 bytes",
+                ));
+            }
+            return Ok(self.hash.clone().digest().to_vec());
+        }
+        let mut output = Vec::new();
+        output
+            .try_reserve_exact(length)
+            .map_err(|_| Error::LimitExceeded("raw SHAKE output allocation"))?;
+        output.resize(length, 0);
+        let HashState::Shake(hash) = self.hash.clone() else {
+            unreachable!("raw provider algorithm matches its state");
+        };
+        hash.finalize_xof().read(&mut output);
+        Ok(output)
+    }
+}
+
 pub struct HashAccumulator {
     algorithm: AlgorithmId,
     domain: DomainId,
@@ -65,12 +123,7 @@ pub struct HashAccumulator {
 
 impl HashAccumulator {
     pub fn new(algorithm: AlgorithmId, domain: DomainId) -> Result<Self> {
-        let mut hash = match algorithm {
-            AlgorithmId::Sha512 => HashState::Sha512(Sha512::new()),
-            AlgorithmId::Sha3_512 => HashState::Sha3(Sha3_512::new()),
-            AlgorithmId::Blake2b512 => HashState::Blake2(Blake2b512::new()),
-            AlgorithmId::Shake256_512 => HashState::Shake(Shake256::default()),
-        };
+        let mut hash = HashState::new(algorithm);
         let prefix = domain_tag(domain);
         let capture = CaptureBuffer::new(&prefix)?;
         hash.update(&prefix);

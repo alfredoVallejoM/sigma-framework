@@ -1,0 +1,159 @@
+{
+  "bundle": {
+    "cargo_lock": {
+      "bytes": 9252,
+      "sha256": "78a0f41af17dd4b57e12973dc2c6bd34b9259e097eeb50293997a09f5e3e5407"
+    },
+    "linux_registry_dependencies": 27,
+    "locked_packages": 39,
+    "manifest": {
+      "bytes": 35759,
+      "sha256": "47a1761bbb57e54803c02d79369643e0cb4c716d0bd15cc18cb9b1e9ecc94402"
+    },
+    "origin_validation": "Each cached Cargo archive checksum equals Cargo.lock; installed text equals archive when installed; Rust std texts copied unchanged from toolchain1.99.0.",
+    "packages_with_copied_texts": 30,
+    "path": "packaging/native/licenses",
+    "pending_outside_linux": [
+      "r-efi 7.2.0",
+      "serde 1.0.230",
+      "serde_derive 1.0.230",
+      "syn 3.0.10",
+      "unicode-ident 1.0.27",
+      "windows-link 0.2.1",
+      "windows-link 0.101.0",
+      "windows-sys 0.61.2",
+      "windows-sys 0.101.0"
+    ],
+    "text_files": 79
+  },
+  "distributions": {
+    "sdist": {
+      "audit": {
+        "files": 234,
+        "native_binaries": 0,
+        "native_sources": 95,
+        "python_modules": 43,
+        "schema": "sigma-python-sdist-audit-v1",
+        "status": "ok",
+        "third_party_licenses": {
+          "files": 80,
+          "linux_registry_packages": 27,
+          "pending_outside_linux": [
+            "r-efi 7.2.0",
+            "serde 1.0.230",
+            "serde_derive 1.0.230",
+            "syn 3.0.10",
+            "unicode-ident 1.0.27",
+            "windows-link 0.2.1",
+            "windows-link 0.101.0",
+            "windows-sys 0.61.2",
+            "windows-sys 0.101.0"
+          ]
+        }
+      },
+      "bytes": 353175,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-licenses-20261225-1/sdist/sigma-framework-3.0.0a1.tar.gz",
+      "sha256": "1c13c5746a06c467a4fc5c12300cebe71cdaf3fa9a4e3e796a16d4dbfb612148"
+    },
+    "wheel": {
+      "audit": {
+        "files": 132,
+        "native_payload": {
+          "abi": 65536,
+          "build_manifest": {
+            "bytes": 13367,
+            "sha256": "b8e70b510ad9a473f2edf66a75c80ebc43ae4de1580f0dc5e24e8416e56a742e"
+          },
+          "files": {
+            "libsigma.so": {
+              "bytes": 1844136,
+              "sha256": "620c2d62063fff458cef227705239a93254cfc7a07ae71aab011f10fe52f548e"
+            },
+            "sigma-worker": {
+              "bytes": 591344,
+              "sha256": "c492f49c58eea8e5e260d59fec8e00dbf59ac0fcbc7f1fa082e1d7d4b1da7615"
+            }
+          },
+          "formal_acceptance": false,
+          "licenses": {
+            "bytes": 35759,
+            "sha256": "47a1761bbb57e54803c02d79369643e0cb4c716d0bd15cc18cb9b1e9ecc94402"
+          },
+          "package_version": "3.0.0a1",
+          "platform_tag": "linux_x86_64",
+          "schema": "sigma-python-native-payload-v1",
+          "source_clean": false,
+          "source_commit": "36a37b3fdd1ca7e383c4f44cf3a81d6a2b3b62e5"
+        },
+        "python_modules": 43,
+        "schema": "sigma-python-wheel-audit-v1",
+        "status": "ok",
+        "third_party_licenses": {
+          "files": 80,
+          "linux_registry_packages": 27,
+          "pending_outside_linux": [
+            "r-efi 7.2.0",
+            "serde 1.0.230",
+            "serde_derive 1.0.230",
+            "syn 3.0.10",
+            "unicode-ident 1.0.27",
+            "windows-link 0.2.1",
+            "windows-link 0.101.0",
+            "windows-sys 0.61.2",
+            "windows-sys 0.101.0"
+          ]
+        }
+      },
+      "bytes": 1256434,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-licenses-20261225-1/wheel/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl",
+      "sha256": "dc969788d7561f3df49e761c027fdbcafca16d020a57334d1685bae3b0614e44"
+    }
+  },
+  "native_artifact_origin": "python-native-20261225-4",
+  "new_native_compilation": false,
+  "schema": "sigma-native-license-validation-v1",
+  "scope": "Conservation and packaging of installed third-party notices; no licensing opinion or platform-wide acceptance.",
+  "source_hashes": {
+    "bindings/python/MANIFEST.in": {
+      "bytes": 371,
+      "sha256": "37e1ca114a65118eeef8302811bf5d7bf12d03eb566677c0420537e6caaba83e"
+    },
+    "bindings/python/_sigma_build.py": {
+      "bytes": 13088,
+      "sha256": "74a4b743618926786f9baddf5ea5c9d46902a3b9c06166d70d79595c1792f865"
+    },
+    "bindings/python/pyproject.toml": {
+      "bytes": 841,
+      "sha256": "b71505347590850b32105d54b70eff13a8b87027bb1bbca53c986a54449e5e00"
+    },
+    "packaging/native/README.md": {
+      "bytes": 2104,
+      "sha256": "795f51d25889e44e4de64821dd131f5177b7a11efeec7c53ccd15753fed7041a"
+    },
+    "tools/rust_python_package.py": {
+      "bytes": 19143,
+      "sha256": "e9842ae8f060e00d9eddc39aa86f81c5010939a24c24764294d738d61dbef0a5"
+    },
+    "tools/rust_third_party_licenses.py": {
+      "bytes": 8905,
+      "sha256": "a0fb39f470643e3a9e2dfac7db9d6d64b56b48614b81ddad97dafa67c5f80e9d"
+    },
+    "tools/test_rust_python_package.py": {
+      "bytes": 15642,
+      "sha256": "7970ea9f2fec508e229963621612f3dcf85714d006f3a68239caa5d218a66d59"
+    }
+  },
+  "stage": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-licenses-20261225-1/stage",
+  "status": "PASS",
+  "tests": {
+    "command": "python3 -B -m unittest tools.test_rust_python_package -v",
+    "exit_code": 0,
+    "failed": 0,
+    "log": {
+      "bytes": 1885,
+      "sha256": "0b7708dc2183b2e6fc03635c3febeccce42d1b65baddd6993f956a9c19da1bac"
+    },
+    "passed": 10
+  },
+  "timestamp": "2026-12-25T07:19:02.285063+00:00"
+}

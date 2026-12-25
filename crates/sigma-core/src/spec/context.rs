@@ -248,7 +248,7 @@ impl Context {
                 .collect()
         }
         Self::from_fields(ContextFields {
-            suite_id: Suite::try_from(word(1)?)?,
+            suite_id: Suite::try_from(word(1)?).map_err(|_| Error::Decode("unknown suite"))?,
             input_profile: InputProfileId::try_from(word(2)?)?,
             anchor_profile: AnchorProfileId::try_from(word(3)?)?,
             round_profile: RoundProfileId::try_from(word(4)?)?,

@@ -1,0 +1,75 @@
+{
+  "compilation_max_bytes": 2000000000,
+  "formal_acceptance": false,
+  "independent_paused_sources": "review-paused-source-cursors.json",
+  "junit_count_note": "Unittest subtests add JUnit testcase entries. Native method count is from pytest collection.",
+  "native": "python-native-20261225-7",
+  "native_test_methods_per_interpreter": 48,
+  "original_functions_per_interpreter": 394,
+  "remaining_failure": null,
+  "reports": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/native-adapters-py310.xml",
+      "seconds": 3.354,
+      "sha256": "261ed394237e12345382a1b6867ef64f7cd69cf228b5605519ae04db18303abf",
+      "skipped": 0,
+      "tests": 105
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/native-adapters-py313.xml",
+      "seconds": 2.699,
+      "sha256": "821b8243af76ca14b06d84241e0e499802c68238d4b1997bda28b5f5adf0abf5",
+      "skipped": 0,
+      "tests": 105
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/original-functional-py310.xml",
+      "seconds": 28.399,
+      "sha256": "fb784d5f482f8598e3fa930e2b80b9e131f72679c254935f632219b2e9bd768b",
+      "skipped": 0,
+      "tests": 394
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/original-functional-py313.xml",
+      "seconds": 21.946,
+      "sha256": "88b6e3d6ec9d126b0ce596ded5c998a91ea7c2e150024505f884feec6d0a8eab",
+      "skipped": 0,
+      "tests": 394
+    }
+  ],
+  "schema": "sigma-installed-native-python-functional-development-v1",
+  "scientific_acquisition_performed": false,
+  "scope": "Functional and installed-package development proof. Formal clean-commit acceptance, other platforms and full cost protocol remain separate.",
+  "signatures_and_consumer_resolution": [
+    {
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/runtime-signatures-py310-baseline.json",
+      "sha256": "3caaece1c58e0fdc3398d5e0895e684658bb7f4aab6748f8f652c905073e4871",
+      "status": "PASS"
+    },
+    {
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/consumer-py310/receipt.json",
+      "sha256": "48641bdaa1556d37481ccb08311be23c6f24a4ed7b7a6dc75c1e3b213833f7fe",
+      "status": "PASS"
+    },
+    {
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/runtime-signatures-py313-baseline.json",
+      "sha256": "91a3de4a13d45bcf3bb1ec8744c75e3f8d893448988088744d3ec0deac49c14c",
+      "status": "PASS"
+    },
+    {
+      "file": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-compatibility-20261225-7/consumer-py313/receipt.json",
+      "sha256": "a04bb61b493895da0db455f7294bf1de4a0cff3489171ed347b20308e3a8c2f5",
+      "status": "PASS"
+    }
+  ],
+  "source_clean": false,
+  "wheel": "python-packaging-20261225-8"
+}

@@ -2,7 +2,7 @@
 
 use super::{
     BytesArg, Response, arguments,
-    primitives_state::{ForeignSink, TranscriptHandle, WriteFn},
+    primitives_state::{ForeignChunks, ForeignSink, NextFn, TranscriptHandle, WriteFn},
     source_state::NativeSourceHandle,
     streaming::with_source,
 };
@@ -22,8 +22,9 @@ use sigma_core::{
     instrumentation::without_compatibility,
     layout::{HistoryLayoutPlan, LayoutPlan},
     rounds::{control::CancellationToken, trajectory::compat},
+    sources::{CanonicalSource, SourceChunks},
 };
-use std::ffi::c_void;
+use std::{borrow::Cow, ffi::c_void};
 
 fn prepared(blobs: &[&[u8]]) -> FfiResult<PreparedBinding> {
     let binding = PersistentBinding::from_bytes(blobs[0]).map_err(status::core)?;
@@ -176,12 +177,11 @@ pub(super) unsafe extern "C" fn sigma_py_v1_trajectory_step(
 
 #[unsafe(no_mangle)]
 pub(super) unsafe extern "C" fn sigma_py_v1_write_message(
-    public: *const Source,
-    private: *const NativeSourceHandle,
     writer: *mut TranscriptHandle,
     tag: u16,
     expected: u64,
-    chunk_size: usize,
+    next: Option<NextFn>,
+    next_user: *mut c_void,
     observer: Option<WriteFn>,
     user: *mut c_void,
     out: *mut *mut Response,
@@ -189,25 +189,51 @@ pub(super) unsafe extern "C" fn sigma_py_v1_write_message(
     status::boundary(|| unsafe {
         // The source/writer leases survive every borrowed, synchronous callback.
         buffer::publish(out, || {
-            let writer = buffer::handle(writer)?;
-            with_source(public, private, |source| {
-                writer.0.change(|writer| {
-                    let mut observer = observer.map(|write| ForeignSink { write, user });
-                    let identity = sigma_core::binding::prepare::write_message_transcript(
-                        source,
-                        writer,
-                        tag,
-                        expected,
-                        chunk_size,
-                        observer.as_mut().map(|value| {
-                            value as &mut dyn sigma_core::binding::prepare::MessageSink
-                        }),
-                        &CancellationToken::new(),
-                    )
-                    .map_err(status::core)?;
-                    Ok(Response::blob(identity.to_vec()))
-                })
+            let source = MessageChunks {
+                next: next.ok_or(ARGUMENT)?,
+                user: next_user,
+                expected,
+            };
+            buffer::handle(writer)?.0.change(|writer| {
+                let mut observer = observer.map(|write| ForeignSink { write, user });
+                let identity = sigma_core::binding::prepare::write_message_transcript(
+                    &source,
+                    writer,
+                    tag,
+                    expected,
+                    usize::MAX,
+                    observer
+                        .as_mut()
+                        .map(|value| value as &mut dyn sigma_core::binding::prepare::MessageSink),
+                    &CancellationToken::new(),
+                )
+                .map_err(status::core)?;
+                Ok(Response::blob(identity.to_vec()))
             })
         })
     })
+}
+
+struct MessageChunks {
+    next: NextFn,
+    user: *mut c_void,
+    expected: u64,
+}
+
+impl CanonicalSource for MessageChunks {
+    fn byte_length(&self) -> sigma_core::Result<u64> {
+        Ok(self.expected)
+    }
+
+    fn iter_chunks(&self, _chunk_size: usize) -> sigma_core::Result<SourceChunks<'_>> {
+        // Python forwards the original chunk_size lazily, after the field header.
+        Ok(Box::new(
+            ForeignChunks {
+                next: self.next,
+                user: self.user,
+                finished: false,
+            }
+            .map(|value| value.map(Cow::Owned)),
+        ))
+    }
 }

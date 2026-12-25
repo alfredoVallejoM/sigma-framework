@@ -364,6 +364,45 @@ fn replay_leases_fail_without_panicking_and_cleanup_on_error() {
     assert_eq!(std::fs::read_dir(directory.path()).unwrap().count(), 0);
 }
 
+#[test]
+fn private_python_spool_replays_share_the_original_seek_cursor() {
+    use sigma_core::sources::IncrementalSpoolSource;
+    for max_memory_bytes in [1, 64] {
+        let policy = SourcePolicy {
+            max_memory_bytes,
+            ..SourcePolicy::default()
+        };
+        let source = SpoolingStreamSource::new(&mut &b"abcdef"[..], policy.clone()).unwrap();
+        let mut first = source.python_iter_chunks(2).unwrap();
+        assert_eq!(first.next().unwrap().unwrap().as_ref(), b"ab");
+        assert_eq!(collect(&source.python_replay(), 3).unwrap(), b"abcdef");
+        assert!(matches!(first.next(), Some(Err(Error::SourceChanged(_)))));
+        assert!(first.next().is_none());
+
+        let mut first = source.python_iter_chunks(2).unwrap();
+        for expected in [b"ab", b"cd", b"ef"] {
+            assert_eq!(first.next().unwrap().unwrap().as_ref(), expected);
+        }
+        let mut second = source.python_iter_chunks(2).unwrap();
+        assert_eq!(second.next().unwrap().unwrap().as_ref(), b"ab");
+        assert_eq!(first.next().unwrap().unwrap().as_ref(), b"cd");
+        assert_eq!(first.next().unwrap().unwrap().as_ref(), b"ef");
+        assert!(matches!(first.next(), Some(Err(Error::SourceChanged(_)))));
+        drop(first);
+        drop(second);
+
+        let mut source = IncrementalSpoolSource::new(policy).unwrap();
+        source.update(b"abcdef").unwrap();
+        source.finalize().unwrap();
+        let mut first = source.python_iter_chunks(2).unwrap();
+        assert_eq!(first.next().unwrap().unwrap().as_ref(), b"ab");
+        let snapshot = source.python_snapshot().unwrap();
+        assert_eq!(collect(&snapshot, 3).unwrap(), b"abcdef");
+        assert!(matches!(first.next(), Some(Err(Error::SourceChanged(_)))));
+        assert!(first.next().is_none());
+    }
+}
+
 #[cfg(target_os = "linux")]
 fn private_disk_bytes(directory: &Path) -> u64 {
     std::fs::read_dir("/proc/self/fd")

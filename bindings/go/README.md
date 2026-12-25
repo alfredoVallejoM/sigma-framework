@@ -30,3 +30,11 @@ El lote Linux x86_64 con Go 1.27.5 y cgo pasó dos tests y los tres subtests KAT
 con enlace dinámico a la instalación preservada. El recibo de las fuentes y el
 binario de prueba está en `docs/rust-implementation/wrappers-validation.json`.
 Las pruebas ampliadas y otras plataformas requieren sus propios recibos.
+
+La ampliación `cmd/conformance` pasó 384 casos, los 48 negativos originales y
+las combinaciones por suite con la lib2 preservada. Emplea este paquete cgo
+real y almacenamiento C para callbacks; el callback de tareas fija su hilo
+durante la vista prestada. El comparador común verifica todos los campos
+públicos contra el corpus autenticado. `go test -p 1 ./...` también pasó contra
+esa biblioteca. Recibo de desarrollo y alcance exacto:
+`docs/rust-implementation/wrappers-conformance-validation.json`.

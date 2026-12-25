@@ -9,6 +9,8 @@ pub mod thread;
 
 pub use process::ProcessDeepBranchBackend;
 pub(crate) use session::BackendEvaluation;
+#[doc(hidden)]
+pub use session::ParallelBackendSession;
 pub use thread::{MAX_DEEP_WORKERS, ThreadDeepBranchBackend};
 
 pub use branches::{

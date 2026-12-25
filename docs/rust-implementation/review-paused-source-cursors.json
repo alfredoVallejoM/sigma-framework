@@ -1,0 +1,174 @@
+{
+  "checks": {
+    "310": {
+      "all_installed_python_module_sources_match_candidate": true,
+      "diagnostic_replay": {
+        "bytes": 1112,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/py310-native-diagnostics.json",
+        "sha256": "2692aaac4b5e794514bc5698489be307dcf213b5ec9d0c6c95ce81b282987e47"
+      },
+      "installed_python_modules": 43,
+      "native_replay": {
+        "bytes": 25102,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/py310-native.json",
+        "sha256": "05cb830038b9263c9bf15d6c7d3c9c16be6fa45d87b312240ff1f0d60669db73"
+      },
+      "original_replay": {
+        "bytes": 24308,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/py310-base.json",
+        "sha256": "f63e289f8acfb01e749f34651ffee2f15e07953b5c6785bef7fc925ec206e01a"
+      }
+    },
+    "313": {
+      "all_installed_python_module_sources_match_candidate": true,
+      "diagnostic_replay": {
+        "bytes": 1112,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/py313-native-diagnostics.json",
+        "sha256": "f7e478dc6e5e1c6603aa2e2c5476403b999f3e6173388ad342ff50fbc45059d7"
+      },
+      "installed_python_modules": 43,
+      "native_replay": {
+        "bytes": 25102,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/py313-native.json",
+        "sha256": "216251bff699c47c5ee60575f2227973d10c1632336ab1377635565f9f773869"
+      },
+      "original_replay": {
+        "bytes": 24308,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/py313-base.json",
+        "sha256": "9edf2ddb0253f284075f03a298c24d021cb9ace0e2a934c2f29bddf6d576bbd8"
+      }
+    }
+  },
+  "compilers_invoked_by_reviewer": false,
+  "exact_comparison": {
+    "bytes": 2555,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/comparison.json",
+    "sha256": "b96bfdecf5ec4efc1f7a7158f25e9a93fb401b1b1c662cfbdbf7da9428fa44d7"
+  },
+  "first_replay_disposition": "The first native7 replay is retained as FAIL for 25 diagnostic message fields per interpreter (21 cases), each differing only by the explicit Rust source-changed prefix. It was not normalized or reused as the final result. Final wheel8/native7 replay matches all observable fields.",
+  "formal_acceptance": false,
+  "limits": [
+    "Linux x86_64 GNU only. No other host was tested.",
+    "This reviewer did not run Miri, Rust internal sanitizers, allocation failure injection, public C runtime exclusivity tests or exhaustive concurrent interleavings. Public exclusivity was checked statically against the unchanged public implementation and retained core regression.",
+    "The source remains a development working tree; this scoped result is not global phase acceptance, release approval, performance evidence or a clean-commit acceptance receipt."
+  ],
+  "native_development_artifact_manifest": {
+    "bytes": 13732,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-7/manifest.json",
+    "sha256": "e613dec593838d6dc45ebacdf0f9935f2b1dd38b73f81a6a1ae5785e7cfdb7d2"
+  },
+  "native_library": {
+    "bytes": 1846384,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-7/libsigma.so",
+    "sha256": "83a1b69c1156bc89bd4b9a9f0598ba06639b84ed2313cbf8da996b66ec79be82"
+  },
+  "preserved_first_exact_comparison": {
+    "bytes": 11985,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/native7-first-comparison.json",
+    "sha256": "c4e8bd89fdbac0b08ed371d49129bf7fbd2a93e211e9f3569aa33d24fcde15ba"
+  },
+  "production_edited_by_reviewer": false,
+  "recording_commit": "36a37b3fdd1ca7e383c4f44cf3a81d6a2b3b62e5",
+  "resolved_findings": [
+    {
+      "details": [
+        "Original private preparation and base setup accept paused BytesSource, StableFileSource and MmapFileSource while preserving their individual positions.",
+        "Python spool and incremental replays share the original seek cursor. Interleaved replay can return additional chunks and reports SourceChanged only on EOF when the counted total differs.",
+        "Incremental snapshot uses the default temporary directory and restores EOF; a removed original spool directory does not prevent the copy.",
+        "SourceChangedError diagnostics match the original text, including the incremental-specific message; absent and empty diagnostics preserve their fallback."
+      ],
+      "id": "python-paused-source-private-prepare",
+      "state": "VERIFIED"
+    }
+  ],
+  "review_scope": "Private Python source compatibility for paused immutable iterators and original shared seek cursors of spooling/incremental sources; static borrow/lifetime inspection of their native owner and cursor paths.",
+  "review_scripts": {
+    "compare.py": {
+      "bytes": 2645,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/compare.py",
+      "sha256": "5bd572e0fa9bf1e46ae8a74fc365a529cf5498d1ac7f4c42c3f01887795f9eba"
+    },
+    "diagnostic_fallback.py": {
+      "bytes": 1401,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/diagnostic_fallback.py",
+      "sha256": "9b32d86fbe51b517195a68c5205c21a370d32eaa10a7ad863cd282cbb768d47b"
+    },
+    "replay.py": {
+      "bytes": 6689,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/spool-review-20261225-1/final/replay.py",
+      "sha256": "b1d0881d764eb59ffbc9ac107ad50edf59f16d469975940dc272315eb3f0d57c"
+    }
+  },
+  "reviewed_sources": {
+    "bindings/python/sigma/_native.py": {
+      "bytes": 25617,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/bindings/python/sigma/_native.py",
+      "sha256": "612de0ef747114c7160639c3cc8b8cf6ffc75d02122dd5192bff6a47068ce8fd"
+    },
+    "bindings/python/sigma/sources/canonical.py": {
+      "bytes": 18432,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/bindings/python/sigma/sources/canonical.py",
+      "sha256": "ccd3d84a847c6e4a5133e3f2a82478e21a21e0fbabd0d8654c298b894058c5c1"
+    },
+    "bindings/python/tests/test_sources_backends.py": {
+      "bytes": 15692,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/bindings/python/tests/test_sources_backends.py",
+      "sha256": "f3d668f6d432879a375114387463954004cd3df13b79a56a0e9990041e581e14"
+    },
+    "crates/sigma-core/src/error.rs": {
+      "bytes": 2042,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/error.rs",
+      "sha256": "0baf5e8a82e8d017d5adc35f52ec02470eb2cf26db96d9adfd27b92cf40080c7"
+    },
+    "crates/sigma-core/src/sources/spool.rs": {
+      "bytes": 15976,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/sources/spool.rs",
+      "sha256": "72f447fea0363b096d588b23b031e02061a97a93a0f8877da3956f4e4f538c94"
+    },
+    "crates/sigma-core/tests/sources.rs": {
+      "bytes": 16993,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/sources.rs",
+      "sha256": "6953d6586df73062f59558f89b46b05f288be8dea51c21207e5d1ebc65d1ec7b"
+    },
+    "crates/sigma-ffi/src/python_bridge/source_state.rs": {
+      "bytes": 40110,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/source_state.rs",
+      "sha256": "0e65326903241bf5a71dd59a5f8780cd2c2a2030cdccc86655f27d7f59880366"
+    },
+    "crates/sigma-ffi/src/sources.rs": {
+      "bytes": 22472,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/sources.rs",
+      "sha256": "9e694899245799ad147cfa7aaf9faf4c8dd0eadf2cad1d64941292249431a08c"
+    },
+    "crates/sigma-ffi/src/status.rs": {
+      "bytes": 1476,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/status.rs",
+      "sha256": "cbc71258da1c15b289cef67b4ef96ce4f1cb502c86fc0ab719fa8c742bf48bc5"
+    }
+  },
+  "reviewer": "/root/rust_spool_review",
+  "rust_source_capture": {
+    "bytes": 12427,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-7/sources-after-format.json",
+    "sha256": "6635dff5708234d50a34912ed6f3bc9f9b54e0d02b9cae709883800413f77f3e"
+  },
+  "schema": "sigma-independent-paused-source-review-v1",
+  "scientific_campaigns_executed": false,
+  "scope_counts": {
+    "diagnostic_fallback_cases_per_interpreter": 4,
+    "helper_cases_per_interpreter": 42,
+    "interpreters": [
+      "CPython 3.10.22",
+      "CPython 3.13.18"
+    ],
+    "original_authenticated_modules_per_interpreter": 38,
+    "source_cases_per_interpreter": 53
+  },
+  "source_clean": false,
+  "static_borrow_lifetime_result": [
+    "CursorState keeps the SourceOwner allocation alive with Rc plus a retained immutable Ref; stop/Drop releases chunks before Ref before Rc, including failed construction.",
+    "Shared spool iteration borrows its internal storage only during a pull and returns owned bytes. No new dangling reference or aliasing violation found by static inspection.",
+    "CanonicalSource public spool paths continue to retain an exclusive RefMut for replay. The public C source implementation is unchanged and matches the captured native7 source."
+  ],
+  "status": "PASS"
+}

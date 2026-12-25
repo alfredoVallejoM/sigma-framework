@@ -2,14 +2,17 @@
 //! Inputs are borrowed arrays; responses own frozen scalar/blob projections.
 
 mod backend_direct;
+mod backend_state;
 mod codecs;
 mod derivations;
 mod frames_state;
 pub(crate) mod invocation;
 mod primitives_state;
 mod python_evaluate;
+mod raw_hash;
 mod result_projection;
 mod source_state;
+mod source_util;
 mod streaming;
 #[cfg(test)]
 mod tests;

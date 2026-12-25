@@ -216,7 +216,7 @@ class OwnerLeaseTests(unittest.TestCase):
         finally:
             release.set(); thread.join()
         self.assertEqual(errors, []); owner.close()
-        for kind in ("primitive", "transcript", "placement"):
+        for kind in ("primitive", "transcript", "placement", "raw_hash", "backend_session"):
             owner = h.owner(kind, 112)
             def reenter(*arguments):
                 with self.assertRaises(RuntimeError): h.call("reenter", owner)

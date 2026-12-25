@@ -86,6 +86,14 @@ pub(crate) struct WorkerPool {
 }
 
 impl WorkerPool {
+    #[cfg(test)]
+    pub(crate) fn worker_thread_ids(&self) -> Vec<std::thread::ThreadId> {
+        self.threads
+            .iter()
+            .map(|worker| worker.thread().id())
+            .collect()
+    }
+
     pub(crate) fn native_threads(count: usize) -> Result<Self> {
         Self::new(
             (0..count)

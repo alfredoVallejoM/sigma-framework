@@ -44,6 +44,32 @@ impl Fingerprint {
             changed_nanos: metadata.ctime_nsec(),
         })
     }
+
+    fn values(&self) -> Result<Vec<i128>> {
+        use std::time::UNIX_EPOCH;
+        let nanoseconds = |duration: std::time::Duration| {
+            i128::try_from(duration.as_nanos())
+                .map_err(|_| Error::InvalidInput("file timestamp is out of range"))
+        };
+        let modified = match self.modified.duration_since(UNIX_EPOCH) {
+            Ok(value) => nanoseconds(value)?,
+            Err(error) => -nanoseconds(error.duration())?,
+        };
+        #[cfg(unix)]
+        {
+            Ok(vec![
+                i128::from(self.device),
+                i128::from(self.inode),
+                i128::from(self.length),
+                modified,
+                i128::from(self.changed_seconds) * 1_000_000_000 + i128::from(self.changed_nanos),
+            ])
+        }
+        #[cfg(not(unix))]
+        {
+            Ok(vec![i128::from(self.length), modified])
+        }
+    }
 }
 
 pub struct StableFileSource {
@@ -88,6 +114,12 @@ impl StableFileSource {
 
     pub fn close(&mut self) {
         self.closed = true;
+    }
+
+    /// Project the metadata captured during construction without further I/O.
+    #[doc(hidden)]
+    pub fn initial_stat_fingerprint(&self) -> Result<Vec<i128>> {
+        self.initial.values()
     }
 
     fn chunks(&self, chunk_size: usize, changed_io: bool) -> Result<SourceChunks<'_>> {
@@ -216,6 +248,7 @@ impl<'a> Iterator for StableChunks<'a> {
 pub struct MmapFileSource {
     snapshot: Option<sigma_mmap::PrivateSnapshot>,
     length: u64,
+    initial: Option<Fingerprint>,
 }
 
 impl MmapFileSource {
@@ -226,16 +259,25 @@ impl MmapFileSource {
         Self::capture(
             source.byte_length()?,
             source.chunks(DEFAULT_CHUNK_SIZE, false)?,
+            Some(source.initial.clone()),
         )
     }
 
     #[doc(hidden)]
     pub fn from_source(source: &dyn CanonicalSource) -> Result<Self> {
         let length = source.byte_length()?;
-        Self::capture(length, Box::new(super::replay(source, DEFAULT_CHUNK_SIZE)?))
+        Self::capture(
+            length,
+            Box::new(super::replay(source, DEFAULT_CHUNK_SIZE)?),
+            None,
+        )
     }
 
-    fn capture(length: u64, chunks: SourceChunks<'_>) -> Result<Self> {
+    fn capture(
+        length: u64,
+        chunks: SourceChunks<'_>,
+        initial: Option<Fingerprint>,
+    ) -> Result<Self> {
         let snapshot = sigma_mmap::PrivateSnapshot::capture(length, |writer| {
             for chunk in chunks {
                 writer.write_all(&chunk?)?;
@@ -245,12 +287,48 @@ impl MmapFileSource {
         Ok(Self {
             snapshot: Some(snapshot),
             length,
+            initial,
         })
     }
 
     pub fn close(&mut self) {
         self.snapshot.take();
     }
+
+    /// Project original path metadata; source-derived mappings have no path.
+    #[doc(hidden)]
+    pub fn initial_stat_fingerprint(&self) -> Result<Vec<i128>> {
+        self.initial
+            .as_ref()
+            .ok_or(Error::InvalidState("mapping has no path fingerprint"))?
+            .values()
+    }
+}
+
+/// Operational SHA-256 for the private Python exact-length path helper.
+#[doc(hidden)]
+pub fn path_content_digest(path: &Path, expected_size: i128) -> Result<[u8; 32]> {
+    let mut file = File::open(path)?;
+    let mut digest = Sha256::new();
+    let mut total = 0u64;
+    let mut buffer = vec![0; DEFAULT_CHUNK_SIZE];
+    loop {
+        let count = super::canonical::read_file_chunk(&mut file, &mut buffer)?;
+        if count == 0 {
+            break;
+        }
+        total = total
+            .checked_add(count as u64)
+            .filter(|value| i128::from(*value) <= expected_size)
+            .ok_or(Error::SourceChanged("file grew during verification"))?;
+        digest.update(&buffer[..count]);
+    }
+    if i128::from(total) != expected_size {
+        return Err(Error::SourceChanged(
+            "file length changed during verification",
+        ));
+    }
+    Ok(digest.finalize().into())
 }
 
 impl CanonicalSource for MmapFileSource {

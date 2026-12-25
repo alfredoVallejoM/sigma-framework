@@ -301,6 +301,37 @@ fn record_limits_are_checked_before_constructing_oversized_bodies() {
 }
 
 #[test]
+fn original_python_codec_errors_keep_their_compatibility_diagnostics() {
+    let mut context = fixture(Suite::Wide, 0);
+    context[20..22].copy_from_slice(&0xffffu16.to_be_bytes());
+    assert!(matches!(
+        Context::from_bytes(&context),
+        Err(Error::Decode("unknown suite"))
+    ));
+
+    let magic = b"SIGMA3ZZ";
+    assert!(matches!(
+        validate_record_prefix(b"short", magic, &[]),
+        Err(Error::Decode("invalid record magic or truncated header"))
+    ));
+    // decode_record has its original, distinct invalid-magic diagnostic.
+    assert!(matches!(
+        decode_record(b"short", magic, &[], None),
+        Err(Error::Decode("invalid record magic"))
+    ));
+    let empty = encode_record(magic, &[]).unwrap();
+    assert!(matches!(
+        validate_record_prefix(&empty, magic, &[(1, b"x")]),
+        Err(Error::Decode("truncated record discriminator"))
+    ));
+    let payload = vec![b'x'; 600_000];
+    assert!(matches!(
+        encode_record(magic, &[(1, &payload), (2, &payload)]),
+        Err(Error::LimitExceeded("record body is too large"))
+    ));
+}
+
+#[test]
 fn u16_sequences_preserve_empty_maximum_and_exact_count() {
     assert_eq!(encode_u16_sequence(&[]).unwrap(), b"\x00\x00");
     assert!(decode_u16_sequence(b"\x00\x00").unwrap().is_empty());

@@ -17,10 +17,10 @@ use crate::{
 
 #[repr(C)]
 pub(crate) struct TaskArg {
-    position: u16,
-    algorithm: u16,
-    domain: u16,
-    frame: BytesArg,
+    pub(super) position: u16,
+    pub(super) algorithm: u16,
+    pub(super) domain: u16,
+    pub(super) frame: BytesArg,
 }
 
 #[repr(C)]
@@ -39,7 +39,29 @@ impl DeepBranchBackend for ExternalResults {
     }
 }
 
-fn project(results: Vec<DeepBranchResult>) -> FfiResult<Response> {
+/// Descriptor payloads remain live/immutable through this synchronous copy.
+pub(super) unsafe fn decode_tasks(descriptors: &[TaskArg]) -> FfiResult<Vec<DeepBranchTask>> {
+    let mut tasks = Vec::new();
+    tasks
+        .try_reserve_exact(descriptors.len())
+        .map_err(|_| LIMIT)?;
+    for task in descriptors {
+        let algorithm = AlgorithmId::try_from(task.algorithm).map_err(|_| ARGUMENT)?;
+        let domain = DomainId::try_from(task.domain).map_err(|_| ARGUMENT)?;
+        tasks.push(
+            DeepBranchTask::new(
+                task.position,
+                algorithm,
+                owned(unsafe { buffer::input(task.frame.data, task.frame.length)? })?,
+                domain,
+            )
+            .map_err(status::core)?,
+        );
+    }
+    Ok(tasks)
+}
+
+pub(super) fn project(results: Vec<DeepBranchResult>) -> FfiResult<Response> {
     let mut scalars = vec![results.len() as u64];
     let mut blobs = Vec::new();
     for result in results {
@@ -99,30 +121,16 @@ pub(crate) unsafe extern "C" fn sigma_py_v1_backend_execute(
         unsafe {
             buffer::publish(out, || {
                 if canonical > 1
-                    || (kind == 0 && (canonical == 0 || workers != 0))
-                    || (kind != 0 && result_count != 0)
+                    || (matches!(kind, 0 | 4) && (canonical == 0 || workers != 0))
+                    || (!matches!(kind, 0 | 4) && result_count != 0)
                 {
                     return Err(ARGUMENT);
                 }
                 let descriptors = array(tasks, task_count)?;
                 let supplied = array(results, result_count)?;
-                let mut tasks = Vec::new();
-                tasks.try_reserve_exact(task_count).map_err(|_| LIMIT)?;
-                for task in descriptors {
-                    let algorithm = AlgorithmId::try_from(task.algorithm).map_err(|_| ARGUMENT)?;
-                    let domain = DomainId::try_from(task.domain).map_err(|_| ARGUMENT)?;
-                    tasks.push(
-                        DeepBranchTask::new(
-                            task.position,
-                            algorithm,
-                            owned(buffer::input(task.frame.data, task.frame.length)?)?,
-                            domain,
-                        )
-                        .map_err(status::core)?,
-                    );
-                }
+                let tasks = decode_tasks(descriptors)?;
                 let backend: Box<dyn DeepBranchBackend> = match kind {
-                    0 => {
+                    0 | 4 => {
                         let mut results = Vec::new();
                         results.try_reserve_exact(result_count).map_err(|_| LIMIT)?;
                         for result in supplied {
@@ -149,7 +157,11 @@ pub(crate) unsafe extern "C" fn sigma_py_v1_backend_execute(
                     }
                     _ => return Err(ARGUMENT),
                 };
-                let result = if canonical == 1 {
+                let result = if kind == 4 {
+                    backend.execute(&tasks).and_then(|results| {
+                        sigma_core::backends::branches::validate_trusted_results(&tasks, results)
+                    })
+                } else if canonical == 1 {
                     execute_deep_tasks(backend.as_ref(), &tasks).and_then(|values| {
                         tasks
                             .iter()
@@ -181,6 +193,39 @@ mod tests {
                 data: data.as_ptr(),
                 length: data.len(),
             },
+        }
+    }
+
+    #[test]
+    fn explicitly_replaced_builtin_scheduler_preserves_trust_without_rehashing() {
+        use sigma_core::instrumentation::count_primitives;
+        let task = task(0, b"native primitive input");
+        let value = [17; 64];
+        let result = ResultArg {
+            position: 0,
+            value: BytesArg {
+                data: value.as_ptr(),
+                length: value.len(),
+            },
+        };
+        let counts = count_primitives();
+        // This private mode is selected only for an explicitly replaced built-in
+        // scheduler, matching the original Python exact-type trust boundary.
+        unsafe {
+            let mut out = ptr::null_mut();
+            assert_eq!(
+                sigma_py_v1_backend_execute(4, 0, 1, &task, 1, &result, 1, &mut out),
+                status::OK
+            );
+            let response = Box::from_raw(out);
+            assert_eq!(response.blobs, [value.to_vec()]);
+            assert!(counts.counts().is_empty());
+            assert!(counts.physical_counts().is_empty());
+            assert_eq!(
+                sigma_py_v1_backend_execute(0, 0, 1, &task, 1, &result, 1, &mut out),
+                status::BACKEND
+            );
+            assert!(out.is_null());
         }
     }
 

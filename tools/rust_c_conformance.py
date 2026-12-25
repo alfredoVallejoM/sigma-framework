@@ -69,7 +69,7 @@ def field_difference(wanted, actual):
     return None
 
 
-def run(binary, destination, group):
+def run(binary, destination, group, *, client="C", custody=None):
     destination.mkdir(parents=True, exist_ok=False)
     binary = binary.resolve()
     catalog = ROOT / "conformance/fixtures/cases.jsonl"
@@ -89,6 +89,9 @@ def run(binary, destination, group):
     identity = {"binary": sha256(binary), "checker": sha256(Path(__file__)),
                 "manifest": sha256(catalog.parent / "manifest.json"),
                 "original_sources": source_manifest()}
+    extra = {str(Path(path).resolve()): sha256(Path(path)) for path in (custody or ())}
+    if extra:
+        identity["custody"] = extra
     completed, current = [], "setup"
     disagreement = None
     clean = destination / "empty working directory"
@@ -141,16 +144,20 @@ def run(binary, destination, group):
                     "stdout": sha256(stdout), "stderr": sha256(stderr)}) + "\n")
                 output.flush()
                 completed.append(current)
-                print(f"C-conformance {len(completed)} {current}", flush=True)
+                print(f"{client}-conformance {len(completed)} {current}", flush=True)
         verified_file(catalog.parent, catalog.name, manifest)
         if (sha256(binary) != identity["binary"] or sha256(Path(__file__)) != identity["checker"]
                 or sha256(catalog.parent / "manifest.json") != identity["manifest"]
-                or source_manifest() != identity["original_sources"]):
+                or source_manifest() != identity["original_sources"]
+                or any(sha256(Path(path)) != expected for path, expected in extra.items())):
             raise ValueError("C run custody changed")
         receipt = {"schema": "sigma-c-functional-run-v1", "status": "ok", "group": group,
                    "cases": len(completed), "selected_case_ids": completed, "identity": identity,
                    "results": sha256(destination / "results.jsonl"),
                    "scope": "Actual C client; all public ABI fields, byte hash and operational routes. Internal frames/codecs are accredited separately in Rust."}
+        if client != "C":
+            receipt["client"] = client
+            receipt["scope"] = f"Actual {client} wrapper client using the common C transport/comparator; all public ABI fields and direct byte hash. Internal frames/codecs are accredited separately in Rust."
         (destination / "receipt.json").write_text(canonical(receipt) + "\n")
         return receipt
     except Exception as error:

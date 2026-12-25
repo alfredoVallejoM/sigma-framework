@@ -1,0 +1,31 @@
+Sigma native distribution 3.0.0-alpha.1
+
+Scope: Linux x86_64 libsigma.so, libsigma.a, sigma and sigma-worker.
+The project's AGPL-3.0-or-later license is retained separately as LICENSE.
+Third-party copyright and license texts remain those of their authors.
+This bundle conserves existing texts; it does not relicense any component.
+
+THIRD_PARTY_LICENSES.md indexes the Cargo.lock packages, exact versions,
+upstream origins, and copied texts. manifest.json records their SHA256
+hashes and the exact Cargo.lock. cargo-tree-linux.txt records normal/build
+dependencies selected by Cargo for x86_64-unknown-linux-gnu, offline and
+locked. All 27 selected registry dependencies have copied notices.
+
+rust-std/COPYRIGHT-library.html is the complete, unchanged notice supplied
+with Rust 1.99.0's standard library. The installed license texts accompany
+it. This deliberately retains notices beyond the subset linked by Sigma.
+
+PENDIENTE: local texts are unavailable for the following locked packages,
+which Cargo excludes from this Linux normal/build dependency tree:
+  - r-efi 7.2.0
+  - serde 1.0.230
+  - serde_derive 1.0.230
+  - syn 3.0.10
+  - unicode-ident 1.0.27
+  - windows-link 0.2.1
+  - windows-link 0.101.0
+  - windows-sys 0.61.2
+  - windows-sys 0.101.0
+These are not claimed covered for distributions targeting other platforms.
+System shared libraries are supplied by the operating system and are not
+copied into this payload.

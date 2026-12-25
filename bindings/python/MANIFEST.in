@@ -1,0 +1,8 @@
+include pyproject.toml setup.py _sigma_build.py README.md BUILDING.md LICENSE
+include _python_sources.json _native_sources.json
+recursive-include sigma *.py py.typed
+recursive-include sigma/_licenses *
+prune sigma/_lib
+recursive-include native_sources *.rs *.toml *.lock *.h LICENSE
+include native_sources/.cargo/config.toml
+global-exclude __pycache__ *.py[cod] *.so *.a

@@ -72,21 +72,14 @@ pub fn history_deep_tasks(
         )?),
         _ => return Err(Error::InvalidInput("context is not a history Deep suite")),
     };
-    context
-        .fields()
-        .joint_algorithms
-        .iter()
-        .enumerate()
-        .map(|(position, &algorithm)| {
-            let branch = DeepBranchFrame::new(context, index, position, algorithm, frame.clone())?;
-            DeepBranchTask::new(
-                position as u16,
-                algorithm,
-                branch.to_bytes()?,
-                DomainId::HistoryDeepBranchFrame,
-            )
-        })
-        .collect()
+    DeepBranchFrame::map_round(context, index, frame, |position, algorithm, payload| {
+        DeepBranchTask::new(
+            position,
+            algorithm,
+            payload,
+            DomainId::HistoryDeepBranchFrame,
+        )
+    })
 }
 
 pub fn history_wide_transition(

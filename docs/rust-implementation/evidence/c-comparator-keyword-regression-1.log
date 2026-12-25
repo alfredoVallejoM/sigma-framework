@@ -1,8 +1,0 @@
-test_duplicates_missing_metadata_and_malformed_fields_are_rejected (tools.test_rust_c_conformance.CTransportTests.test_duplicates_missing_metadata_and_malformed_fields_are_rejected) ... ok
-test_empty_fields_and_direct_hash_are_unambiguous (tools.test_rust_c_conformance.CTransportTests.test_empty_fields_and_direct_hash_are_unambiguous) ... ok
-test_first_disagreement_preserves_offset_and_lengths (tools.test_rust_c_conformance.CTransportTests.test_first_disagreement_preserves_offset_and_lengths) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.002s
-
-OK

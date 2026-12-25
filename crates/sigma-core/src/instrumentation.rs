@@ -299,7 +299,8 @@ pub fn counters_active() -> bool {
     })
 }
 
-pub(crate) fn record_primitive_call(
+/// Log a logical invocation from an application-provided component.
+pub fn record_primitive_call(
     algorithm: AlgorithmId,
     domain: DomainId,
     input_bytes: u64,
@@ -437,4 +438,71 @@ impl Drop for CaptureBuffer {
             self.owner.borrow_mut().allocated -= data.len();
         }
     }
+}
+
+/// Obtain a handle to the currently visible counters, without changing nesting.
+/// Dropping the handle does not end the owner's observation scope.
+pub fn active_counters() -> Option<CounterScope> {
+    if !compatibility_enabled() {
+        return None;
+    }
+    COUNTERS.with(|stack| {
+        let state = stack.borrow().last()?.state.clone()?;
+        Some(CounterScope {
+            state,
+            attachment: None,
+        })
+    })
+}
+
+impl CounterScope {
+    /// Merge application counts into the logical view. Physical work is measured separately.
+    pub fn merge(&self, counts: &[PrimitiveCount]) -> Result<()> {
+        self.state.borrow_mut().compatibility.merge(counts)
+    }
+}
+
+/// Access the active capture without attaching another scope or changing its budget.
+pub fn active_capture() -> Option<CaptureScope> {
+    if !compatibility_enabled() {
+        return None;
+    }
+    CAPTURE.with(|stack| {
+        let state = stack.borrow().last()?.state.clone()?;
+        Some(CaptureScope {
+            state,
+            attachment: None,
+        })
+    })
+}
+
+/// Merge a complete batch of already owned records. A quota error leaves the batch uncommitted.
+pub fn extend_oracle_inputs(records: Vec<OracleInput>) -> Result<()> {
+    let Some(capture) = active_capture() else {
+        return Ok(());
+    };
+    let length = records
+        .iter()
+        .try_fold(0usize, |n, r| n.checked_add(r.data.len()))
+        .ok_or(Error::LimitExceeded("primitive capture size overflow"))?;
+    let mut state = capture.state.borrow_mut();
+    let next = state
+        .allocated
+        .checked_add(length)
+        .filter(|n| *n <= state.max_bytes)
+        .ok_or(Error::LimitExceeded("primitive capture budget exceeded"))?;
+    state
+        .records
+        .try_reserve(records.len())
+        .map_err(|_| Error::LimitExceeded("capture record allocation"))?;
+    state.allocated = next;
+    state.records.extend(records);
+    Ok(())
+}
+
+pub fn record_oracle_input(algorithm: AlgorithmId, data: &[u8]) -> Result<()> {
+    if let Some(buffer) = CaptureBuffer::new(data)? {
+        buffer.record(algorithm)?;
+    }
+    Ok(())
 }

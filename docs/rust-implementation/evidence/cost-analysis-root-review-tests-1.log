@@ -1,9 +1,0 @@
-................usage: analysis [-h] --run RUN --manifest-sha256 MANIFEST_SHA256 --output
-                OUTPUT
-analysis: error: write a fresh analysis output outside the immutable run directory
-.........
-----------------------------------------------------------------------
-Ran 25 tests in 26.961s
-
-OK
-{"output":"/tmp/sigma-analysis-fake-py37taeq-analysis.json","status":"PENDING"}

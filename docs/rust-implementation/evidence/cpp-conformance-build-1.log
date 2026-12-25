@@ -1,9 +1,0 @@
-Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
-/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/cpp/producer.cpp: In lambda function:
-/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/cpp/producer.cpp:185:9: error: this ‘for’ clause does not guard... [-Werror=misleading-indentation]
-  185 |         for (auto &thread : threads) thread.join(); return valid.load();
-      |         ^~~
-/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/cpp/producer.cpp:185:53: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-  185 |         for (auto &thread : threads) thread.join(); return valid.load();
-      |                                                     ^~~~~~
-cc1plus: all warnings being treated as errors

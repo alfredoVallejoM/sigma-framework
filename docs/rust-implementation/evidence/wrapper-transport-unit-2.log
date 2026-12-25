@@ -1,8 +1,0 @@
-test_duplicate_contract_response_is_rejected (tools.test_rust_wrapper_conformance.WrapperTransportTests.test_duplicate_contract_response_is_rejected) ... ok
-test_exact_authenticated_original_negative_inventory (tools.test_rust_wrapper_conformance.WrapperTransportTests.test_exact_authenticated_original_negative_inventory) ... ok
-test_first_mismatch_preserves_full_stdout_stderr_before_comparing (tools.test_rust_wrapper_conformance.WrapperTransportTests.test_first_mismatch_preserves_full_stdout_stderr_before_comparing) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.062s
-
-OK

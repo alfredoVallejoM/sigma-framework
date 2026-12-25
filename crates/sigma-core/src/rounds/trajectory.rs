@@ -71,6 +71,12 @@ pub struct Evaluation {
 }
 
 impl Evaluation {
+    /// Transfer the public output without copying a retained history or window.
+    /// Use digest_from_evaluation when the caller still needs the evaluation.
+    pub fn into_digest(self) -> Result<crate::outputs::Digest> {
+        crate::outputs::Digest::new(self.context, self.header, self.window)
+    }
+
     pub fn context(&self) -> &Context {
         &self.context
     }
@@ -310,7 +316,7 @@ fn transition(
                 backend
                     .execute(index, &tasks)?
                     .into_iter()
-                    .map(|result| result.value().to_vec())
+                    .map(|result| result.into_value())
                     .collect::<Vec<_>>()
             };
             let successor = if profile == RoundProfileId::Deep {
@@ -443,6 +449,53 @@ pub fn evaluate_deep_vector(
 ) -> Result<Evaluation> {
     require_history_context(context, Some(RoundProfileId::DeepVector))?;
     evaluate_profile(context, source, backend, cancellation, retain_trace)
+}
+
+/// Wide evaluation from borrowed message bytes, including optional trace.
+pub fn evaluate_wide_bytes(
+    context: &Context,
+    message: &[u8],
+    cancellation: Option<&CancellationToken>,
+    retain_trace: bool,
+) -> Result<Evaluation> {
+    evaluate_wide(
+        context,
+        &crate::sources::SliceSource::new(message),
+        cancellation,
+        retain_trace,
+    )
+}
+
+pub fn evaluate_deep_bytes(
+    context: &Context,
+    message: &[u8],
+    backend: &dyn DeepBranchBackend,
+    cancellation: Option<&CancellationToken>,
+    retain_trace: bool,
+) -> Result<Evaluation> {
+    evaluate_deep(
+        context,
+        &crate::sources::SliceSource::new(message),
+        backend,
+        cancellation,
+        retain_trace,
+    )
+}
+
+pub fn evaluate_deep_vector_bytes(
+    context: &Context,
+    message: &[u8],
+    backend: &dyn DeepBranchBackend,
+    cancellation: Option<&CancellationToken>,
+    retain_trace: bool,
+) -> Result<Evaluation> {
+    evaluate_deep_vector(
+        context,
+        &crate::sources::SliceSource::new(message),
+        backend,
+        cancellation,
+        retain_trace,
+    )
 }
 
 #[cfg(test)]

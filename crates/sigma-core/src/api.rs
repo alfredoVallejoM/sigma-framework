@@ -10,7 +10,7 @@ pub use crate::{
 use crate::{
     Result,
     backends::DeepBranchBackend,
-    outputs::{digest_from_evaluation, verify_full},
+    outputs::verify_full,
     rounds::{
         control::CancellationToken,
         evaluate::{Evaluation, evaluate as evaluate_source, evaluate_bytes},
@@ -33,13 +33,7 @@ pub fn hash_bytes(
     backend: Option<&dyn DeepBranchBackend>,
     cancellation: Option<&CancellationToken>,
 ) -> Result<Digest> {
-    digest_from_evaluation(&evaluate_bytes(
-        context,
-        message,
-        backend,
-        cancellation,
-        false,
-    )?)
+    evaluate_bytes(context, message, backend, cancellation, false)?.into_digest()
 }
 
 pub fn hash_file(
@@ -59,14 +53,8 @@ pub fn hash_reader(
     backend: Option<&dyn DeepBranchBackend>,
     cancellation: Option<&CancellationToken>,
 ) -> Result<Digest> {
-    digest_from_evaluation(&crate::sources::evaluate_reader(
-        context,
-        reader,
-        policy,
-        backend,
-        cancellation,
-        false,
-    )?)
+    crate::sources::evaluate_reader(context, reader, policy, backend, cancellation, false)?
+        .into_digest()
 }
 
 pub fn verify(
@@ -75,4 +63,13 @@ pub fn verify(
     expected_context: &Context,
 ) -> Result<bool> {
     verify_full(source, digest, expected_context, None)
+}
+
+/// Check a borrowed message without first copying its bytes into a Vec.
+pub fn verify_bytes(message: &[u8], digest: &Digest, expected_context: &Context) -> Result<bool> {
+    verify(
+        &crate::sources::SliceSource::new(message),
+        digest,
+        expected_context,
+    )
 }

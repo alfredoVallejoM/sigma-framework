@@ -31,7 +31,7 @@ use std::{
 
 const MAX_REQUEST: u64 = 16 * 1024 * 1024;
 
-fn hex(data: &[u8]) -> String {
+pub(crate) fn hex(data: &[u8]) -> String {
     const DIGITS: &[u8; 16] = b"0123456789abcdef";
     let mut result = String::with_capacity(data.len() * 2);
     for &byte in data {
@@ -40,7 +40,7 @@ fn hex(data: &[u8]) -> String {
     }
     result
 }
-fn unhex(data: &str) -> Result<Vec<u8>> {
+pub(crate) fn unhex(data: &str) -> Result<Vec<u8>> {
     if !data.len().is_multiple_of(2) {
         return Err(Error::InvalidInput("odd hexadecimal input"));
     }
@@ -288,7 +288,7 @@ fn evaluate_request(request: &Value) -> Result<Value> {
     Ok(outputs)
 }
 
-fn route_request(request: &Value) -> Result<Value> {
+pub(crate) fn route_request(request: &Value) -> Result<Value> {
     let route = text(request, "route")?;
     if route == "bytes" {
         return evaluate_request(request);
@@ -375,7 +375,7 @@ fn route_request(request: &Value) -> Result<Value> {
     Ok(json!({"context":blob(&context.to_bytes()?),"digest":blob(&digest.to_bytes()?)}))
 }
 
-fn codec_request(request: &Value) -> Result<Value> {
+pub(crate) fn codec_request(request: &Value) -> Result<Value> {
     let input = unhex(text(request, "input_hex")?)?;
     let result = match text(request, "parser")? {
         "context" => Context::from_bytes(&input).and_then(|value| value.to_bytes()),

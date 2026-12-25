@@ -1,9 +1,0 @@
-test_duplicate_json_response_key_is_rejected (tools.test_rust_native_cost_check.CostPreflightTests.test_duplicate_json_response_key_is_rejected) ... ok
-test_first_native_disagreement_preserves_both_complete_streams (tools.test_rust_native_cost_check.CostPreflightTests.test_first_native_disagreement_preserves_both_complete_streams) ... ok
-test_observation_capabilities_and_canonical_counter_rows (tools.test_rust_native_cost_check.CostPreflightTests.test_observation_capabilities_and_canonical_counter_rows) ... ok
-test_wire_disagreement_records_first_byte_and_lengths (tools.test_rust_native_cost_check.CostPreflightTests.test_wire_disagreement_records_first_byte_and_lengths) ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 0.104s
-
-OK

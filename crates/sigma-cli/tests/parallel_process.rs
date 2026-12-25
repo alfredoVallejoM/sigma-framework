@@ -15,6 +15,11 @@ use sigma_core::{
     spec::ids::{AlgorithmId, DomainId},
 };
 
+// Prevent a concurrent test's fork from inheriting an open file descriptor
+// while an executable fixture is being written (Linux ETXTBSY). Workers in
+// each pool still run concurrently. Tests using read-only binaries may overlap.
+static EXECUTABLE_FIXTURES: std::sync::RwLock<()> = std::sync::RwLock::new(());
+
 fn worker() -> &'static Path {
     Path::new(env!("CARGO_BIN_EXE_sigma-worker"))
 }
@@ -45,6 +50,9 @@ impl Drop for Scratch {
 
 #[test]
 fn native_processes_match_serial_values_and_observations() {
+    let _fixture_guard = EXECUTABLE_FIXTURES
+        .read()
+        .unwrap_or_else(|e| e.into_inner());
     for suite in [Suite::Deep, Suite::DeepVector] {
         let context = Context::for_suite(suite, b"native process conformance", &[], &[]).unwrap();
         let (expected, counts, physical, inputs) = {
@@ -81,6 +89,9 @@ fn native_processes_match_serial_values_and_observations() {
 
 #[test]
 fn native_ipc_streams_large_generic_frames_and_capture() {
+    let _fixture_guard = EXECUTABLE_FIXTURES
+        .read()
+        .unwrap_or_else(|e| e.into_inner());
     let task = DeepBranchTask::new(
         0,
         AlgorithmId::Blake2b512,
@@ -107,21 +118,34 @@ fn native_ipc_streams_large_generic_frames_and_capture() {
 
 #[cfg(target_os = "linux")]
 fn children_for_worker(worker: &Path) -> BTreeSet<u32> {
+    // Per-thread children files may be absent on Linux without CONFIG_CHECKPOINT_RESTORE.
+    // Always check the parent identity; workers belonging to another test do not count.
     let mut matching = BTreeSet::new();
-    for task in std::fs::read_dir("/proc/self/task").unwrap() {
-        let path = task.unwrap().path().join("children");
-        for pid in std::fs::read_to_string(path)
-            .unwrap_or_default()
-            .split_whitespace()
+    let parent = std::process::id();
+    for entry in std::fs::read_dir("/proc").unwrap() {
+        let path = entry.unwrap().path();
+        let Some(pid) = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .and_then(|n| n.parse::<u32>().ok())
+        else {
+            continue;
+        };
+        let Ok(status) = std::fs::read_to_string(path.join("status")) else {
+            continue;
+        };
+        if status
+            .lines()
+            .find_map(|line| line.strip_prefix("PPid:")?.trim().parse::<u32>().ok())
+            != Some(parent)
         {
-            let Ok(command) = std::fs::read(format!("/proc/{pid}/cmdline")) else {
-                continue;
-            };
-            if command.split(|&byte| byte == 0).next()
-                == Some(worker.as_os_str().as_encoded_bytes())
-            {
-                matching.insert(pid.parse().unwrap());
-            }
+            continue;
+        }
+        let Ok(command) = std::fs::read(path.join("cmdline")) else {
+            continue;
+        };
+        if command.split(|&byte| byte == 0).next() == Some(worker.as_os_str().as_encoded_bytes()) {
+            matching.insert(pid);
         }
     }
     matching
@@ -130,6 +154,9 @@ fn children_for_worker(worker: &Path) -> BTreeSet<u32> {
 #[cfg(target_os = "linux")]
 #[test]
 fn process_pool_is_reused_per_evaluation_and_reaped_before_return() {
+    let _fixture_guard = EXECUTABLE_FIXTURES
+        .write()
+        .unwrap_or_else(|e| e.into_inner());
     use sigma_core::instrumentation::{Phase, PhaseEventKind, observe_phases};
     use std::{cell::RefCell, rc::Rc};
     let scratch = Scratch::new();
@@ -165,6 +192,9 @@ fn script(path: &Path, contents: &str) {
 #[cfg(unix)]
 #[test]
 fn startup_eof_and_invalid_protocol_fail_without_fallback() {
+    let _fixture_guard = EXECUTABLE_FIXTURES
+        .write()
+        .unwrap_or_else(|e| e.into_inner());
     let scratch = Scratch::new();
     for (name, body) in [
         ("exit worker", "#!/bin/sh\nexit 37\n"),
@@ -186,6 +216,9 @@ fn startup_eof_and_invalid_protocol_fail_without_fallback() {
 #[cfg(target_os = "linux")]
 #[test]
 fn cancellation_kills_and_waits_children_blocked_before_handshake() {
+    let _fixture_guard = EXECUTABLE_FIXTURES
+        .write()
+        .unwrap_or_else(|e| e.into_inner());
     use std::time::{Duration, Instant};
     let scratch = Scratch::new();
     let path = scratch.0.join("blocked worker");

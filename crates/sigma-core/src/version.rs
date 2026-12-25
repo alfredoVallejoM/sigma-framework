@@ -9,3 +9,6 @@ pub const CONTEXT_WIRE_VERSION: u16 = 3;
 pub const DIGEST_WIRE_VERSION: u16 = 3;
 pub const EVIDENCE_WIRE_VERSION: u16 = 3;
 pub const ACTIVE_SUITE_FAMILIES: [&str; 3] = ["Sigma-Wide", "Sigma-Deep", "Sigma-DeepVector"];
+
+pub const TRANSITIONAL_SUITE_FAMILIES: [&str; 0] = [];
+pub const SUPPORTED_SUITE_FAMILIES: [&str; 3] = ACTIVE_SUITE_FAMILIES;

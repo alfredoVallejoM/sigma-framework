@@ -7,7 +7,7 @@ use crate::{
         control::CancellationToken,
         trajectory::{evaluate_deep, evaluate_deep_vector, evaluate_wide},
     },
-    sources::{BytesSource, CanonicalSource},
+    sources::{CanonicalSource, SliceSource},
     spec::ids::RoundProfileId,
 };
 
@@ -55,7 +55,7 @@ pub fn evaluate_bytes(
 ) -> Result<Evaluation> {
     evaluate(
         context,
-        &BytesSource::new(message.to_vec()),
+        &SliceSource::new(message),
         backend,
         cancellation,
         retain_trace,

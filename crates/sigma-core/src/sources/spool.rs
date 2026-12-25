@@ -135,7 +135,7 @@ impl Spool {
         }))
     }
 
-    fn python_chunks(
+    fn shared_cursor_chunks(
         &self,
         chunk_size: usize,
         length_changed: &'static str,
@@ -158,7 +158,7 @@ impl Spool {
         }))
     }
 
-    fn python_snapshot(&self) -> Result<SpoolingStreamSource> {
+    fn shared_cursor_snapshot(&self) -> Result<SpoolingStreamSource> {
         self.ensure_open()?;
         let mut storage = self
             .storage
@@ -223,7 +223,7 @@ impl<'a> Iterator for SpoolChunks<'a> {
             return None;
         }
         let mut buffer = vec![0; self.chunk_size];
-        let shared_python_cursor = matches!(self.storage, ReplayLease::Shared(_));
+        let shared_cursor = matches!(self.storage, ReplayLease::Shared(_));
         let result = match &mut self.storage {
             ReplayLease::Exclusive(storage) => storage
                 .as_mut()
@@ -251,7 +251,7 @@ impl<'a> Iterator for SpoolChunks<'a> {
             }
             Ok(count) => {
                 self.read = match self.read.checked_add(count as u64) {
-                    Some(total) if shared_python_cursor || total <= self.expected => total,
+                    Some(total) if shared_cursor || total <= self.expected => total,
                     _ => {
                         self.done = true;
                         return Some(Err(Error::SourceChanged(self.length_changed)));
@@ -272,13 +272,13 @@ pub struct SpoolingStreamSource {
     spool: Spool,
 }
 
-struct PythonSpoolReplay<'a> {
+struct SharedCursorReplay<'a> {
     spool: &'a Spool,
     finalized: bool,
     length_changed: &'static str,
 }
 
-impl CanonicalSource for PythonSpoolReplay<'_> {
+impl CanonicalSource for SharedCursorReplay<'_> {
     fn byte_length(&self) -> Result<u64> {
         if !self.finalized {
             return Err(Error::InvalidState("incremental source is not finalized"));
@@ -289,15 +289,16 @@ impl CanonicalSource for PythonSpoolReplay<'_> {
 
     fn iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
         self.byte_length()?;
-        self.spool.python_chunks(chunk_size, self.length_changed)
+        self.spool
+            .shared_cursor_chunks(chunk_size, self.length_changed)
     }
 }
 
 impl SpoolingStreamSource {
     /// Preserve the original Python shared seek cursor without changing Rust replay leases.
     #[doc(hidden)]
-    pub fn python_replay(&self) -> impl CanonicalSource + '_ {
-        PythonSpoolReplay {
+    pub fn shared_cursor_replay(&self) -> impl CanonicalSource + '_ {
+        SharedCursorReplay {
             spool: &self.spool,
             finalized: true,
             length_changed: "spool length changed",
@@ -305,8 +306,9 @@ impl SpoolingStreamSource {
     }
 
     #[doc(hidden)]
-    pub fn python_iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
-        self.spool.python_chunks(chunk_size, "spool length changed")
+    pub fn shared_cursor_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
+        self.spool
+            .shared_cursor_chunks(chunk_size, "spool length changed")
     }
 
     pub fn new(reader: &mut dyn Read, policy: SourcePolicy) -> Result<Self> {
@@ -356,8 +358,8 @@ pub struct IncrementalSpoolSource {
 
 impl IncrementalSpoolSource {
     #[doc(hidden)]
-    pub fn python_replay(&self) -> impl CanonicalSource + '_ {
-        PythonSpoolReplay {
+    pub fn shared_cursor_replay(&self) -> impl CanonicalSource + '_ {
+        SharedCursorReplay {
             spool: &self.spool,
             finalized: self.finalized,
             length_changed: "incremental spool length changed",
@@ -365,15 +367,15 @@ impl IncrementalSpoolSource {
     }
 
     #[doc(hidden)]
-    pub fn python_iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
+    pub fn shared_cursor_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
         self.ensure_finalized()?;
         self.spool
-            .python_chunks(chunk_size, "incremental spool length changed")
+            .shared_cursor_chunks(chunk_size, "incremental spool length changed")
     }
 
     #[doc(hidden)]
-    pub fn python_snapshot(&self) -> Result<SpoolingStreamSource> {
-        self.spool.python_snapshot()
+    pub fn shared_cursor_snapshot(&self) -> Result<SpoolingStreamSource> {
+        self.spool.shared_cursor_snapshot()
     }
 
     pub fn new(policy: SourcePolicy) -> Result<Self> {

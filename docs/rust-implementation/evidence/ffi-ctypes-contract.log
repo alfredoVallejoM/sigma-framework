@@ -1,2 +1,0 @@
-Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
-{"assertions": 1508, "exports": 43, "report_sha256": "29d1197e040880523509d27768b3291f4a97ef83d1fedaf35a2fb6962be48eac", "status": "ok"}

@@ -1,6 +1,0 @@
-..
-----------------------------------------------------------------------
-Ran 2 tests in 0.200s
-
-OK
-Functional client checks only; Sigma: /home/alfred/Documentos/python/sigma-framework/.sigma-runtime/python-tests/py310-base/lib/python3.10/site-packages/sigma/__init__.py prefix: /home/alfred/Documentos/python/sigma-framework/.sigma-runtime/python-tests/py310-base

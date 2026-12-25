@@ -1,8 +1,0 @@
-Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
-# sigma.local/sigma.test
-/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/go1.27.5/go/pkg/tool/linux_amd64/link: running gcc failed: exit status 1
-/usr/bin/gcc -m64 -s -Wl,--build-id=0xfb8cdb86106f3bb5c7b75727c7ac5d108ec0d619 -o $WORK/b001/sigma.test -Wl,--export-dynamic-symbol=_cgo_panic -Wl,--export-dynamic-symbol=_cgo_topofstack -Wl,--export-dynamic-symbol=crosscall2 -Wl,--compress-debug-sections=zlib /tmp/go-link-328790256/go.o /tmp/go-link-328790256/000000.o /tmp/go-link-328790256/000001.o /tmp/go-link-328790256/000002.o /tmp/go-link-328790256/000003.o /tmp/go-link-328790256/000004.o /tmp/go-link-328790256/000005.o /tmp/go-link-328790256/000006.o /tmp/go-link-328790256/000007.o /tmp/go-link-328790256/000008.o /tmp/go-link-328790256/000009.o /tmp/go-link-328790256/000010.o /tmp/go-link-328790256/000011.o /tmp/go-link-328790256/000012.o /tmp/go-link-328790256/000013.o /tmp/go-link-328790256/000014.o /tmp/go-link-328790256/000015.o /tmp/go-link-328790256/000016.o /home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.so -Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225 -lsigma /home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.so -Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225 -lpthread -no-pie
-/usr/bin/ld: no se puede encontrar -lsigma: No existe el archivo o el directorio
-collect2: error: ld returned 1 exit status
-
-FAIL	sigma.local/sigma [build failed]

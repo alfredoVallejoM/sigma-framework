@@ -1,7 +1,0 @@
-Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
-    Updating crates.io index
-     Locking 25 packages to highest Rust 1.99 compatible versions
-      Adding blake2 v0.10.6 (available: v0.11.0)
-      Adding generic-array v0.14.7 (available: v0.14.9)
-      Adding sha2 v0.10.9 (available: v0.11.3)
-      Adding sha3 v0.10.8 (available: v0.10.9)

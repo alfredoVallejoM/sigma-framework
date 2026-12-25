@@ -1,5 +1,0 @@
-Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
-Downloading cpython-3.10.22-linux-x86_64-gnu (download) (28.0MiB)
- Downloaded cpython-3.10.22-linux-x86_64-gnu (download)
-Installed Python 3.10.22 in 3.19s
- + cpython-3.10.22-linux-x86_64-gnu

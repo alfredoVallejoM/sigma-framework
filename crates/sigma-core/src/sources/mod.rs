@@ -33,6 +33,31 @@ pub trait CanonicalSource {
     fn iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>>;
 }
 
+/// Borrow a replayable slice for one or more synchronous evaluations.
+/// Neither the returned digest nor an evaluation borrows the input.
+#[derive(Clone, Copy, Debug)]
+pub struct SliceSource<'a>(&'a [u8]);
+
+impl<'a> SliceSource<'a> {
+    pub fn new(data: &'a [u8]) -> Self {
+        Self(data)
+    }
+}
+
+impl CanonicalSource for SliceSource<'_> {
+    fn byte_length(&self) -> Result<u64> {
+        Ok(self.0.len() as u64)
+    }
+    fn iter_chunks(&self, chunk_size: usize) -> Result<SourceChunks<'_>> {
+        validate_chunk_size(chunk_size)?;
+        Ok(Box::new(
+            self.0
+                .chunks(chunk_size)
+                .map(|part| Ok(Cow::Borrowed(part))),
+        ))
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct BytesSource {
     data: Vec<u8>,

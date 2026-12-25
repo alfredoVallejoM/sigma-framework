@@ -1,1 +1,0 @@
-"""Canonical Sigma state evolution."""

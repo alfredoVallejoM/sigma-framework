@@ -353,14 +353,41 @@ impl<'a> DeepBranchFrame<'a> {
         })
     }
     pub fn to_bytes(&self) -> Result<Vec<u8>> {
+        self.encode_parts(&self.context.to_bytes()?, &self.state_frame.to_bytes()?)
+    }
+
+    /// The context and state are immutable within a round. Serialize them once,
+    /// keeping per-branch validation and independently owned output buffers.
+    pub(super) fn map_round<T>(
+        context: &'a Context,
+        index: u64,
+        frame: StateFrame<'a>,
+        mut emit: impl FnMut(u16, AlgorithmId, Vec<u8>) -> Result<T>,
+    ) -> Result<Vec<T>> {
+        let context_bytes = context.to_bytes()?;
+        let state_bytes = frame.to_bytes()?;
+        context
+            .fields()
+            .joint_algorithms
+            .iter()
+            .enumerate()
+            .map(|(position, &algorithm)| {
+                let branch = Self::new(context, index, position, algorithm, frame.clone())?;
+                let payload = branch.encode_parts(&context_bytes, &state_bytes)?;
+                emit(position as u16, algorithm, payload)
+            })
+            .collect()
+    }
+
+    fn encode_parts(&self, context: &[u8], state: &[u8]) -> Result<Vec<u8>> {
         encode_transcript(
             DomainId::HistoryDeepBranchFrame,
             [
-                (1, self.context.to_bytes()?.as_slice()),
+                (1, context),
                 (2, self.round_index.to_be_bytes().as_slice()),
                 (3, (self.branch_index as u16).to_be_bytes().as_slice()),
                 (4, u16::from(self.algorithm).to_be_bytes().as_slice()),
-                (5, self.state_frame.to_bytes()?.as_slice()),
+                (5, state),
             ],
         )
     }

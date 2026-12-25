@@ -75,6 +75,10 @@ impl DeepBranchResult {
         &self.value
     }
 
+    pub(crate) fn into_value(self) -> Vec<u8> {
+        self.value
+    }
+
     pub fn primitive_counts(&self) -> &[PrimitiveCount] {
         &self.observations.compatibility
     }

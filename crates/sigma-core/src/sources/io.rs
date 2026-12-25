@@ -5,7 +5,7 @@ use std::{io::Read, path::Path};
 use crate::{
     Error, Result,
     backends::DeepBranchBackend,
-    outputs::digest::{Digest, digest_from_evaluation},
+    outputs::digest::Digest,
     rounds::{
         control::{CancellationToken, check_cancellation},
         evaluate::{Evaluation, evaluate},
@@ -69,14 +69,7 @@ pub fn digest_file(
     backend: Option<&dyn DeepBranchBackend>,
     cancellation: Option<&CancellationToken>,
 ) -> Result<Digest> {
-    digest_from_evaluation(&evaluate_file(
-        context,
-        path,
-        options,
-        backend,
-        cancellation,
-        false,
-    )?)
+    evaluate_file(context, path, options, backend, cancellation, false)?.into_digest()
 }
 
 pub fn evaluate_reader(

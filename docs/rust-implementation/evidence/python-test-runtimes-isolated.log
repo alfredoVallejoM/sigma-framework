@@ -1,8 +1,0 @@
-Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
-Downloading cpython-3.13.18-linux-x86_64-gnu (download) (34.0MiB)
-Downloading cpython-3.10.22-linux-x86_64-gnu (download) (28.0MiB)
- Downloaded cpython-3.10.22-linux-x86_64-gnu (download)
- Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
-Installed 2 versions in 6.26s
- + cpython-3.10.22-linux-x86_64-gnu
- + cpython-3.13.18-linux-x86_64-gnu

@@ -5,7 +5,7 @@ use std::sync::Arc;
 use crate::{
     Context, Error, Result,
     backends::DeepBranchBackend,
-    outputs::digest::{Digest, digest_from_evaluation},
+    outputs::digest::Digest,
     rounds::{
         control::{CancellationToken, check_cancellation},
         evaluate::{Evaluation, evaluate},
@@ -107,10 +107,7 @@ impl Hasher {
 
     pub fn checkpoint(&mut self, cancellation: Option<&CancellationToken>) -> Result<Checkpoint> {
         let (offset, evaluation) = self.checkpoint_evaluation(cancellation, false)?;
-        Ok(Checkpoint::new(
-            offset,
-            digest_from_evaluation(&evaluation)?,
-        ))
+        Ok(Checkpoint::new(offset, evaluation.into_digest()?))
     }
 
     pub fn finalize_evaluation(
@@ -137,7 +134,7 @@ impl Hasher {
     }
 
     pub fn finalize(&mut self, cancellation: Option<&CancellationToken>) -> Result<Digest> {
-        digest_from_evaluation(&self.finalize_evaluation(cancellation, false)?)
+        self.finalize_evaluation(cancellation, false)?.into_digest()
     }
 
     pub fn close(&mut self) {

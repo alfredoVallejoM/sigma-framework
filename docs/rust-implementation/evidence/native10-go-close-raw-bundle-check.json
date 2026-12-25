@@ -1,0 +1,17 @@
+{
+  "archive": {
+    "bytes": 33257525,
+    "name": "native10-go-close-raw-20261225-1.tar.gz",
+    "sha256": "05052bf0abf7fcb5e0b1f8f7870dd714f7b4136b66641bf92f0422a6642388f6"
+  },
+  "external_executables": 4,
+  "manifest_bytes": 538606,
+  "manifest_sha256": "fbf992dcc7317eed5cf831067674718b78f3a3b43f28df61d0665c44e3a9a14e",
+  "members": 2746,
+  "original_bytes": 94856142,
+  "original_payloads": 2745,
+  "schema": "sigma-go-close-final-raw-bundle-check-v1",
+  "status": "PASS",
+  "total_uncompressed_member_bytes": 95394748,
+  "verification": "All regular archive members reopened and checked against original size/SHA256; no source files modified. Final integral attestation remains separate."
+}

@@ -1,0 +1,31 @@
+{
+  "candidate_issued_files": 18,
+  "commands": 26,
+  "file_kinds": [
+    "context.bin",
+    "message.bin",
+    "digest.bin"
+  ],
+  "functional_clients_executed_by_reviewer": false,
+  "interpreters": [
+    {
+      "complete_readback_cases": 3,
+      "module": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-package-rollback-20261225-3/python-0/lib/python3.10/site-packages/sigma",
+      "preserved_candidate_files": 9,
+      "restored_modules": 38
+    },
+    {
+      "complete_readback_cases": 3,
+      "module": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-package-rollback-20261225-3/python-1/lib/python3.13/site-packages/sigma",
+      "preserved_candidate_files": 9,
+      "restored_modules": 38
+    }
+  ],
+  "modules_restored_per_interpreter": 38,
+  "package_installs_executed_by_reviewer": false,
+  "reviewer": "/root/rust_integral_closure_review",
+  "run_receipt_sha256": "5a736e7aca2e91e4aba58325f8b2815085b6cffdab55de7946e87c546922cb9e",
+  "schema": "sigma-integral-final-wheel11-rollback-independent-v1",
+  "status": "PASS",
+  "streams": 52
+}

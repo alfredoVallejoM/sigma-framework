@@ -1,0 +1,21 @@
+{
+  "ActiveState": "active",
+  "CPUQuotaPerSecUSec": "infinity",
+  "CPUUsageNSec": 16380892429000,
+  "ControlGroup": "",
+  "ExecMainCode": 1,
+  "ExecMainExitTimestamp": "Fri 2026-12-25 15:10:02 CET",
+  "ExecMainStartTimestamp": "Fri 2026-12-25 10:16:06 CET",
+  "ExecMainStatus": 0,
+  "LimitCPU": "infinity",
+  "MainPID": 0,
+  "MemoryPeak": 919453696,
+  "Restart": "no",
+  "Result": "success",
+  "RuntimeMaxUSec": "infinity",
+  "SubState": "exited",
+  "meaning": "RemainAfterExit preserves the success receipt; MainPID=0 and SubState=exited, no acquisition process is running. MemoryPeak belongs to acquisition, not the compiler guard.",
+  "observation": "systemctl --user show; original service was not restarted or modified",
+  "schema": "sigma-native-cost-service-final-observation-v1",
+  "unit": "sigma-rust-cost-final-20261225-1.service"
+}

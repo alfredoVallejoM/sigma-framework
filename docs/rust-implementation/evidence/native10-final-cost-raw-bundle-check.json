@@ -1,0 +1,14 @@
+{
+  "archive": {
+    "bytes": 6771419,
+    "name": "native10-final-cost-raw-20261225-1.tar.gz",
+    "sha256": "79ba245808d9ba5740b7525ec90d991609ce97f6b2ef851ab7f5d96570594d67"
+  },
+  "external_files": 27,
+  "manifest_sha256": "8c1a2caa1fc5b4e92021c1b894c840ff596a6eb7b4454084b3d1ba72d1fc5496",
+  "members": 12058,
+  "original_bytes": 81951289,
+  "schema": "sigma-native10-final-raw-bundle-check-v1",
+  "status": "PASS",
+  "verification": "Every regular archive member matched original size/SHA256; original files were not edited; all independently authenticated paths compared to verified custody identities."
+}

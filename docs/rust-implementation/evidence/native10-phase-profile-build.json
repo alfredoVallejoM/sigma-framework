@@ -1,0 +1,1414 @@
+{
+  "CPU_or_wall_timeout": null,
+  "binaries": {
+    "phase-wall": {
+      "bytes": 5906304,
+      "sha256": "3937754ecdbfce02fe999e7c96f7a1dc8a16f2e61ba2597611cf9b539a21a35f"
+    },
+    "phase-wall-selfcheck": {
+      "bytes": 7245320,
+      "sha256": "3d33615a608b5da2925a932c39e3b54fe888b2bfc08ed6da9b59480399e1919d"
+    }
+  },
+  "build_script": {
+    "bytes": 5375,
+    "sha256": "539dc8189c6f6918a1b4f835f7de5b985407c17b89a11538fa0bbb01c94394a4"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1",
+      "name": "rustc-version",
+      "status": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "b569b0c98ea3133c7252b4b8ea6b39b7b353813df0dd5f5c412c355691424112"
+      }
+    },
+    {
+      "argv": [
+        "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "debuginfo=1",
+        "-L",
+        "dependency=/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps",
+        "--extern",
+        "libc=/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblibc-7de8009d035cdc53.rlib",
+        "--extern",
+        "serde_json=/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_json-259c5f33d4598e5e.rlib",
+        "--extern",
+        "sigma_core=/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/libfixed_candidate_sigma_core.rlib",
+        "--crate-name",
+        "native_phase_profile",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1/native-phase-profile.rs",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1/phase-wall"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1",
+      "name": "compile-wrapper",
+      "status": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "codegen-units=1",
+        "-C",
+        "debuginfo=1",
+        "-L",
+        "dependency=/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps",
+        "--extern",
+        "libc=/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblibc-7de8009d035cdc53.rlib",
+        "--extern",
+        "serde_json=/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_json-259c5f33d4598e5e.rlib",
+        "--extern",
+        "sigma_core=/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/libfixed_candidate_sigma_core.rlib",
+        "--test",
+        "--crate-name",
+        "native_phase_profile_selfcheck",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1/native-phase-profile.rs",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1/phase-wall-selfcheck"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1",
+      "name": "compile-selfcheck",
+      "status": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1/phase-wall-selfcheck",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-phase-profile-20261225-1",
+      "name": "synthetic-selfchecks",
+      "status": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 242,
+        "sha256": "98934dadb11973ed95a63747841f532fadd20708fdd8aa33f44b7527f4f44001"
+      }
+    }
+  ],
+  "custody_after": {
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc": {
+      "bytes": 647376,
+      "sha256": "f3834d26669b03f6855fa54bd2381443123e860167bc0c7a8dd137e5cf6e5e4f"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/librustc_driver-999a121de2f042be.so": {
+      "bytes": 158319840,
+      "sha256": "f45c41337f1516bb9f4d504a2a507202a01c431fc2063334913dde5480ffee03"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libaddr2line-df57c875825aae11.rlib": {
+      "bytes": 28744,
+      "sha256": "7d5faa10ada9e68002f8095e447e5e180aac98e5c462112bf30e33933a8a38a3"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libadler2-c92358cf71ab9d80.rlib": {
+      "bytes": 10604,
+      "sha256": "e6f0cbed050616bd9f99d4740996b4c618a19076d00aa6866e435a4493e890c3"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/liballoc-a8d2bee804de7f49.rlib": {
+      "bytes": 1027344,
+      "sha256": "314cf1b77fb97fb37b101ddbf7bf2aa2f23dc4592526e930096dd587a57ee276"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcfg_if-276f567c6e916760.rlib": {
+      "bytes": 5282,
+      "sha256": "37c588690acbf4b69a9bab259034e106492b36ffd0da467e9437ac2f20931603"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-2ae2df7d631cccc2.rlib": {
+      "bytes": 4612294,
+      "sha256": "750af4390d1114744fa53efd851f0f682f7aacca0bcb900d12e98a56a9156132"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcore-667b96598095cbda.rlib": {
+      "bytes": 3142636,
+      "sha256": "c15838ef7badc5864374c239ca1ba61f2a38e75258a75424ad302ac3f0cb5599"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgetopts-0ed6ac41bd0ec920.rlib": {
+      "bytes": 751220,
+      "sha256": "9fe03a401592e383864cca41faccec40536d3ae83af061fa84e71e5c65f56925"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgimli-ccadb29741f100ae.rlib": {
+      "bytes": 1060094,
+      "sha256": "753b666aac5863f3aca31ee79d87a2f1de449c9a20ff9d539d4bce9f232c2a94"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libhashbrown-a866a54442f41e1a.rlib": {
+      "bytes": 42400,
+      "sha256": "ee8209ba5e81d8b862f508680fd6eeedd6804dc5ec0fe60040b2a228c46bb27d"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/liblibc-00ed1c777b5c740b.rlib": {
+      "bytes": 32610,
+      "sha256": "d797bbca6777aa7cb4393bfc89581dee5e4f7d7e7c86f241e9f0773c6f21a84f"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libmemchr-a82e71cb639e1c05.rlib": {
+      "bytes": 425674,
+      "sha256": "863b3aca5a3166361cd26673f9a380ca994dfa2662d389bea946acc06b6cc789"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libminiz_oxide-a9ecb409b41a7a16.rlib": {
+      "bytes": 114206,
+      "sha256": "45876922e1d420919baa5c3e074e8d29c12cd9f2b65e0010f7fa8a535f9dfab8"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject-3804a19dce00e58e.rlib": {
+      "bytes": 276568,
+      "sha256": "9dfc587a64d94a3e1c617ff34e694dfe7bde88f190ab157610c3185189d1af58"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_abort-b7133f5b77305b61.rlib": {
+      "bytes": 11476,
+      "sha256": "cb23ec82709b016b305d457f893f23d341c9c8fcb9f897b0c2747b5b43b0913f"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_unwind-9c7be438a18dddd7.rlib": {
+      "bytes": 36798,
+      "sha256": "b202594269a703d92e5008109e1116c3d2b76e49e6d267f2c4c8c8cc2a1ed5eb"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libproc_macro-b65ef0711b0c0bc7.rlib": {
+      "bytes": 4514384,
+      "sha256": "bd4beb4d6cdd3cad281c86c9189690c29e54f9b23cc13984c298dd394277bdd0"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libprofiler_builtins-0ffc34a329b998ac.rlib": {
+      "bytes": 499864,
+      "sha256": "e2d92758b2eb822277c5691b80b59ae86a714fdcfffef20057eedd9bc44d6bce"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_demangle-f424ec8139a3c700.rlib": {
+      "bytes": 241166,
+      "sha256": "ca5365533277923543d7c5c9e609a6204f40ab88e39fc41dec6a6c868af9c698"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_literal_escaper-593ddd7d8172bc83.rlib": {
+      "bytes": 5456,
+      "sha256": "b36c1013c91dd626fe7f71dabd9973270aae58b78235590d007a59c7ce44e496"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-d711658231dabeba.rlib": {
+      "bytes": 5544,
+      "sha256": "1ecf1148a8f906c68ad8d2078de14c9d0562015bfe7189fb51bd124526beca99"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_core-9b5da76dfc4ac20c.rlib": {
+      "bytes": 5542,
+      "sha256": "2d2fe1af330d7b85708dec8f7bd7af1bfdaabb6cdfd0f03c16f4a0d2ceb7a863"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_std-f0d350f8e9074f2b.rlib": {
+      "bytes": 5516,
+      "sha256": "896e9ffe03305d5d8fe8bedc489658b05c0250a89eb0af15ff32409afd3f496a"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-44675f186029a4cd.rlib": {
+      "bytes": 12240594,
+      "sha256": "fac69b9ff15fec1098a5de2ec37129dbbb95d8234c43b28d09f619f62fa2538f"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-44675f186029a4cd.so": {
+      "bytes": 2857168,
+      "sha256": "eecfd9cf54451e1f7f89d14d72dea1e47c12a4e4de68ce17ea133fb2cf03aa09"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_detect-fa6b165c4e946934.rlib": {
+      "bytes": 69402,
+      "sha256": "a18acbe3b8e0ff89899bc79c7cabad152a71f3bdd864b8ffbdc7e21e399a755f"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libsysroot-bb936d41c642710b.rlib": {
+      "bytes": 5364,
+      "sha256": "b5c0fff8eaa903066a0974d37380729174773011bd54ccb2c05f47cbba9d8346"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libtest-6cd7df0c60c9e6ae.rlib": {
+      "bytes": 7393040,
+      "sha256": "0abde59a843bbc0035129124558914f7eae976fbc2687ee8239f5dee3985fa11"
+    },
+    "/home/alfred/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunwind-f8ca72da0011281d.rlib": {
+      "bytes": 5354,
+      "sha256": "46bbbb22b2928d691d3cf69f69107683b0085b06da5e5503c32ba801cf377dc5"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/libfixed_candidate_sigma_core.rlib": {
+      "bytes": 3273614,
+      "sha256": "cd25068fe72c6da5d40ea5296473f03f21689d105eaae936095d322ff4bcd592"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/manifest.json": {
+      "bytes": 15869,
+      "sha256": "32fe6dcd9f40dd2477d244569666afcf60846e3a28a018c4346ac271cbb8b84d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cargo-guard.py": {
+      "bytes": 2132,
+      "sha256": "03eb33b51e6fe2b4f1e156ee28bda8458b01532802c721d91500b4f4a67ddd23"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/analysis.json": {
+      "bytes": 5727251,
+      "sha256": "4c322c4cf1316ba0a6c12adf93788c40a13378daf9279ab9bf0a8f4f4d92793c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/campaign-complete.json": {
+      "bytes": 332,
+      "sha256": "4f02db2782ba40f113dd63f83fc569875c1910a0389b28769c64c617dc39f443"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/diagnostics/corpus/baseline_0321_128_0.context": {
+      "bytes": 263,
+      "sha256": "26b631fa4e1e1ec91605823f8080c3c956bc500652928bf6562aabb21cc56d98"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/diagnostics/corpus/baseline_0323_128_0.context": {
+      "bytes": 263,
+      "sha256": "9ed821bd86b17ef9471d46a5fc9e2583ec7b53d89ceec05df4381543a9c65bdc"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/diagnostics/corpus/baseline_0324_128_0.context": {
+      "bytes": 263,
+      "sha256": "7dc8881c6e7ff718d7f17cdb8824b48144e3f038989e4c5a43ead292cdd03470"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/diagnostics/corpus/inputs/23a13c105f928acc02ac970aefcaf4db1edf2014e35b4c7a7941a90d8bc8b951.bin": {
+      "bytes": 128,
+      "sha256": "23a13c105f928acc02ac970aefcaf4db1edf2014e35b4c7a7941a90d8bc8b951"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/diagnostics/corpus/inputs/f7a9371fb0c3b8fc7618a9d26fb213ea7eb6a2abaff4df69c8b7778b62b36c88.bin": {
+      "bytes": 128,
+      "sha256": "f7a9371fb0c3b8fc7618a9d26fb213ea7eb6a2abaff4df69c8b7778b62b36c88"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/diagnostics/corpus/inputs/fc29280e8df5b00eacbec40347530e1027bd7680392d2064f9f6a7309d7dc5ac.bin": {
+      "bytes": 128,
+      "sha256": "fc29280e8df5b00eacbec40347530e1027bd7680392d2064f9f6a7309d7dc5ac"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/cost-runs/final-linux-x86_64-20261225-1/diagnostics/manifest.json": {
+      "bytes": 609582,
+      "sha256": "9711751ff786e598e27717b43b4f1be21f97d1613e9458aa883abbcd5b300ee2"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/jobs/native-phase-profile-20261225.rs": {
+      "bytes": 10084,
+      "sha256": "b6d4bb389a5d84f3c1687e0691efca6987e3547172db550c970ade891f30ad06"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/jobs/native-phase-profile-plan-20261225.json": {
+      "bytes": 6734,
+      "sha256": "4893e7e7757d341fcabcd2c87970295f5c8ac88f48ded592c1c05f3dc902ff59"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/run-limited": {
+      "bytes": 1490,
+      "sha256": "bd221b4195ed031deb2aa2f93ec298be4a04cae1752e4452083c72a62343e6dc"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/.cargo/config.toml": {
+      "bytes": 17,
+      "sha256": "641596c9b874de076e06ae9142a5befa2c157204597bbc07ff02c3071ac41a86"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/Cargo.lock": {
+      "bytes": 9252,
+      "sha256": "78a0f41af17dd4b57e12973dc2c6bd34b9259e097eeb50293997a09f5e3e5407"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/Cargo.toml": {
+      "bytes": 393,
+      "sha256": "fdf0dc30f577a4d03e0506f69669a0674962262b3fd6d926ab415f0bb2e14fa5"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/benchmarks/native/rust_client.rs": {
+      "bytes": 11950,
+      "sha256": "963d1a16fa213fe000c9be13b59abeace89d9009ad9d4ac17ba9b0f00f531b12"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/fixtures/cases.jsonl": {
+      "bytes": 2648406,
+      "sha256": "6a8fb3929548e14e46bc964510a48781ff0ff4ae055b8d3c3c3bd45a8d5bd2fc"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/fixtures/expected/baseline/0321/128/0.json.gz": {
+      "bytes": 9821,
+      "sha256": "acdf989443d53e48ef3b8b7bcc6ea506369aedbbd078c96a262b207c11666c87"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/fixtures/expected/baseline/0323/128/0.json.gz": {
+      "bytes": 20373,
+      "sha256": "81d2589bd22eda37d550f1fe82762f27ab85c1dbeeb9d1f1a0b6114a308e3865"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/fixtures/expected/baseline/0324/128/0.json.gz": {
+      "bytes": 37139,
+      "sha256": "6ae5ebc95230d0c736daea2047933a889299ce3ead98ca43ac8921210e7880e7"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/conformance/fixtures/manifest.json": {
+      "bytes": 89888,
+      "sha256": "48bb4385012542ed001bc05842bfa2025fac8679f7e49e5b09b1ffc357aaff52"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli/Cargo.toml": {
+      "bytes": 399,
+      "sha256": "1db1b014e4c00f50a3c5c075f4b447b07c1e0f9dda47adfcb3250ecb2074f45f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli/src/bin/sigma-worker.rs": {
+      "bytes": 384,
+      "sha256": "3c69b8fc621c22dc85fc24e19c979e88b1eb1c16c64def0da51f25626e8231cb"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli/src/main.rs": {
+      "bytes": 14091,
+      "sha256": "50c24553196288a3021bab3e41cef8de08ae3088f009e865fbe568448f695cef"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli/tests/parallel_process.rs": {
+      "bytes": 7945,
+      "sha256": "2ae965664fdb8a631c09bf33232c03b14198726ee1ca0d358b5c2e34e5be6293"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/Cargo.toml": {
+      "bytes": 488,
+      "sha256": "f5afdaad869b81ae99df4ac95ff4236ea4cdf84db47e91a30817bdf9c1981378"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/build.rs": {
+      "bytes": 2345,
+      "sha256": "06603b5e8d86c5ddfdb1e77b14b999ca898bcdfe824d68178b25c195c5fe6a2a"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/examples/conformance.rs": {
+      "bytes": 18350,
+      "sha256": "d25f35d39eaa471a590c123048632a883831dfe64f984697ff4e38c9736c4248"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/examples/native_cost.rs": {
+      "bytes": 126,
+      "sha256": "51fbc4ff0d230d0c748ee8901fc29f4a16f4958ae0b35dee0d3a233df9cab214"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/api.rs": {
+      "bytes": 1986,
+      "sha256": "d75af6acea68e169d317697373d5a36dfa28a00e3ec7e0342538e346756a8b6f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/branches.rs": {
+      "bytes": 9245,
+      "sha256": "931a063923726694803e4cc7c5e5ad28907d8b06218e952dc9de896ab1594a2a"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/ipc.rs": {
+      "bytes": 23396,
+      "sha256": "0502db2e2c246a1ef0a4a9e7c10e4c01a49b7d6d8b775ac57e1ff8476b499f07"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/mod.rs": {
+      "bytes": 536,
+      "sha256": "8f3e0a3ddd37cc4ced450eb49375acfc6532522a9ffa23e40cc53e91856c3111"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/process.rs": {
+      "bytes": 5874,
+      "sha256": "91fec2447d7c916730ef949b251be0c38123bdeb31abeedae719040542925cd1"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/session.rs": {
+      "bytes": 12839,
+      "sha256": "9874157f3ad73786748a4a635d162461647228a2178ca7fdd148b76f8d9ffcc6"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/backends/thread.rs": {
+      "bytes": 13548,
+      "sha256": "42c311476c79bd8ad03d14c35ea7f4b1cb46986c014bcd7ec0870c28c8f57cc1"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/binding/history.rs": {
+      "bytes": 4565,
+      "sha256": "c8c611d80f098881c2ba50fa166006b1bab10c4620e2fb5f14b7cc82739a43d3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/binding/mod.rs": {
+      "bytes": 557,
+      "sha256": "ef59a5f1d8251b3f2e6195287e1fc9032466ea3f7d13f7f5b49449ffe0f6a049"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/binding/parameters.rs": {
+      "bytes": 2535,
+      "sha256": "d8a6c44d51fac3bbddfd630fd78d2969a681a5e07804075a0f0ad775a7b22134"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/binding/parameters/wide.rs": {
+      "bytes": 5721,
+      "sha256": "cd2a80739161fcee8fd4acb2d218ddbdde30531413bddfa46f82146ce4176620"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/binding/prepare.rs": {
+      "bytes": 8234,
+      "sha256": "57a259a6c4fe4a9332e30d8c42572e1507791204f2248f62566afaee8f72baca"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/binding/types.rs": {
+      "bytes": 14337,
+      "sha256": "bdcc8a1522ee70b6bc2d8de1db64892055e7b34d2391906abaf3423220bcc4a3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/crypto/mod.rs": {
+      "bytes": 97,
+      "sha256": "a06774aa403a93f1be101ba3eeca4db4743da3fa91d9e8d974b6a1cb1eef1d03"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/crypto/primitives.rs": {
+      "bytes": 8398,
+      "sha256": "e3b4b4e150ee8246d207251cbb941dd3bab5b49cd8391bafd92c511c1cacb7d8"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/error.rs": {
+      "bytes": 2042,
+      "sha256": "0baf5e8a82e8d017d5adc35f52ec02470eb2cf26db96d9adfd27b92cf40080c7"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/instrumentation.rs": {
+      "bytes": 12420,
+      "sha256": "626980ac8f3891bafe25bc0c02354c708e05188a754ce99dbacae0445598a567"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/instrumentation/parallel.rs": {
+      "bytes": 6480,
+      "sha256": "8c40b55aaf212d8b8fb43c3a8c84f6ba66c7de700c2a25d6db28323d247c3e4d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/layout/history.rs": {
+      "bytes": 9159,
+      "sha256": "01645df83d1abc84a0cd7d51a7c51f28179e794fbcf80ea31596ecdf73bb96c2"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/layout/mod.rs": {
+      "bytes": 428,
+      "sha256": "abb0c819f44f99bd27e7742bc1a2cd213ecfb0594bc5dbcf49627826846b6696"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/layout/placement.rs": {
+      "bytes": 6859,
+      "sha256": "0e58e1d6e7b05a3d1f54b86e6ae3b0cc1e419437938a48f8f01caa64f3e3af88"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/layout/schedule.rs": {
+      "bytes": 4123,
+      "sha256": "c9e83cebe5442bc1a2ae1a39fbbd6593481aba4c12aca98a8bfc0f9ecc835b35"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/layout/types.rs": {
+      "bytes": 4640,
+      "sha256": "ebadccedc351a315d7e5a4f8252007a3225ab1935464e25a6aae3d40182cf314"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/lib.rs": {
+      "bytes": 441,
+      "sha256": "881bdb9cab71b8383265290b89172b34c89d710f40987dfa60c44065ee263e36"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/outputs/digest.rs": {
+      "bytes": 3532,
+      "sha256": "376c7012a03097bfa3407b1dded4974b2fa20c3fc862bc8d48a37b83de4d1a91"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/outputs/evidence.rs": {
+      "bytes": 2786,
+      "sha256": "f07156f99bd12fcca687b9cdaf560bea4b61849cce2a16960391889b8355df7e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/outputs/mod.rs": {
+      "bytes": 260,
+      "sha256": "aaca8a817a55f79bcf532c554dfbc6832b185d0ab93d361876ea940bff9968f2"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/outputs/verify.rs": {
+      "bytes": 2008,
+      "sha256": "de442893961ee8ee38b20782bbb779b12de823cd4045c0c177201e6ef1e34984"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/rounds/control.rs": {
+      "bytes": 2554,
+      "sha256": "5d2087d1e2ee05ccc728d7d69f34c4a00f804b64e3fe4e0104593af1ec4cc80d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/rounds/evaluate.rs": {
+      "bytes": 1801,
+      "sha256": "69dbc946a8cff1daaea4f9c980f526e598e13d6f867db7653347907c5e703f27"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/rounds/framing.rs": {
+      "bytes": 13211,
+      "sha256": "f631a2a65b93ab30652aac7b8d62cc169ad7e9a43ac85fb97050783edf0a1846"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/rounds/framing/owned.rs": {
+      "bytes": 9870,
+      "sha256": "685b24b07b96987af5b5d3e31b8f8707cfa1e5fdc28533e2c29c684f84587779"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/rounds/trajectory.rs": {
+      "bytes": 20448,
+      "sha256": "98541e744af398f3bc5107afc75dae612ed4d792d0e62b8f87341c4e1662c310"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/rounds/trajectory/compat.rs": {
+      "bytes": 6328,
+      "sha256": "b8d4cdf2a26e2e1716abc603fa0ad3d04bc3baacf572bbd7b746eef18669942d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/rounds/trajectory/snapshot.rs": {
+      "bytes": 8161,
+      "sha256": "00693bb85f160e1f4641dc39555b09896fe74a6882f7bf2849ef10d43b58a5cc"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/sources/canonical.rs": {
+      "bytes": 3009,
+      "sha256": "fd13423a86a0535560bcb47d4f7bcf99665f5de4c6b4b01c0b8065b3bec5d149"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/sources/file.rs": {
+      "bytes": 11024,
+      "sha256": "999bbbf2dbfcad2b17631e4828e25d01756d6b4c870dcff8989fa24a21cfff71"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/sources/incremental.rs": {
+      "bytes": 3980,
+      "sha256": "036be189b83336f48e3b6f9a0554167b687aa258678006c014d83de95896a88e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/sources/io.rs": {
+      "bytes": 3759,
+      "sha256": "cd23aff42ae30480cf0c8219ca8c10e99c8dddbe4780143505044107cf1a487e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/sources/mod.rs": {
+      "bytes": 3300,
+      "sha256": "db5e2700baef75d95553616cfdb3a253d074e1d480d111008366d95d50bd520c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/sources/spool.rs": {
+      "bytes": 15976,
+      "sha256": "72f447fea0363b096d588b23b031e02061a97a93a0f8877da3956f4e4f538c94"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/spec/codec.rs": {
+      "bytes": 5134,
+      "sha256": "6ef6a697e8f84047d9770f52aa00edc55899891b6eb9bbfc30b58ff651e55823"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/spec/context.rs": {
+      "bytes": 11135,
+      "sha256": "0fd8858eeba747cced4be3d1b15c1b8636105bfad31cb647bcd6165e26daf5a3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/spec/encoding.rs": {
+      "bytes": 5838,
+      "sha256": "d66e312fc791f2fee0f8b0e8fcd122de88e8d9a8c3ef2ae83bb33ad26ed74a32"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/spec/ids.rs": {
+      "bytes": 2859,
+      "sha256": "4528def3f695c48e3c7dbb4e4a8941a99fa3bc37b8cdb04017731cc1518a6138"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/spec/mod.rs": {
+      "bytes": 83,
+      "sha256": "050853d7d0e140791799b3719d677f7bd2c8ba28d07f20eef7d3b4a2a107e173"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/spec/transcript.rs": {
+      "bytes": 4060,
+      "sha256": "cf13b9de78ad6a1feeccd2366379ffffbc18f029c09a861f5a9777cea1cfb2f5"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/suites/mod.rs": {
+      "bytes": 90,
+      "sha256": "7e97607c6fceb81f899d658b8827e42b1a653bbcc902134b7ad934236bcca4da"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/suites/registry.rs": {
+      "bytes": 3954,
+      "sha256": "61baf9b1aa19a1dbded82731c7811b442659fc56ea3ab0c04339ac062d5f8321"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/src/version.rs": {
+      "bytes": 643,
+      "sha256": "44ff6aab63cf7594ebd9de5384b2fc6cf85dd8632e0bd9832f9931f4c54d016d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/binding.rs": {
+      "bytes": 11937,
+      "sha256": "ff686a161e7cd2c7355f6a3c9fdc804277cce95e07079295ce7afad39829383f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/contracts.rs": {
+      "bytes": 15464,
+      "sha256": "d10f1602792270470bd5e2fbf223d41efd299fef7a6753297f047c3ee41f9971"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/incremental.rs": {
+      "bytes": 10172,
+      "sha256": "3cefdb7c1c0b4efc67eddbf8b8e973434f8487114c4d671647ae4a64ceb8ea07"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/layout.rs": {
+      "bytes": 21940,
+      "sha256": "17e0ad58f441ea5b14c1ceb2228a6ea7f4571e0d4e8c292d5a7367ea9e05da31"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/observations_invocation.rs": {
+      "bytes": 5739,
+      "sha256": "5ec4e18da31e3354de833767614e5f27fa72c5873e6cf7626cdbf6bcb70ddc25"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/observations_parallel.rs": {
+      "bytes": 6715,
+      "sha256": "b7098bd5600b82cfc52c93f6514bcd7391f7a37d44c7f21489e045ecd77727a2"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/outputs.rs": {
+      "bytes": 8972,
+      "sha256": "f0d92fc70e207ac0bc3493be4c19ae4ede4ce4a55f47cf2d91ff3b3cc7ce8a9a"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/parallel_errors.rs": {
+      "bytes": 3583,
+      "sha256": "b4a3ed555064b081af5f3435463a9a90c070fee0ca84ffc4c3c35283acbf79b6"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/parallel_threads.rs": {
+      "bytes": 4287,
+      "sha256": "045f792b038e189ecdddd83836802639789bfec1884c3f1c0fb89b6720e8d33e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/primitives.rs": {
+      "bytes": 21563,
+      "sha256": "c758cefd7b273dd22d970b5935db271b961223e5cbe0fcbf7e678bfc52ca9669"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/raw_hash.rs": {
+      "bytes": 2534,
+      "sha256": "628e02c607e78878c6f43461d521715271533d40c5bad4cd194e31d06d7764ca"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/sources.rs": {
+      "bytes": 16993,
+      "sha256": "6953d6586df73062f59558f89b46b05f288be8dea51c21207e5d1ebc65d1ec7b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core/tests/trajectory.rs": {
+      "bytes": 7203,
+      "sha256": "cf362cd98301f127e4be747d4cdab8bf4b8badf6469ee5d77d1c015d46ac50eb"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/Cargo.toml": {
+      "bytes": 354,
+      "sha256": "72f268bf14664187fffdf4ebbb16256a6e512908dd6ea66d95c1cf803f657a25"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/include/sigma.h": {
+      "bytes": 7127,
+      "sha256": "371b698384b5e83d24ef94c42cd3c34b5a9832c8303d32b78e5b4ffbaaea0af2"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/backend.rs": {
+      "bytes": 7860,
+      "sha256": "c52f727fa5a553b3e96627ec477788ab6e3d56cc3349cbd2ab5d6e885cf535fa"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/buffer.rs": {
+      "bytes": 4722,
+      "sha256": "e172e57fd3fd49cea03cd6f9f87b1dbc97518b6d2ff7b065651a6a86b5eecf71"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/context.rs": {
+      "bytes": 6262,
+      "sha256": "a52ff36950adb53f6343053e3bdd3964f33bd3f5a97aea09a897d9f101718237"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/exports.rs": {
+      "bytes": 8595,
+      "sha256": "a62c8ef1cb3b2cdf88ef5f1b3b22e4c02f4c91aab81163b4d486151ef6aabff8"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/handles.rs": {
+      "bytes": 6332,
+      "sha256": "fa220555c8cb608726b5c80f38ad532f1c6086a0ee16df9d8ac61c455f1c9cc3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/incremental.rs": {
+      "bytes": 19387,
+      "sha256": "29222e3458ac8f1cd8bed2a4e3e131b9a6ed86e40c9bc1837eaf8004ac09efc6"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/lib.rs": {
+      "bytes": 295,
+      "sha256": "286417ed02858a9e653825bc245b0ef44e58d428b494264ef2bd1c3aae002974"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/operations.rs": {
+      "bytes": 39960,
+      "sha256": "668eb41c61f9fc82f37bd785146f3f91a98ae7ca7ac51f95ace5050b582fb1a8"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/options.rs": {
+      "bytes": 7696,
+      "sha256": "bf22e4a2c5a0736f7709eef959cadc3b52473c7b21c4194d5279e233d9f48f1b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/backend_direct.rs": {
+      "bytes": 13211,
+      "sha256": "437cf3ed3a81f8dc2e74b5f36487ddc7e0f672c030d27e8fc164aa30e8b35d06"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/backend_state.rs": {
+      "bytes": 9192,
+      "sha256": "784e7836c4de100a8afed30b43292a49c344586b47c9d11b83771bea1ea4fd6f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/codecs.rs": {
+      "bytes": 5608,
+      "sha256": "7b1de22d7cc3d3d925e0ab3ff253b56fa2a62af3ba677c5fe3a8bffd412a9a25"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/derivations.rs": {
+      "bytes": 4321,
+      "sha256": "d711e5c229e3f76831329c92aead9b2b47d455ab3249e292fe75d3f7e956cb0d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/frames_state.rs": {
+      "bytes": 18693,
+      "sha256": "29b81431a416d908fb96abd66b9d04db492a14f7b25cc8ed0d0393198770f2a5"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/invocation.rs": {
+      "bytes": 13542,
+      "sha256": "edab52ddb7904182b86d73305d219aa3e96dc39ccf19c5470f4af5c3de0c3ccc"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/mod.rs": {
+      "bytes": 6880,
+      "sha256": "ac9ea110ecd727f201b4123cbe8d6457e391cdd21aec690de1a99b64b4a32ba9"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/primitives_state.rs": {
+      "bytes": 13329,
+      "sha256": "5d9fd0fb5691c997e1fe0c9b781e520102e1f65193db965b952a6175f237b0f0"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/python_evaluate.rs": {
+      "bytes": 9516,
+      "sha256": "4d066fc35d22a4fa539188acfdfcdc77430b79752319e92365872626ce62c14d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/raw_hash.rs": {
+      "bytes": 4972,
+      "sha256": "22781abb4cb4877bad6026232dc7ab293301b06e12daf7077d0c73059c61b9db"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/result_projection.rs": {
+      "bytes": 4194,
+      "sha256": "b2ec6db96c0f123ee323e811c4999b9fd33137da4760b56fb9158705d5766542"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/source_state.rs": {
+      "bytes": 40110,
+      "sha256": "0e65326903241bf5a71dd59a5f8780cd2c2a2030cdccc86655f27d7f59880366"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/source_util.rs": {
+      "bytes": 10323,
+      "sha256": "d2a66d70001f7ffda0682542619efc4971e39d399c33147a067ec795c2557b0b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/streaming.rs": {
+      "bytes": 13290,
+      "sha256": "ec460dd5bb06ea64c49fa8166b7aee7b49e0b4507579dba113cfc91dfc717117"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/tests.rs": {
+      "bytes": 16329,
+      "sha256": "7202b5131bb59f6c6bdeabb1189bdf042ce9901d57ff9263e1eb9b76845348e6"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/trace_snapshot.rs": {
+      "bytes": 9138,
+      "sha256": "31905233c222a03da43e8db8ca16bcd4b698b2a005fc1de4c08393317c612760"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/trajectory_compat.rs": {
+      "bytes": 9328,
+      "sha256": "22e6024e2384926b900a9f61bb5917ff7219a711fbf6f6b2bdb0172d1c9bdb1f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/python_bridge/values.rs": {
+      "bytes": 17773,
+      "sha256": "85fbddf4f0937e4683dd6eab70950e0af7c2c3d145139ce42c3caa7494f9d97e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/result.rs": {
+      "bytes": 17280,
+      "sha256": "3ee9604a36e84d0470f537c78d75e3e53ea3128508555ea28d9def4245e53a26"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/sources.rs": {
+      "bytes": 22472,
+      "sha256": "9e694899245799ad147cfa7aaf9faf4c8dd0eadf2cad1d64941292249431a08c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/status.rs": {
+      "bytes": 1476,
+      "sha256": "cbc71258da1c15b289cef67b4ef96ce4f1cb502c86fc0ab719fa8c742bf48bc5"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/src/worker_path.rs": {
+      "bytes": 2362,
+      "sha256": "a09fb3e5bb5649d6666e6fa443fe89cb18a758bfed3821eff7793a163c63a2b9"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-mmap/Cargo.toml": {
+      "bytes": 307,
+      "sha256": "c7bc172264b038c0b57a1531070fb2982831208e5ba20c839b46f2d4db12a81f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-mmap/src/lib.rs": {
+      "bytes": 3686,
+      "sha256": "f50cef8c5b6ec41ed0a3188797578ea8c1005a6fc157bde139781c6995992018"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "b2c19d86958ed6810741488db5cd352856f303c53bcf0ea774e72f94ee4d201e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libbinding-3f49c65ebe17c518.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libbinding-44e37572fce90c98.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libbitflags-009c27ef92326c2e.rlib": {
+      "bytes": 267682,
+      "sha256": "70b08f1ac744b67e57eb82f6ae866da15f74566f17fbf5cdc7331835970f6300"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libbitflags-009c27ef92326c2e.rmeta": {
+      "bytes": 251523,
+      "sha256": "55dc4abf8e4d9408b081e5f6fc302c710dff715ce6d54abbd51e9e87d02debbd"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libbitflags-188fb912ae76fd3d.rmeta": {
+      "bytes": 177626,
+      "sha256": "f52c0137132d204f38e94af21706f343a0cb12a6e692abc0199dbf68a8b3b442"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblake2-535307aeccd4ca10.rlib": {
+      "bytes": 256388,
+      "sha256": "be1be5df010c1a05950894d3bbe76f7420c4113e5e475440fb797b6d5fccb030"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblake2-535307aeccd4ca10.rmeta": {
+      "bytes": 233947,
+      "sha256": "0cd4343157b074c97513a956818972cb318730da69f445cf7e35f345c2392f7f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblake2-5ab44fc418309aea.rlib": {
+      "bytes": 256388,
+      "sha256": "3584616b295717ae77f2614227e25e103f1f5b331e11497d6c8415b443c46768"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblake2-5ab44fc418309aea.rmeta": {
+      "bytes": 233947,
+      "sha256": "caaf2e977044dfe3ff37b6a047edb5f25bd260bf3b6d0271e7bc188ce3b8821e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblake2-8fc9e997e4dfaabe.rmeta": {
+      "bytes": 159372,
+      "sha256": "79c27945c44053c784483075e305d56d1c078592210c33f670021f52dd78f619"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblock_buffer-8e0cd294d31e9dcc.rlib": {
+      "bytes": 69094,
+      "sha256": "cc8c988580250b23bd42ecfdc446de4d2ee916692fe62628dba5e03bcc511983"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblock_buffer-8e0cd294d31e9dcc.rmeta": {
+      "bytes": 65956,
+      "sha256": "336b2108d2315a4cfeddc74dd5c7fa45ff8a0f1a1cc33d0769aa0a552347f088"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblock_buffer-bdc5e1be6b338c47.rmeta": {
+      "bytes": 28792,
+      "sha256": "0f3d41ba8f7e50cf3b2cea9f57b796c5ee0adb8e62089721287b69bf8bbe1102"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblock_buffer-de3598121611a3f5.rlib": {
+      "bytes": 53558,
+      "sha256": "847d5d25909985cedc2682edf56815d3d99d0641d8f1efb9ffc2e13ea483f965"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libblock_buffer-de3598121611a3f5.rmeta": {
+      "bytes": 50402,
+      "sha256": "d275598d8cbb77ae77ae0d1bc7a7aab76e7c6f75d0b1e8d7a2c5ddab7b254c19"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcfg_if-74a3bfbb02b1b875.rmeta": {
+      "bytes": 5883,
+      "sha256": "e4d55848568e6a60f086c761c35a8973078da92ad510721d2e620e93d4cca13d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcfg_if-777e02205acad7e6.rlib": {
+      "bytes": 8098,
+      "sha256": "60998ee89dd5e08341337936f45584e5cf9adeba1e7ea4b0a6bebb7bb1b8d1f1"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcfg_if-777e02205acad7e6.rmeta": {
+      "bytes": 5883,
+      "sha256": "76a6c36262b5ac69a5678c2f7961424341eafbc1c5454c2d4abb51e7cc81db0d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcfg_if-94db89fda2177de8.rlib": {
+      "bytes": 8098,
+      "sha256": "8fab89df88f35bd8f694b2c70da887cc45d46826439ccdab3233bcf007e4430d"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcfg_if-94db89fda2177de8.rmeta": {
+      "bytes": 5883,
+      "sha256": "18554053083ca0d63cecea30f2e86c6c35d042618eb204aa4d0728c4db0a6292"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcontracts-c7e6bd9feacf015c.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcontracts-f2e2089ac3ac8861.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcpufeatures-3185d3ba6e5ab6ed.rlib": {
+      "bytes": 41572,
+      "sha256": "0b2727329bd0d0f3020838f9f5baecf21a70cf2a47fc2b5d0a47d3797c4a361e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcpufeatures-3185d3ba6e5ab6ed.rmeta": {
+      "bytes": 39330,
+      "sha256": "21ded3c1631d0adade86c21fca13ac27d0cc478a7c0be89138bd873b839bb23c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcpufeatures-33dc65b48e93df46.rlib": {
+      "bytes": 41572,
+      "sha256": "275344571d01c542308314ca43c31c90439e7992340cc8cc8932cd5abddd4528"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcpufeatures-33dc65b48e93df46.rmeta": {
+      "bytes": 39330,
+      "sha256": "1a2dee5fe45a881d3cdac0120fa91599f082b6f55cfd96b11ca4495173e36187"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcpufeatures-bb58bcd60970d897.rmeta": {
+      "bytes": 39330,
+      "sha256": "2ad2a9700e57f20e6e86eda01a041ea3bd39dcf6b6de3ea61fcbb0340f41b00a"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcrypto_common-5caa30fd05d13dc1.rlib": {
+      "bytes": 31450,
+      "sha256": "41ae155c0b326a43530994ee30fb09e4ebc0032aa12c7e15bfbb411d1b466420"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcrypto_common-5caa30fd05d13dc1.rmeta": {
+      "bytes": 28287,
+      "sha256": "914961a7b1e6756fad03d6af369dc864ebed19882e12304fa1be81f8ad53bf03"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcrypto_common-a76c8a2bfb1eab05.rmeta": {
+      "bytes": 23501,
+      "sha256": "24ae65f1538a5d2b8adfbda95c57557c854916a362dc9593e8656529ec6d223a"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcrypto_common-e73146fd9c024149.rlib": {
+      "bytes": 34634,
+      "sha256": "05910dee5cbcfecaa11ad7f3713e7cd5a0614757c50867cea41fe531c9e3e0e5"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libcrypto_common-e73146fd9c024149.rmeta": {
+      "bytes": 31485,
+      "sha256": "0fa784c0facf9dbd4c73cbf8e943ad9ae94f255d96eef6eeb5641122ab819cdf"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libdigest-4cb7a54933ea0f01.rlib": {
+      "bytes": 248670,
+      "sha256": "9cd5687fc0995cf4da1b89b831bff6b35839ccef9d6d718038b0b4537515a7fa"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libdigest-4cb7a54933ea0f01.rmeta": {
+      "bytes": 243798,
+      "sha256": "92ab9a914caab3a47e645eab4d9c7dd1fd7a03252214279be2543d1ff047b21c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libdigest-69f5b82e031462ba.rlib": {
+      "bytes": 248670,
+      "sha256": "7fc959d31347d03b6743d16e238910d80f35e6ae85e85aaec9ed9339e40b703b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libdigest-69f5b82e031462ba.rmeta": {
+      "bytes": 243798,
+      "sha256": "14ea0d1d05dee229b2e5a7b2becf16111447650d893ad15f7eebf0ed7244bfa6"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libdigest-7bf8cef83428a7fe.rmeta": {
+      "bytes": 141102,
+      "sha256": "1be85d0ccff3ef723f85ef17b7426c6d156e43ab0e37fbc07f699a040efa78f6"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libdigest-c6bd300a0917eedc.rlib": {
+      "bytes": 178688,
+      "sha256": "66ae50750ec9d029b6be0c9095bbe3109037860ff7b273776d691d07978e1f67"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libdigest-c6bd300a0917eedc.rmeta": {
+      "bytes": 174421,
+      "sha256": "73fa3fd3caeb92a31c97022e95b7d4cae4fa70fef2ef57c1db9eb971709bd391"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libfastrand-1604e71560a67ed4.rmeta": {
+      "bytes": 64831,
+      "sha256": "4fa416c1ed9cce7cfdf09bc86336daf4bdab3a2ef47ed69cb91411699b99af36"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libfastrand-3cac2fc9f4561dcb.rlib": {
+      "bytes": 210554,
+      "sha256": "da2157e2a68b1a5f0151b7cba8091fe97bd684b9f36cceff9207efcb321e4701"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libfastrand-3cac2fc9f4561dcb.rmeta": {
+      "bytes": 203089,
+      "sha256": "0e5623e1624d004ec80ebf93652a428ce8e3cba1314b40837589b8677d06fe87"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgeneric_array-14417f87a40f8ab9.rlib": {
+      "bytes": 1016332,
+      "sha256": "1e2d336d2f55d3bbb404815b349463c15691e02a8191af21f7551ace71134f00"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgeneric_array-14417f87a40f8ab9.rmeta": {
+      "bytes": 1011864,
+      "sha256": "9b38aa3205c52385a14267a4440df7edc74043d4bc18c74cf8126b3f3ad16afc"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgeneric_array-544b930c20bf25fd.rmeta": {
+      "bytes": 650300,
+      "sha256": "1855c15c5549e4dd16d77e423394da4cd09bf32a36af229d5ef74857ad6ed133"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgeneric_array-dd2c43177a873994.rlib": {
+      "bytes": 819112,
+      "sha256": "66ac9939b48a0a4adef4b875a56d87c89637107f9f99a404b5a26e106ebf161b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgeneric_array-dd2c43177a873994.rmeta": {
+      "bytes": 813701,
+      "sha256": "ad50707179d7049b45323eced6dc8e9b5800fe57e0bea99d82b7bb02fdbbc2c1"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgetrandom-86cf9a9754df7cf0.rmeta": {
+      "bytes": 67660,
+      "sha256": "4ea7b26f133db13cf4e949a93dc202616a5db1a795471a288804cf6f5542e486"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgetrandom-9638217b5e7e7654.rlib": {
+      "bytes": 103748,
+      "sha256": "6757a0cab1329bb1df93700c1e38e7904618b1a6c820d0845eb65ec0951f7d45"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libgetrandom-9638217b5e7e7654.rmeta": {
+      "bytes": 91244,
+      "sha256": "c191203b02bd4a3d346adeb0f4f2cc788627588c9eed6234761e527ad10f33b3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libincremental-070d46942c63a90e.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libincremental-96c96a915d984e87.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libitoa-1ac2758099b6252f.rmeta": {
+      "bytes": 50563,
+      "sha256": "c056d05fade9b2f7eeb8f49683c8e3825f6da6f47aa6ee29fdad624d360631fb"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libitoa-691d6a82c32accad.rlib": {
+      "bytes": 86106,
+      "sha256": "58554836a19531e353573cf851b3818ab3c4b88e755a608efbcd5ad0a8ea42ec"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libitoa-691d6a82c32accad.rmeta": {
+      "bytes": 80013,
+      "sha256": "8454b56e823f7269f39b3c49c7c0cdabd0239ff3b6c8f07aba78b6796fd6949f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libkeccak-9b8ccfa8bec99460.rlib": {
+      "bytes": 92180,
+      "sha256": "b87e61085fa03875fed5c10901511febb2d88617b16b5be113311eb29fc6ec04"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libkeccak-9b8ccfa8bec99460.rmeta": {
+      "bytes": 78302,
+      "sha256": "ac63b7e9b5f8ed06c73a55388ba616e7e95c2b9d6b86eeb0cb5b418c69d80616"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libkeccak-a38fed0abce8b92e.rmeta": {
+      "bytes": 36532,
+      "sha256": "bbcdede97c9492d363bec67599ae9c990b393a3b000a0fed8dea687a7579c5db"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblayout-17f22da4f6869c3a.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblayout-44585015aa76cec3.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblibc-7de8009d035cdc53.rlib": {
+      "bytes": 4635936,
+      "sha256": "e24c94f2242ba6f20e251f8f575e64e7a01a9bda5b981041cf1de1ae7bf18d10"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblibc-7de8009d035cdc53.rmeta": {
+      "bytes": 4621199,
+      "sha256": "bfd1ac67b378d7b4e974340a0701c4792ea1bb32452db31b56b47fb076c086ac"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblibc-8ccf4e9d71f526b7.rmeta": {
+      "bytes": 3999294,
+      "sha256": "bee3100fce4a5eacc8c0a5ff44513cff4ee8faae56d418a0480602f15639f530"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblinux_raw_sys-1d26d1af5439496b.rlib": {
+      "bytes": 1413600,
+      "sha256": "b29f3e2c2efa50a4a07c81b451491264bfeb60ed64adbab9017ecc6e682edb61"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblinux_raw_sys-1d26d1af5439496b.rmeta": {
+      "bytes": 1411348,
+      "sha256": "78c2e29555ed3d5f62466eb9c3a3b12c3de5159dff80206e8961208eb339bbee"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liblinux_raw_sys-b1955831e1c42d42.rmeta": {
+      "bytes": 1182979,
+      "sha256": "41378ba25a0292ac9eb4011656c7cfcc512b71f2918338736b51c35b9dfb0243"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libmemchr-bd946c2d4ed2064b.rmeta": {
+      "bytes": 992925,
+      "sha256": "d736646d534d51526b2b64242ba1c8344e8cd6c928f487f550955293be817e7b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libmemchr-dce4a6e7d165e0c6.rlib": {
+      "bytes": 1463706,
+      "sha256": "ce99fe86122e0fb2d867312b411cdbee9004fcbd8c4f0dd072d925f68238236e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libmemchr-dce4a6e7d165e0c6.rmeta": {
+      "bytes": 1400916,
+      "sha256": "e8a2577c62f7a0596e4bc17dd33f9556694a2fee2dbc33b03b7779b6ff5adc9e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libmemmap2-2239afe3e616f0f8.rmeta": {
+      "bytes": 146924,
+      "sha256": "c04d73b0609031d80f2a3c24d7f849f9b6738a49924c585f0eb2d055c45daf54"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libmemmap2-4340c462d8582d92.rlib": {
+      "bytes": 244424,
+      "sha256": "9df71f58fdc5ec80eb52fddcc911527b762fb0ebc9760581e60b45e519bd2dc0"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libmemmap2-4340c462d8582d92.rmeta": {
+      "bytes": 190181,
+      "sha256": "8913b9e9d423d78db985fb9e54dd4c4a8b5abcc33b2bb1a6aa9e33a1b01383b5"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libobservations_invocation-242cada412524f94.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libobservations_invocation-deebde2f0f2952b7.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libobservations_parallel-3c67309e996c5572.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libobservations_parallel-e8731abcee0f9126.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libonce_cell-619d9c06dec32a2f.rlib": {
+      "bytes": 248088,
+      "sha256": "cbd18d0854814d36c1da0c441585215638443e55c9eee2b74abd2789235dec76"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libonce_cell-619d9c06dec32a2f.rmeta": {
+      "bytes": 241125,
+      "sha256": "e0832f14641d486ab4b97af2075c5aa01b27635d6ae22a9e9b68ade14aaee534"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libonce_cell-bb9986a31d3fc550.rmeta": {
+      "bytes": 140979,
+      "sha256": "10f98268cca8f1a1a65dca84b6f9041cbc218db6319bbd50199ec757a8542b62"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liboutputs-94d30f807ebae622.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/liboutputs-9b2f476fdd1b0c1a.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libparallel_errors-5984fa72e685a137.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libparallel_errors-d1ceb9ff4e9184ea.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libparallel_process-6b4fc4a2f8145056.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libparallel_threads-6f99fd5a1c4e6d8f.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libparallel_threads-d10e8b328f10f77b.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libprimitives-975be7a0498e8e01.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libprimitives-bb3bcb6d8de9f750.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libraw_hash-4d38b51152add648.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libraw_hash-b97cac512f5f067c.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/librustix-1f7c70fb7f0e9498.rlib": {
+      "bytes": 5025136,
+      "sha256": "fff40ace66c8cdeac7c1d6fc8bb777fc1fffa91f2fb73bb4bcf5af21ffa594d3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/librustix-1f7c70fb7f0e9498.rmeta": {
+      "bytes": 4584341,
+      "sha256": "b4dc5a2b86f6f37986bfced3ec9e267d6e6abc891942e18b93205816c3decff0"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/librustix-a9d9a18fcd717d10.rmeta": {
+      "bytes": 3149960,
+      "sha256": "49946ee7c7b27067298c764fe6546b25ab27ddb45a1354241c5f972a2c1c5c98"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_core-8639d74ebf13969c.rmeta": {
+      "bytes": 2709729,
+      "sha256": "d98ea0e5269365531a7c35f7f6c9a66458ba73d3cdab8c3693953aa7e3b68688"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_core-dbc6ee48d1fa2ca3.rlib": {
+      "bytes": 5521616,
+      "sha256": "892eef6f581922062d9e0de74a181eb78e11124ad2eae1f34e44592effe7a1ff"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_core-dbc6ee48d1fa2ca3.rmeta": {
+      "bytes": 5442871,
+      "sha256": "7c5b205a2ac1d9c57fad33e23301fcaaf33dc3e65206a62e748c4db5a927ba2f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_json-259c5f33d4598e5e.rlib": {
+      "bytes": 2075788,
+      "sha256": "df2c3f28d1b1b8c9aeb874fc9c4b9b769b473d032352651c7633b33f784fda50"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_json-259c5f33d4598e5e.rmeta": {
+      "bytes": 1737068,
+      "sha256": "0567ee31c1ddbb5e7d4beab57c12c3cebdfc912471a7773ecf40dcf3466a41b0"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libserde_json-e544536d1f16a1df.rmeta": {
+      "bytes": 968172,
+      "sha256": "95af00e620fd38deac0a83e278a7920ae5f110a15d23af62621fff90dff7a1b8"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha2-54c49364bcf99555.rmeta": {
+      "bytes": 640623,
+      "sha256": "cfdd386fdf03d02066b7b2e78f5d817c084f32019d2b2da6632e14a768b0bb3c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha2-c2a1c8c853fb3d90.rlib": {
+      "bytes": 712708,
+      "sha256": "9414cc2eaa2f3bf50cbe3303a790790e2c8353e021d3cc4bb6dd1014a7880ddb"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha2-c2a1c8c853fb3d90.rmeta": {
+      "bytes": 666927,
+      "sha256": "d4a28c26b60bff25abf6a9d2c30a54caaa014334accbb37cc13c5aa783bcbe3c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha2-df02edefbc17a378.rlib": {
+      "bytes": 712696,
+      "sha256": "38c08feedb23b406813d0262f0cef695262fa42a3eb9e62ecd4d5672b4e95768"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha2-df02edefbc17a378.rmeta": {
+      "bytes": 666927,
+      "sha256": "61704d4cff68dbccac65bdc06e42be329c25c9cf712c088d9b84e5489295b06a"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha2-f39034aaa8dd0486.rlib": {
+      "bytes": 873752,
+      "sha256": "6ea159f11ff277e8412219c6ce0d35eb9b256cd20d793405d13bf8df6399e828"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha2-f39034aaa8dd0486.rmeta": {
+      "bytes": 659265,
+      "sha256": "4fe25ee9ab3aece7a3cfdb13b7ab98263fda34d6f8176b7e9b8fcc1287263866"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha3-5eab57306876e55b.rlib": {
+      "bytes": 279932,
+      "sha256": "64857da052afdb4f44f86acd9078ae17ef98280ada95acb4db620e53770e438e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha3-5eab57306876e55b.rmeta": {
+      "bytes": 246763,
+      "sha256": "c3dd81a0e39fdc4bdccd83cd7094e3f7f7a1b23791f3865f3ef113283f8b8f5b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha3-84f86cb4061ab1eb.rlib": {
+      "bytes": 279932,
+      "sha256": "67fe03d2e3653e15210d5a14bdde88dc79b52522711893b0388911f18034294b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha3-84f86cb4061ab1eb.rmeta": {
+      "bytes": 246763,
+      "sha256": "70278c2121a542204352b50ac01ed183ff7f0cb1a4030c2977726719951a436f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsha3-afbab1e9abb030c7.rmeta": {
+      "bytes": 145792,
+      "sha256": "e92802ea6a38157e2927a1b059e1f7cd0f102acde9cad18cb01c58113c2ca782"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma-2e0a08ade0ba4096.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma-3e3b7f33f104d714.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma-a04f065fb97a0c2d.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma-efc5e2f7412bb787.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-219342c86744caa8.rlib": {
+      "bytes": 1862014,
+      "sha256": "93b0c4c4ddee190c62f9983f35fcca8194d5886a39a166b468c3230b0d1aa5f3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-219342c86744caa8.rmeta": {
+      "bytes": 850650,
+      "sha256": "f67ebff08d4379e211d89d47770973f6e7fd4a8c7364bb9c169da2d573565a00"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-502c9ebdef5b8c37.rmeta": {
+      "bytes": 1001642,
+      "sha256": "c97831ae0ef10b635749c7aff72fe5edae47f74e62dc052579a212d28b44c296"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-5195ec954393c3f2.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-828d9bac46264629.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-cb5184eaeb909a89.rlib": {
+      "bytes": 743098,
+      "sha256": "9a4259cceb69eea45ddb697989ee01a1998d6e033ba5c90a03f5b102885e37c8"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-cb5184eaeb909a89.rmeta": {
+      "bytes": 416251,
+      "sha256": "b353877146ba7059d5bc6263028d7fbfc4f03dae97a10920da5f440e852a8354"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-cd674a0ddf2bef62.rlib": {
+      "bytes": 3273614,
+      "sha256": "cd25068fe72c6da5d40ea5296473f03f21689d105eaae936095d322ff4bcd592"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_core-cd674a0ddf2bef62.rmeta": {
+      "bytes": 1379180,
+      "sha256": "3fe90ad6723b0daa8c965a5f4898b3b537ae7a1faec8fb88c966ed8e3bf27707"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_mmap-21f1ebb24b6c2241.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_mmap-32676d319b142c0e.rlib": {
+      "bytes": 20222,
+      "sha256": "248ed5142208fe33228e72db3d884d7b71bccdc0bd1c8684d1d027fd96b9c9bd"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_mmap-32676d319b142c0e.rmeta": {
+      "bytes": 16792,
+      "sha256": "a755e66435e4df492810dca025cc9c0c8807f198e4b22d75aadad1330ddc9446"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_mmap-549ea875cc8850e5.rmeta": {
+      "bytes": 7356,
+      "sha256": "8b88c1b265dc0c315fcec2bdc60f39a97daf8f421eb48f95754eb46efe50d548"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_worker-6f79ef955ee5174f.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsigma_worker-fafce64617079dc6.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsources-57a4e872778f5d40.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsources-d6dc454fe67ea952.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsubtle-53f84351907e4593.rlib": {
+      "bytes": 144650,
+      "sha256": "5ade8bfdad892f78800b82e90cba892a7365e1c9d88e894d5163edf80030acfd"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsubtle-53f84351907e4593.rmeta": {
+      "bytes": 142439,
+      "sha256": "a801f393611b1fe757d5025c900c89df34549f0148ce7133df4a77724913c1b0"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsubtle-6b319aead5e81a29.rlib": {
+      "bytes": 133410,
+      "sha256": "b03b5d12ee419d0befbf27bcaa3392b09077d94a73df7584845864fc6bae9ea7"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsubtle-6b319aead5e81a29.rmeta": {
+      "bytes": 131200,
+      "sha256": "862cd7f0ceaa9473bdf11ec6636ad059f194dff90228236e804fbe683863c179"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libsubtle-bd3050b747ae0248.rmeta": {
+      "bytes": 77058,
+      "sha256": "edfbe94422c59d6a98839b375587dd33c31ab5d7835ba374a07d397cf7b44ffe"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtempfile-3c162dc767e1416b.rlib": {
+      "bytes": 450204,
+      "sha256": "8f2ae7b2b554a8e7c470b53346fd244b530bc3d21a45bdfacd9efc07d3da286b"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtempfile-3c162dc767e1416b.rmeta": {
+      "bytes": 281184,
+      "sha256": "af949f2d002325c09a7d7b3474bbdd0a1b5a19bacf8b5ef08c7851d348b34362"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtempfile-d14b02e4f51732ba.rmeta": {
+      "bytes": 191807,
+      "sha256": "bd67dc55dc4bc77d4764bcd32b08798b058f573b4f9529dde35e2abc591d53c3"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtrajectory-42cbdc2d827abd63.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtrajectory-c02c5354411881b0.rmeta": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtypenum-47576d98feca3c85.rlib": {
+      "bytes": 2788272,
+      "sha256": "847531c8ccbf6d83648687def93e4fd9e99b66c31ab15c442d01de3a2113d41c"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtypenum-47576d98feca3c85.rmeta": {
+      "bytes": 2780852,
+      "sha256": "b25254fbaafdf56bd92f271c07831865e03a178f47d01874a341b37f4ea71a1e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtypenum-9cd9edbae04484bc.rmeta": {
+      "bytes": 2550000,
+      "sha256": "95f4eaf003f44313e36121bc9530944e7fa6938e48ab753a6e6c00f6eb60cca8"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtypenum-c917daa6f6e0080b.rlib": {
+      "bytes": 2853700,
+      "sha256": "81e7246d5d7b94f54410931939b3197c169a0b67de2c8b80abfc53a609bcc4a1"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libtypenum-c917daa6f6e0080b.rmeta": {
+      "bytes": 2849621,
+      "sha256": "337481e19e057bb47b0540a30fd53fc8e5119a57097a38485b32e0318da5b0fd"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libversion_check-0516b876e198845e.rlib": {
+      "bytes": 415352,
+      "sha256": "9e80f2ab7bdacadaf31049e8d2aa4ba6dd1dbcec8cd6ed624b56914ec6eb66cb"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libversion_check-0516b876e198845e.rmeta": {
+      "bytes": 76152,
+      "sha256": "516334c05f1469cb27877eca65030e7d3f6e9ba207b212c288cc80c87b18180f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libzmij-b992b3d0ec13db39.rmeta": {
+      "bytes": 406337,
+      "sha256": "1ac85998fee4a2f9382dac03d2950b54ce4f8e23fa025505c4b96c1ead0c635e"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libzmij-e847f3dfbecb4932.rlib": {
+      "bytes": 447732,
+      "sha256": "7b80401bf6b2272d119d73c3abb17fa3a82b8b3a1d1f77747f554e3274711a16"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/target/release/deps/libzmij-e847f3dfbecb4932.rmeta": {
+      "bytes": 423655,
+      "sha256": "6309868d33c52886d680bbcdd88de605cf6882dd31edf3941fd13bc4b77be744"
+    }
+  },
+  "custody_before_after_identical": true,
+  "effective_max_bytes": 1999998976,
+  "guard": {
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+      "memory.max": "1999998976",
+      "memory.oom.group": "0",
+      "memory.swap.max": "0"
+    },
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+      "memory.max": "1999998976",
+      "memory.oom.group": "1",
+      "memory.swap.max": "0"
+    }
+  },
+  "jobs": 1,
+  "profiles_executed": 0,
+  "requested_max_bytes": 2000000000,
+  "schema": "sigma-native-phase-profile-build-v1",
+  "scope": "Only standalone wrapper/test consumer compilation; precompiled core/dependencies reused unchanged",
+  "selfchecks": 2,
+  "service_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+  "service_memory_peak_bytes": 420585472,
+  "setup": {
+    "bytes": 80643,
+    "sha256": "a09c3efcae70f21c9de3c4e809308a91a05a71e970646a6b2ffe3961a257da7d"
+  },
+  "slice_memory_peak_bytes": 1611591680,
+  "source": {
+    "bytes": 10084,
+    "sha256": "b6d4bb389a5d84f3c1687e0691efca6987e3547172db550c970ade891f30ad06"
+  },
+  "status": "PASS",
+  "swap_max_bytes": 0
+}

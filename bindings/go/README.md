@@ -8,8 +8,15 @@ Cada constructor devuelve un propietario con `Close()` idempotente. Las copias
 Go de un wrapper comparten el mismo estado de propietario, de modo que cerrar
 una copia invalida todas sin duplicar la liberación. Usar `defer value.Close()`.
 No hay finalizadores que puedan cerrar un recurso durante callbacks. `Close`
-no puede competir con una operación. Fuentes y hashers conservan el uso exclusivo;
-opciones inmutables, contextos y resultados siguen los permisos del ABI.
+puede competir con llamadas en curso: impide préstamos nuevos, espera a terminar
+las llamadas C y sus copias, y libera una sola vez. Los cierres de copias esperan
+la misma liberación; un uso posterior devuelve `State`. `Cancellation.Request`
+puede señalar operaciones activas aunque el cierre del token ya esté esperando.
+Un callback no debe cerrar ni esperar el cierre de un propietario usado por su
+propia llamada: ésta debe volver antes de que `Close` pueda terminar.
+Fuentes y hashers conservan el uso exclusivo del ABI; modificar opciones exige
+exclusividad fuera de operaciones. Contextos, resultados y opciones sin modificar
+siguen los permisos compartidos del ABI.
 Los errores conservan el código `Status`, comparable con `State`, `Cancelled`,
 `Callback`, etc. Las consultas de resultado sólo copian datos congelados.
 
@@ -38,3 +45,9 @@ durante la vista prestada. El comparador común verifica todos los campos
 públicos contra el corpus autenticado. `go test -p 1 ./...` también pasó contra
 esa biblioteca. Recibo de desarrollo y alcance exacto:
 `docs/rust-implementation/wrappers-conformance-validation.json`.
+
+`example_test.go` muestra la cancelación de `context.Context` mediante un token
+nativo, deteniendo y uniendo la goroutine de traducción antes de liberar el token.
+`TestConsumerContextCancellationDuringClose` comprueba ese patrón con una llamada
+C detenida por canales, incluso con `Close` pendiente. El detector Go cubre el
+estado Go y los puentes; no instrumenta el interior de la biblioteca Rust instalada.

@@ -1,0 +1,378 @@
+{
+  "bins": {
+    "go-conformance-plain-rpath": {
+      "bytes": 2719032,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-plain-rpath",
+      "sha256": "cecf2ea5a28ed8a39ff2919a5f6ad2c076d88bb6242ae50a3d99e95c28a60202"
+    },
+    "go-conformance-rpath": {
+      "bytes": 3330568,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-rpath",
+      "sha256": "68d418f28142ce5a71f219967db2df8545c09613e1cc47063c4413ad783abc4b"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/go1.27.5/go/bin/go",
+        "build",
+        "-p",
+        "1",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-plain-rpath",
+        "./cmd/conformance"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": "environment",
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "95502336",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "build-go-conformance-plain-rpath",
+      "stderr": "logs/build-go-conformance-plain-rpath.stderr",
+      "stdout": "logs/build-go-conformance-plain-rpath.stdout"
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-d",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-plain-rpath"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": "environment",
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "95502336",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "readelf-go-conformance-plain-rpath",
+      "stderr": "logs/readelf-go-conformance-plain-rpath.stderr",
+      "stdout": "logs/readelf-go-conformance-plain-rpath.stdout"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-plain-rpath"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": "environment",
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "95502336",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "ldd-go-conformance-plain-rpath",
+      "stderr": "logs/ldd-go-conformance-plain-rpath.stderr",
+      "stdout": "logs/ldd-go-conformance-plain-rpath.stdout"
+    },
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/go1.27.5/go/bin/go",
+        "build",
+        "-race",
+        "-p",
+        "1",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-rpath",
+        "./cmd/conformance"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": "environment",
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "111448064",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "build-go-conformance-rpath",
+      "stderr": "logs/build-go-conformance-rpath.stderr",
+      "stdout": "logs/build-go-conformance-rpath.stdout"
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-d",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-rpath"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": "environment",
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "111448064",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "readelf-go-conformance-rpath",
+      "stderr": "logs/readelf-go-conformance-rpath.stderr",
+      "stdout": "logs/readelf-go-conformance-rpath.stdout"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-rpath"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": "environment",
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "111448064",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "ldd-go-conformance-rpath",
+      "stderr": "logs/ldd-go-conformance-rpath.stderr",
+      "stdout": "logs/ldd-go-conformance-rpath.stdout"
+    },
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-rpath",
+        "--contracts",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-2/preflight/kat/0321/context.bin",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-2/preflight/kat/0321/message.bin"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": {
+        "LANG": "C",
+        "PATH": ""
+      },
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "111448064",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "contracts-0321",
+      "stderr": "logs/contracts-0321.stderr",
+      "stdout": "logs/contracts-0321.stdout"
+    },
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-rpath",
+        "--contracts",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-2/preflight/kat/0323/context.bin",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-2/preflight/kat/0323/message.bin"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": {
+        "LANG": "C",
+        "PATH": ""
+      },
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "111448064",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "contracts-0323",
+      "stderr": "logs/contracts-0323.stderr",
+      "stdout": "logs/contracts-0323.stdout"
+    },
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/bin/go-conformance-rpath",
+        "--contracts",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-2/preflight/kat/0324/context.bin",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-2/preflight/kat/0324/message.bin"
+      ],
+      "cwd": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go",
+      "environment": {
+        "LANG": "C",
+        "PATH": ""
+      },
+      "exit_code": 0,
+      "memory": {
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "1611591680",
+          "memory.swap.max": "0"
+        },
+        "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+          "memory.max": "1999998976",
+          "memory.peak": "111448064",
+          "memory.swap.max": "0"
+        }
+      },
+      "name": "contracts-0324",
+      "stderr": "logs/contracts-0324.stderr",
+      "stdout": "logs/contracts-0324.stdout"
+    }
+  ],
+  "contracts": [
+    {
+      "count": 40,
+      "matches_existing_runner": true,
+      "suite": "0321"
+    },
+    {
+      "count": 43,
+      "matches_existing_runner": true,
+      "suite": "0323"
+    },
+    {
+      "count": 43,
+      "matches_existing_runner": true,
+      "suite": "0324"
+    }
+  ],
+  "environment": {
+    "CGO_CFLAGS": "-I/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/include",
+    "CGO_ENABLED": "1",
+    "CGO_LDFLAGS": "-L/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10 -Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10",
+    "GOCACHE": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/cache",
+    "GOENV": "off",
+    "GOFLAGS": "-p=1",
+    "GOMAXPROCS": "1",
+    "GOPATH": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/gopath",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTMPDIR": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/tmp",
+    "GOTOOLCHAIN": "local",
+    "LD_LIBRARY_PATH": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10",
+    "SIGMA_KAT_DIR": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-2/preflight/kat"
+  },
+  "inputs_after": {
+    ".sigma-runtime/go1.27.5/go/bin/go": "309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9",
+    ".sigma-runtime/rust/artifacts/python-native-20261225-10/libsigma.so": "9f4eead3d9a0a25e061f9cee616c818cc2a6caaa38475c8b68f9bbca76f3ba8b",
+    ".sigma-runtime/rust/artifacts/python-native-20261225-10/manifest.json": "32fe6dcd9f40dd2477d244569666afcf60846e3a28a018c4346ac271cbb8b84d",
+    ".sigma-runtime/rust/artifacts/python-native-20261225-10/sigma-worker": "0ff09ed1c5c18810c64e8a1f58738e07464e34264740de893b0f99439e7dcc5b",
+    ".sigma-worktrees/rust-core/crates/sigma-ffi/include/sigma.h": "371b698384b5e83d24ef94c42cd3c34b5a9832c8303d32b78e5b4ffbaaea0af2"
+  },
+  "inputs_before": {
+    ".sigma-runtime/go1.27.5/go/bin/go": "309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9",
+    ".sigma-runtime/rust/artifacts/python-native-20261225-10/libsigma.so": "9f4eead3d9a0a25e061f9cee616c818cc2a6caaa38475c8b68f9bbca76f3ba8b",
+    ".sigma-runtime/rust/artifacts/python-native-20261225-10/manifest.json": "32fe6dcd9f40dd2477d244569666afcf60846e3a28a018c4346ac271cbb8b84d",
+    ".sigma-runtime/rust/artifacts/python-native-20261225-10/sigma-worker": "0ff09ed1c5c18810c64e8a1f58738e07464e34264740de893b0f99439e7dcc5b",
+    ".sigma-worktrees/rust-core/crates/sigma-ffi/include/sigma.h": "371b698384b5e83d24ef94c42cd3c34b5a9832c8303d32b78e5b4ffbaaea0af2"
+  },
+  "memory_after": {
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "1999998976",
+      "memory.peak": "1611591680",
+      "memory.swap.max": "0"
+    },
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "1999998976",
+      "memory.peak": "111448064",
+      "memory.swap.max": "0"
+    }
+  },
+  "memory_before": {
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice": {
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "1999998976",
+      "memory.peak": "1611591680",
+      "memory.swap.max": "0"
+    },
+    "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/sigma.slice/sigma-rust.slice/sigma-rust-build.slice/sigma-rust-build.service": {
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "1999998976",
+      "memory.peak": "33869824",
+      "memory.swap.max": "0"
+    }
+  },
+  "script_sha256": "826a955e7da922735fb218cf1aaf610e5d42a9ae7b20982c70857e33e22463b7",
+  "source_after": {
+    "README.md": "d92ff07b20b4a783656c8691ae4a76c119e11cde9e8d4321bd9cd7fb7fa7608e",
+    "close_test.go": "4c98202d1392a3aded7e65d41b6b9c3950b8b06e0beb754f31a51074e0020d64",
+    "cmd/conformance/helpers.c": "54cc6c1efd30e5e9af0f36df6fcd425fbefe4474e263d95710e9a471338efc5b",
+    "cmd/conformance/helpers.h": "58bc07f82fd01d8e149c958e4359b5b0a1ccc960975c7148480b4dbdb0a313f3",
+    "cmd/conformance/main.go": "fb2f3b18e7016c72162ae04a4db9d7a71aacd8d78f8758c7f01029afb3d541de",
+    "example_test.go": "ed2e799345087c7283eea1017263ca15ce0d36797389f5bfccee6524fbfa7933",
+    "go.mod": "f46204d27474e8141226de0b1ff7ca46e7569f40b0309ded7ba8da17d96b054b",
+    "internal/testbridge/gate.go": "610778764bf61997ac276fc41080a4e27175eeb7d68a05c7b9d4536b6795c7dd",
+    "sigma.go": "8cb80d65900a1d5487e35a722d1b8da5e4085ff74ad28611c4445b260b82ef6d",
+    "sigma_test.go": "20ab4d00a18e3cb2ef433e526965f58bfdb3b9f08baaee7601dd49ca67dc03aa"
+  },
+  "source_before": {
+    "README.md": "d92ff07b20b4a783656c8691ae4a76c119e11cde9e8d4321bd9cd7fb7fa7608e",
+    "close_test.go": "4c98202d1392a3aded7e65d41b6b9c3950b8b06e0beb754f31a51074e0020d64",
+    "cmd/conformance/helpers.c": "54cc6c1efd30e5e9af0f36df6fcd425fbefe4474e263d95710e9a471338efc5b",
+    "cmd/conformance/helpers.h": "58bc07f82fd01d8e149c958e4359b5b0a1ccc960975c7148480b4dbdb0a313f3",
+    "cmd/conformance/main.go": "fb2f3b18e7016c72162ae04a4db9d7a71aacd8d78f8758c7f01029afb3d541de",
+    "example_test.go": "ed2e799345087c7283eea1017263ca15ce0d36797389f5bfccee6524fbfa7933",
+    "go.mod": "f46204d27474e8141226de0b1ff7ca46e7569f40b0309ded7ba8da17d96b054b",
+    "internal/testbridge/gate.go": "610778764bf61997ac276fc41080a4e27175eeb7d68a05c7b9d4536b6795c7dd",
+    "sigma.go": "8cb80d65900a1d5487e35a722d1b8da5e4085ff74ad28611c4445b260b82ef6d",
+    "sigma_test.go": "20ab4d00a18e3cb2ef433e526965f58bfdb3b9f08baaee7601dd49ca67dc03aa"
+  }
+}

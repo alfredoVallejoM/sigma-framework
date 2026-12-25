@@ -10,6 +10,7 @@ import "C"
 import (
 	"fmt"
 	"runtime"
+	"sync"
 	"unsafe"
 )
 
@@ -101,22 +102,62 @@ const (
 	CapCustom  uint64 = 16
 )
 
-// Copies of a wrapper share one owner state, so sequential Close is idempotent.
-// Close must not race with any operation, as required by the C ABI.
-type handle struct{ p unsafe.Pointer }
+// Copies share an owner; each call borrows it until all C access has finished.
+type handle struct {
+	mu      sync.Mutex
+	p       unsafe.Pointer
+	users   int
+	closing chan struct{}
+	idle    *sync.Cond
+}
 
-func (h *handle) pointer() (unsafe.Pointer, error) {
-	if h == nil || h.p == nil {
-		return nil, State
+func (h *handle) acquire(request bool) (unsafe.Pointer, func(), error) {
+	if h == nil {
+		return nil, nil, State
 	}
-	return h.p, nil
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	// A pending close must still allow cancellation of existing token users.
+	if h.p == nil || h.closing != nil && (!request || h.users == 0) {
+		return nil, nil, State
+	}
+	h.users++
+	return h.p, h.release, nil
+}
+func (h *handle) release() {
+	h.mu.Lock()
+	h.users--
+	if h.users == 0 && h.idle != nil {
+		h.idle.Broadcast()
+	}
+	h.mu.Unlock()
 }
 func (h *handle) close(free func(unsafe.Pointer)) {
-	if h != nil && h.p != nil {
-		p := h.p
-		h.p = nil
+	if h == nil {
+		return
+	}
+	h.mu.Lock()
+	if h.closing != nil {
+		done := h.closing
+		h.mu.Unlock()
+		<-done
+		return
+	}
+	done := make(chan struct{})
+	h.closing = done
+	if h.users != 0 {
+		h.idle = sync.NewCond(&h.mu)
+		for h.users != 0 {
+			h.idle.Wait()
+		}
+	}
+	p := h.p
+	h.p = nil
+	h.mu.Unlock()
+	if p != nil {
 		free(p)
 	}
+	close(done)
 }
 func bytePointer(b []byte) *C.uint8_t {
 	if len(b) == 0 {
@@ -171,7 +212,7 @@ func NewContext(suite Suite, salt, challenge, app []byte) (*Context, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Context{&handle{unsafe.Pointer(p)}}, nil
+	return &Context{&handle{p: unsafe.Pointer(p)}}, nil
 }
 func ParseContext(wire []byte) (*Context, error) {
 	if err := requireABI(); err != nil {
@@ -183,20 +224,21 @@ func ParseContext(wire []byte) (*Context, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Context{&handle{unsafe.Pointer(p)}}, nil
+	return &Context{&handle{p: unsafe.Pointer(p)}}, nil
 }
-func (c *Context) pointer() (*C.sigma_context, error) {
+func (c *Context) pointer() (*C.sigma_context, func(), error) {
 	if c == nil {
-		return nil, State
+		return nil, nil, State
 	}
-	p, err := c.h.pointer()
-	return (*C.sigma_context)(p), err
+	p, release, err := c.h.acquire(false)
+	return (*C.sigma_context)(p), release, err
 }
 func (c *Context) Bytes() ([]byte, error) {
-	p, err := c.pointer()
+	p, pRelease, err := c.pointer()
 	if err != nil {
 		return nil, err
 	}
+	defer pRelease()
 	return copyBytes(func(dst *C.uint8_t, cap C.size_t, n *C.size_t) C.sigma_status {
 		return C.sigma_v1_context_copy(p, dst, cap, n)
 	})
@@ -217,33 +259,35 @@ func NewOptions() (*Options, error) {
 	if err := check(C.sigma_v1_options_new(&p)); err != nil {
 		return nil, err
 	}
-	return &Options{&handle{unsafe.Pointer(p)}}, nil
+	return &Options{&handle{p: unsafe.Pointer(p)}}, nil
 }
-func optionsPointer(o *Options) (*C.sigma_options, error) {
+func optionsPointer(o *Options) (*C.sigma_options, func(), error) {
 	if o == nil {
-		return nil, nil
+		return nil, func() {}, nil
 	}
-	p, err := o.h.pointer()
-	return (*C.sigma_options)(p), err
+	p, release, err := o.h.acquire(false)
+	return (*C.sigma_options)(p), release, err
 }
 func (o *Options) Limits(ram, spool uint64, readSize uint) error {
 	if o == nil {
 		return State
 	}
-	p, err := optionsPointer(o)
+	p, pRelease, err := optionsPointer(o)
 	if err != nil {
 		return err
 	}
+	defer pRelease()
 	return check(C.sigma_v1_options_limits(p, C.uint64_t(ram), C.uint64_t(spool), C.size_t(readSize)))
 }
 func (o *Options) Backend(kind, workers uint32) error {
 	if o == nil {
 		return State
 	}
-	p, err := optionsPointer(o)
+	p, pRelease, err := optionsPointer(o)
 	if err != nil {
 		return err
 	}
+	defer pRelease()
 	return check(C.sigma_v1_options_backend(p, C.uint32_t(kind), C.uint32_t(workers)))
 }
 
@@ -253,20 +297,22 @@ func (o *Options) CustomNative(run, user unsafe.Pointer) error {
 	if o == nil {
 		return State
 	}
-	p, err := optionsPointer(o)
+	p, pRelease, err := optionsPointer(o)
 	if err != nil {
 		return err
 	}
+	defer pRelease()
 	return check(C.sigma_v1_options_custom(p, C.sigma_run_fn(run), user))
 }
 func (o *Options) Observe(flags uint32, captureLimit uint64) error {
 	if o == nil {
 		return State
 	}
-	p, err := optionsPointer(o)
+	p, pRelease, err := optionsPointer(o)
 	if err != nil {
 		return err
 	}
+	defer pRelease()
 	return check(C.sigma_v1_options_observe(p, C.uint32_t(flags), C.uint64_t(captureLimit)))
 }
 func (o *Options) Close() {
@@ -285,24 +331,25 @@ func NewCancellation() (*Cancellation, error) {
 	if err := check(C.sigma_v1_cancel_new(&p)); err != nil {
 		return nil, err
 	}
-	return &Cancellation{&handle{unsafe.Pointer(p)}}, nil
+	return &Cancellation{&handle{p: unsafe.Pointer(p)}}, nil
 }
-func cancellationPointer(c *Cancellation) (*C.sigma_cancel, error) {
+func cancellationPointer(c *Cancellation) (*C.sigma_cancel, func(), error) {
 	if c == nil {
-		return nil, nil
+		return nil, func() {}, nil
 	}
-	p, err := c.h.pointer()
-	return (*C.sigma_cancel)(p), err
+	p, release, err := c.h.acquire(false)
+	return (*C.sigma_cancel)(p), release, err
 }
 func (c *Cancellation) Request() error {
 	if c == nil {
 		return State
 	}
-	p, err := cancellationPointer(c)
+	raw, release, err := c.h.acquire(true)
 	if err != nil {
 		return err
 	}
-	C.sigma_v1_cancel_request(p)
+	defer release()
+	C.sigma_v1_cancel_request((*C.sigma_cancel)(raw))
 	return nil
 }
 func (c *Cancellation) Close() {
@@ -323,7 +370,7 @@ func BytesSource(bytes []byte) (*Source, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Source{&handle{unsafe.Pointer(p)}}, nil
+	return &Source{&handle{p: unsafe.Pointer(p)}}, nil
 }
 
 // FileSource copies native path bytes; pass UTF-16LE units on Windows.
@@ -337,7 +384,7 @@ func FileSource(encoding uint32, path []byte, flags uint32) (*Source, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Source{&handle{unsafe.Pointer(p)}}, nil
+	return &Source{&handle{p: unsafe.Pointer(p)}}, nil
 }
 
 // ReaderNative borrows C callback/user addresses. Go-owned state must not be
@@ -350,7 +397,7 @@ func ReaderNative(read, user unsafe.Pointer) (*Source, error) {
 	if err := check(C.sigma_v1_source_reader(C.sigma_read_fn(read), user, &p)); err != nil {
 		return nil, err
 	}
-	return &Source{&handle{unsafe.Pointer(p)}}, nil
+	return &Source{&handle{p: unsafe.Pointer(p)}}, nil
 }
 func ReplayNative(length uint64, read, reset, user unsafe.Pointer) (*Source, error) {
 	if err := requireABI(); err != nil {
@@ -360,14 +407,14 @@ func ReplayNative(length uint64, read, reset, user unsafe.Pointer) (*Source, err
 	if err := check(C.sigma_v1_source_replay(C.uint64_t(length), C.sigma_read_fn(read), C.sigma_reset_fn(reset), user, &p)); err != nil {
 		return nil, err
 	}
-	return &Source{&handle{unsafe.Pointer(p)}}, nil
+	return &Source{&handle{p: unsafe.Pointer(p)}}, nil
 }
-func (s *Source) pointer() (*C.sigma_source, error) {
+func (s *Source) pointer() (*C.sigma_source, func(), error) {
 	if s == nil {
-		return nil, State
+		return nil, nil, State
 	}
-	p, err := s.h.pointer()
-	return (*C.sigma_source)(p), err
+	p, release, err := s.h.acquire(false)
+	return (*C.sigma_source)(p), release, err
 }
 func (s *Source) Close() {
 	if s != nil {
@@ -381,50 +428,57 @@ func result(p *C.sigma_result, status C.sigma_status) (*Result, error) {
 	if err := check(status); err != nil {
 		return nil, err
 	}
-	return &Result{&handle{unsafe.Pointer(p)}}, nil
+	return &Result{&handle{p: unsafe.Pointer(p)}}, nil
 }
-func (r *Result) pointer() (*C.sigma_result, error) {
+func (r *Result) pointer() (*C.sigma_result, func(), error) {
 	if r == nil {
-		return nil, State
+		return nil, nil, State
 	}
-	p, err := r.h.pointer()
-	return (*C.sigma_result)(p), err
+	p, release, err := r.h.acquire(false)
+	return (*C.sigma_result)(p), release, err
 }
 func HashBytes(context *Context, bytes []byte, options *Options, cancel *Cancellation) (*Result, error) {
-	c, err := context.pointer()
+	c, cRelease, err := context.pointer()
 	if err != nil {
 		return nil, err
 	}
-	o, err := optionsPointer(options)
+	defer cRelease()
+	o, oRelease, err := optionsPointer(options)
 	if err != nil {
 		return nil, err
 	}
-	token, err := cancellationPointer(cancel)
+	defer oRelease()
+	token, tokenRelease, err := cancellationPointer(cancel)
 	if err != nil {
 		return nil, err
 	}
+	defer tokenRelease()
 	var p *C.sigma_result
 	status := C.sigma_v1_hash_bytes(c, bytePointer(bytes), C.size_t(len(bytes)), o, token, &p)
 	runtime.KeepAlive(bytes)
 	return result(p, status)
 }
 func Evaluate(context *Context, source *Source, options *Options, cancel *Cancellation) (*Result, error) {
-	c, err := context.pointer()
+	c, cRelease, err := context.pointer()
 	if err != nil {
 		return nil, err
 	}
-	s, err := source.pointer()
+	defer cRelease()
+	s, sRelease, err := source.pointer()
 	if err != nil {
 		return nil, err
 	}
-	o, err := optionsPointer(options)
+	defer sRelease()
+	o, oRelease, err := optionsPointer(options)
 	if err != nil {
 		return nil, err
 	}
-	token, err := cancellationPointer(cancel)
+	defer oRelease()
+	token, tokenRelease, err := cancellationPointer(cancel)
 	if err != nil {
 		return nil, err
 	}
+	defer tokenRelease()
 	var p *C.sigma_result
 	status := C.sigma_v1_evaluate(c, s, o, token, &p)
 	return result(p, status)
@@ -439,38 +493,43 @@ func Inspect(kind uint32, wire []byte) (*Result, error) {
 	return result(p, status)
 }
 func Verify(context *Context, source *Source, kind uint32, wire []byte, cancel *Cancellation) (bool, error) {
-	c, err := context.pointer()
+	c, cRelease, err := context.pointer()
 	if err != nil {
 		return false, err
 	}
-	s, err := source.pointer()
+	defer cRelease()
+	s, sRelease, err := source.pointer()
 	if err != nil {
 		return false, err
 	}
-	token, err := cancellationPointer(cancel)
+	defer sRelease()
+	token, tokenRelease, err := cancellationPointer(cancel)
 	if err != nil {
 		return false, err
 	}
+	defer tokenRelease()
 	var matched C.uint8_t
 	err = check(C.sigma_v1_verify(c, s, C.uint32_t(kind), bytePointer(wire), C.size_t(len(wire)), token, &matched))
 	runtime.KeepAlive(wire)
 	return err == nil && matched != 0, err
 }
 func (r *Result) VerifyPrepared(wire []byte) (bool, error) {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return false, err
 	}
+	defer pRelease()
 	var matched C.uint8_t
 	err = check(C.sigma_v1_verify_prepared(p, bytePointer(wire), C.size_t(len(wire)), &matched))
 	runtime.KeepAlive(wire)
 	return err == nil && matched != 0, err
 }
 func (r *Result) ValidateTrace() error {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return err
 	}
+	defer pRelease()
 	return check(C.sigma_v1_validate_trace(p))
 }
 
@@ -481,10 +540,11 @@ type ResultInfo struct {
 }
 
 func (r *Result) Info() (ResultInfo, error) {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return ResultInfo{}, err
 	}
+	defer pRelease()
 	var suite C.uint16_t
 	var t, k, n C.uint64_t
 	var flags C.uint32_t
@@ -495,10 +555,11 @@ func (r *Result) Info() (ResultInfo, error) {
 	return ResultInfo{Suite(suite), uint64(t), uint64(k), uint64(n), uint32(flags)}, nil
 }
 func (r *Result) Field(field uint32, index uint64, branch uint32) ([]byte, error) {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return nil, err
 	}
+	defer pRelease()
 	return copyBytes(func(dst *C.uint8_t, cap C.size_t, n *C.size_t) C.sigma_status {
 		return C.sigma_v1_result_copy(p, C.uint32_t(field), C.uint64_t(index), C.uint32_t(branch), dst, cap, n)
 	})
@@ -510,10 +571,11 @@ type Count struct {
 }
 
 func (r *Result) CountsLen() (int, error) {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return 0, err
 	}
+	defer pRelease()
 	var n C.size_t
 	if err = check(C.sigma_v1_counts_len(p, &n)); err != nil {
 		return 0, err
@@ -521,10 +583,11 @@ func (r *Result) CountsLen() (int, error) {
 	return checkedSize(n)
 }
 func (r *Result) Count(index uint) (Count, error) {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return Count{}, err
 	}
+	defer pRelease()
 	var alg, domain C.uint16_t
 	var calls, in, out C.uint64_t
 	err = check(C.sigma_v1_counts_get(p, C.size_t(index), &alg, &domain, &calls, &in, &out))
@@ -534,10 +597,11 @@ func (r *Result) Count(index uint) (Count, error) {
 	return Count{uint16(alg), uint16(domain), uint64(calls), uint64(in), uint64(out)}, nil
 }
 func (r *Result) CaptureLen() (int, error) {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return 0, err
 	}
+	defer pRelease()
 	var n C.size_t
 	if err = check(C.sigma_v1_capture_len(p, &n)); err != nil {
 		return 0, err
@@ -545,10 +609,11 @@ func (r *Result) CaptureLen() (int, error) {
 	return checkedSize(n)
 }
 func (r *Result) CaptureAlgorithm(index uint) (uint16, error) {
-	p, err := r.pointer()
+	p, pRelease, err := r.pointer()
 	if err != nil {
 		return 0, err
 	}
+	defer pRelease()
 	var alg C.uint16_t
 	err = check(C.sigma_v1_capture_algorithm(p, C.size_t(index), &alg))
 	return uint16(alg), err
@@ -562,32 +627,35 @@ func (r *Result) Close() {
 type Hasher struct{ h *handle }
 
 func NewHasher(context *Context, options *Options) (*Hasher, error) {
-	c, err := context.pointer()
+	c, cRelease, err := context.pointer()
 	if err != nil {
 		return nil, err
 	}
-	o, err := optionsPointer(options)
+	defer cRelease()
+	o, oRelease, err := optionsPointer(options)
 	if err != nil {
 		return nil, err
 	}
+	defer oRelease()
 	var p *C.sigma_hasher
 	if err = check(C.sigma_v1_hasher_new(c, o, &p)); err != nil {
 		return nil, err
 	}
-	return &Hasher{&handle{unsafe.Pointer(p)}}, nil
+	return &Hasher{&handle{p: unsafe.Pointer(p)}}, nil
 }
-func (h *Hasher) pointer() (*C.sigma_hasher, error) {
+func (h *Hasher) pointer() (*C.sigma_hasher, func(), error) {
 	if h == nil {
-		return nil, State
+		return nil, nil, State
 	}
-	p, err := h.h.pointer()
-	return (*C.sigma_hasher)(p), err
+	p, release, err := h.h.acquire(false)
+	return (*C.sigma_hasher)(p), release, err
 }
 func (h *Hasher) Update(bytes []byte) error {
-	p, err := h.pointer()
+	p, pRelease, err := h.pointer()
 	if err != nil {
 		return err
 	}
+	defer pRelease()
 	err = check(C.sigma_v1_hasher_update(p, bytePointer(bytes), C.size_t(len(bytes))))
 	runtime.KeepAlive(bytes)
 	return err
@@ -599,10 +667,11 @@ type HasherInfo struct {
 }
 
 func (h *Hasher) Info() (HasherInfo, error) {
-	p, err := h.pointer()
+	p, pRelease, err := h.pointer()
 	if err != nil {
 		return HasherInfo{}, err
 	}
+	defer pRelease()
 	var offset C.uint64_t
 	var rolled C.uint8_t
 	err = check(C.sigma_v1_hasher_info(p, &offset, &rolled))
@@ -619,14 +688,16 @@ type Checkpoint struct {
 }
 
 func (h *Hasher) Checkpoint(cancel *Cancellation) (Checkpoint, error) {
-	p, err := h.pointer()
+	p, pRelease, err := h.pointer()
 	if err != nil {
 		return Checkpoint{}, err
 	}
-	token, err := cancellationPointer(cancel)
+	defer pRelease()
+	token, tokenRelease, err := cancellationPointer(cancel)
 	if err != nil {
 		return Checkpoint{}, err
 	}
+	defer tokenRelease()
 	var offset C.uint64_t
 	var provisional C.uint8_t
 	var out *C.sigma_result
@@ -638,14 +709,16 @@ func (h *Hasher) Checkpoint(cancel *Cancellation) (Checkpoint, error) {
 	return Checkpoint{uint64(offset), provisional != 0, r}, nil
 }
 func (h *Hasher) Finalize(cancel *Cancellation) (*Result, error) {
-	p, err := h.pointer()
+	p, pRelease, err := h.pointer()
 	if err != nil {
 		return nil, err
 	}
-	token, err := cancellationPointer(cancel)
+	defer pRelease()
+	token, tokenRelease, err := cancellationPointer(cancel)
 	if err != nil {
 		return nil, err
 	}
+	defer tokenRelease()
 	var out *C.sigma_result
 	status := C.sigma_v1_hasher_finalize(p, token, &out)
 	return result(out, status)

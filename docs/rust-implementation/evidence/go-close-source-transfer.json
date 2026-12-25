@@ -1,0 +1,40 @@
+{
+  "base_commit": "b326a052fe4cbb2ee1869eb0931b8a579db6676d",
+  "files": [
+    {
+      "bytes": 18779,
+      "path": "bindings/go/sigma.go",
+      "previous_sha256": "9f13bac4768188d466c20dc73e742af1ca0c5ffa05d13a47a51aa5767a62292c",
+      "sha256": "8cb80d65900a1d5487e35a722d1b8da5e4085ff74ad28611c4445b260b82ef6d"
+    },
+    {
+      "bytes": 3652,
+      "path": "bindings/go/README.md",
+      "previous_sha256": "4553cdb12b8ecb095beb4c8f9eac527d201cc6f51f85453ebb1107dcffe8a13e",
+      "sha256": "d92ff07b20b4a783656c8691ae4a76c119e11cde9e8d4321bd9cd7fb7fa7608e"
+    },
+    {
+      "bytes": 4830,
+      "path": "bindings/go/close_test.go",
+      "previous_sha256": null,
+      "sha256": "4c98202d1392a3aded7e65d41b6b9c3950b8b06e0beb754f31a51074e0020d64"
+    },
+    {
+      "bytes": 747,
+      "path": "bindings/go/example_test.go",
+      "previous_sha256": null,
+      "sha256": "ed2e799345087c7283eea1017263ca15ce0d36797389f5bfccee6524fbfa7933"
+    },
+    {
+      "bytes": 1278,
+      "path": "bindings/go/internal/testbridge/gate.go",
+      "previous_sha256": null,
+      "sha256": "610778764bf61997ac276fc41080a4e27175eeb7d68a05c7b9d4536b6795c7dd"
+    }
+  ],
+  "native_engine_changed": false,
+  "note": "Exact proposed source bytes transferred after real race tests; independent acceptance and complete wrapper conformance pending.",
+  "public_api_changed": false,
+  "schema": "sigma-go-close-source-transfer-v1",
+  "source_directory": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/source/bindings/go"
+}

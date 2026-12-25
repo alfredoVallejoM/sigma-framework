@@ -1,0 +1,273 @@
+{
+  "base_commit": "b326a052fe4cbb2ee1869eb0931b8a579db6676d",
+  "changed_files": [
+    "bindings/go/README.md",
+    "bindings/go/close_test.go",
+    "bindings/go/example_test.go",
+    "bindings/go/internal/testbridge/gate.go",
+    "bindings/go/sigma.go"
+  ],
+  "files": {
+    "bin/go-conformance": {
+      "bytes": 3330424,
+      "sha256": "57602aba60bc637019d7c085808df6838ab0265e6ac2755b4317f015f5e00bba"
+    },
+    "bin/go-conformance-plain": {
+      "bytes": 2718912,
+      "sha256": "50e29848a87178a35cb0769881c6d2430bf9e8af491f448265fa746a50bf357a"
+    },
+    "bin/go-conformance-plain-rpath": {
+      "bytes": 2719032,
+      "sha256": "cecf2ea5a28ed8a39ff2919a5f6ad2c076d88bb6242ae50a3d99e95c28a60202"
+    },
+    "bin/go-conformance-rpath": {
+      "bytes": 3330568,
+      "sha256": "68d418f28142ce5a71f219967db2df8545c09613e1cc47063c4413ad783abc4b"
+    },
+    "build-plain.py": {
+      "bytes": 2039,
+      "sha256": "311604b5f356c5334834c48de1d144c1522d9aa208a3684e9c80b80641d1639d"
+    },
+    "build-rpath-and-contracts.py": {
+      "bytes": 4010,
+      "sha256": "826a955e7da922735fb218cf1aaf610e5d42a9ae7b20982c70857e33e22463b7"
+    },
+    "change.diff": {
+      "bytes": 25104,
+      "sha256": "75a558066278a2ee0b8c71cd3e25cdfc3d83b73d6b413f7180e5261aa740b363"
+    },
+    "logs/build-go-conformance-plain-rpath.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/build-go-conformance-plain-rpath.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/build-go-conformance-rpath.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/build-go-conformance-rpath.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/conformance-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/conformance-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/conformance-plain-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/conformance-plain-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/contracts-0321.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/contracts-0321.stdout": {
+      "bytes": 1099,
+      "sha256": "9f4ace7218cdf37733218ac8f5572dcb0d4d2f7220aa3d25c98dca1d8277b537"
+    },
+    "logs/contracts-0323.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/contracts-0323.stdout": {
+      "bytes": 1189,
+      "sha256": "e3b334aee17ec4099c406b823208a3dff2e099883e7b9b5a84151dcd4f1714ce"
+    },
+    "logs/contracts-0324.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/contracts-0324.stdout": {
+      "bytes": 1189,
+      "sha256": "e3b334aee17ec4099c406b823208a3dff2e099883e7b9b5a84151dcd4f1714ce"
+    },
+    "logs/ldd-go-conformance-plain-rpath.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/ldd-go-conformance-plain-rpath.stdout": {
+      "bytes": 382,
+      "sha256": "d074e661c67608c0a1537c253e5b716f684ff3f391670be925318c42a7bdcdb7"
+    },
+    "logs/ldd-go-conformance-rpath.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/ldd-go-conformance-rpath.stdout": {
+      "bytes": 382,
+      "sha256": "fd396bb8f8f4212456480901f16140869860463ee730d5b77c3a9d1eb8aa98fe"
+    },
+    "logs/race-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/race-tests.stdout": {
+      "bytes": 1005,
+      "sha256": "e911bc74a2bda6f114977f5d2b638eed4d580078fc8bf75e1c5019394f41ff76"
+    },
+    "logs/readelf-go-conformance-plain-rpath.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/readelf-go-conformance-plain-rpath.stdout": {
+      "bytes": 1594,
+      "sha256": "b9694263c4aa90b3855ce381dd1f463320a914e8b9b8503b00fe86f589132c77"
+    },
+    "logs/readelf-go-conformance-rpath.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/readelf-go-conformance-rpath.stdout": {
+      "bytes": 1594,
+      "sha256": "cfd79b2861b88d3bd65edcd7fcbeea3fd35289b4c1000853fe949589d064c529"
+    },
+    "logs/toolchain.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/toolchain.stdout": {
+      "bytes": 32,
+      "sha256": "981b00abff6710e33508e4946f7317133848d4ac4cd70de8895ae038b6b924ae"
+    },
+    "plain-build-receipt.json": {
+      "bytes": 4243,
+      "sha256": "f53622d2d155839d4f940d6fd2f711645f3eaf8f9ab2cf92acc948fe7e44abe9"
+    },
+    "preflight-attempt-01.json": {
+      "bytes": 448,
+      "sha256": "f54fbf6264176308acaef11b29cfeab2f1cade55012684d760d747223e242d29"
+    },
+    "preflight-attempt-02.json": {
+      "bytes": 456,
+      "sha256": "1395a52f2207a0f27e826844dbb4b6e1f1716392b90b4c12daa26405bb7d2d36"
+    },
+    "receipt.json": {
+      "bytes": 15529,
+      "sha256": "f74ebca689c8da2ef61ed64da35bd8bc39ca8422de409a3d2bc378546dfafa02"
+    },
+    "rpath-validation-receipt.json": {
+      "bytes": 20196,
+      "sha256": "9eb9164c6e943c6d63334450cf55002332a2cd13d8e12fc533ceb15012083b1e"
+    },
+    "run-checks.py": {
+      "bytes": 4562,
+      "sha256": "76ea1bd9b330cd0937267777f7b4f4f8107aceec927f764f6247b58fe0bc3958"
+    },
+    "source-before.json": {
+      "bytes": 630,
+      "sha256": "610b284a12e61a269f87c2fd494450aecc86fc9c6cd256247e68a55738fbffe8"
+    },
+    "source/bindings/go/README.md": {
+      "bytes": 3652,
+      "sha256": "d92ff07b20b4a783656c8691ae4a76c119e11cde9e8d4321bd9cd7fb7fa7608e"
+    },
+    "source/bindings/go/close_test.go": {
+      "bytes": 4830,
+      "sha256": "4c98202d1392a3aded7e65d41b6b9c3950b8b06e0beb754f31a51074e0020d64"
+    },
+    "source/bindings/go/cmd/conformance/helpers.c": {
+      "bytes": 1890,
+      "sha256": "54cc6c1efd30e5e9af0f36df6fcd425fbefe4474e263d95710e9a471338efc5b"
+    },
+    "source/bindings/go/cmd/conformance/helpers.h": {
+      "bytes": 448,
+      "sha256": "58bc07f82fd01d8e149c958e4359b5b0a1ccc960975c7148480b4dbdb0a313f3"
+    },
+    "source/bindings/go/cmd/conformance/main.go": {
+      "bytes": 19869,
+      "sha256": "fb2f3b18e7016c72162ae04a4db9d7a71aacd8d78f8758c7f01029afb3d541de"
+    },
+    "source/bindings/go/example_test.go": {
+      "bytes": 747,
+      "sha256": "ed2e799345087c7283eea1017263ca15ce0d36797389f5bfccee6524fbfa7933"
+    },
+    "source/bindings/go/go.mod": {
+      "bytes": 34,
+      "sha256": "f46204d27474e8141226de0b1ff7ca46e7569f40b0309ded7ba8da17d96b054b"
+    },
+    "source/bindings/go/internal/testbridge/gate.go": {
+      "bytes": 1278,
+      "sha256": "610778764bf61997ac276fc41080a4e27175eeb7d68a05c7b9d4536b6795c7dd"
+    },
+    "source/bindings/go/sigma.go": {
+      "bytes": 18779,
+      "sha256": "8cb80d65900a1d5487e35a722d1b8da5e4085ff74ad28611c4445b260b82ef6d"
+    },
+    "source/bindings/go/sigma_test.go": {
+      "bytes": 3877,
+      "sha256": "20ab4d00a18e3cb2ef433e526965f58bfdb3b9f08baaee7601dd49ca67dc03aa"
+    }
+  },
+  "full_matrix": "Delegated to root; separate functional run at go-close-functional-20261225-1 using the existing runner and the new plain-rpath binary. Result is not asserted by this delivery.",
+  "guard_invocations": [
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/run-limited",
+        "/usr/bin/python3",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/run-checks.py"
+      ],
+      "combined_guard_prefix": "Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/run-limited",
+        "/usr/bin/python3",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/build-plain.py"
+      ],
+      "combined_guard_prefix": "Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/run-limited",
+        "/usr/bin/python3",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/go-close-coordination-20261225-1/build-rpath-and-contracts.py"
+      ],
+      "combined_guard_prefix": "Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "The Go race detector does not instrument the preserved native Rust library.",
+    "A callback must not close or wait for Close on an owner leased by its own invocation.",
+    "Source and Hasher operations, and Options mutation, retain the ABI exclusivity requirements."
+  ],
+  "new_dependencies": false,
+  "preflight_failures": [
+    "preflight-attempt-01.json",
+    "preflight-attempt-02.json"
+  ],
+  "public_api_changes": false,
+  "receipts": [
+    "receipt.json",
+    "plain-build-receipt.json",
+    "rpath-validation-receipt.json"
+  ],
+  "schema": "sigma-go-close-coordination-delivery-v1",
+  "source_matches_root_transplant": true,
+  "source_unchanged_during_builds": true,
+  "sources": {
+    "README.md": "d92ff07b20b4a783656c8691ae4a76c119e11cde9e8d4321bd9cd7fb7fa7608e",
+    "close_test.go": "4c98202d1392a3aded7e65d41b6b9c3950b8b06e0beb754f31a51074e0020d64",
+    "cmd/conformance/helpers.c": "54cc6c1efd30e5e9af0f36df6fcd425fbefe4474e263d95710e9a471338efc5b",
+    "cmd/conformance/helpers.h": "58bc07f82fd01d8e149c958e4359b5b0a1ccc960975c7148480b4dbdb0a313f3",
+    "cmd/conformance/main.go": "fb2f3b18e7016c72162ae04a4db9d7a71aacd8d78f8758c7f01029afb3d541de",
+    "example_test.go": "ed2e799345087c7283eea1017263ca15ce0d36797389f5bfccee6524fbfa7933",
+    "go.mod": "f46204d27474e8141226de0b1ff7ca46e7569f40b0309ded7ba8da17d96b054b",
+    "internal/testbridge/gate.go": "610778764bf61997ac276fc41080a4e27175eeb7d68a05c7b9d4536b6795c7dd",
+    "sigma.go": "8cb80d65900a1d5487e35a722d1b8da5e4085ff74ad28611c4445b260b82ef6d",
+    "sigma_test.go": "20ab4d00a18e3cb2ef433e526965f58bfdb3b9f08baaee7601dd49ca67dc03aa"
+  }
+}

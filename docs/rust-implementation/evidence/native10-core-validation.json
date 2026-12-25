@@ -1,0 +1,42 @@
+{
+  "build": {
+    "bytes": 14154,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-ee60220-20261225-1/build.json",
+    "sha256": "07f62256d8e4e44e7388377f39f4e2bfdd7b657de49c68ee4860c818af010284"
+  },
+  "cases": {
+    "cli": 105,
+    "core_and_large_and_codec": 12684,
+    "operational_routes": 814
+  },
+  "limits": {
+    "compile_memory_max_bytes": 2000000000,
+    "cpu_or_wall_time_limits": null
+  },
+  "receipts": {
+    "all": {
+      "bytes": 400247,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-ee60220-20261225-1/run-all/receipt.json",
+      "sha256": "f52d717f88f632a62a0d15d45fd11572508b98669088c06dced6757c0ecd5e81"
+    },
+    "cli": {
+      "bytes": 8959,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-ee60220-20261225-1/run-cli/receipt.json",
+      "sha256": "2d9a49c4f9f60e65f889d824ef5a40fa00463c81749df493d77a50b3dc482075"
+    },
+    "routes": {
+      "bytes": 41786,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-ee60220-20261225-1/run-routes/receipt.json",
+      "sha256": "4f7cdd49d7b2b2298c8b3217a21e8f4c880d19c6d532ca6c902c57a9d8042a7e"
+    }
+  },
+  "schema": "sigma-native10-core-validation-v1",
+  "scope": "Current corrected native10 binaries; original sealed conformance data only. No scientific acquisition, no hardness assessment, no main merge.",
+  "source_commit": "ee60220b400e177aed5380f9ed68a40d7ac712a5",
+  "status": "PASS",
+  "validation_commands": {
+    "bytes": 1835,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/core-conformance-ee60220-20261225-1/validation-commands.json",
+    "sha256": "c957768e5f9b12909542954e15797899a3bb3060d0837c2e161af98172aabf90"
+  }
+}

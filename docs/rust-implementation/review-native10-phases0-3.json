@@ -1,0 +1,773 @@
+{
+  "acceptance_scope": "Functional acceptance of every RUST-0/1/2/3 ticket for the exact clean ee60220/native10 candidate on Linuxx86_64GNU. Current-candidate actual matrices and archived bytes verified. This is not phase4-6, whole-release, other-host or cost acceptance.",
+  "base_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "candidate": "ee60220b400e177aed5380f9ed68a40d7ac712a5/native10",
+  "contracts_sha256": {
+    "docs/rust/ACCEPTANCE.md": "f24505256f8998fe450c0b3c27577c52c1e102bd030667403e2272242d136d34",
+    "docs/rust/CAPABILITY-MATRIX.md": "5dcb519d59b3fe99bafe716fc2e8fd7ac5858ea78852e042d5fcd7f3ce1e3e72",
+    "docs/rust/COMPATIBILITY-CONTRACT.md": "9b7ee668f9f93f699887340e774c8a454e0faa936fb9e15a45581fb64f6d01b2",
+    "docs/rust/MIGRATION-PLAN.md": "088969cbb3d90bc33b49a4254557ec8dc93163ccbe64c03d88b18f6b56dc9d4d",
+    "docs/rust/PERFORMANCE.md": "e5cde95dc5b0b868b9856cc57e1585a71daf9188bafec0c422d52feb927555bc"
+  },
+  "current_candidate_evidence": {
+    "base_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+    "candidate": "ee60220b400e177aed5380f9ed68a40d7ac712a5/native10",
+    "candidate_evaluations_performed": false,
+    "codec_inventory": {
+      "cases": 12288,
+      "cells": 48,
+      "manifest": {
+        "bytes": 16008,
+        "sha256": "f20f8dc894df8ef2f7b9c0eb48b169c3baad864085b9d93ec3949ce1d4b5270b"
+      }
+    },
+    "current_candidate_custody": {
+      "all_native_sources": 111,
+      "binary_identities": {
+        "libsigma.a": {
+          "bytes": 27630360,
+          "sha256": "5a0dcd7abdc8070e4bb1a598d45a0fe182b4ee74df1b91023a2ad96bfc7c4ed9"
+        },
+        "libsigma.so": {
+          "bytes": 1847680,
+          "sha256": "9f4eead3d9a0a25e061f9cee616c818cc2a6caaa38475c8b68f9bbca76f3ba8b"
+        },
+        "sigma": {
+          "bytes": 1290872,
+          "sha256": "e71451cebd96dd12a58d100119831ac828198c35bd3b3472efacaecf6d961f75"
+        },
+        "sigma-worker": {
+          "bytes": 590872,
+          "sha256": "0ff09ed1c5c18810c64e8a1f58738e07464e34264740de893b0f99439e7dcc5b"
+        }
+      },
+      "build_receipt": {
+        "bytes": 14154,
+        "sha256": "07f62256d8e4e44e7388377f39f4e2bfdd7b657de49c68ee4860c818af010284"
+      },
+      "core_build_id": "669fc2f52042528a127c2e126ff8a99a43d114c6ef8e7c3811d2e318c13a262b",
+      "core_producer": {
+        "bytes": 1495696,
+        "sha256": "c760624d306abc46f73591b6548114d83afe4ae596795c2c5e8f2787ebf158a1"
+      },
+      "core_sources": 62,
+      "native10_archive111_and_core_archive62_equal_Git": true,
+      "native_manifest": {
+        "bytes": 15869,
+        "sha256": "32fe6dcd9f40dd2477d244569666afcf60846e3a28a018c4346ac271cbb8b84d"
+      },
+      "source_commit": "ee60220b400e177aed5380f9ed68a40d7ac712a5"
+    },
+    "exact_diff": {
+      "bytes": 69934950,
+      "sha256": "03693600b7591476e3f39035d2ff7280b49bb472cf224f1a456a175bedf0572b"
+    },
+    "fixture_audit": {
+      "audit_source_sha256": "c953d37b59b26efc0110050149e5a2ee5c905c1695c7bc1cdf6ec55322838624",
+      "cases": 1108,
+      "classes": {
+        "engineering-independent-reference": 814,
+        "engineering-large-operational": 12,
+        "engineering-window-coverage": 279,
+        "original-kat": 3
+      },
+      "expectations": 492,
+      "files": 512,
+      "full_phase_acceptance": false,
+      "installed_reference": true,
+      "manifest_sha256": "48bb4385012542ed001bc05842bfa2025fac8679f7e49e5b09b1ffc357aaff52",
+      "rust_candidate_executed": false,
+      "schema": "sigma-rust-fixture-independent-audit-v1",
+      "status": "pass",
+      "validated_message_descriptors": 286,
+      "window_shapes": 279
+    },
+    "freeze": {
+      "inventory_files": 125,
+      "inventory_sha256": "9cb2458d083f31e563692cf12d3ac71f721dfc018da48b5df40a9b0838f6ea07",
+      "isolated_installed_root": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/python-base/lib/python3.12/site-packages/sigma",
+      "modules": 38,
+      "signatures": 648,
+      "source_equals_installed_equals_frozen": true
+    },
+    "limits": [
+      "No new core corpus, compiler, profile or campaign executed by this script.",
+      "The public-backend defect is VERIFIED separately by an external safe-Rust test. Phase acceptance is recorded separately after this custody/raw-result review.",
+      "Only recorded Linux x86_64 GNU artifacts covered; no other-host support or cost acceptance."
+    ],
+    "phase_acceptance": false,
+    "recorded_runs": {
+      "run-all": {
+        "IDs_exact_and_unique": true,
+        "codec_expected_copies_exact": 12288,
+        "comparison_replayed": {
+          "cases": 12684,
+          "status": "ok"
+        },
+        "frozen_expected_copies_exact": 384,
+        "raw_requests": {
+          "bytes": 13061977,
+          "sha256": "d451aa31ce032e42d84361ce8d2c0909253172a739dfa91df6b7355ab4d58f32"
+        },
+        "raw_results": {
+          "bytes": 203596248,
+          "sha256": "863f7149f764409053de07266d4d1d9d96f781e7d81602c8ec270ed66d9311e8"
+        },
+        "receipt": {
+          "bytes": 400247,
+          "sha256": "f52d717f88f632a62a0d15d45fd11572508b98669088c06dced6757c0ecd5e81"
+        },
+        "request_modes": {
+          "codec": 12288,
+          "evaluate": 384,
+          "large": 12
+        },
+        "request_payloads_do_not_include_expected": true,
+        "stream_bytes": 2013285516,
+        "streams_rehashed": 12
+      },
+      "run-cli": {
+        "boundary_commands_preserved": 20,
+        "case_IDs": 105,
+        "case_commands_independently_compared": 315,
+        "commands": {
+          "bytes": 794848,
+          "sha256": "627f772cb0f6f7798918aa62bd7206a3ee582e931ee1d1e66bd787dfe0a084e8"
+        },
+        "empty_PATH_and_unavailable_PYTHONHOME": true,
+        "receipt": {
+          "bytes": 8959,
+          "sha256": "2d9a49c4f9f60e65f889d824ef5a40fa00463c81749df493d77a50b3dc482075"
+        }
+      },
+      "run-routes": {
+        "IDs_exact_and_unique": true,
+        "codec_expected_copies_exact": 0,
+        "comparison_replayed": {
+          "cases": 814,
+          "status": "ok"
+        },
+        "frozen_expected_copies_exact": 814,
+        "raw_requests": {
+          "bytes": 855922,
+          "sha256": "892a1207d278531764d48a94b3fe2beb5df7cc1e98f43f01e1616f157ba9e5b8"
+        },
+        "raw_results": {
+          "bytes": 82738816,
+          "sha256": "9cd50d9042e01c6c59d7ce7d4bf2f3805d9c32d4800d8ffadec7ee18c0785ce8"
+        },
+        "receipt": {
+          "bytes": 41786,
+          "sha256": "4f7cdd49d7b2b2298c8b3217a21e8f4c880d19c6d532ca6c902c57a9d8042a7e"
+        },
+        "request_modes": {
+          "route": 814
+        },
+        "request_payloads_do_not_include_expected": true,
+        "stream_bytes": 0,
+        "streams_rehashed": 0
+      }
+    },
+    "reference_replay": {
+      "commands": 3,
+      "excluded_metadata_only": {
+        "original": "3.12.16",
+        "replayed": "3.12.3"
+      },
+      "functional_results_exact": true,
+      "receipt": {
+        "bytes": 1891,
+        "sha256": "abc67c8809d34d37bc730754580feb2f357d02bac302322e955b4e61600a3d21"
+      }
+    },
+    "required_checks": {
+      "debug_test_summary": "184 passed, 0 failed across21groups; authenticated actual log",
+      "features": "workspace defaults; no optional Cargo features declared in the four crate manifests",
+      "native10_six_checks": [
+        {
+          "argv": [
+            "/home/alfred/.cargo/bin/cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "log": "fmt-check.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": 0
+        },
+        {
+          "argv": [
+            "/home/alfred/.cargo/bin/cargo",
+            "check",
+            "--workspace",
+            "--locked",
+            "--all-targets"
+          ],
+          "log": "check-all-targets.log",
+          "sha256": "1d15ddd8ca2cb6372894e5c509641a7294367e278f091ca073a0e1d543840e15",
+          "status": 0
+        },
+        {
+          "argv": [
+            "/home/alfred/.cargo/bin/cargo",
+            "clippy",
+            "--workspace",
+            "--locked",
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "log": "clippy-all-targets.log",
+          "sha256": "fd73f6ecf6ef90a61370e24f619270581f802216b0f3a48856b53e1557a79425",
+          "status": 0
+        },
+        {
+          "argv": [
+            "/home/alfred/.cargo/bin/cargo",
+            "test",
+            "--workspace",
+            "--locked"
+          ],
+          "log": "tests-debug.log",
+          "sha256": "5e0492f85177b2435d35db52a46ce3ad850251215e910923c66ee58bdb65e863",
+          "status": 0
+        },
+        {
+          "argv": [
+            "/home/alfred/.cargo/bin/cargo",
+            "test",
+            "--workspace",
+            "--release",
+            "--locked"
+          ],
+          "log": "tests-release.log",
+          "sha256": "7e226a45e240b4809e05032bb0d80d2eac9102386f87e1cdfa3b8505c4197afe",
+          "status": 0
+        },
+        {
+          "argv": [
+            "/home/alfred/.cargo/bin/cargo",
+            "build",
+            "--workspace",
+            "--release",
+            "--locked"
+          ],
+          "log": "build-release.log",
+          "sha256": "e7829d8ed6beb902808f3987c767ed5678cd361be117b1d2d8f14a896e0bd34e",
+          "status": 0
+        }
+      ],
+      "release_test_summary": "184 passed, 0 failed across21groups; authenticated actual log"
+    },
+    "schema": "sigma-rust-phase-0-3-recorded-evidence-independent-v1",
+    "scientific_acquisition": false
+  },
+  "current_candidate_summary": {
+    "bytes": 1890,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/native10-core-validation.json",
+    "sha256": "caf834329bd2c5c402e663f2dbb4f7782fbbc295a399f4d2749db0b162361eef"
+  },
+  "defect_state": {
+    "actual_opened_defects_in_retained_ledger": 32,
+    "latest_rust_builtin_trust_verification_seq": 106,
+    "mandatory_open_defects": [],
+    "method": "Only defect IDs with an actual OPEN/REOPENED event counted; the older informational native-core-differential-review REVIEWED record is not an opened defect. Current contract/tests independently assessed regardless of chain status."
+  },
+  "exact_diff": {
+    "bytes": 69934950,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/candidate-ee602-from-base.diff",
+    "sha256": "03693600b7591476e3f39035d2ff7280b49bb472cf224f1a456a175bedf0572b"
+  },
+  "exact_production_diff_from_previous": "Four111-source inputs differ8\u219210: corebranches,coresession,FFIbackend_direct,FFIbackend_state(test-only). All differences read. Current10 success is independently evidenced; old8 is not relabelled or used as binary proof.",
+  "historical_previous_review": {
+    "bytes": 25485,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/review-native8-phases0-3.json",
+    "sha256": "3c047f3c3ad3cfe07f5b2351b767ced295974870ab9c5ab5ab5ac667bce3f287"
+  },
+  "implementation_role": "No production code authored by this reviewer. Runtime proof and evidence-verification scripts only.",
+  "independent_harness_tests": {
+    "attempt1": "Preserved import failure: tools test module requires tools path.",
+    "attempt2": "Preserved two assertion failures: non-isolated invocation imported checkout sigma rather than installed original.",
+    "attempt3": "Correct isolated invocation imports authenticated installed sigma before adding harness paths; all25 PASS. No code change.",
+    "status": "PASS",
+    "tests": 25
+  },
+  "independent_reproductions": [
+    {
+      "bytes": 8187,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/recorded-evidence-native10-review.json",
+      "sha256": "51188aae871241fb1092f7fbed6aa739a0e40415c55092a8d2eb5e3beab1f336"
+    },
+    {
+      "bytes": 8912,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-receipt.json",
+      "sha256": "64a06fd0fa25ca7a7d4b1262ec24c1dfaa094cb559abe749155df397f348d651"
+    },
+    {
+      "bytes": 11892,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/python-package-rollback-wheel11-independent.json",
+      "sha256": "340d68507dcabe1ab7228b5f5affe1bea33441d97225120305cc36d7dca02b8f"
+    },
+    {
+      "bytes": 650,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/fixture-audit.json",
+      "sha256": "788a2e32b145762c460b73218b2c1a599401f681b57d30fe972abe604767b459"
+    },
+    {
+      "bytes": 3948,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/harness-tests-attempt3.stderr",
+      "sha256": "e57d62a9b8a877475771ac5e992fce2a90c4a81a68b4928dad27cbdef279f489"
+    },
+    {
+      "bytes": 3293,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/corrected-candidate-review-20261225-1/rust3-1-source-review.json",
+      "sha256": "ab4d084b86ae6d1518dbda59c5f3b73adb7964e601c47551ab5d541a00b390a5"
+    },
+    {
+      "bytes": 81558,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/corrected-candidate-review-20261225-1/source-unsafe-receipt.json",
+      "sha256": "ab3a28279113acba35c10ad42031bca7454119c0118a47738c3a7708a3ffc7d8"
+    }
+  ],
+  "independent_verifier": {
+    "bytes": 11733,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/verify_native10_phase_evidence.py",
+    "sha256": "6a51d8daf27e89f29d3f4e15af1c607d4c8a7afd8bfe0e33da1b44767e0a6e49"
+  },
+  "new_open_defects": [],
+  "not_checked": [
+    "No research/cryptanalytic objective, new campaign, cost acquisition or profile executed by this reviewer.",
+    "The reviewer re-compared actual current raw core12684/routes814/CLI315nominal+20boundary and rehashed12large streams; author executed full matrix. Critical external-contract repro was independently compiled/executed under2GBguard.",
+    "Other platform native hosts remain PENDING; no cross-compiled binary is presented as runtime evidence.",
+    "All-unsafe corpus and phases4-5 belong to independent candidate_review; this note explicitly uses its authenticated3.1source/mmap review.",
+    "Miri unavailable in installed toolchain1.99.0 and Valgrind absent; no claim of execution or Rust-internal sanitizer coverage.",
+    "Phase6cost and default-engine/release decisions remain separate."
+  ],
+  "phase_verdicts": {
+    "RUST-0": "ACCEPTED",
+    "RUST-1": "ACCEPTED",
+    "RUST-2": "ACCEPTED",
+    "RUST-3": "ACCEPTED"
+  },
+  "platforms": {
+    "Linux aarch64": "PENDING: no native host evidence",
+    "Linux x86_64 GNU": "Recorded functional scope only",
+    "Windows x86_64": "PENDING: no native host evidence",
+    "macOS arm64": "PENDING: no native host evidence"
+  },
+  "reviewer": "/root/rust_cost_review",
+  "schema": "sigma-independent-native10-phase-0-3-acceptance-v1",
+  "tickets": [
+    {
+      "authenticated_native10_tests": [],
+      "contracts_reviewed": [
+        "Frozen base/source scope and destination for every inventory route; public exports, runtime signatures, dynamic consumers/protected research separation; toolchain/license/version axes"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Inventory regenerated byte-exact:125 source inputs individually equal Git db8d3848. Fresh isolated installed/source snapshots equal frozen38 modules/648 signatures.",
+        "Four crate workspace with pinned Rust1.99.0; dependencies locked; package/wire/suite/evidence axes separate. Dynamic import/embedded client consumers and protected study environment classified in the sealed capability matrix."
+      ],
+      "source_paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        ".cargo/config.toml",
+        "crates/sigma-core/src/version.rs",
+        "docs/rust/CAPABILITY-MATRIX.md",
+        "docs/rust/evidence/inventory.jsonl",
+        "tools/rust_freeze.py"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-0.1"
+    },
+    {
+      "authenticated_native10_tests": [],
+      "contracts_reviewed": [
+        "Original3 KAT, engineering vs original provenance, second isolated environment replay, frozen expected outputs independent of Rust candidate"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Reference replay retained three actual successful original scripts; windows bytes and large_io JSON exact, baseline JSON exact except explicitly separated runtime3.12.3vs3.12.16 metadata.",
+        "Independent audit rerun under authenticated installed original:512 files,1108 distinct IDs,492 expectations,286 message descriptors,279 legal natural window shapes, classes814+279+12+3.",
+        "Codec matrix12288 unique IDs across48 parser/mutation cells; files authenticated."
+      ],
+      "source_paths": [
+        "conformance/generate.py",
+        "conformance/fixtures",
+        "conformance/codec-fixtures",
+        "tools/rust_reference_replay.py",
+        "tools/rust_fixture_audit.py"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-0.2"
+    },
+    {
+      "authenticated_native10_tests": [],
+      "contracts_reviewed": [
+        "Strict result schema and engine identity; expected IDs; first diagnostic preservation; platform scope and cost preregistration separated from scientific acquisition"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "25 independent fake harness regressions PASS including wrong bytes, omission, duplicate, wrong engine, unexpected/non-success response, bool-vs-int, frozen input recheck and exclusive first-diagnostic custody.",
+        "Source review confirms candidate receives raw requests without expected outputs. No cost or scientific acquisition performed. Two initial harness invocation failures are preserved and classified as reviewer invocation errors; third run uses authenticated installed original and isolated imports."
+      ],
+      "source_paths": [
+        "conformance/driver.py",
+        "conformance/native.py",
+        "conformance/native_reference.py",
+        "docs/rust-implementation/DECISIONS.md",
+        "docs/rust/PERFORMANCE.md"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-0.3"
+    },
+    {
+      "authenticated_native10_tests": [
+        "context_matches_independent_reference_and_frozen_python",
+        "context_rejects_mixed_descriptors_and_bounds",
+        "identifiers_and_version_axes_are_explicit_and_separate",
+        "generic_descriptor_ranges_do_not_become_active_suite_ranges",
+        "error_categories_preserve_io_source"
+      ],
+      "contracts_reviewed": [
+        "23 context attributes, closed3 suite descriptors, typed limits/errors, separate evidence ID/version"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Frozen full context bytes for all three suites and boundary components; mixed descriptors and ranges rejected before evaluation."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/lib.rs",
+        "crates/sigma-core/src/error.rs",
+        "crates/sigma-core/src/spec/ids.rs",
+        "crates/sigma-core/src/spec/context.rs",
+        "crates/sigma-core/src/suites/registry.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-1.1"
+    },
+    {
+      "authenticated_native10_tests": [
+        "unsigned_integer_boundaries_and_big_endian_bytes",
+        "tlv_order_allowed_set_and_exact_field_budget",
+        "tag_zero_preserves_the_frozen_generic_decoder_asymmetry",
+        "record_prefix_discriminators_and_full_parsing_are_separate",
+        "record_limits_are_checked_before_constructing_oversized_bodies",
+        "u16_sequences_preserve_empty_maximum_and_exact_count",
+        "byte_sequences_keep_their_own_bounds_and_borrow_the_input",
+        "cursor_checks_overflow_and_does_not_consume_failed_takes",
+        "complete_python_parser_verdicts_and_canonical_bytes_match"
+      ],
+      "contracts_reviewed": [
+        "Checked cursor arithmetic, allocation bounded by actual input, record prefix vs total parsing, canonical TLV/set/count/sequence limits"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Native raw codec12288 expected verdicts and canonical outputs independently re-compared to sealed codec cases, not just totals. Frozen generic tag0 decoder asymmetry deliberately preserved."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/spec/encoding.rs",
+        "crates/sigma-core/src/spec/codec.rs",
+        "crates/sigma-core/src/spec/context.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-1.2"
+    },
+    {
+      "authenticated_native10_tests": [
+        "anchored_python_vectors_and_primitive_boundaries",
+        "transcript_validation_and_failed_writes_cannot_release_sink",
+        "compatible_and_physical_observations_are_separate_and_opt_in",
+        "capture_follows_the_active_scope_when_primitive_objects_outlive_it",
+        "capture_budget_is_aggregate_and_failed_updates_preserve_prefix",
+        "counters_reject_overflow_and_merge_in_numeric_order"
+      ],
+      "contracts_reviewed": [
+        "Maintained RustCrypto providers, exact domain/transcript bytes, incremental sink poison on failure, XOF offset/aggregate bounded output, compatibility vs actual provider accounting"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Provider/base vectors and every frozen canonical intermediate are covered by authenticated release184 tests and recorded core differential results. Source inspection confirms no ad hoc replacement primitive; failure cannot release an incomplete transcript."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/spec/transcript.rs",
+        "crates/sigma-core/src/crypto/primitives.rs",
+        "crates/sigma-core/src/instrumentation.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-1.3"
+    },
+    {
+      "authenticated_native10_tests": [
+        "byte_sources_replay_with_borrowed_chunks_and_validate_external_sources",
+        "replay_releases_iterator_resources_and_preserves_the_borrowed_owner",
+        "cancellation_is_monotonic_and_checks_before_and_after_user_reads",
+        "source_errors_keep_precedence_over_cancellation_from_the_same_read",
+        "consuming_capture_transfers_records_and_restores_the_inactive_scope"
+      ],
+      "contracts_reviewed": [
+        "Borrowed source owner/replay lifetime, fragment/empty handling, monotonic cancellation before first I/O, inactive observer retention"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Source and cancellation checks inspected with concrete typed failure tests; no fake phase event or inactive capture allocation claimed."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/sources/mod.rs",
+        "crates/sigma-core/src/sources/canonical.rs",
+        "crates/sigma-core/src/rounds/control.rs",
+        "crates/sigma-core/src/instrumentation.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-1.4"
+    },
+    {
+      "authenticated_native10_tests": [
+        "complete_binding_bytes_match_both_frozen_python_implementations",
+        "preparation_makes_two_replays_and_observes_only_the_second",
+        "changed_short_empty_and_oversized_sources_never_emit_a_binding",
+        "early_cancellation_does_not_consult_the_source",
+        "source_io_error_keeps_its_category",
+        "observer_errors_and_cancellation_remain_distinct_from_source_mismatch",
+        "binding_types_preserve_generic_limits_and_reject_cross_field_mismatches",
+        "parameter_cursor_rejection_singleton_multibyte_and_u64_boundaries_match"
+      ],
+      "contracts_reviewed": [
+        "Exactly two preparation replays, second-pass observer only, internal SHA256 source identity excluded from wire, derived parameter order and generic limits"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "All binding components and derived parameters in frozen raw core output matched; mutation prevents prepared object publication."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/binding/types.rs",
+        "crates/sigma-core/src/binding/prepare.rs",
+        "crates/sigma-core/src/binding/parameters.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-2.1"
+    },
+    {
+      "authenticated_native10_tests": [
+        "frozen_history_layout_and_all_frame_bytes_match_python",
+        "init_streaming_obeys_materialization_boundary_and_reads_once",
+        "six_layout_and_history_parsers_match_frozen_python_acceptance",
+        "init_rejects_substituted_identity_and_canonical_layout_before_reading",
+        "placement_invariants_limits_and_empty_chunk_asymmetry_match_python",
+        "history_and_round_frames_reject_mismatched_dynamic_inputs"
+      ],
+      "contracts_reviewed": [
+        "Distinct initial/round plans, tie ordering/placement, dynamic identity and history checks, bounded materialization, INIT third replay identity"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Frozen full frame bytes and six parser routes covered.12 preserved64/256MiB INIT streams independently rehashed:2013285516 bytes match retained expected/actual identities; original bytewise comparison receipts retained."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/binding/history.rs",
+        "crates/sigma-core/src/layout/types.rs",
+        "crates/sigma-core/src/layout/schedule.rs",
+        "crates/sigma-core/src/layout/history.rs",
+        "crates/sigma-core/src/rounds/framing.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-2.2"
+    },
+    {
+      "authenticated_native10_tests": [
+        "original_kats_and_all_279_window_shapes_match_exact_retained_bytes"
+      ],
+      "contracts_reviewed": [
+        "Shared per-suite transition, trace/window retention policy, all states/history/index/branch/fold bytes, explicit trace validation"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Actual native10 release/debug tests match three original KAT and all279 natural window shapes with complete retained bytes; current raw12684 records independently re-compared. Shared transition and bounded window-only retention inspected.",
+        "External public-scheduler trust defect is independently VERIFIED on native10; no open exception is used to accept2.3."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/rounds/trajectory.rs",
+        "crates/sigma-core/src/rounds/evaluate.rs",
+        "crates/sigma-core/src/backends/branches.rs",
+        "crates/sigma-core/src/rounds/trajectory/compat.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-2.3"
+    },
+    {
+      "authenticated_native10_tests": [
+        "complete_python_wire_and_all_48_original_negative_contracts",
+        "different_context_prevents_io_and_io_and_cancellation_remain_errors",
+        "valid_parsers_preserve_capture_quota_errors",
+        "explicit_envelope_rejects_all_reference_negatives_and_operational_failures"
+      ],
+      "contracts_reviewed": [
+        "Creation vs parser vs structure inspection vs prepared/full verify; expected-context check before source reads; complete-wire constant-time comparison; explicit envelope consistency/errors"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "All48 original structural/full negatives compared; explicit envelope negatives and cross-field checks in actual native10 release tests. Existing actual native-issued evidence also parsed/recoded/verified by the restored original in independent wheel11 rollback review."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/outputs/digest.rs",
+        "crates/sigma-core/src/outputs/evidence.rs",
+        "crates/sigma-core/src/outputs/verify.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-2.4"
+    },
+    {
+      "authenticated_native10_tests": [],
+      "contracts_reviewed": [
+        "C1 complete native core path, intermediary bytes, codecs, bounded large-field comparison with independent oracle"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Current ee602/native10 producer actually executed12684 exact IDs:384core(3KAT+102baseline+279window)+12large+12288codecs. Independent read-only re-comparison matches every full result, engine, expected ID and frozen expected payload.",
+        "Core producer SHA c760624d306abc46f73591b6548114d83afe4ae596795c2c5e8f2787ebf158a1; current build ID669fc2f52042528a127c2e126ff8a99a43d114c6ef8e7c3811d2e318c13a262b.62core sources archived and equal current111-native subset/Git ee602.12 actual64/256MiB streams rehashed:2013285516bytes; preserved streaming reference byte comparisons match."
+      ],
+      "source_paths": [
+        "conformance/driver.py",
+        "conformance/native.py",
+        "conformance/native_reference.py",
+        "crates/sigma-core/examples/conformance.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-2.5"
+    },
+    {
+      "authenticated_native10_tests": [
+        "file_routes_match_bytes_for_empty_and_multichunk_inputs",
+        "stable_file_detects_changes_and_mmap_retains_its_private_snapshot",
+        "stable_file_detects_controlled_mutation_during_a_replay",
+        "reader_spool_clamps_memory_and_enforces_exact_thresholds",
+        "reader_errors_and_cancellation_remain_distinct_and_borrowed",
+        "replay_leases_fail_without_panicking_and_cleanup_on_error",
+        "private_python_spool_replays_share_the_original_seek_cursor",
+        "file_snapshot_mmap_measures_aggregate_disk_and_cleans_success_and_cancellation"
+      ],
+      "contracts_reviewed": [
+        "Snapshot\u00d7mmap four combinations, stable source identity, empty maps/private anonymous snapshot, quotas/rollover/I/O/EINTR/error cleanup; no public writable backing map"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Actual current candidate release/debug source/resource tests authenticated; all814 current public routes and12large current streams independently checked. Snapshot\u00d7mmap four combinations, stable mutation detection, quota/error/cancel cleanup and aggregated disk checks pass.",
+        "Separate independent candidate_review source/unsafe3.1 receipt ab4d084b... applies exact ee602 material: single private-anonymous-file mmap site individually reviewed, sources/tests unchanged where claimed. Censo618 completeness receipt separately linked; no claim that this reviewer independently read every unsafe site."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/sources/canonical.rs",
+        "crates/sigma-core/src/sources/io.rs",
+        "crates/sigma-core/src/sources/file.rs",
+        "crates/sigma-core/src/sources/spool.rs",
+        "crates/sigma-mmap/src/lib.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-3.1"
+    },
+    {
+      "authenticated_native10_tests": [
+        "checkpoints_are_repeatable_prefixes_and_finalization_consumes_once",
+        "checkpoint_cancellation_preserves_state_and_finalize_cancellation_consumes",
+        "incremental_policies_and_source_states_match_the_frozen_contract",
+        "rollover_io_failure_poisoning_prevents_truncated_finalization",
+        "evaluation_variants_return_trace_without_a_second_finalize",
+        "cancellation_inside_checkpoint_releases_copy_and_keeps_original_active",
+        "checkpoint_measures_aggregate_private_disk_and_releases_both_spools"
+      ],
+      "contracts_reviewed": [
+        "Repeatable prefix snapshots, update after checkpoint, offsets, failed rollover poisoning, checkpoint cancellation preserves/finalize consumes, aggregated disk cleanup"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Actual native10 debug184/release184 checks include all7 incremental tests, repeatable checkpoints, update after checkpoint, consumed finalization, cancellation/failure/rollover and aggregated disk cleanup.",
+        "Independent raw814 current routes and12large current cases verify all required public incremental routes against frozen original outputs, not self-comparison alone."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/sources/incremental.rs",
+        "crates/sigma-core/src/sources/spool.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-3.2"
+    },
+    {
+      "authenticated_native10_tests": [
+        "native_threads_match_all_retained_serial_values",
+        "direct_backend_accepts_large_generic_frames_and_wide_rejects_selection",
+        "simultaneous_evaluations_keep_sessions_independent",
+        "external_parallel_names_never_grant_native_trust",
+        "external_failure_and_invalid_results_are_backend_errors_with_causes",
+        "cancellation_quota_and_public_task_errors_keep_their_categories",
+        "native_worker_startup_failure_has_backend_category_and_io_cause",
+        "scheduler_adapter_cannot_supply_unchecked_values",
+        "replaced_scheduler_results_are_recomputed_with_physical_accounting",
+        "scheduler_recomputation_keeps_compatibility_and_physical_counts_separate"
+      ],
+      "contracts_reviewed": [
+        "External results must be recomputed regardless of exposed type/name; lazy per-evaluation native pools, typed failures, worker handshake/version/order/reap"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Native10 current814 route matrix includes all34cases each in2/4threads and2/4processes with exact complete wire/retained outputs; actual native10 unit checks cover pools/session lifetime/order/startup/EOF/cancel/reap and typed errors.",
+        "Mandatory rust-builtin-scheduler-public-trust independently VERIFIED event106. External safe Rust client on copied native10 rlib rejects same incorrect64B branch values through ordinary and public marker backends with typed Backend error in originalKAT0323/0324. Honest marker preserves original full wire. The public trusted-result helper is absent; all external callbacks are recomputed."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/backends/branches.rs",
+        "crates/sigma-core/src/backends/session.rs",
+        "crates/sigma-core/src/backends/thread.rs",
+        "crates/sigma-core/src/backends/process.rs",
+        "crates/sigma-core/src/backends/ipc.rs",
+        "crates/sigma-cli/src/bin/sigma-worker.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-3.3"
+    },
+    {
+      "authenticated_native10_tests": [
+        "parallel_counts_and_capture_match_serial_in_position_order",
+        "aggregate_capture_is_reserved_before_any_parallel_dispatch",
+        "nested_scopes_errors_and_concurrent_threads_restore_observers",
+        "optional_phase_events_are_typed_balanced_and_nested",
+        "direct_parallel_execution_preserves_generic_positions_and_returns_unmerged_metadata"
+      ],
+      "contracts_reviewed": [
+        "Compatible counters/capture separate from actual provider work, inactive capture, propagation/position order, nested scope owner/restore on errors and threads"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Actual current184-test logs include parallel compatibility/capture/position order, inactive quota reservation, nested/concurrent scopes and exception restore tests.",
+        "Independent external safe Rust full-hash test on0323/0324 verifies exact serial compatibility counts and capture plus exactly one extra physical recomputation per each12branch tasks; all other physical counters unchanged. Native10 FFI unit guards attest mode4/backend-state same separation; installed Python coverage is separately reviewed."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/instrumentation.rs",
+        "crates/sigma-core/src/backends/session.rs"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-3.4"
+    },
+    {
+      "authenticated_native10_tests": [],
+      "contracts_reviewed": [
+        "Complete API routes, direct hash_bytes/window no trace, installed CLI clean cwd without Python, codes/inspect/full verify/output no overwrite"
+      ],
+      "pending": [],
+      "positive_evidence": [
+        "Actual current814 routes independently re-compared to frozen outputs and original route fingerprint74a4da3ac23fbc808c8c9f4a8d49a89545fa2ee6bce49e7234db8010c2782c15. Exact IDs prevent omission/duplication; process worker identity matches current native10.",
+        "Actual current installed nativeCLI105IDs/335commands from empty cwd/PATH and unavailablePYTHONHOME; independent raw review compares315 nominal hash/inspect/verify outputs individually and authenticates20additional boundary commands. CLI/worker hashes equal native10 build artifacts."
+      ],
+      "source_paths": [
+        "crates/sigma-core/src/api.rs",
+        "crates/sigma-cli/src/main.rs",
+        "tools/rust_cli_check.py"
+      ],
+      "status": "ACCEPTED",
+      "ticket": "RUST-3.5"
+    }
+  ],
+  "tool_exclusions": [
+    "Miri is unavailable in installed toolchain1.99.0; Valgrind absent. No execution of either claimed. Client-only sanitizer scope belongs to the separate4-5review."
+  ],
+  "worker_configuration_scope": "Rust ProcessDeepBranchBackend requires caller-supplied installed native worker. Version/build handshake checks compatibility, not adversarial executable authenticity; distribution hashes/private worker custody are separately verified."
+}

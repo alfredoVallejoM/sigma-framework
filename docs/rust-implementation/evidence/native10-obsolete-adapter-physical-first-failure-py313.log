@@ -1,0 +1,59 @@
+F...F.............................................                                      [100%]
+=================================== FAILURES ===================================
+_ BackendSessionTests.test_explicit_executor_replacement_runs_real_foreign_scheduler_and_closes_it _
+
+self = <test_backend_sessions.BackendSessionTests testMethod=test_explicit_executor_replacement_runs_real_foreign_scheduler_and_closes_it>
+
+    def test_explicit_executor_replacement_runs_real_foreign_scheduler_and_closes_it(self):
+        backend, tasks = branches.ThreadDeepBranchBackend(2), self.tasks()
+        executors = []
+        def constructor(*, max_workers):
+            executor = ThreadPoolExecutor(max_workers=max_workers)
+            executors.append(executor)
+            return executor
+        with patch.object(branches, 'ThreadPoolExecutor', constructor):
+            with branches._backend_evaluation(backend):
+                session = branches._POOL_SESSION.get()
+                expected = branches.SerialDeepBranchBackend().execute(tasks)
+                self.assertEqual(backend.execute(tasks), expected)
+                with count_primitives() as counters, capture_oracle_inputs() as captured:
+                    self.assertEqual(branches.execute_deep_tasks(backend, tasks),
+                        tuple(result.value for result in expected))
+                    self.assertEqual(sum(row.calls for row in counters.counts), 2)
+>                   self.assertEqual(sum(row.calls for row in counters.physical_counts), 2)
+E                   AssertionError: 4 != 2
+
+bindings/python/tests/test_backend_sessions.py:86: AssertionError
+_ BackendSessionTests.test_substituted_scheduler_full_evaluation_ledgers_and_checkpoint_lifetimes _
+
+self = <test_backend_sessions.BackendSessionTests testMethod=test_substituted_scheduler_full_evaluation_ledgers_and_checkpoint_lifetimes>
+
+    def test_substituted_scheduler_full_evaluation_ledgers_and_checkpoint_lifetimes(self):
+        context = Context.for_suite(Suite.DEEP, salt=b'', challenge=b'', application_context=b'')
+        backend = branches.ThreadDeepBranchBackend(2)
+        def observed(selected):
+            with count_primitives() as counters, capture_oracle_inputs() as capture:
+                result = evaluate_deep_bytes(context, b'24', selected, retain_trace=False)
+                return result, counters.counts, counters.physical_counts, tuple(capture)
+        expected = observed(branches.SerialDeepBranchBackend())
+        executors = []
+        def constructor(*, max_workers):
+            executor = ThreadPoolExecutor(max_workers=max_workers)
+            executors.append(executor)
+            return executor
+        with patch.object(branches, 'ThreadPoolExecutor', constructor):
+            actual = observed(backend)
+>           self.assertEqual(actual, expected)
+E           AssertionError: Tuples differ: (Wind[8740 chars]alls=33, input_bytes=73128, output_bytes=2112)[492518 chars]5'))) != (Wind[8740 chars]alls=11, input_bytes=24376, output_bytes=704),[492514 chars]5')))
+E           
+E           First differing element 2:
+E           (Prim[493 chars]alls=33, input_bytes=73128, output_bytes=2112)[2265 chars]112))
+E           (Prim[493 chars]alls=11, input_bytes=24376, output_bytes=704),[2261 chars]704))
+E           
+E           Diff is 773163 characters long. Set self.maxDiff to None to see it.
+
+bindings/python/tests/test_backend_sessions.py:108: AssertionError
+=========================== short test summary info ============================
+FAILED bindings/python/tests/test_backend_sessions.py::BackendSessionTests::test_explicit_executor_replacement_runs_real_foreign_scheduler_and_closes_it
+FAILED bindings/python/tests/test_backend_sessions.py::BackendSessionTests::test_substituted_scheduler_full_evaluation_ledgers_and_checkpoint_lifetimes
+2 failed, 48 passed, 57 subtests passed in 3.15s

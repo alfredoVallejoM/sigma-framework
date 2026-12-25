@@ -1,0 +1,53 @@
+{
+  "CPU_and_clock_limits": null,
+  "accounting_only": [
+    "CPUAccounting=yes",
+    "MemoryAccounting=yes"
+  ],
+  "appending_runtime_logs_only": true,
+  "automatic_restart": false,
+  "compilation_commands": [],
+  "config": {
+    "bytes": 6212,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/config/native-cost-final-20261225-2.json",
+    "sha256": "119ceb3333e711a083c84266ef769ffc8c023a2e638b5056db4b90c5aecdcae4"
+  },
+  "executed_service_or_initialized_cost_run": false,
+  "existing_run_directory_at_review": false,
+  "final_clean_head_concordance": "PENDING parent final HEAD; runtime-only concordance will follow.",
+  "launcher_resolved": "/usr/bin/systemd-run",
+  "memory_limit_added_by_service": false,
+  "one_user_service": true,
+  "properties": {
+    "CPUAccounting": "yes",
+    "MemoryAccounting": "yes",
+    "RemainAfterExit": "yes",
+    "Restart": "no",
+    "RuntimeMaxSec": "infinity",
+    "StandardError": "append:/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/logs/final-cost-campaign-20261225-1.stderr.log",
+    "StandardOutput": "append:/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/logs/final-cost-campaign-20261225-1.stdout.log",
+    "TimeoutStartSec": "infinity",
+    "TimeoutStopSec": "infinity"
+  },
+  "python_bootstrap": {
+    "bytes": 8020928,
+    "path": "/usr/bin/python3",
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+  },
+  "reviewer": "/root/rust_cost_review",
+  "runtime_driver_equal": true,
+  "schema": "sigma-independent-native10-cost-service-command-review-v1",
+  "service_command": {
+    "bytes": 1519,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/native10-cost-service-command.json",
+    "sha256": "d92edb3b65de303365b8e6f8c0d38f7ec0391dd4f51d8966b0293517e6907840"
+  },
+  "status": "PASS_FOR_EXACT_SERVICE_COMMAND",
+  "versioned_config_equal": true,
+  "versioned_config_review_equal": true,
+  "versioned_driver": {
+    "bytes": 3112,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/cost-campaign-driver-20261225-1.py",
+    "sha256": "8f47b939bd93bbd935069e94f5666c5bae2edf234b25a9c10af5912bc728b1cd"
+  }
+}

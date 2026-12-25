@@ -1,0 +1,48 @@
+{
+  "files": 132,
+  "native_payload": {
+    "abi": 65536,
+    "build_manifest": {
+      "bytes": 15869,
+      "sha256": "32fe6dcd9f40dd2477d244569666afcf60846e3a28a018c4346ac271cbb8b84d"
+    },
+    "files": {
+      "libsigma.so": {
+        "bytes": 1847680,
+        "sha256": "9f4eead3d9a0a25e061f9cee616c818cc2a6caaa38475c8b68f9bbca76f3ba8b"
+      },
+      "sigma-worker": {
+        "bytes": 590872,
+        "sha256": "0ff09ed1c5c18810c64e8a1f58738e07464e34264740de893b0f99439e7dcc5b"
+      }
+    },
+    "formal_acceptance": false,
+    "licenses": {
+      "bytes": 35759,
+      "sha256": "47a1761bbb57e54803c02d79369643e0cb4c716d0bd15cc18cb9b1e9ecc94402"
+    },
+    "package_version": "3.0.0a1",
+    "platform_tag": "linux_x86_64",
+    "schema": "sigma-python-native-payload-v1",
+    "source_clean": true,
+    "source_commit": "ee60220b400e177aed5380f9ed68a40d7ac712a5"
+  },
+  "python_modules": 43,
+  "schema": "sigma-python-wheel-audit-v1",
+  "status": "ok",
+  "third_party_licenses": {
+    "files": 80,
+    "linux_registry_packages": 27,
+    "pending_outside_linux": [
+      "r-efi 7.2.0",
+      "serde 1.0.230",
+      "serde_derive 1.0.230",
+      "syn 3.0.10",
+      "unicode-ident 1.0.27",
+      "windows-link 0.2.1",
+      "windows-link 0.101.0",
+      "windows-sys 0.61.2",
+      "windows-sys 0.101.0"
+    ]
+  }
+}

@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
+from dataclasses import replace
 from threading import Thread
 import unittest
 from unittest.mock import patch
@@ -10,7 +11,7 @@ from sigma.backends import branches
 from sigma import Context, Hasher, Suite
 from sigma.instrumentation import active_capture, active_counters, capture_oracle_inputs, count_primitives
 from sigma.rounds.trajectory import evaluate_deep_bytes
-from sigma.spec.ids import AlgorithmId
+from sigma.spec.ids import AlgorithmId, DomainId
 
 
 class BackendSessionTests(unittest.TestCase):
@@ -83,7 +84,8 @@ class BackendSessionTests(unittest.TestCase):
                     self.assertEqual(branches.execute_deep_tasks(backend, tasks),
                         tuple(result.value for result in expected))
                     self.assertEqual(sum(row.calls for row in counters.counts), 2)
-                    self.assertEqual(sum(row.calls for row in counters.physical_counts), 2)
+                    # The foreign callback and its mandatory result check both run.
+                    self.assertEqual(sum(row.calls for row in counters.physical_counts), 4)
                     self.assertEqual(len(captured), 2)
                 self.assertIs(session.executor, executors[0])
                 self.assertEqual(len(executors), 1)
@@ -105,7 +107,14 @@ class BackendSessionTests(unittest.TestCase):
             return executor
         with patch.object(branches, 'ThreadPoolExecutor', constructor):
             actual = observed(backend)
-            self.assertEqual(actual, expected)
+            self.assertEqual(actual[:2], expected[:2])
+            self.assertEqual(actual[3], expected[3])
+            # Full evaluation checks the callback at the bridge and core boundaries.
+            physical = tuple(replace(row, calls=3 * row.calls,
+                input_bytes=3 * row.input_bytes, output_bytes=3 * row.output_bytes)
+                if row.domain == DomainId.HISTORY_DEEP_BRANCH_FRAME else row
+                for row in expected[2])
+            self.assertEqual(actual[2], physical)
             self.assertEqual(len(executors), 1)
             with self.assertRaises(RuntimeError):
                 executors[0].submit(lambda: None)

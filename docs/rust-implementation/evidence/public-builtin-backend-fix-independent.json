@@ -1,0 +1,209 @@
+{
+  "all_source_files_checked_against_Git_and_archive": 111,
+  "artifacts": [
+    {
+      "bytes": 3007,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-repro.rs",
+      "sha256": "5bc0b8cda1b368cdb380dad51c6f7ed4dc246b7eada0962a3a8058feb33ee9ff"
+    },
+    {
+      "bytes": 5247288,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-repro",
+      "sha256": "f43e25da08ff8b264540b04d3ad44a9d8c6368e11c987ff430fac6992fbe5c92"
+    },
+    {
+      "bytes": 3273614,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/libfixed_candidate_sigma_core.rlib",
+      "sha256": "cd25068fe72c6da5d40ea5296473f03f21689d105eaae936095d322ff4bcd592"
+    },
+    {
+      "bytes": 1262,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-source-anchor.json",
+      "sha256": "ea8c9a24b8ec96673c3dc49c2a9c7e5b42a130509efa5cd5e7b039434d037b37"
+    },
+    {
+      "bytes": 68,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-compile.stdout",
+      "sha256": "34942e8133288b2a482241cd345ebeadc11266bff469f3a3bad9fea9587f0eed"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 588,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-run.stdout",
+      "sha256": "b64fa44b83b235c960246318142de6e4b12d80b759ed1d3efe75054aab0c38d8"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-fixed-run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "author_checks_authenticated": [
+    {
+      "argv": [
+        "/home/alfred/.cargo/bin/cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "identity": {
+        "bytes": 0,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/fmt-check.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "log": "fmt-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0
+    },
+    {
+      "argv": [
+        "/home/alfred/.cargo/bin/cargo",
+        "check",
+        "--workspace",
+        "--locked",
+        "--all-targets"
+      ],
+      "identity": {
+        "bytes": 191,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/check-all-targets.log",
+        "sha256": "1d15ddd8ca2cb6372894e5c509641a7294367e278f091ca073a0e1d543840e15"
+      },
+      "log": "check-all-targets.log",
+      "sha256": "1d15ddd8ca2cb6372894e5c509641a7294367e278f091ca073a0e1d543840e15",
+      "status": 0
+    },
+    {
+      "argv": [
+        "/home/alfred/.cargo/bin/cargo",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "identity": {
+        "bytes": 191,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/clippy-all-targets.log",
+        "sha256": "fd73f6ecf6ef90a61370e24f619270581f802216b0f3a48856b53e1557a79425"
+      },
+      "log": "clippy-all-targets.log",
+      "sha256": "fd73f6ecf6ef90a61370e24f619270581f802216b0f3a48856b53e1557a79425",
+      "status": 0
+    },
+    {
+      "argv": [
+        "/home/alfred/.cargo/bin/cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "identity": {
+        "bytes": 20624,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/tests-debug.log",
+        "sha256": "5e0492f85177b2435d35db52a46ce3ad850251215e910923c66ee58bdb65e863"
+      },
+      "log": "tests-debug.log",
+      "sha256": "5e0492f85177b2435d35db52a46ce3ad850251215e910923c66ee58bdb65e863",
+      "status": 0
+    },
+    {
+      "argv": [
+        "/home/alfred/.cargo/bin/cargo",
+        "test",
+        "--workspace",
+        "--release",
+        "--locked"
+      ],
+      "identity": {
+        "bytes": 20925,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/tests-release.log",
+        "sha256": "7e226a45e240b4809e05032bb0d80d2eac9102386f87e1cdfa3b8505c4197afe"
+      },
+      "log": "tests-release.log",
+      "sha256": "7e226a45e240b4809e05032bb0d80d2eac9102386f87e1cdfa3b8505c4197afe",
+      "status": 0
+    },
+    {
+      "argv": [
+        "/home/alfred/.cargo/bin/cargo",
+        "build",
+        "--workspace",
+        "--release",
+        "--locked"
+      ],
+      "identity": {
+        "bytes": 193,
+        "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/build-release.log",
+        "sha256": "e7829d8ed6beb902808f3987c767ed5678cd361be117b1d2d8f14a896e0bd34e"
+      },
+      "log": "build-release.log",
+      "sha256": "e7829d8ed6beb902808f3987c767ed5678cd361be117b1d2d8f14a896e0bd34e",
+      "status": 0
+    }
+  ],
+  "author_unit_tests_per_profile": 184,
+  "candidate": "ee60220b400e177aed5380f9ed68a40d7ac712a5/native10",
+  "compiled_exit_code": 0,
+  "defect_id": "rust-builtin-scheduler-public-trust",
+  "fixed_source_commit": "ee60220b400e177aed5380f9ed68a40d7ac712a5",
+  "limits": [
+    "VERIFIED closes this concrete Rust public-constructor validation defect; it does not formally accept phase3 or release.",
+    "Current-candidate full core12684/routes814/CLI105 receipts and installed Python regressions remain pending here.",
+    "No scientific or performance acquisition. Historical native8/wheel10 failure receipts are preserved unchanged."
+  ],
+  "method": "External safe Rust client linked to copied current prebuilt rlib, compiled under shared2GB run-limited guard, no Cargo/workspace rebuild. Two existing38-byte original KAT inputs only.",
+  "native_manifest": {
+    "bytes": 15869,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10/manifest.json",
+    "sha256": "32fe6dcd9f40dd2477d244569666afcf60846e3a28a018c4346ac271cbb8b84d"
+  },
+  "observations": [
+    {
+      "compatibility_and_capture_equal_serial": true,
+      "honest_marker_matches_original_KAT": true,
+      "ordinary_external_incorrect_values_rejected": true,
+      "physical_counts_include_exactly_one_recomputation_per_branch": true,
+      "public_marker_incorrect_values_rejected": true,
+      "suite": "0323",
+      "verified_branches": 12
+    },
+    {
+      "compatibility_and_capture_equal_serial": true,
+      "honest_marker_matches_original_KAT": true,
+      "ordinary_external_incorrect_values_rejected": true,
+      "physical_counts_include_exactly_one_recomputation_per_branch": true,
+      "public_marker_incorrect_values_rejected": true,
+      "suite": "0324",
+      "verified_branches": 12
+    }
+  ],
+  "previous_open_receipt": {
+    "bytes": 7140,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/builtin-trust-open-receipt.json",
+    "sha256": "f7396ade146ae8d8bbe3ec63a315ed9907d97208730c92e0930663acaa509e3a"
+  },
+  "reviewer": "/root/rust_cost_review",
+  "run_exit_code": 0,
+  "schema": "sigma-independent-public-builtin-backend-fix-v1",
+  "source_change_scope": [
+    "crates/sigma-core/src/backends/branches.rs",
+    "crates/sigma-core/src/backends/session.rs",
+    "crates/sigma-ffi/src/python_bridge/backend_direct.rs",
+    "crates/sigma-ffi/src/python_bridge/backend_state.rs"
+  ],
+  "source_commit_clean_in_build": true,
+  "static_fix_contract": [
+    "Every Executor::External callback result is validated with trusted=false. BuiltinSchedulerBackend selects only compatibility accounting suppression, retaining physical calls.",
+    "The public validate_trusted_results helper is removed. Private backend_direct kind4 requires canonical1 and executes full result recomputation.",
+    "without_compatibility restores the prior setting during unwind; capture/compatible counters suppressed only for revalidation, physical provider work retained."
+  ],
+  "status": "VERIFIED",
+  "ticket": "RUST-3.3"
+}

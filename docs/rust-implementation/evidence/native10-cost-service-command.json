@@ -1,0 +1,31 @@
+{
+  "automatic_restart": false,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=sigma-rust-cost-final-20261225-1",
+    "--service-type=exec",
+    "--quiet",
+    "--description=Sigma native10 Linux software-cost validation",
+    "--working-directory=/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core",
+    "--property=RuntimeMaxSec=infinity",
+    "--property=TimeoutStartSec=infinity",
+    "--property=TimeoutStopSec=infinity",
+    "--property=Restart=no",
+    "--property=RemainAfterExit=yes",
+    "--property=CPUAccounting=yes",
+    "--property=MemoryAccounting=yes",
+    "--property=StandardOutput=append:/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/logs/final-cost-campaign-20261225-1.stdout.log",
+    "--property=StandardError=append:/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/logs/final-cost-campaign-20261225-1.stderr.log",
+    "--",
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/cost-campaign-driver-20261225-1.py"
+  ],
+  "config_sha256": "119ceb3333e711a083c84266ef769ffc8c023a2e638b5056db4b90c5aecdcae4",
+  "cpu_or_wall_time_limits": null,
+  "driver_sha256": "8f47b939bd93bbd935069e94f5666c5bae2edf234b25a9c10af5912bc728b1cd",
+  "purpose": "One autonomous engineering-cost run after accepted functional phases; no compilation, no scientific acquisition.",
+  "schema": "sigma-native10-local-cost-service-command-v1"
+}

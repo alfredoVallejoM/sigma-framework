@@ -1,0 +1,66 @@
+{
+  "allowed_unavailable_profile": "A PASS diagnostic receipt with native_profile_available false remains explicitly unavailable; driver does not invent a Rust profile.",
+  "automatic_retry_loops": 0,
+  "compilation_limits": "Driver does not compile. Any separate compilation remains under shared2GB guard.",
+  "config_plan_counts": {
+    "confirmation": 4120,
+    "observe": 960,
+    "pilot": 296
+  },
+  "cpu_or_wall_time_limits": null,
+  "driver": {
+    "bytes": 3112,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/jobs/final-cost-campaign-20261225-1.py",
+    "sha256": "8f47b939bd93bbd935069e94f5666c5bae2edf234b25a9c10af5912bc728b1cd"
+  },
+  "explicit_failure_cases": [
+    "counts and completion receipt missing for pilot/confirmation/observation",
+    "calibration exception",
+    "diagnostic FAIL/None/exception/missing receipt/wrong own or parent anchor before confirmation",
+    "analysis INCOMPLETE/INVALID before completion marker"
+  ],
+  "fake_tests": {
+    "bytes": 19468,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/cost-driver-fakes-8f47b939bd93.json",
+    "sha256": "83aaa4e155e88334266cb9e9d7bac9e3b5a903ee50009dfcf8fbf773a6c6e8e6"
+  },
+  "fake_verifier": {
+    "bytes": 6127,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/phase-0-3-independent-20261225-1/check_cost_campaign_driver.py",
+    "sha256": "5e5a49cccf0aef19068bee9032ecda19685455706f92dbcd5f1739763ba7c5f4"
+  },
+  "fresh_directory_preserves_previous_run": "Two fake cases precreate the exact destination and sentinel, require FileExistsError before any initialize/stage and preserve sentinel unchanged.",
+  "initial_draft": "Assertions were identified during prepublication review; author preserved initial assert draft and replaced all completion guards with explicit RuntimeError checks.",
+  "launch_scope": "Control-flow acceptance for the exact driver source. Final config/artifact identities and the systemd unit are separate freeze evidence; no dataset or performance conclusion is approved by this note.",
+  "library_contracts_reviewed": [
+    "CostRun.initialize anchors fresh release A/B/C/D artifacts and authenticated original packages after Git-clean check.",
+    "CostRun.run schedules/journal/custody/failure logic are the previously independently reviewed APIs; driver adds no measurement implementation.",
+    "Diagnostics prepare/run use parent-before-child locks, separate manifests and exact anchors; current implementation returns PASS or raises, and driver additionally checks receipt status/anchors/presence.",
+    "Analysis is read-only and requires complete observed960 plus complete pilot/confirmation before50kbootstrap/Bonferroni6-primary results."
+  ],
+  "no_real_clients_profiles_pilot_matrix_or_sessions_executed": true,
+  "optimization_levels": [
+    0,
+    1
+  ],
+  "reviewer": "/root/rust_cost_review",
+  "schema": "sigma-independent-one-shot-cost-driver-review-v1",
+  "source_asserts": 0,
+  "stages": [
+    "initialize_and_anchor_ordinary",
+    "pilot296_and_calibration",
+    "separately_anchored_diagnostics",
+    "confirmation4120",
+    "separate_observation960",
+    "read_only_analysis",
+    "completion_marker_only_after_complete_analysis"
+  ],
+  "status": "PASS_FOR_EXACT_DRIVER_CONTROL_FLOW",
+  "tests_failed": 0,
+  "tests_passed": 36,
+  "versioned_copy": {
+    "bytes": 3112,
+    "path": "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/docs/rust-implementation/evidence/cost-campaign-driver-20261225-1.py",
+    "sha256": "8f47b939bd93bbd935069e94f5666c5bae2edf234b25a9c10af5912bc728b1cd"
+  }
+}

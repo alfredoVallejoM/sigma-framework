@@ -1,0 +1,70 @@
+{
+  "artifact": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-3",
+  "binaries": {
+    "libsigma.so": {
+      "bytes": 1847680,
+      "sha256": "9f4eead3d9a0a25e061f9cee616c818cc2a6caaa38475c8b68f9bbca76f3ba8b"
+    },
+    "native-cost-B": {
+      "bytes": 1361184,
+      "sha256": "c9785e0aaaef481c84d57652986d92ae49c685709dfbd597ccb467c31ad1c28e"
+    },
+    "native-cost-C": {
+      "bytes": 26488,
+      "sha256": "81578731592969c7d22bf32e281c180dc2fb15cefbc1ee93d571bc9b645bcc6e"
+    },
+    "sigma-worker": {
+      "bytes": 590872,
+      "sha256": "0ff09ed1c5c18810c64e8a1f58738e07464e34264740de893b0f99439e7dcc5b"
+    }
+  },
+  "build_receipt": {
+    "bytes": 3944,
+    "sha256": "b214afd48319bc1950a97ebc446a034cf38e341b1959a52eb4a3ceed57f8d4c7"
+  },
+  "client_commands": {
+    "B": 44,
+    "C": 44
+  },
+  "commands": 88,
+  "compiled_source_locations": {
+    "B": "frozen worktree at source_commit, before/after hashes match preserved source snapshot",
+    "C": "preserved source snapshot"
+  },
+  "compiler_guard": {
+    "cpu_or_wall_limit": null,
+    "jobs": 1,
+    "memory_max_bytes": 1999998976,
+    "swap_max_bytes": 0
+  },
+  "confirmation_acquisition": false,
+  "formal_acceptance": false,
+  "functional_preflight_only": true,
+  "metadata_correction": {
+    "preserved_prior_receipt": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/native-cost-clients-20261225-3/metadata-before-source-location-correction/receipt.json",
+    "reason": "Rust example was built once from the frozen worktree; copied source hashes match, but it was not compiled inside the snapshot directory"
+  },
+  "native_bundle": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-native-20261225-10",
+  "native_manifest": {
+    "bytes": 15869,
+    "sha256": "32fe6dcd9f40dd2477d244569666afcf60846e3a28a018c4346ac271cbb8b84d"
+  },
+  "performance_conclusions": false,
+  "pilot_acquisition": false,
+  "preflight_receipt": {
+    "bytes": 3031,
+    "sha256": "1955add8cb7b64a75abce0bf90cfed4383c5197694c842d885cbd22e3b2b780c"
+  },
+  "productive_sources": 111,
+  "schema": "sigma-native10-cost-clients-validation-v1",
+  "scope": "Real normal client path: three original KATs/six ordinary operations, a separate observed byte hash, both incremental chunks, all applicable parallel backends, original negative verification, argument/wire failures. Compatible diagnostic counters agree across B/C; comparison with historical Python belongs to the outer observation phase. Resource fields checked for shape/method, not interpreted as cost evidence.",
+  "source_clean": true,
+  "source_commit": "ee60220b400e177aed5380f9ed68a40d7ac712a5",
+  "source_files": 120,
+  "source_inputs": {
+    "bytes": 32627,
+    "sha256": "3feeeb099c1b831b87cc1d025dd6381231bf12cc5f7787a43d3f02744b6704a4"
+  },
+  "sources_unchanged_build_and_runtime": true,
+  "status": "PASS"
+}

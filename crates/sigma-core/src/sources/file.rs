@@ -229,7 +229,8 @@ impl MmapFileSource {
         )
     }
 
-    pub(crate) fn from_source(source: &dyn CanonicalSource) -> Result<Self> {
+    #[doc(hidden)]
+    pub fn from_source(source: &dyn CanonicalSource) -> Result<Self> {
         let length = source.byte_length()?;
         Self::capture(length, Box::new(super::replay(source, DEFAULT_CHUNK_SIZE)?))
     }

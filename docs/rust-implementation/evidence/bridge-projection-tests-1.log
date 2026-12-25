@@ -1,0 +1,59 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+   Compiling sigma-ffi v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi)
+warning: unused import: `FfiResult`
+  --> crates/sigma-ffi/src/python_bridge/primitives_state.rs:11:64
+   |
+11 | use crate::{buffer, handles::Mutable, status::{self, ARGUMENT, FfiResult, Status}};
+   |                                                                ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sigma-ffi` (lib test) generated 1 warning (run `cargo fix --lib -p sigma-ffi --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 6.53s
+     Running unittests src/lib.rs (target/release/deps/sigma-a9228e03996fbd03)
+
+running 41 tests
+test backend::tests::invalid_or_duplicate_submissions_poison_even_if_ignored ... ok
+test backend::tests::callback_failure_keeps_callback_category_and_wrong_value_is_backend ... ok
+test backend::tests::callback_results_are_ordered_complete_and_verified_by_core ... ok
+test backend::worker_path::tests::private_address_resolves_this_statically_linked_test_image ... ok
+test buffer::tests::query_short_buffer_and_exact_copy_preserve_the_contract ... ok
+test context::tests::invalid_inputs_clear_handles_and_copy_queries_do_not_write_bytes ... ok
+test exports::tests::task_copy_argument_and_range_failures_publish_no_metadata ... ok
+test handles::tests::normal_failures_preserve_access_but_unwinding_poison_is_permanent ... ok
+test handles::tests::options_setters_preserve_errors_and_poison_permanently_after_unwind ... ok
+test incremental::tests::constructor_rejects_invalid_context_and_source_policy_without_publishing ... ok
+test incremental::tests::invalid_outputs_and_cancelled_checkpoints_preserve_state_but_finalize_consumes ... ok
+test handles::tests::options_snapshots_can_share_a_borrowed_ffi_handle_concurrently ... ok
+test operations::tests::cancellation_and_backend_validation_leave_an_unread_reader_reusable ... ok
+test operations::tests::foreign_callback_failure_and_ignored_bad_submission_have_distinct_categories ... ok
+test operations::tests::evaluated_trace_and_inspected_evidence_keep_distinct_provenance ... ok
+test incremental::tests::copied_callback_lifetime_and_exclusive_reentry_survive_options_free ... ok
+test operations::tests::invalid_arguments_clear_all_valid_outputs_and_preserve_destinations ... ok
+test operations::tests::observation_flags_are_independent_and_copy_queries_do_no_primitive_work ... ok
+test operations::tests::quota_errors_and_internal_unwinding_never_publish_partial_results ... ok
+test options::tests::backend_validation_and_wide_rejection_precede_worker_resolution ... ok
+test operations::tests::frozen_original_kats_cross_the_c_boundary_and_outlive_borrowed_inputs ... ok
+test options::tests::failed_setters_preserve_previous_options_and_clone_is_independent ... ok
+test python_bridge::primitives_state::tests::transcript_streams_exact_chunks_and_cannot_recover_after_partial_failure ... ok
+test python_bridge::primitives_state::tests::primitive_states_preserve_cursor_and_single_finalization ... ok
+test python_bridge::result_projection::tests::typed_projection_preserves_provenance_and_does_not_repeat_validation_hashes ... ok
+test python_bridge::tests::codecs_use_native_limits_and_keep_the_two_domain_helpers_separate ... ok
+test python_bridge::tests::generic_limits_survive_and_response_queries_do_no_primitive_work ... ok
+test python_bridge::tests::malformed_transport_and_out_of_range_queries_never_publish_or_write_bytes ... ok
+test python_bridge::tests::primitive_calls_match_all_frozen_python_hash_rows ... ok
+test result::tests::construction_observations_attach_late_and_copy_queries_do_no_primitive_work ... ok
+test python_bridge::tests::all_parseable_values_and_derivations_use_complete_original_kat_records ... ok
+test result::tests::provenance_availability_and_indices_follow_the_abi ... ok
+test operations::tests::verify_discrepancy_precedes_reader_consumption_and_errors_remain_errors ... ok
+test sources::tests::callback_failures_and_declared_length_errors_remain_distinct ... ok
+test sources::tests::exclusive_borrow_rejects_reentry_and_unwind_poisons_the_source ... ok
+test sources::tests::file_constructor_is_lazy_and_validates_native_encoding ... ok
+test sources::tests::reader_is_single_use_only_after_the_first_callback ... ok
+test result::tests::trace_audit_and_observations_are_independent_owned_fields ... ok
+test sources::tests::replay_resets_each_exact_pass_and_can_be_evaluated_again ... ok
+test sources::tests::bytes_are_owned_and_results_outlive_the_source ... ok
+test incremental::tests::checkpoints_and_final_results_own_copied_options_and_observations ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

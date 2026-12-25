@@ -270,6 +270,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "sigma-ffi"
+version = "3.0.0-alpha.1"
+dependencies = [
+ "sigma-core",
+ "subtle",
+]
+
+[[package]]
 name = "sigma-mmap"
 version = "3.0.0-alpha.1"
 dependencies = [

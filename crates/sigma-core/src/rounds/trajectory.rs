@@ -1,5 +1,9 @@
 //! Causal history trajectories with either a full trace or only the public window.
 
+#[doc(hidden)]
+pub mod compat;
+pub mod snapshot;
+
 use crate::{
     Context, Error, Result,
     backends::{BackendEvaluation, DeepBranchBackend, DeepBranchTask, SERIAL_DEEP_BRANCH_BACKEND},
@@ -86,8 +90,7 @@ impl Evaluation {
         self.trace.as_ref()
     }
 
-    /// Validate retained transitions without a source; this does not authenticate INIT's message.
-    pub fn validate_trace(&self) -> Result<()> {
+    fn validate_common_trace(&self) -> Result<(&TrajectoryTrace, usize)> {
         require_history_context(&self.context, None)?;
         let trace = self
             .trace
@@ -108,7 +111,7 @@ impl Evaluation {
         )?;
         if trace.init_layout != expected_init {
             return Err(Error::InvalidInput(
-                "INIT layout does not match persistent binding",
+                "init layout does not match persistent binding",
             ));
         }
         let expected_count = self
@@ -117,11 +120,16 @@ impl Evaluation {
             .checked_add(self.parameters.state_count())
             .and_then(|count| usize::try_from(count).ok())
             .ok_or(Error::InvalidInput("trace length overflows platform size"))?;
-        if trace.states.len() != expected_count
-            || trace.histories.len() != expected_count
-            || trace.round_layouts.len() != expected_count - 1
-        {
+        if trace.states.len() != expected_count {
             return Err(Error::InvalidInput("trace does not cover requested window"));
+        }
+        if trace.histories.len() != trace.states.len() {
+            return Err(Error::InvalidInput("one causal history required per state"));
+        }
+        if trace.round_layouts.len() != trace.states.len() - 1 {
+            return Err(Error::InvalidInput(
+                "one history layout required per transition",
+            ));
         }
         if trace
             .states
@@ -150,12 +158,21 @@ impl Evaluation {
         if self.window != expected_window {
             return Err(Error::InvalidInput("window does not match trace tail"));
         }
+        Ok((trace, expected_count))
+    }
+
+    /// Validate retained transitions without a source; this does not authenticate INIT's message.
+    pub fn validate_trace(&self) -> Result<()> {
+        let (trace, expected_count) = self.validate_common_trace()?;
         let deep = self.context.fields().round_profile != RoundProfileId::WideOnce;
-        if (deep && trace.branch_outputs.len() != expected_count - 1)
-            || (!deep && !trace.branch_outputs.is_empty())
-        {
+        if deep && trace.branch_outputs.len() != trace.round_layouts.len() {
             return Err(Error::InvalidInput(
-                "trace contains an incorrect branch set count",
+                "one branch set required per transition",
+            ));
+        }
+        if !deep && !trace.branch_outputs.is_empty() {
+            return Err(Error::InvalidInput(
+                "wide trace cannot contain branch outputs",
             ));
         }
         let cancellation = CancellationToken::new();
@@ -174,6 +191,11 @@ impl Evaluation {
                     "history layout does not match trajectory",
                 ));
             }
+            if deep && transition.branches != trace.branch_outputs[index] {
+                return Err(Error::InvalidInput(
+                    "branch outputs do not match history tasks",
+                ));
+            }
             if transition.state != trace.states[index + 1] {
                 return Err(Error::InvalidInput(
                     "state transition does not match history frame",
@@ -182,11 +204,6 @@ impl Evaluation {
             if transition.history != trace.histories[index + 1] {
                 return Err(Error::InvalidInput(
                     "history transition does not match causal step",
-                ));
-            }
-            if deep && transition.branches != trace.branch_outputs[index] {
-                return Err(Error::InvalidInput(
-                    "branch outputs do not match history tasks",
                 ));
             }
         }
@@ -287,39 +304,7 @@ fn transition(
             (successor.to_vec(), Vec::new())
         }
         profile => {
-            let frame = if profile == RoundProfileId::Deep {
-                StateFrame::Scalar(RoundFrame::new(
-                    context,
-                    &round_binding,
-                    &layout,
-                    index,
-                    state,
-                )?)
-            } else {
-                StateFrame::Vector(VectorRoundFrame::new(
-                    context,
-                    &round_binding,
-                    &layout,
-                    index,
-                    state,
-                )?)
-            };
-            let tasks = context
-                .fields()
-                .joint_algorithms
-                .iter()
-                .enumerate()
-                .map(|(position, &algorithm)| {
-                    let branch_frame =
-                        DeepBranchFrame::new(context, index, position, algorithm, frame.clone())?;
-                    DeepBranchTask::new(
-                        position as u16,
-                        algorithm,
-                        branch_frame.to_bytes()?,
-                        DomainId::HistoryDeepBranchFrame,
-                    )
-                })
-                .collect::<Result<Vec<_>>>()?;
+            let tasks = compat::history_deep_tasks(context, &round_binding, index, state, &layout)?;
             let branches = {
                 let _phase = phase(Phase::Branches);
                 backend
@@ -369,19 +354,13 @@ fn evaluate_profile(
     let token = cancellation.unwrap_or(&default_token);
     token.raise_if_cancelled()?;
     let mut backend = BackendEvaluation::new(backend, token);
-    let source = CancellableSource::new(source, token);
-    let prepared = prepare_input(context, &source, None, token)?;
-    let binding = prepared.binding();
-    let parameters = derive_trajectory_parameters(context, binding)?;
-    let init_layout = derive_layout(
-        context,
-        binding,
-        LayoutKind::Init,
-        0,
-        binding.cardinality().byte_length(),
-    )?;
-    let mut state = initial_state(context, &prepared, &init_layout, &source)?;
-    let mut history = history_seed(context, binding)?;
+    let compat::BaseSetup {
+        prepared,
+        parameters,
+        init_layout,
+        mut state,
+        mut history,
+    } = compat::base_setup(context, source, token)?;
     let mut trace = retain_trace.then(|| TrajectoryTrace {
         init_layout,
         round_layouts: Vec::new(),

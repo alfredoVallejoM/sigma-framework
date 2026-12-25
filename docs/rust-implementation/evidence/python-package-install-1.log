@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package_check.py", line 143, in <module>
+    print(json.dumps(run(args.wheel, args.python, args.uv, args.run, args.kat_dir), sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package_check.py", line 109, in run
+    observed = json.loads(command([python, '-I', '-c', PROBE, kat_dir], runtime=True))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package_check.py", line 97, in command
+    raise RuntimeError(f'private package check failed at command {index}; complete output preserved')
+RuntimeError: private package check failed at command 3; complete output preserved

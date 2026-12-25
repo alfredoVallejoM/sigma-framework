@@ -1,0 +1,18 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+   Compiling sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+    Checking sigma-mmap v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-mmap)
+    Checking sigma-cli v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli)
+    Checking sigma-ffi v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi)
+warning: value assigned to `offset` is never read
+   --> crates/sigma-ffi/src/incremental.rs:260:26
+    |
+260 |         let mut offset = 99;
+    |                          ^^ this value is reassigned later and never used
+...
+278 |             offset = 99;
+    |             ----------- `offset` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sigma-ffi` (lib test) generated 1 warning
+    Finished `dev` profile [unoptimized] target(s) in 3.72s

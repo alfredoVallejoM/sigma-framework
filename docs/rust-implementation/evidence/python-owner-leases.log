@@ -1,0 +1,18 @@
+test_active_observers_and_retained_dependencies_are_deduplicated (tools.test_rust_python_leases.OwnerLeaseTests.test_active_observers_and_retained_dependencies_are_deduplicated) ... ok
+test_callback_exception_context_is_restored_and_lease_released (tools.test_rust_python_leases.OwnerLeaseTests.test_callback_exception_context_is_restored_and_lease_released) ... ok
+test_cursor_finalizer_defers_until_parent_native_call_finishes (tools.test_rust_python_leases.OwnerLeaseTests.test_cursor_finalizer_defers_until_parent_native_call_finishes) ... ok
+test_exclusive_call_and_cursor_dependency_reject_conflicts_and_close (tools.test_rust_python_leases.OwnerLeaseTests.test_exclusive_call_and_cursor_dependency_reject_conflicts_and_close) ... ok
+test_gc_inside_coordinator_queues_free_without_holding_lock_across_native (tools.test_rust_python_leases.OwnerLeaseTests.test_gc_inside_coordinator_queues_free_without_holding_lock_across_native) ... ok
+test_immutable_owners_and_option_snapshots_can_share (tools.test_rust_python_leases.OwnerLeaseTests.test_immutable_owners_and_option_snapshots_can_share) ... ok
+test_lookup_failure_releases_lease_and_preserves_requested_state_error (tools.test_rust_python_leases.OwnerLeaseTests.test_lookup_failure_releases_lease_and_preserves_requested_state_error) ... ok
+test_only_observers_allow_same_thread_reentry (tools.test_rust_python_leases.OwnerLeaseTests.test_only_observers_allow_same_thread_reentry) ... ok
+test_option_setter_cannot_race_with_snapshots (tools.test_rust_python_leases.OwnerLeaseTests.test_option_setter_cannot_race_with_snapshots) ... ok
+test_owner_adoption_finishes_before_dependency_lease_is_released (tools.test_rust_python_leases.OwnerLeaseTests.test_owner_adoption_finishes_before_dependency_lease_is_released) ... ok
+test_parent_keepalive_survives_until_cursor_and_cycles_do_not_leak (tools.test_rust_python_leases.OwnerLeaseTests.test_parent_keepalive_survives_until_cursor_and_cycles_do_not_leak) ... ok
+test_partial_owner_allocation_frees_publication_once_under_dependency_lease (tools.test_rust_python_leases.OwnerLeaseTests.test_partial_owner_allocation_frees_publication_once_under_dependency_lease) ... ok
+test_reentry_fails_without_waiting (tools.test_rust_python_leases.OwnerLeaseTests.test_reentry_fails_without_waiting) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.169s
+
+OK

@@ -1,0 +1,40 @@
+{
+  "schema": "sigma-independent-review-v1",
+  "reviewer": "rust_readiness",
+  "reviewed_at": "2026-12-25T05:57:30.224559+00:00",
+  "scope": "Read-only independent review of private primitive/transcript state and typed native result projection. No candidate build or tests run by reviewer.",
+  "sources": {
+    "crates/sigma-ffi/src/python_bridge/primitives_state.rs": "3586baa6a607ca21b4f2306bd780944bd18448ed8bc050e23a7b98ed2775637c",
+    "crates/sigma-ffi/src/python_bridge/result_projection.rs": "3237b835e07b37761dec25cd73aca6f840e437b89adf4f1e10803c9bbcc69e2c",
+    "crates/sigma-ffi/src/python_bridge/values.rs": "4f137aeb4e210f32edd875028d89d0d82070a0741d92039b2e6a11f25d479cda",
+    "crates/sigma-ffi/src/handles.rs": "fa220555c8cb608726b5c80f38ad532f1c6086a0ee16df9d8ac61c455f1c9cc3",
+    "crates/sigma-core/src/spec/transcript.rs": "5fd4b86d717054a7f3611f8e2b6fab15eccbf0b68d2670f60b175845168874ee",
+    "crates/sigma-core/src/crypto/primitives.rs": "bddb8802f94b3801329292b868057e9fe7849754bb26a1070369bf90fa7d9645",
+    "crates/sigma-core/src/outputs/digest.rs": "376c7012a03097bfa3407b1dded4974b2fa20c3fc862bc8d48a37b83de4d1a91",
+    "docs/rust-implementation/python-private-primitives-abi.md": "60dfd710bad5b7efca440966d4913920ff4c3b72f26c4e95422766918228e6b3"
+  },
+  "findings": [],
+  "checks": [
+    "Primitive callbacks remain synchronous; borrowed slices never escape the callback and foreign next buffers are copied one chunk before advancing.",
+    "Mutable leases reject state reentry and poison on unwind; transcript core poisons before sink or iterator callbacks and cannot finalize a partial failure.",
+    "All response outputs are nulled before handle/argument checks. Seed, chunks and native results use caller-owned valid lifetime contracts; no pointer is encoded as scalar.",
+    "Result projection obtains immutable evaluated provenance first, rejects parsed-only results with STATE, applies selector/index bounds and required trace availability.",
+    "Project implementations serialize already validated immutable values without invoking constructors or hash providers. Parent-authored test asserts both compatibility and physical counters stay empty.",
+    "No algorithm or Python fallback is embedded in the adapters."
+  ],
+  "evidence": {
+    "docs/rust-implementation/evidence/bridge-state-tests-1.log": {
+      "sha256": "6ea85080281e4718c622b348264e9a8be81d9ad5502de06b1a8b3aa6486c3bec",
+      "reported": "Parent-produced release tests: primitive state 2 passed; typed projection 1 passed. Reviewer read logs, did not repeat execution."
+    },
+    "docs/rust-implementation/evidence/bridge-projection-tests-1.log": {
+      "sha256": "a5269482c2cf6372f855e265f39523295974120b6cdb01cccd64d61c1092d7a2",
+      "reported": "Parent-produced release tests: primitive state 2 passed; typed projection 1 passed. Reviewer read logs, did not repeat execution."
+    }
+  },
+  "limits": [
+    "Runtime memory misuse by a C caller violating pointer/lifetime/serialization contracts remains outside an opaque-handle ABI.",
+    "Python Owner/callback exception propagation and invocation-scoped observer integration require their coordinated installed-package tests.",
+    "Forged Python trace audit requires a separate snapshot-to-native validation adapter; no evaluated provenance should be granted merely because a Python object has matching fields."
+  ]
+}

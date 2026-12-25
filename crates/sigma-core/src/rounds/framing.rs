@@ -17,6 +17,9 @@ use crate::{
 };
 use sha2::{Digest, Sha256};
 
+#[doc(hidden)]
+pub mod owned;
+
 pub const MAX_MATERIALIZED_FRAME: u64 = 1 << 20;
 
 struct BorrowedSink<'a, S: ?Sized>(&'a mut S);

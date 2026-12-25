@@ -328,7 +328,8 @@ impl CanonicalSource for IncrementalSpoolSource {
 
 /// File snapshots are always private disk files and have no reader spool quota.
 /// Both complete stable replays finish before this source is returned.
-pub(crate) fn private_file_snapshot(
+#[doc(hidden)]
+pub fn private_file_snapshot(
     source: &dyn CanonicalSource,
     cancellation: Option<&crate::rounds::control::CancellationToken>,
 ) -> Result<SpoolingStreamSource> {

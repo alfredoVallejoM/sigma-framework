@@ -174,9 +174,10 @@ fn startup_eof_and_invalid_protocol_fail_without_fallback() {
         script(&path, body);
         let backend = ProcessDeepBranchBackend::new(2, &path).unwrap();
         let context = Context::for_suite(Suite::DeepVector, b"fail closed", &[], &[]).unwrap();
-        assert!(
-            evaluate_bytes(&context, b"no serial fallback", Some(&backend), None, false).is_err()
-        );
+        assert!(matches!(
+            evaluate_bytes(&context, b"no serial fallback", Some(&backend), None, false),
+            Err(sigma_core::Error::Backend(_))
+        ));
         #[cfg(target_os = "linux")]
         assert!(children_for_worker(&path).is_empty());
     }

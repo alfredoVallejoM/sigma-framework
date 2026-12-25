@@ -1,5 +1,7 @@
 pub mod history;
 mod placement;
+#[doc(hidden)]
+pub use placement::encode_field_record;
 pub mod schedule;
 pub mod types;
 

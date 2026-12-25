@@ -1,4 +1,5 @@
 use super::types::{PersistentBinding, TrajectoryParameters};
+mod wide;
 use crate::{
     Context, Error, Result,
     crypto::primitives::ShakeReader,
@@ -6,6 +7,7 @@ use crate::{
     spec::{ids::DomainId, transcript::encode_transcript},
     suites::get_suite,
 };
+pub use wide::sample_uniform_wide;
 
 pub trait ByteReader {
     fn read(&mut self, length: usize) -> Result<Vec<u8>>;

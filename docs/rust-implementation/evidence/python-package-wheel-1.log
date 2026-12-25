@@ -1,0 +1,219 @@
+running bdist_wheel
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/sigma
+copying sigma/_trace_snapshot.py -> build/lib/sigma
+copying sigma/api.py -> build/lib/sigma
+copying sigma/_streaming.py -> build/lib/sigma
+copying sigma/__init__.py -> build/lib/sigma
+copying sigma/validation.py -> build/lib/sigma
+copying sigma/version.py -> build/lib/sigma
+copying sigma/cli.py -> build/lib/sigma
+copying sigma/_native.py -> build/lib/sigma
+copying sigma/instrumentation.py -> build/lib/sigma
+copying sigma/_values.py -> build/lib/sigma
+copying sigma/_invocation.py -> build/lib/sigma
+creating build/lib/sigma/spec
+copying sigma/spec/transcript.py -> build/lib/sigma/spec
+copying sigma/spec/context.py -> build/lib/sigma/spec
+copying sigma/spec/ids.py -> build/lib/sigma/spec
+copying sigma/spec/__init__.py -> build/lib/sigma/spec
+copying sigma/spec/encoding.py -> build/lib/sigma/spec
+copying sigma/spec/codec.py -> build/lib/sigma/spec
+creating build/lib/sigma/outputs
+copying sigma/outputs/__init__.py -> build/lib/sigma/outputs
+copying sigma/outputs/digest.py -> build/lib/sigma/outputs
+creating build/lib/sigma/crypto
+copying sigma/crypto/__init__.py -> build/lib/sigma/crypto
+copying sigma/crypto/primitives.py -> build/lib/sigma/crypto
+creating build/lib/sigma/sources
+copying sigma/sources/io.py -> build/lib/sigma/sources
+copying sigma/sources/__init__.py -> build/lib/sigma/sources
+copying sigma/sources/canonical.py -> build/lib/sigma/sources
+copying sigma/sources/incremental.py -> build/lib/sigma/sources
+creating build/lib/sigma/backends
+copying sigma/backends/branches.py -> build/lib/sigma/backends
+copying sigma/backends/__init__.py -> build/lib/sigma/backends
+creating build/lib/sigma/layout
+copying sigma/layout/__init__.py -> build/lib/sigma/layout
+copying sigma/layout/schedule.py -> build/lib/sigma/layout
+copying sigma/layout/history.py -> build/lib/sigma/layout
+copying sigma/layout/types.py -> build/lib/sigma/layout
+creating build/lib/sigma/suites
+copying sigma/suites/__init__.py -> build/lib/sigma/suites
+copying sigma/suites/registry.py -> build/lib/sigma/suites
+creating build/lib/sigma/binding
+copying sigma/binding/parameters.py -> build/lib/sigma/binding
+copying sigma/binding/__init__.py -> build/lib/sigma/binding
+copying sigma/binding/prepare.py -> build/lib/sigma/binding
+copying sigma/binding/history.py -> build/lib/sigma/binding
+copying sigma/binding/types.py -> build/lib/sigma/binding
+creating build/lib/sigma/rounds
+copying sigma/rounds/evaluate.py -> build/lib/sigma/rounds
+copying sigma/rounds/control.py -> build/lib/sigma/rounds
+copying sigma/rounds/__init__.py -> build/lib/sigma/rounds
+copying sigma/rounds/framing.py -> build/lib/sigma/rounds
+copying sigma/rounds/trajectory.py -> build/lib/sigma/rounds
+creating build/lib/sigma/_lib
+copying sigma/_lib/artifacts.json -> build/lib/sigma/_lib
+copying sigma/_lib/libsigma.so -> build/lib/sigma/_lib
+copying sigma/_lib/sigma-worker -> build/lib/sigma/_lib
+copying sigma/_lib/sigma -> build/lib/sigma/_lib
+warning: build_py: byte-compiling is disabled, skipping.
+
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/spec
+copying build/lib/sigma/spec/transcript.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/spec
+copying build/lib/sigma/spec/context.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/spec
+copying build/lib/sigma/spec/ids.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/spec
+copying build/lib/sigma/spec/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/spec
+copying build/lib/sigma/spec/encoding.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/spec
+copying build/lib/sigma/spec/codec.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/spec
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/outputs
+copying build/lib/sigma/outputs/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/outputs
+copying build/lib/sigma/outputs/digest.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/outputs
+copying build/lib/sigma/_trace_snapshot.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/crypto
+copying build/lib/sigma/crypto/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/crypto
+copying build/lib/sigma/crypto/primitives.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/crypto
+copying build/lib/sigma/api.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+copying build/lib/sigma/_streaming.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+copying build/lib/sigma/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/sources
+copying build/lib/sigma/sources/io.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/sources
+copying build/lib/sigma/sources/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/sources
+copying build/lib/sigma/sources/canonical.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/sources
+copying build/lib/sigma/sources/incremental.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/sources
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/backends
+copying build/lib/sigma/backends/branches.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/backends
+copying build/lib/sigma/backends/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/backends
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/layout
+copying build/lib/sigma/layout/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/layout
+copying build/lib/sigma/layout/schedule.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/layout
+copying build/lib/sigma/layout/history.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/layout
+copying build/lib/sigma/layout/types.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/layout
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/suites
+copying build/lib/sigma/suites/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/suites
+copying build/lib/sigma/suites/registry.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/suites
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/binding
+copying build/lib/sigma/binding/parameters.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/binding
+copying build/lib/sigma/binding/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/binding
+copying build/lib/sigma/binding/prepare.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/binding
+copying build/lib/sigma/binding/history.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/binding
+copying build/lib/sigma/binding/types.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/binding
+copying build/lib/sigma/validation.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+copying build/lib/sigma/version.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+copying build/lib/sigma/cli.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+copying build/lib/sigma/_native.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/rounds
+copying build/lib/sigma/rounds/evaluate.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/rounds
+copying build/lib/sigma/rounds/control.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/rounds
+copying build/lib/sigma/rounds/__init__.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/rounds
+copying build/lib/sigma/rounds/framing.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/rounds
+copying build/lib/sigma/rounds/trajectory.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/rounds
+copying build/lib/sigma/instrumentation.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/_lib
+copying build/lib/sigma/_lib/sigma -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/_lib
+copying build/lib/sigma/_lib/artifacts.json -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/_lib
+copying build/lib/sigma/_lib/sigma-worker -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/_lib
+copying build/lib/sigma/_lib/libsigma.so -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma/_lib
+copying build/lib/sigma/_values.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+copying build/lib/sigma/_invocation.py -> build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma
+warning: install_lib: byte-compiling is disabled, skipping.
+
+running install_egg_info
+running egg_info
+creating sigma_framework.egg-info
+writing sigma_framework.egg-info/PKG-INFO
+writing dependency_links to sigma_framework.egg-info/dependency_links.txt
+writing entry points to sigma_framework.egg-info/entry_points.txt
+writing top-level names to sigma_framework.egg-info/top_level.txt
+writing manifest file 'sigma_framework.egg-info/SOURCES.txt'
+reading manifest file 'sigma_framework.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'py.typed' under directory 'sigma'
+warning: no files found matching 'LICENSE' under directory 'native_sources'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '*.so' found anywhere in distribution
+warning: no previously-included files matching '*.a' found anywhere in distribution
+adding license file 'LICENSE'
+writing manifest file 'sigma_framework.egg-info/SOURCES.txt'
+Copying sigma_framework.egg-info to build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.data/purelib/sigma_framework-3.0.0a1.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/sigma_framework-3.0.0a1.dist-info/WHEEL
+creating '/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-packaging-20261225-1/dist/.tmp-4q5c9t86/sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_invocation.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_native.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_streaming.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_trace_snapshot.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_values.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/api.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/cli.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/instrumentation.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/validation.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/version.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_lib/artifacts.json'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_lib/libsigma.so'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_lib/sigma'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/_lib/sigma-worker'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/backends/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/backends/branches.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/binding/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/binding/history.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/binding/parameters.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/binding/prepare.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/binding/types.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/crypto/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/crypto/primitives.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/layout/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/layout/history.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/layout/schedule.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/layout/types.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/outputs/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/outputs/digest.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/rounds/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/rounds/control.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/rounds/evaluate.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/rounds/framing.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/rounds/trajectory.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/sources/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/sources/canonical.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/sources/incremental.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/sources/io.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/spec/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/spec/codec.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/spec/context.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/spec/encoding.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/spec/ids.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/spec/transcript.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/suites/__init__.py'
+adding 'sigma_framework-3.0.0a1.data/purelib/sigma/suites/registry.py'
+adding 'sigma_framework-3.0.0a1.dist-info/LICENSE'
+adding 'sigma_framework-3.0.0a1.dist-info/METADATA'
+adding 'sigma_framework-3.0.0a1.dist-info/WHEEL'
+adding 'sigma_framework-3.0.0a1.dist-info/entry_points.txt'
+adding 'sigma_framework-3.0.0a1.dist-info/top_level.txt'
+adding 'sigma_framework-3.0.0a1.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+sigma_framework-3.0.0a1-py3-none-linux_x86_64.whl
+Traceback (most recent call last):
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package.py", line 201, in <module>
+    else: result = build(args.stage, args.output, args.command)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package.py", line 184, in build
+    return audit_wheel(paths[0], stage_root) if kind == 'wheel' else {'status': 'ok', 'sdist': paths[0].name}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/tools/rust_python_package.py", line 116, in audit_wheel
+    raise RuntimeError('unexpected top-level wheel content')
+RuntimeError: unexpected top-level wheel content

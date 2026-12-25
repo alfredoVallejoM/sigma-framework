@@ -1,0 +1,71 @@
+   Compiling sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+   Compiling sigma-cli v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli)
+   Compiling sigma-ffi v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi)
+warning: unused import: `FfiResult`
+  --> crates/sigma-ffi/src/python_bridge/primitives_state.rs:18:30
+   |
+18 |     status::{self, ARGUMENT, FfiResult, Status},
+   |                              ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error: implicit autoref creates a reference to the dereference of a raw pointer
+   --> crates/sigma-ffi/src/python_bridge/invocation.rs:282:42
+    |
+282 |                 String::from_utf8_lossy(&(*response).blobs[0]),
+    |                                          ^^--------^^^^^^^^^^
+    |                                            |
+    |                                            this raw pointer has type `*mut python_bridge::Response`
+    |
+    = note: creating a reference requires the pointer target to be valid and imposes aliasing requirements
+note: autoref is being applied to this expression, resulting in: `&Vec<Vec<u8>>`
+   --> crates/sigma-ffi/src/python_bridge/invocation.rs:282:42
+    |
+282 |                 String::from_utf8_lossy(&(*response).blobs[0]),
+    |                                          ^^^^^^^^^^^^^^^^^
+    = note: `#[deny(dangerous_implicit_autorefs)]` on by default
+help: try using a raw pointer method instead; or if this reference is intentional, make it explicit
+    |
+282 |                 String::from_utf8_lossy(&(&(*response).blobs)[0]),
+    |                                          ++                 +
+
+error: implicit autoref creates a reference to the dereference of a raw pointer
+   --> crates/sigma-ffi/src/python_bridge/invocation.rs:364:25
+    |
+364 |             assert_eq!(&(*response).scalars[..4], &[1, 1, 1, 13]);
+    |                         ^^--------^^^^^^^^^^^^^^
+    |                           |
+    |                           this raw pointer has type `*mut python_bridge::Response`
+    |
+    = note: creating a reference requires the pointer target to be valid and imposes aliasing requirements
+note: autoref is being applied to this expression, resulting in: `&Vec<u64>`
+   --> crates/sigma-ffi/src/python_bridge/invocation.rs:364:25
+    |
+364 |             assert_eq!(&(*response).scalars[..4], &[1, 1, 1, 13]);
+    |                         ^^^^^^^^^^^^^^^^^^^
+help: try using a raw pointer method instead; or if this reference is intentional, make it explicit
+    |
+364 |             assert_eq!(&(&(*response).scalars)[..4], &[1, 1, 1, 13]);
+    |                         ++                   +
+
+error: implicit autoref creates a reference to the dereference of a raw pointer
+   --> crates/sigma-ffi/src/python_bridge/invocation.rs:365:24
+    |
+365 |             assert_eq!((*response).blobs[0], b"SIGMA3DS\x03\x08abc");
+    |                        ^^--------^^^^^^^^^^
+    |                          |
+    |                          this raw pointer has type `*mut python_bridge::Response`
+    |
+    = note: creating a reference requires the pointer target to be valid and imposes aliasing requirements
+note: autoref is being applied to this expression, resulting in: `&Vec<Vec<u8>>`
+   --> crates/sigma-ffi/src/python_bridge/invocation.rs:365:24
+    |
+365 |             assert_eq!((*response).blobs[0], b"SIGMA3DS\x03\x08abc");
+    |                        ^^^^^^^^^^^^^^^^^
+help: try using a raw pointer method instead; or if this reference is intentional, make it explicit
+    |
+365 |             assert_eq!((&(*response).blobs)[0], b"SIGMA3DS\x03\x08abc");
+    |                        ++                 +
+
+warning: `sigma-ffi` (lib test) generated 1 warning
+error: could not compile `sigma-ffi` (lib test) due to 3 previous errors; 1 warning emitted

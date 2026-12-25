@@ -97,24 +97,56 @@
       "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "3.1": {
+      "evidence": [
+        "evidence/cli-final-routes.json",
+        "evidence/rust3-tests-release-final.log",
+        "review-sources.json",
+        "sources-review-backends.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "3.2": {
+      "evidence": [
+        "evidence/cli-final-routes.json",
+        "evidence/rust3-tests-release-final.log",
+        "review-sources.json",
+        "sources-review-backends.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "3.3": {
+      "evidence": [
+        "evidence/cli-final-routes.json",
+        "evidence/rust3-tests-release-final.log",
+        "review-sources.json",
+        "sources-review-backends.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "3.4": {
+      "evidence": [
+        "evidence/cli-final-routes.json",
+        "evidence/rust3-tests-release-final.log",
+        "review-sources.json",
+        "sources-review-backends.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "3.5": {
+      "evidence": [
+        "evidence/cli-final-routes.json",
+        "evidence/rust3-tests-release-final.log",
+        "review-sources.json",
+        "sources-review-backends.json",
+        "evidence/cli-final-check.json",
+        "cli-final-independent-review.json"
+      ],
       "independent_acceptance": false,
-      "status": "in_progress"
+      "status": "implemented_independently_reviewed_pending_phase_closure"
     },
     "4.1": {
       "independent_acceptance": false,
@@ -126,15 +158,15 @@
     },
     "4.3": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "4.4": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "5.1": {
       "independent_acceptance": false,
-      "status": "pending"
+      "status": "in_progress"
     },
     "5.2": {
       "independent_acceptance": false,

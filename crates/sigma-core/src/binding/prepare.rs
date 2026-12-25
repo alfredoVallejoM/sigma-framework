@@ -75,9 +75,11 @@ pub fn derive_length_signature(
     )
 }
 
-fn write_message(
+#[doc(hidden)]
+pub fn write_message_transcript<S: TranscriptSink>(
     source: &dyn CanonicalSource,
-    writer: &mut TranscriptWriter<Fanout>,
+    writer: &mut TranscriptWriter<S>,
+    tag: u16,
     expected: u64,
     chunk_size: usize,
     mut observer: Option<&mut dyn MessageSink>,
@@ -85,12 +87,18 @@ fn write_message(
 ) -> Result<[u8; 32]> {
     let mut total = 0u64;
     let mut identity = Sha256::new();
-    let mut chunks = source.iter_chunks(chunk_size)?;
+    let mut chunks = None;
     let validated = std::iter::from_fn(|| {
         if let Err(error) = cancel.raise_if_cancelled() {
             return Some(Err(error));
         }
-        let chunk = match chunks.next() {
+        if chunks.is_none() {
+            match source.iter_chunks(chunk_size) {
+                Ok(iterator) => chunks = Some(iterator),
+                Err(error) => return Some(Err(error)),
+            }
+        }
+        let chunk = match chunks.as_mut().expect("initialized source replay").next() {
             Some(Ok(chunk)) => chunk,
             Some(Err(error)) => return Some(Err(error)),
             None => {
@@ -130,7 +138,7 @@ fn write_message(
         }
         Some(Ok(chunk))
     });
-    writer.write_field(3, expected, validated)?;
+    writer.write_field(tag, expected, validated)?;
     cancel.raise_if_cancelled()?;
     Ok(identity.finalize().into())
 }
@@ -153,9 +161,10 @@ fn anchor_pass(
     let mut writer = TranscriptWriter::new(Fanout(hashes), DomainId::AnchorBranch)?;
     writer.write_bytes(1, &context_bytes)?;
     writer.write_bytes(2, &cardinality_bytes)?;
-    let identity = write_message(
+    let identity = write_message_transcript(
         source,
         &mut writer,
+        3,
         cardinality.byte_length(),
         context.fields().chunk_size as usize,
         None,
@@ -208,9 +217,10 @@ pub fn prepare_input(
     let mut writer = TranscriptWriter::new(Fanout(hashes), DomainId::JointSignature)?;
     writer.write_bytes(1, &context_bytes)?;
     writer.write_bytes(2, &cardinality_bytes)?;
-    let second_identity = write_message(
+    let second_identity = write_message_transcript(
         &source,
         &mut writer,
+        3,
         cardinality.byte_length(),
         context.fields().chunk_size as usize,
         second_pass_sink,

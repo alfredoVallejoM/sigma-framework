@@ -49,6 +49,12 @@ impl<S: TranscriptSink> TranscriptWriter<S> {
         Ok(())
     }
 
+    /// Validate state before a foreign facade converts tag/length arguments.
+    pub fn writable_last_tag(&self) -> Result<u16> {
+        self.ensure_writable()?;
+        Ok(self.last_tag)
+    }
+
     pub fn write_field<B: AsRef<[u8]>>(
         &mut self,
         tag: u16,
@@ -96,6 +102,9 @@ impl<S: TranscriptSink> TranscriptWriter<S> {
     }
 
     pub fn finish(&mut self) -> Result<()> {
+        if !self.failed && self.finished {
+            return Err(Error::InvalidState("transcript is already finalized"));
+        }
         self.ensure_writable()?;
         self.finished = true;
         Ok(())

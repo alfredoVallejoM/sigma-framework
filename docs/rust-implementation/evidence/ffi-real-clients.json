@@ -1,0 +1,229 @@
+{
+  "clients": [
+    {
+      "binary": {
+        "bytes": 6599192,
+        "sha256": "94115955a656ff6da5d5ed64a14b03bf3bd808e7ea20acb975cb959c1daa929f"
+      },
+      "client": "c-static",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/real-clients/include",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.c",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.a",
+        "-ldl",
+        "-lpthread",
+        "-lm",
+        "-Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/c-static"
+      ],
+      "run_log": {
+        "bytes": 48,
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "ok"
+    },
+    {
+      "binary": {
+        "bytes": 101384,
+        "sha256": "2e3863755add7e7e7c34a1b64b85086112242fe76a5ca80249f4ec898076b746"
+      },
+      "client": "c-dynamic",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/real-clients/include",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.c",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.so",
+        "-ldl",
+        "-lpthread",
+        "-lm",
+        "-Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/c-dynamic"
+      ],
+      "run_log": {
+        "bytes": 48,
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "ok"
+    },
+    {
+      "binary": {
+        "bytes": 256472,
+        "sha256": "28d128f893d14d878537b46fa3c80c10b3b304f423d7d6f3ee9d116a602a50da"
+      },
+      "client": "c-dynamic-asan-ubsan",
+      "command": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/real-clients/include",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.c",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.so",
+        "-ldl",
+        "-lpthread",
+        "-lm",
+        "-Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/c-dynamic-asan-ubsan"
+      ],
+      "run_log": {
+        "bytes": 48,
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "ok"
+    },
+    {
+      "binary": {
+        "bytes": 6602512,
+        "sha256": "d87e7426e847e953a817e66a20825a192af758beb8aa28186e5d88fea4032c1c"
+      },
+      "client": "cpp-static",
+      "command": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/real-clients/include",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.cpp",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.a",
+        "-ldl",
+        "-lpthread",
+        "-lm",
+        "-Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/cpp-static"
+      ],
+      "run_log": {
+        "bytes": 48,
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "ok"
+    },
+    {
+      "binary": {
+        "bytes": 104728,
+        "sha256": "38e6d147fc807460681887a88e4f30a20402bc10cfe5d5680b4bb36f8d0c4167"
+      },
+      "client": "cpp-dynamic",
+      "command": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/real-clients/include",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.cpp",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.so",
+        "-ldl",
+        "-lpthread",
+        "-lm",
+        "-Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/cpp-dynamic"
+      ],
+      "run_log": {
+        "bytes": 48,
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "ok"
+    },
+    {
+      "binary": {
+        "bytes": 258880,
+        "sha256": "657cd9c894169fdd8cef80edce586181df826ad3d59d0672ce64dcf099ed2614"
+      },
+      "client": "cpp-dynamic-asan-ubsan",
+      "command": [
+        "/usr/bin/c++",
+        "-std=c++17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/real-clients/include",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.cpp",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.so",
+        "-ldl",
+        "-lpthread",
+        "-lm",
+        "-Wl,-rpath,/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225",
+        "-o",
+        "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/cpp-dynamic-asan-ubsan"
+      ],
+      "run_log": {
+        "bytes": 48,
+        "sha256": "77632963659ead82ad4e327511971d4702f16dd5288fb18fa65711d643c437bb"
+      },
+      "status": "ok"
+    }
+  ],
+  "inputs": {
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.a": {
+      "bytes": 26374046,
+      "sha256": "44bf5391f79c8a6fa3287458277ff0964ced0fa88dff4fe94d60bc5a0e44642a"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/libsigma.so": {
+      "bytes": 1355176,
+      "sha256": "f466f6e86f299f62cdacc86e07f5c982ca951b8558a9caed10ba872679e18bf8"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/ffi-integration-20261225/sigma-worker": {
+      "bytes": 582648,
+      "sha256": "029cd055eff15e8ba4f5316ee7ceaa697df0f77c3f55a706ea3698a08eb4401f"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/include/sigma.h": {
+      "bytes": 7127,
+      "sha256": "371b698384b5e83d24ef94c42cd3c34b5a9832c8303d32b78e5b4ffbaaea0af2"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.c": {
+      "bytes": 23666,
+      "sha256": "e84da67ef37e27cb28703280ba6dc1746ce420e8645b4402d529d8d5b59870dd"
+    },
+    "/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi/tests/c/ownership.cpp": {
+      "bytes": 102,
+      "sha256": "bdc591f0c49367428399dcafde33535b6cea73c64a7cdb5744bb90e2fbe919cf"
+    }
+  },
+  "schema": "sigma-real-c-cpp-clients-v1",
+  "scope": "Linux x86_64 static/dynamic C11 and C++17; ASan/UBSan instrument clients, not Rust library internals.",
+  "status": "ok"
+}

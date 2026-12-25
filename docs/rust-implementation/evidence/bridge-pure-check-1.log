@@ -1,0 +1,3 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+    Checking sigma-ffi v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi)
+    Finished `dev` profile [unoptimized] target(s) in 1.28s

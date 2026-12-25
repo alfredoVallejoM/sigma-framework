@@ -603,3 +603,15 @@ fn source_errors_keep_precedence_over_cancellation_from_the_same_read() -> Resul
     }
     Ok(())
 }
+#[test]
+fn consuming_capture_transfers_records_and_restores_the_inactive_scope() {
+    assert!(!capture_active());
+    let capture = capture_oracle_inputs(4096);
+    hash_bytes(AlgorithmId::Sha512, DomainId::InitFrame, b"owned input").unwrap();
+    let retained = capture.retained_bytes();
+    let records = capture.into_records();
+    assert!(!capture_active());
+    assert_eq!(records.len(), 1);
+    assert_eq!(records[0].data.len(), retained);
+    assert!(records[0].data.ends_with(b"owned input"));
+}

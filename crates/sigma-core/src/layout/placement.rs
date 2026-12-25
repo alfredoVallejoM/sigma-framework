@@ -15,6 +15,27 @@ pub(crate) struct PlacementEncoding {
     pub(crate) total_length: u64,
 }
 
+pub fn encode_field_record(
+    magic: &[u8; 8],
+    domain: DomainId,
+    field: u16,
+    value: &[u8],
+) -> Result<Vec<u8>> {
+    let length = 28usize
+        .checked_add(value.len())
+        .ok_or(Error::LimitExceeded("placed field length"))?;
+    let mut record = Vec::new();
+    record
+        .try_reserve_exact(length)
+        .map_err(|_| Error::LimitExceeded("placed field allocation"))?;
+    record.extend_from_slice(magic);
+    record.extend_from_slice(&domain_tag(domain));
+    record.extend_from_slice(&field.to_be_bytes());
+    record.extend_from_slice(&(value.len() as u64).to_be_bytes());
+    record.extend_from_slice(value);
+    Ok(record)
+}
+
 impl PlacementEncoding {
     pub(crate) fn new(
         stream_magic: &[u8; 8],
@@ -39,12 +60,7 @@ impl PlacementEncoding {
             body_length = body_length
                 .checked_add(length)
                 .ok_or(Error::LimitExceeded("placed body length is out of range"))?;
-            let mut record = Vec::new();
-            record.extend_from_slice(field_magic);
-            record.extend_from_slice(&domain_tag(domain));
-            record.extend_from_slice(&field.to_be_bytes());
-            record.extend_from_slice(&(value.len() as u64).to_be_bytes());
-            record.extend_from_slice(value);
+            let record = encode_field_record(field_magic, domain, field, value)?;
             records.push_back((slot, record));
         }
         let plan_length = u32::try_from(plan_bytes.len())

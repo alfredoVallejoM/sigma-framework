@@ -1,6 +1,10 @@
 //! Opt-in per-thread observations. The default path retains no primitive input.
 
-use std::{cell::RefCell, collections::BTreeMap, rc::Rc};
+use std::{
+    cell::{Cell, RefCell},
+    collections::BTreeMap,
+    rc::Rc,
+};
 
 mod parallel;
 pub(crate) use parallel::ParallelObservations;
@@ -89,23 +93,49 @@ impl CaptureState {
     }
 }
 
+struct ObserverEntry<T> {
+    key: Rc<()>,
+    state: Option<Rc<RefCell<T>>>,
+}
+
 thread_local! {
-    static COUNTERS: RefCell<Vec<Rc<RefCell<CountState>>>> = const { RefCell::new(Vec::new()) };
-    static CAPTURE: RefCell<Vec<Rc<RefCell<CaptureState>>>> = const { RefCell::new(Vec::new()) };
+    static COUNTERS: RefCell<Vec<ObserverEntry<CountState>>> = const { RefCell::new(Vec::new()) };
+    static CAPTURE: RefCell<Vec<ObserverEntry<CaptureState>>> = const { RefCell::new(Vec::new()) };
+    static COMPATIBILITY: Cell<bool> = const { Cell::new(true) };
+}
+
+fn compatibility_enabled() -> bool {
+    COMPATIBILITY.with(Cell::get)
 }
 
 /// Dropping an observation scope restores the nearest live outer scope.
 pub struct CounterScope {
     state: Rc<RefCell<CountState>>,
+    attachment: Option<Rc<()>>,
 }
 
 pub fn count_primitives() -> CounterScope {
-    let state = Rc::new(RefCell::new(CountState::default()));
-    COUNTERS.with(|current| current.borrow_mut().push(state.clone()));
-    CounterScope { state }
+    let mut scope = CounterScope::detached();
+    let key = Rc::new(());
+    COUNTERS.with(|current| {
+        current.borrow_mut().push(ObserverEntry {
+            key: key.clone(),
+            state: Some(scope.state.clone()),
+        })
+    });
+    scope.attachment = Some(key);
+    scope
 }
 
 impl CounterScope {
+    /// Create an owner without installing thread-local observation state.
+    pub fn detached() -> Self {
+        Self {
+            state: Rc::new(RefCell::new(CountState::default())),
+            attachment: None,
+        }
+    }
+
     pub fn counts(&self) -> Vec<PrimitiveCount> {
         self.state.borrow().compatibility.counts()
     }
@@ -118,32 +148,54 @@ impl CounterScope {
 
 impl Drop for CounterScope {
     fn drop(&mut self) {
-        COUNTERS.with(|current| {
-            current
-                .borrow_mut()
-                .retain(|state| !Rc::ptr_eq(state, &self.state))
-        });
+        if let Some(key) = &self.attachment {
+            COUNTERS.with(|current| {
+                current
+                    .borrow_mut()
+                    .retain(|entry| !Rc::ptr_eq(&entry.key, key))
+            });
+        }
     }
 }
 
 pub struct CaptureScope {
     state: Rc<RefCell<CaptureState>>,
+    attachment: Option<Rc<()>>,
 }
 
 /// Capture requires the caller to choose an aggregate byte budget explicitly.
 pub fn capture_oracle_inputs(max_bytes: usize) -> CaptureScope {
-    let state = Rc::new(RefCell::new(CaptureState {
-        records: Vec::new(),
-        allocated: 0,
-        max_bytes,
-    }));
-    CAPTURE.with(|current| current.borrow_mut().push(state.clone()));
-    CaptureScope { state }
+    let mut scope = CaptureScope::detached(max_bytes);
+    let key = Rc::new(());
+    CAPTURE.with(|current| {
+        current.borrow_mut().push(ObserverEntry {
+            key: key.clone(),
+            state: Some(scope.state.clone()),
+        })
+    });
+    scope.attachment = Some(key);
+    scope
 }
 
 impl CaptureScope {
+    /// Create a capture owner whose quota survives between separate calls.
+    pub fn detached(max_bytes: usize) -> Self {
+        Self {
+            state: Rc::new(RefCell::new(CaptureState {
+                records: Vec::new(),
+                allocated: 0,
+                max_bytes,
+            })),
+            attachment: None,
+        }
+    }
+
     pub fn records(&self) -> Vec<OracleInput> {
         self.state.borrow().records.clone()
+    }
+    /// Transfer captured inputs without duplicating their byte allocation.
+    pub fn into_records(self) -> Vec<OracleInput> {
+        self.take_records()
     }
     pub fn retained_bytes(&self) -> usize {
         self.state.borrow().allocated
@@ -158,19 +210,93 @@ impl CaptureScope {
 
 impl Drop for CaptureScope {
     fn drop(&mut self) {
+        if let Some(key) = &self.attachment {
+            CAPTURE.with(|current| {
+                current
+                    .borrow_mut()
+                    .retain(|entry| !Rc::ptr_eq(&entry.key, key))
+            });
+        }
+    }
+}
+
+struct ObserverGuard(Rc<()>);
+impl Drop for ObserverGuard {
+    fn drop(&mut self) {
+        COUNTERS.with(|current| {
+            let mut current = current.borrow_mut();
+            if let Some(index) = current
+                .iter()
+                .position(|entry| Rc::ptr_eq(&entry.key, &self.0))
+            {
+                current.truncate(index);
+            }
+        });
         CAPTURE.with(|current| {
-            current
-                .borrow_mut()
-                .retain(|state| !Rc::ptr_eq(state, &self.state))
+            let mut current = current.borrow_mut();
+            if let Some(index) = current
+                .iter()
+                .position(|entry| Rc::ptr_eq(&entry.key, &self.0))
+            {
+                current.truncate(index);
+            }
         });
     }
 }
 
+/// Install only these observers until the call returns or unwinds.
+/// `None` masks an outer observer for that kind; owners remain detached.
+pub fn with_observers<T>(
+    counters: Option<&CounterScope>,
+    capture: Option<&CaptureScope>,
+    operation: impl FnOnce() -> T,
+) -> T {
+    let key = Rc::new(());
+    let _guard = ObserverGuard(key.clone());
+    COUNTERS.with(|current| {
+        current.borrow_mut().push(ObserverEntry {
+            key: key.clone(),
+            state: counters.map(|scope| scope.state.clone()),
+        })
+    });
+    CAPTURE.with(|current| {
+        current.borrow_mut().push(ObserverEntry {
+            key,
+            state: capture.map(|scope| scope.state.clone()),
+        })
+    });
+    operation()
+}
+
+/// Suppress boundary deserialization in the compatibility view while preserving
+/// actual provider accounting. The prior setting is restored during unwinding.
+pub fn without_compatibility<T>(operation: impl FnOnce() -> T) -> T {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            COMPATIBILITY.with(|enabled| enabled.set(self.0));
+        }
+    }
+    let _guard = Restore(COMPATIBILITY.with(|enabled| enabled.replace(false)));
+    operation()
+}
+
 pub fn capture_active() -> bool {
-    CAPTURE.with(|current| !current.borrow().is_empty())
+    compatibility_enabled()
+        && CAPTURE.with(|current| {
+            current
+                .borrow()
+                .last()
+                .is_some_and(|entry| entry.state.is_some())
+        })
 }
 pub fn counters_active() -> bool {
-    COUNTERS.with(|current| !current.borrow().is_empty())
+    COUNTERS.with(|current| {
+        current
+            .borrow()
+            .last()
+            .is_some_and(|entry| entry.state.is_some())
+    })
 }
 
 pub(crate) fn record_primitive_call(
@@ -179,8 +305,15 @@ pub(crate) fn record_primitive_call(
     input_bytes: u64,
     output_bytes: u64,
 ) -> Result<()> {
+    if !compatibility_enabled() {
+        return Ok(());
+    }
     COUNTERS.with(|current| {
-        if let Some(state) = current.borrow().last() {
+        if let Some(state) = current
+            .borrow()
+            .last()
+            .and_then(|entry| entry.state.as_ref())
+        {
             state.borrow_mut().compatibility.merge(&[PrimitiveCount {
                 algorithm,
                 domain,
@@ -200,7 +333,11 @@ pub(crate) fn record_provider_call(
     output_bytes: u64,
 ) -> Result<()> {
     COUNTERS.with(|current| {
-        if let Some(state) = current.borrow().last() {
+        if let Some(state) = current
+            .borrow()
+            .last()
+            .and_then(|entry| entry.state.as_ref())
+        {
             state.borrow_mut().physical.merge(&[PrimitiveCount {
                 algorithm,
                 domain,
@@ -220,8 +357,15 @@ pub(crate) struct CaptureBuffer {
 
 impl CaptureBuffer {
     pub(crate) fn new(data: &[u8]) -> Result<Option<Self>> {
+        if !compatibility_enabled() {
+            return Ok(None);
+        }
         CAPTURE.with(|current| {
-            let Some(owner) = current.borrow().last().cloned() else {
+            let Some(owner) = current
+                .borrow()
+                .last()
+                .and_then(|entry| entry.state.clone())
+            else {
                 return Ok(None);
             };
             owner.borrow_mut().reserve(data.len())?;
@@ -242,8 +386,15 @@ impl CaptureBuffer {
     }
 
     pub(crate) fn record(mut self, algorithm: AlgorithmId) -> Result<()> {
+        if !compatibility_enabled() {
+            return Ok(());
+        }
         CAPTURE.with(|current| {
-            if let Some(target) = current.borrow().last() {
+            if let Some(target) = current
+                .borrow()
+                .last()
+                .and_then(|entry| entry.state.as_ref())
+            {
                 let data = self.data.as_ref().expect("live capture");
                 if !Rc::ptr_eq(target, &self.owner) {
                     target.borrow_mut().reserve(data.len())?;
@@ -259,8 +410,15 @@ impl CaptureBuffer {
     }
 
     pub(crate) fn record_clone(&self, algorithm: AlgorithmId) -> Result<()> {
+        if !compatibility_enabled() {
+            return Ok(());
+        }
         CAPTURE.with(|current| {
-            if let Some(target) = current.borrow().last() {
+            if let Some(target) = current
+                .borrow()
+                .last()
+                .and_then(|entry| entry.state.as_ref())
+            {
                 let data = self.data.as_ref().expect("live capture");
                 target.borrow_mut().reserve(data.len())?;
                 target.borrow_mut().records.push(OracleInput {

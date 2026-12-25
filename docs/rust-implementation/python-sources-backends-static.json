@@ -1,0 +1,56 @@
+{
+  "schema": "sigma-python-sources-static-v1",
+  "status": "STATIC_PASS_RUNTIME_PENDING",
+  "reference_commit": "db8d3848a1e0c43d69837d2d9385464c481193df",
+  "engine": "native-only",
+  "records": [
+    {
+      "module": "sources/canonical.py",
+      "reference_sha256": "3851efdff7ba6aee1496aae0bfb270a6da65e1be940d7983c61e6dcd5b51adb4",
+      "candidate_sha256": "04fb28659be5cc81e79816cf7b648f4d9548894f907693fe959984dca16e23fa",
+      "public_callable_count": 33,
+      "public_argument_signatures": "PASS",
+      "python_3_10_syntax": "PASS"
+    },
+    {
+      "module": "sources/incremental.py",
+      "reference_sha256": "087ca525ae50258e7f1834d87767b01cdc281253cf787befdc495f774ab934d4",
+      "candidate_sha256": "8acefe3515149079cef24731044a48dd786f55eb8646ff734d82c37c70e1bda3",
+      "public_callable_count": 10,
+      "public_argument_signatures": "PASS",
+      "python_3_10_syntax": "PASS"
+    },
+    {
+      "module": "sources/io.py",
+      "reference_sha256": "4d423c762c0b19c44286e53c544f2302735d551eace51bef90d7c41dfa143e64",
+      "candidate_sha256": "d2383f396f9c24c1f073fab9ffc9c0cf1d69b5477044e6ffea94ce37b2b1b0b9",
+      "public_callable_count": 3,
+      "public_argument_signatures": "PASS",
+      "python_3_10_syntax": "PASS"
+    },
+    {
+      "module": "rounds/control.py",
+      "reference_sha256": "c72d626b167866447b832def70763b47e054241554f1bec1ed059d5e7bf42097",
+      "candidate_sha256": "37fa0f2936c42b8f4ffc59d4db26a7a6e90f31e97b271bde9378cbd12be535bc",
+      "public_callable_count": 9,
+      "public_argument_signatures": "PASS",
+      "python_3_10_syntax": "PASS"
+    },
+    {
+      "module": "backends/branches.py",
+      "reference_sha256": "4e6087856d580fc203335ebf77912e73f04bdfc3fba13a73e8b69427939b1f18",
+      "candidate_sha256": "414931bccdd5f888824805fbeb86719adb09590cda6bb1236b5bc4be311ca204",
+      "public_callable_count": 13,
+      "public_argument_signatures": "PASS",
+      "python_3_10_syntax": "PASS"
+    }
+  ],
+  "callable_count": 68,
+  "test_file": "bindings/python/tests/test_sources_backends.py",
+  "test_sha256": "72f68ceab48940bb0ca0330f0be18d8111ca26138489c0cc89e6bba1b8606f2c",
+  "test_count": 10,
+  "runtime": "Pending packaged native artifacts and coordinated integration run",
+  "limitations": [
+    "Argument signatures checked by AST; runtime signatures and 38-module package acceptance belong to the integrated suite."
+  ]
+}

@@ -1,0 +1,11 @@
+test_missing_library_fails_without_building_or_loading (tools.test_rust_python_package.PackageTests.test_missing_library_fails_without_building_or_loading) ... ok
+test_native_payload_requires_manifest_hashes_and_exact_inventory (tools.test_rust_python_package.PackageTests.test_native_payload_requires_manifest_hashes_and_exact_inventory) ... ok
+test_payload_symlinks_and_wrong_architecture_are_rejected (tools.test_rust_python_package.PackageTests.test_payload_symlinks_and_wrong_architecture_are_rejected) ... ok
+test_sdist_contains_frozen_build_inputs_without_binary_or_research_payloads (tools.test_rust_python_package.PackageTests.test_sdist_contains_frozen_build_inputs_without_binary_or_research_payloads) ... ok
+test_staging_is_positive_and_failed_stage_rolls_back (tools.test_rust_python_package.PackageTests.test_staging_is_positive_and_failed_stage_rolls_back) ... ok
+test_wheel_inventory_metadata_record_and_executable_modes (tools.test_rust_python_package.PackageTests.test_wheel_inventory_metadata_record_and_executable_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.787s
+
+OK

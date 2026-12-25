@@ -1,0 +1,16 @@
+   Compiling sigma-core v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-core)
+   Compiling sigma-cli v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-cli)
+   Compiling sigma-ffi v3.0.0-alpha.1 (/home/alfred/Documentos/python/sigma-framework/.sigma-worktrees/rust-core/crates/sigma-ffi)
+error[E0282]: type annotations needed for `Vec<_>`
+   --> crates/sigma-ffi/src/python_bridge/frames_state.rs:366:17
+    |
+366 |             let mut actual = Vec::new();
+    |                 ^^^^^^^^^^   ---------- type must be known at this point
+    |
+help: consider giving `actual` an explicit type, where the type for type parameter `T` is specified
+    |
+366 |             let mut actual: Vec<T> = Vec::new();
+    |                           ++++++++
+
+For more information about this error, try `rustc --explain E0282`.
+error: could not compile `sigma-ffi` (lib test) due to 1 previous error

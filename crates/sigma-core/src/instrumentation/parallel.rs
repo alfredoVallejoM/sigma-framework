@@ -1,6 +1,8 @@
 //! Transfer only explicit observation requests and owned records across workers.
 
-use super::{CAPTURE, COUNTERS, CaptureState, CountState, PrimitiveCounters};
+use super::{
+    CAPTURE, COUNTERS, CaptureState, CountState, PrimitiveCounters, compatibility_enabled,
+};
 use std::{cell::RefCell, rc::Rc};
 
 use crate::{
@@ -16,12 +18,28 @@ pub(crate) struct ParallelObservations {
     counter: Option<Rc<RefCell<CountState>>>,
     capture: Option<Rc<RefCell<CaptureState>>>,
     reserved: usize,
+    compatibility: bool,
 }
 
 impl ParallelObservations {
     pub(crate) fn reserve(tasks: &[DeepBranchTask]) -> Result<Self> {
-        let counter = COUNTERS.with(|current| current.borrow().last().cloned());
-        let capture = CAPTURE.with(|current| current.borrow().last().cloned());
+        let compatibility = compatibility_enabled();
+        let counter = COUNTERS.with(|current| {
+            current
+                .borrow()
+                .last()
+                .and_then(|entry| entry.state.clone())
+        });
+        let capture = if compatibility {
+            CAPTURE.with(|current| {
+                current
+                    .borrow()
+                    .last()
+                    .and_then(|entry| entry.state.clone())
+            })
+        } else {
+            None
+        };
         let reserved = if capture.is_some() {
             tasks.iter().try_fold(0usize, |total, task| {
                 total
@@ -39,6 +57,7 @@ impl ParallelObservations {
             counter,
             capture,
             reserved,
+            compatibility,
         })
     }
 
@@ -78,7 +97,9 @@ impl ParallelObservations {
             {
                 return Err(Error::InvalidState("unsolicited parallel counters"));
             }
-            compatibility.merge(&item.compatibility)?;
+            if self.compatibility {
+                compatibility.merge(&item.compatibility)?;
+            }
             physical.merge(&item.physical)?;
             for input in &item.inputs {
                 retained = retained

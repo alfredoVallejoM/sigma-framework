@@ -1,0 +1,35 @@
+{
+  "files": {
+    "bindings/python/sigma/_invocation.py": {
+      "bytes": 4755,
+      "sha256": "ef9708f698e4382a3a7e671b9002bf51f0f8e701981ceeae30a80f1b88767833"
+    },
+    "bindings/python/sigma/_native.py": {
+      "bytes": 23976,
+      "sha256": "7400d4755de8a43c48a4b4859f002e03b4f72c23d79878f3a81585ac8db2ac64"
+    },
+    "bindings/python/sigma/instrumentation.py": {
+      "bytes": 6988,
+      "sha256": "1e4034c318bfdb3ebd13a830f93c21b73aa7d992f1b1268904d174ea18ad353d"
+    },
+    "tools/test_rust_python_invocation.py": {
+      "bytes": 9882,
+      "sha256": "a4abc0f61a0ec5e9206efcc0e215ce1ca4e804fedf674b1e4bd1ef920f68d5d3"
+    },
+    "tools/test_rust_python_leases.py": {
+      "bytes": 15934,
+      "sha256": "77948e3f968e6164d9275186f2a0c26936150e1a87e0fdc7b9157be6e0e27dff"
+    }
+  },
+  "native_engine_executed": false,
+  "original_comparison": "Manual instrumentation contracts compared against unchanged sigma/instrumentation.py; native/callback ABI is simulated, never raced.",
+  "schema": "sigma-python-invocation-validation-v1",
+  "scope": "Ownership and invocation Python adapter author tests; installed native package validation remains separate.",
+  "snapshot": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/rust/artifacts/python-invocation-snapshot-20261225",
+  "status": "ok",
+  "test_log": {
+    "bytes": 3950,
+    "sha256": "6befba9e7c1aa0d1e3ac8f19f2b1ca683636b17a013270ddc9b3f2a8390230bc"
+  },
+  "tests": 21
+}

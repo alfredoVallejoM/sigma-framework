@@ -1,0 +1,2 @@
+Rust build guard: memory.max=1999998976, memory.swap.max=0, jobs=1.
+{"archive": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/go1.27.5.linux-amd64.tar.gz", "installed": "/home/alfred/Documentos/python/sigma-framework/.sigma-runtime/go1.27.5/go", "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91", "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz", "version": "go1.27.5"}
